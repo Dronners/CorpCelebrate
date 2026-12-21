@@ -63,6 +63,7 @@ You can do the same from chat:
 | `/corp reset` | Back to the default persona only |
 | `/corp preview lumbergh` | Show yourself a sample line |
 | `/corp auto on` / `/corp auto off` | Turn automatic posting on or off |
+| `/corp who` | List who in your group has CorpCelebrate |
 
 Your choices are saved between sessions.
 
@@ -87,13 +88,13 @@ On the Automation page you can:
 
 - switch each trigger on or off, choose whether the first one always posts, and set its chance (10% to 100%)
 - turn the rising chance off, so the chance stays the same every time
-- choose **where** it posts: open world, dungeons, raids, battlegrounds and arenas. Battlegrounds and arenas start unticked.
+- choose **where** it posts: open world, dungeons, raids, battlegrounds and arenas. Raids, battlegrounds and arenas start unticked.
 - set how often it can post: at most one line of each kind every 10, 30, 60 or 120 seconds (30 to start with)
 
 Good to know:
 
 - Lines go to party, raid or instance chat. The game doesn't let add-ons post in Say in the open world on their own, so when you're solo outdoors nothing is posted. Solo inside a dungeon, it posts in Say.
-- If several people in your group run CorpCelebrate, only one of them posts, and they all share one chance and one count. Each copy waits a moment at random, then tells the others it's answering with a hidden add-on message. If two copies answer at the same moment, they hear each other and the one whose character name sorts first posts.
+- If several people in your group run CorpCelebrate, only one of them posts, and they all share one chance and one count. Each copy waits a moment at random, then tells the others it's answering with a hidden add-on message. If two copies answer at the same moment, they hear each other and the one whose character name sorts first posts. So a boss kill gets one line whether one person or the whole raid runs it. `/corp who` shows who else has it; if they show up, the messages are getting through.
 - Lines arrive two to four seconds after the event, not on the same instant.
 
 ## Installation

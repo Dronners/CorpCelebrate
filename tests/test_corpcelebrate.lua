@@ -375,7 +375,7 @@ Corp("list")
 local listed = table.concat(printed, "\n")
 check(listed:find("Gavin Belson") and listed:find("Patrick Bateman"), "/corp list shows personas")
 Corp("nonsense")
-check(LastPrinted():find("/corp auto"), "unknown subcommand shows help")
+check(LastPrinted():find("/corp who"), "unknown subcommand shows help")
 
 ---------------------------------------------------------------------------
 -- Options panel
@@ -384,7 +384,7 @@ check(LastPrinted():find("/corp auto"), "unknown subcommand shows help")
 -- Without the Settings API: /corp shows help instead of erroring.
 Load()
 check(pcall(Corp, ""), "/corp without Settings API does not error")
-check(LastPrinted():find("/corp auto"), "/corp without Settings API shows help")
+check(LastPrinted():find("/corp who"), "/corp without Settings API shows help")
 
 -- With the Settings API.
 Load({ settings = true })
@@ -444,6 +444,7 @@ local function AutoParty(extra)
     Load(opts)
     Corp("auto on")
     for _, t in ipairs(ns.AUTO_TRIGGERS) do ns.SetAuto("chance", t.id, 100) end
+    ns.SetAuto("places", "raid", true) -- raids are off by default; these tests cover them
 end
 
 -- Off by default.
@@ -454,7 +455,8 @@ RunTimers()
 check(#sent == 0, "automation off: boss kill posts nothing")
 
 -- Defaults.
-check(ns.GetAuto("places", "raid") == true and ns.GetAuto("places", "pvp") == false, "defaults: raids on, battlegrounds off")
+check(ns.GetAuto("places", "raid") == false and ns.GetAuto("places", "pvp") == false, "defaults: raids and battlegrounds off")
+check(ns.GetAuto("places", "dungeon") == true and ns.GetAuto("places", "world") == true, "defaults: dungeons and open world on")
 check(ns.GetAuto("chance", "win") == 20 and ns.GetAuto("chance", "wipe") == 25 and ns.GetAuto("chance", "loot") == 20, "defaults: 20% kills, 25% wipes, 20% loot")
 check(ns.GetAuto("first", "win") and ns.GetAuto("first", "wipe") and not ns.GetAuto("first", "loot"), "defaults: first kill and wipe always, loot not")
 check(ns.GetAuto("rising") == true, "defaults: chance rises")
@@ -516,7 +518,7 @@ check(true, "unknown claim doesn't error")
 -- Where: raids, battlegrounds, open world.
 AutoParty({ home = true, raid = true, instance = "raid" })
 FireEvent("ENCOUNTER_END", 1, "Boss", 1, 10, 1); RunTimers()
-check(#sent == 1 and sent[1].chan == "RAID", "raid: posts in raid chat by default")
+check(#sent == 1 and sent[1].chan == "RAID", "raid ticked: posts in raid chat")
 ns.SetAuto("places", "raid", false)
 now = now + 60
 FireEvent("ENCOUNTER_END", 1, "Boss", 1, 10, 1); RunTimers()
@@ -668,7 +670,7 @@ check(ns.GetAuto("first", "loot") == true, "always the first box ticks loot")
 check(autoBoxes[10]._checked, "rising box starts ticked")
 autoBoxes[10]:Click()
 check(ns.GetAuto("rising") == false, "rising box unticks rising")
-check(autoBoxes[13]._checked and not autoBoxes[14]._checked, "raids ticked, battlegrounds unticked")
+check(autoBoxes[12]._checked and not autoBoxes[13]._checked and not autoBoxes[14]._checked, "dungeons ticked, raids and battlegrounds unticked")
 autoBoxes[14]:Click()
 check(ns.GetAuto("places", "pvp") == true, "battlegrounds box ticks battlegrounds")
 local chanceButtons, cooldownButton, defaultsButton = {}, nil, nil
@@ -915,6 +917,92 @@ FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Aaron") -- Aar
 RunTimers()
 check(#sent == 0 and ns.AutoChance("win") == 20, "rival wins: we record their post, not our miss")
 RealDice()
+
+
+-- Raids off by default.
+Load({ home = true, raid = true, instance = "raid" })
+Corp("auto on")
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 10, 1); RunTimers()
+check(#sent == 0 and #addonSent == 0, "raids are off by default")
+
+-- A five-player group where everyone runs it: one line per boss.
+-- Simulate five copies by loading the add-on five times and passing claims between them.
+do
+    local copies = {}
+    for i = 1, 5 do
+        Load({ home = true, instance = "party" })
+        Corp("auto on")
+        UnitName = function() return "Player" .. i end
+        copies[i] = { ns = ns, frames = frames, sent = sent, addonSent = addonSent, timers = timers, unitName = UnitName }
+    end
+    -- Point the shared stand-ins at copy i.
+    local function Activate(i)
+        local c = copies[i]
+        sent, addonSent, UnitName = c.sent, c.addonSent, c.unitName
+        C_Timer.After = function(d, fn) c.timers[#c.timers + 1] = { at = now + d, fn = fn } end
+    end
+    for i, c in ipairs(copies) do
+        Activate(i)
+        for _, f in ipairs(c.frames) do
+            if f._events.ENCOUNTER_END then f._scripts.OnEvent(f, "ENCOUNTER_END", 1, "Boss", 1, 5, 1) end
+        end
+    end
+    -- Run all copies' timers in time order; deliver each claim to the other copies straight away.
+    local function Deliver(from, msg)
+        for j, c in ipairs(copies) do
+            if j ~= from then
+                Activate(j)
+                for _, f in ipairs(c.frames) do
+                    if f._events.CHAT_MSG_ADDON then
+                        f._scripts.OnEvent(f, "CHAT_MSG_ADDON", msg.prefix, msg.text, msg.chan, "Player" .. from)
+                    end
+                end
+            end
+        end
+    end
+    while true do
+        local best, bestCopy, bestIndex
+        for i, c in ipairs(copies) do
+            for k, t in ipairs(c.timers) do
+                if not best or t.at < best.at then best, bestCopy, bestIndex = t, i, k end
+            end
+        end
+        if not best then break end
+        table.remove(copies[bestCopy].timers, bestIndex)
+        if best.at > now then now = best.at end
+        local c = copies[bestCopy]
+        Activate(bestCopy)
+        local before = #c.addonSent
+        best.fn()
+        for m = before + 1, #c.addonSent do Deliver(bestCopy, c.addonSent[m]) end
+    end
+    local total = 0
+    for _, c in ipairs(copies) do total = total + #c.sent end
+    check(total == 1, "five copies in one group: one line for the boss kill (" .. total .. ")")
+end
+
+-- /corp who.
+Load({ home = true, instance = "party" })
+Corp("who")
+check(addonSent[1] and addonSent[1].text == "WHO" and addonSent[1].chan == "PARTY", "/corp who asks the group")
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "HERE:1.4.0:on", "PARTY", "Bob-RealmA")
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "HERE:1.3.0:off", "PARTY", "Alice-RealmB")
+RunTimers()
+check(LastPrinted():find("no spam") and printed[#printed - 1]:find("2 others in your group have it: Alice%-RealmB %(1.3.0, automatic off%), Bob %(1.4.0, automatic on%)"),
+    "/corp who lists replies after a moment")
+Load({ home = true, instance = "party" })
+Corp("who"); RunTimers()
+check(LastPrinted():find("nobody else"), "/corp who with no replies says so")
+Load({ home = false })
+Corp("who")
+check(LastPrinted():find("not in a group") and #addonSent == 0, "/corp who solo: nothing sent")
+Load({ home = true, instance = "party" })
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "WHO", "PARTY", "Bob")
+check(#addonSent == 0 and #timers == 1, "answers WHO after a short random wait")
+RunTimers()
+check(addonSent[1] and addonSent[1].text:find("^HERE:.+:off$") and addonSent[1].chan == "PARTY", "answers WHO with version and automatic status")
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "HERE:1.4.0:on", "PARTY", "Bob")
+check(#printed == 0 or not LastPrinted():find("Bob"), "stray HERE replies are ignored")
 
 print(string.format("%d/%d checks passed", checks - failures, checks))
 os.exit(failures == 0 and 0 or 1)

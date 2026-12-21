@@ -243,6 +243,7 @@ local function ShowHelp()
     Print("  /corp reset - back to the default persona only")
     Print("  /corp preview <persona> - show a sample line (only you see it)")
     Print("  /corp auto on, /corp auto off - post automatically on boss kills, wipes, loot and ready checks")
+    Print("  /corp who - list who in your group has CorpCelebrate")
 end
 
 local function ListPersonas()
@@ -280,6 +281,8 @@ SlashCmdList["CORPCELEBRATE"] = function(input)
     elseif cmd == "reset" then
         ns.ResetPersonas()
         Print("back to the default persona only.")
+    elseif cmd == "who" and ns.Who then
+        ns.Who()
     elseif cmd == "auto" and ns.GetAuto then
         rest = rest:lower()
         if rest == "on" or rest == "off" then

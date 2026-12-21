@@ -17,7 +17,7 @@
 -- that claims an event rolls the dice and sends the result with its claim,
 -- so every copy in the group keeps the same count.
 
-local _, ns = ...
+local ADDON_NAME, ns = ...
 
 local PREFIX = "CorpCeleb"
 local MIN_GAP = 10                       -- seconds; also how long another copy's claim holds
@@ -46,7 +46,7 @@ local DEFAULTS = {
     first    = { win = true, wipe = true, loot = false, pull = true },
     chance   = { win = 20, wipe = 25, loot = 20, pull = 20 },
     rising   = true,
-    places   = { world = true, dungeon = true, raid = true, pvp = false },
+    places   = { world = true, dungeon = true, raid = false, pvp = false },
     cooldown = 30,
 }
 
@@ -291,6 +291,78 @@ local function IsGroupUnit(unit)
     return unit == "player" or (unit and (unit:match("^party%d$") or unit:match("^raid%d+$"))) ~= nil
 end
 
+---------------------------------------------------------------------------
+-- /corp who: ask the group who runs CorpCelebrate
+---------------------------------------------------------------------------
+
+local WHO_WAIT = 3       -- seconds to collect answers
+local REPLY_SPREAD = 1.5 -- answers are spread out so a raid doesn't all reply at once
+local whoReplies         -- { [Name-Realm] = "1.4.0, automatic on" } while asking
+
+local function Version()
+    local get = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
+    return get and get(ADDON_NAME, "Version") or "?"
+end
+
+local function Send(text, channel)
+    if C_ChatInfo and C_ChatInfo.SendAddonMessage then
+        return pcall(C_ChatInfo.SendAddonMessage, PREFIX, text, channel) and true or false
+    end
+    return false
+end
+
+local function ShortName(name)
+    local short, realm = name:match("^([^%-]+)%-(.+)$")
+    if short and realm == MyRealm() then return short end
+    return name
+end
+
+function ns.Who()
+    local channel = ns.GetChatChannel()
+    if channel == "SAY" then
+        ns.Print("you're not in a group, so there's nobody to ask.")
+        return
+    end
+    if whoReplies then return end -- already asking
+    whoReplies = {}
+    if not Send("WHO", channel) then
+        whoReplies = nil
+        ns.Print("couldn't send the question; add-on messages may be blocked here.")
+        return
+    end
+    ns.Print("asking your group who has CorpCelebrate...")
+    After(WHO_WAIT, function()
+        local names = {}
+        for name, info in pairs(whoReplies) do names[#names + 1] = ShortName(name) .. " (" .. info .. ")" end
+        whoReplies = nil
+        table.sort(names)
+        if #names == 0 then
+            ns.Print("nobody else in your group has CorpCelebrate (or add-on messages aren't getting through).")
+        else
+            ns.Print(string.format("%d other%s in your group ha%s it: %s", #names, #names == 1 and "" or "s",
+                #names == 1 and "s" or "ve", table.concat(names, ", ")))
+            ns.Print("only one of you posts each time, so there's no spam.")
+        end
+    end)
+end
+
+-- Returns true if the message was part of /corp who.
+function ns.HandleWho(text, channel, sender)
+    if text == "WHO" then
+        local reply = "HERE:" .. Version() .. ":" .. (ns.GetAuto("enabled") and "on" or "off")
+        After(math.random() * REPLY_SPREAD, function() Send(reply, channel) end)
+        return true
+    end
+    local version, auto = (text or ""):match("^HERE:([^:]+):(%a+)$")
+    if version then
+        if whoReplies then
+            whoReplies[FullName(sender)] = version .. ", automatic " .. (auto == "on" and "on" or "off")
+        end
+        return true
+    end
+    return false
+end
+
 local handlers = {
     ENCOUNTER_START = function()
         inEncounter = true
@@ -331,8 +403,9 @@ local handlers = {
     UNIT_HEALTH = function(unit)
         if IsGroupUnit(unit) then CheckGroupWipe(unit) end
     end,
-    CHAT_MSG_ADDON = function(prefix, text, _, sender)
+    CHAT_MSG_ADDON = function(prefix, text, channel, sender)
         if prefix ~= PREFIX or IsMe(sender) then return end
+        if ns.HandleWho(text, channel, sender) then return end
         local id, flag = (text or ""):match("^CLAIM:(%a+):?([01]?)$")
         if not (id and TRIGGER_BY_ID[id]) then return end
         local posted = flag ~= "0"
