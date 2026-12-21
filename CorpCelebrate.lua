@@ -98,6 +98,25 @@ local wipes = {
     "Short-term pain, long-term value.",
     "Agile, not fragile. Mostly fragile.",
     "That's one for the risk register.",
+
+    -- Longer LinkedIn / middle-management post-mortems
+    "I'm not calling that a wipe. I'm calling it an unplanned team-building exercise in the graveyard. And honestly? We grew.",
+    "Let's be clear: nobody failed today. The process failed. And the process will be receiving some very direct feedback in its one-to-one.",
+    "Before anyone says anything, this is a safe space. No blame. I'll just be noting down names for completely unrelated reasons.",
+    "Three years ago I wiped on this boss and lost everything. Today I wiped again and gained something far more valuable: content for this post. #Resilience",
+    "Great energy on that pull, team. Unfortunately energy isn't a KPI. Let's regroup, rehydrate and re-engage.",
+    "What I'm hearing is the tank pulled, the healer went OOM and the rogue was AFK. What I'm saying is: we're all on a journey.",
+    "Can I just say, I've never been prouder to die alongside such a talented group of individual contributors.",
+    "Let's not dwell on the negatives. We hit our target of engaging the boss. Surviving the boss was always a stretch goal.",
+    "I'll be scheduling a blameless post-mortem for 8am Monday. Attendance is optional. Non-attendance will be noted.",
+    "Failure is just success that hasn't been reframed yet. Let me get comms to put a positive spin on this before the guild finds out.",
+    "Some people see a wipe. I see a twenty-minute corpse run I can log as a wellness walk. Agree?",
+    "Quick reminder that we don't do finger-pointing on this team. Also, unrelated, could whoever pulled that please see me after?",
+    "That's on me. I take full responsibility. Which, to be clear, means nothing will change and nobody will be held accountable.",
+    "Hard truths: we were under-resourced, over-ambitious and slightly too keen. That's not a wipe, that's a startup.",
+    "Let's raise a ticket, assign it to the hunter's pet, and agree never to speak of this outside the quarterly review.",
+    "I want to thank everyone who died today. Your sacrifice will be acknowledged in a brief bullet point on slide 47.",
+    "The board wanted a kill. We delivered a robust dataset on how not to get one. I'd call that value-add.",
 }
 
 local loot = {
@@ -128,6 +147,25 @@ local loot = {
     "Golden handcuffs acquired.",
     "Tax-deductible, surely.",
     "Lost the roll. Appealing to the board.",
+    "Need or greed? In this economy, why not both.",
+
+    -- Longer LinkedIn / middle-management loot announcements
+    "Excited to share that I've been allocated a new piece of equipment! Grateful to the RNG and to leadership for believing in me. #NewGear #Blessed",
+    "I'll be honest, I didn't need it. But I identified a strategic opportunity, and I'd be doing the shareholders a disservice if I passed.",
+    "Before anyone rolls, let's align on a fair distribution framework. The framework is: me first, then the steering committee, which is also me.",
+    "Losing that roll taught me more about leadership than any MBA ever could. Mainly that the system is rigged. #Lessons",
+    "Thrilled to announce I've won the roll! This is the result of years of hard work, sacrifice, and typing /roll at exactly the right moment.",
+    "I appreciate it's technically for your class, but I've put together a business case and the numbers are frankly undeniable.",
+    "Let's think of this loot as an investment in our people. Specifically, this person. The one typing right now.",
+    "Delighted to welcome this sword to the team. It brings a wealth of experience and will be reporting directly to me.",
+    "I didn't win the roll, but I did win something far more important: the right to raise a formal grievance.",
+    "We are a meritocracy. That's why loot goes to whoever has the most seniority. Which happens to be whoever wrote that rule.",
+    "Some say I ninja'd it. I say I executed a hostile takeover with remarkable agility. Agree?",
+    "Good news: the bonus pool has been distributed. Bad news: it's been distributed to me. Neutral news: there are biscuits in the kitchen.",
+    "This upgrade is a testament to what's possible when you surround yourself with talented people and then outroll them.",
+    "On reflection, I'm going to pass. The item's values just don't align with ours. Also I rolled a 3.",
+    "Just to manage expectations: loot will be distributed fairly, transparently, and according to a spreadsheet only I have access to.",
+    "Please give a warm welcome to my new trinket. It joins us from the boss's inventory and I know it'll be a great culture fit.",
 }
 
 ---------------------------------------------------------------------------
