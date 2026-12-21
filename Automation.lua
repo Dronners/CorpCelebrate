@@ -12,7 +12,7 @@
 -- one whose Name-Realm sorts first posts, so the group gets one line.
 --
 -- How often: the first of each trigger in a dungeon or raid can always post.
--- After that it's like drawing from a bag: "1 in 5" is a bag of five with one
+-- After that it's like drawing from a bag: 20% is a bag of five with one
 -- winner. Each miss takes one out (1 in 4, 1 in 3, 1 in 2, then certain), and
 -- the bag refills once it posts. So it posts once somewhere in every five. The copy
 -- that claims an event rolls the dice and sends the result with its claim,
@@ -38,7 +38,10 @@ ns.AUTO_PLACES = {
     { id = "raid",    label = "Raids" },
     { id = "pvp",     label = "Battlegrounds and arenas" },
 }
-ns.AUTO_ODDS = { 1, 2, 3, 4, 5, 6, 8, 10 } -- "1 in N"; 1 = always
+ns.AUTO_ODDS = { 1, 2, 3, 4, 5, 10 } -- bag sizes: shown as 100%, 50%, 33%, 25%, 20%, 10%
+
+-- A bag of N shown as a percentage.
+function ns.OddsPercent(n) return math.floor(100 / n + 0.5) end
 ns.AUTO_COOLDOWNS = { 10, 30, 60, 120 }
 
 local DEFAULTS = {

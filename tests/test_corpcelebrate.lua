@@ -693,11 +693,16 @@ for _, b in ipairs(FramesOfKind("Button")) do
     if b._text and b._text:find("seconds$") then cooldownButton = b end
     if b._text == "Defaults" then defaultsButton = b end
 end
-check(#chanceButtons == 4 and chanceButtons[1]._text == "Chance: 1 in 5", "chance buttons show the odds")
+check(#chanceButtons == 4 and chanceButtons[1]._text == "Chance: 20%", "chance buttons show a percentage")
+check(chanceButtons[2]._text == "Chance: 25%", "wipes show 25%")
 chanceButtons[1]:Click()
-check(ns.GetAuto("odds", "win") == 6 and chanceButtons[1]._text == "Chance: 1 in 6", "chance button cycles 1 in 5 -> 1 in 6")
-for _ = 1, 3 do chanceButtons[1]:Click() end
-check(ns.GetAuto("odds", "win") == 1 and chanceButtons[1]._text == "Every time", "chance button wraps round from 1 in 10 to every time")
+check(ns.GetAuto("odds", "win") == 10 and chanceButtons[1]._text == "Chance: 10%", "chance button cycles 20% -> 10% (bag of 10)")
+chanceButtons[1]:Click()
+check(ns.GetAuto("odds", "win") == 1 and chanceButtons[1]._text == "Chance: 100%", "chance button wraps round from 10% to 100%")
+chanceButtons[1]:Click()
+check(chanceButtons[1]._text == "Chance: 50%", "100% -> 50% (bag of 2)")
+chanceButtons[1]:Click()
+check(chanceButtons[1]._text == "Chance: 33%", "50% -> 33% (bag of 3)")
 check(cooldownButton and cooldownButton._text == "30 seconds", "cooldown button shows 30 seconds")
 cooldownButton:Click()
 check(ns.GetAuto("cooldown") == 60 and cooldownButton._text == "60 seconds", "cooldown button cycles 30 -> 60")

@@ -195,7 +195,7 @@ local function BuildAutomationPage()
             cb:SetChecked(ns.GetAuto("triggers", id))
             first:SetChecked(ns.GetAuto("first", id))
             local odds = ns.GetAuto("odds", id)
-            chance:SetText(odds == 1 and "Every time" or string.format("Chance: 1 in %d", odds))
+            chance:SetText(string.format("Chance: %d%%", ns.OddsPercent(odds)))
         end
         y = y - 30
     end
@@ -204,9 +204,9 @@ local function BuildAutomationPage()
     note:SetPoint("TOPLEFT", 4, y)
     note:SetPoint("RIGHT", area, "RIGHT", -4, 0)
     note:SetJustifyH("LEFT")
-    note:SetText("\"Always the first\" means the first of its kind in each dungeon or raid. \"1 in 5\" is like "
-        .. "drawing from a bag of five: each miss takes one out (1 in 4, 1 in 3, 1 in 2), so it always posts by the "
-        .. "fifth, then the bag refills.")
+    note:SetText("\"Always the first\" means the first of its kind in each dungeon or raid. 20% works like "
+        .. "drawing from a bag of five with one winner: each miss takes one out (25%, 33%, 50%, then certain), so it "
+        .. "always posts by the fifth, then the bag refills.")
     y = y - 34
 
     AddHeading(area, y, "Where")
