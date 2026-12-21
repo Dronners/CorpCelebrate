@@ -76,7 +76,8 @@ local function Load(opts)
     opts = opts or {}
     sent, printed, frames, ns = {}, {}, {}, {}
     settingsState = {}
-    addonSent, timers, now = {}, {}, 1000
+    addonSent, timers = {}, {}
+    if not opts.keepClock then now = 1000 end
     world = { instance = opts.instance, dead = {}, offline = {}, lootQuality = {}, deathChecks = 0 }
 
     SlashCmdList = {}
@@ -98,6 +99,7 @@ local function Load(opts)
     if opts.cChatInfo then C_ChatInfo.SendChatMessage = sender else SendChatMessage = sender end
     C_Timer = { After = function(delay, fn) timers[#timers + 1] = { at = now + delay, fn = fn } end }
     GetTime = function() return now end
+    time = function() return now end -- wall clock; the tests move both together
     IsInInstance = function()
         if world.instance then return true, world.instance end
         return false, "none"
@@ -390,7 +392,7 @@ check(LastPrinted():find("/corp who"), "/corp without Settings API shows help")
 Load({ settings = true })
 local cat = settingsState.registered
 check(cat and cat.name == "CorpCelebrate", "options category registered")
-check(#FramesOfKind("ScrollFrame") == 1, "options panel uses a ScrollFrame")
+check(#FramesOfKind("ScrollFrame") == 2, "persona and Automation pages each use a ScrollFrame")
 local allBoxes = FramesOfKind("CheckButton")
 local boxes = {}
 for i = 1, #ns.personaOrder do boxes[i] = allBoxes[i] end
@@ -895,16 +897,43 @@ GetInstanceInfo = nil
 -- Every copy keeps the same count from the claims it hears.
 AutoParty()
 ns.SetAuto("chance", "win", 20)
-FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Other")
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Other"); RunTimers()
 check(ns.AutoChance("win") == 20, "heard a posted claim: first is used up, chance at the start")
 now = now + 31
-FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Other")
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Other"); RunTimers()
 check(ns.AutoChance("win") == 40, "heard a missed claim: chance rises")
-FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Third")
-check(ns.AutoChance("win") == 40, "two claims for one event count once")
 now = now + 31
-FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "PARTY", "Other")
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Other")
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Third")
+RunTimers()
+check(ns.AutoChance("win") == 60, "two claims for one event count once")
+now = now + 31
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "PARTY", "Other"); RunTimers()
 check(ns.AutoChance("win") == 20, "a claim without a result counts as posted")
+
+-- Bystander hears two same-moment claims, the loser's first: records the winner's result.
+AutoParty()
+ns.SetAuto("chance", "win", 20)
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Other"); RunTimers() -- use up "first"
+now = now + 31
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Zed")
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Alice")
+RunTimers()
+check(ns.AutoChance("win") == 20, "bystander: Alice (posted) beats Zed (missed), so no miss recorded")
+now = now + 31
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Zed")
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Alice")
+RunTimers()
+check(ns.AutoChance("win") == 40, "bystander: Alice (missed) beats Zed (posted), so a miss is recorded")
+
+-- A long cooldown here doesn't stop us counting a teammate's claim.
+AutoParty()
+ns.SetAuto("chance", "win", 20)
+ns.SetAuto("cooldown", 120)
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Other"); RunTimers()
+now = now + 60
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Other"); RunTimers()
+check(ns.AutoChance("win") == 40, "our 120s cooldown: a teammate's claim 60s later still counts")
 
 -- Same-moment claims: the winner's result is the one everyone records.
 AutoParty()
@@ -1003,6 +1032,32 @@ RunTimers()
 check(addonSent[1] and addonSent[1].text:find("^HERE:.+:off$") and addonSent[1].chan == "PARTY", "answers WHO with version and automatic status")
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "HERE:1.4.0:on", "PARTY", "Bob")
 check(#printed == 0 or not LastPrinted():find("Bob"), "stray HERE replies are ignored")
+
+
+-- The run's counts survive a /reload in the same place, but not a long logout.
+GetInstanceInfo = function() return "Deadmines", "party", 1, "Normal", 5, 0, false, 36 end
+AlwaysMiss()
+Load({ home = true, instance = "party" })
+Corp("auto on")
+FireEvent("PLAYER_ENTERING_WORLD", true, false)
+Kills(2) -- first posts, second misses
+check(#sent == 1 and ns.AutoChance("win") == 40, "before reload: first used, one miss")
+local saved = CorpCelebrateDB
+Load({ home = true, instance = "party", db = saved, keepClock = true }) -- /reload
+FireEvent("PLAYER_ENTERING_WORLD", false, true)
+check(ns.AutoChance("win") == 40, "after /reload in the same dungeon: counts carry on")
+FireEvent("PLAYER_LOGOUT")
+now = now + 10
+Load({ home = true, instance = "party", db = saved, keepClock = true })
+FireEvent("PLAYER_ENTERING_WORLD", true, false)
+check(ns.AutoChance("win") == 40, "log out and straight back in: counts carry on")
+FireEvent("PLAYER_LOGOUT")
+now = now + 31 * 60
+Load({ home = true, instance = "party", db = saved, keepClock = true })
+FireEvent("PLAYER_ENTERING_WORLD", true, false)
+check(ns.AutoChance("win") == 100, "logged out over half an hour: a new run")
+RealDice()
+GetInstanceInfo = nil
 
 print(string.format("%d/%d checks passed", checks - failures, checks))
 os.exit(failures == 0 and 0 or 1)

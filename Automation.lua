@@ -185,27 +185,45 @@ end
 
 -- When each trigger last fired here, or was claimed by another copy.
 local lastFired = {}
-local busy = {}     -- [id] = true while a post is waiting or confirming
-local rivals = {}   -- [id] = { [Name-Realm] = posted? } for claims heard during our confirmation window
-local seen = {}     -- [id] = true once it has come up in this dungeon or raid
-local misses = {}   -- [id] = events in a row that didn't post
+local busy = {}     -- [id] = true while our own post is waiting or confirming
+local windows = {}  -- [id] = { [Name-Realm] = posted? }: claims heard for the event being settled
+
+local function Clock() return time and time() or Now() end -- wall clock: survives /reload and logout
+
+-- The current run: which dungeon or raid, and the group's shared counts.
+-- Kept in saved variables so a /reload mid-run doesn't start over.
+local function RunState(create)
+    local db = CorpCelebrateDB
+    local run = type(db) == "table" and db.autoRun or nil
+    if type(run) ~= "table" then
+        if not create then return nil end
+        run = {}
+        ns.GetDB().autoRun = run
+    end
+    if type(run.seen) ~= "table" then run.seen = {} end
+    if type(run.misses) ~= "table" then run.misses = {} end
+    return run
+end
 
 -- The chance this event posts, in percent.
 function ns.AutoChance(id)
-    if ns.GetAuto("first", id) and not seen[id] then return 100 end
+    local run = RunState(false)
+    if ns.GetAuto("first", id) and not (run and run.seen[id]) then return 100 end
     local chance = ns.GetAuto("chance", id)
-    if ns.GetAuto("rising") then chance = chance * ((misses[id] or 0) + 1) end
+    if ns.GetAuto("rising") then chance = chance * (((run and run.misses[id]) or 0) + 1) end
     return math.min(chance, 100)
 end
 
--- Every copy applies the claimer's result, so the group shares one count.
+-- Every copy records the winning claim's result, so the group shares one count.
 local function Record(id, posted)
-    seen[id] = true
-    misses[id] = posted and 0 or (misses[id] or 0) + 1
+    local run = RunState(true)
+    run.seen[id] = true
+    run.misses[id] = posted and 0 or (run.misses[id] or 0) + 1
 end
 
 function ns.ResetAutoCounts()
-    seen, misses = {}, {}
+    local run = RunState(true)
+    run.seen, run.misses = {}, {}
 end
 
 local function TooSoon(id)
@@ -221,17 +239,31 @@ local function Broadcast(id, posting)
     return pcall(C_ChatInfo.SendAddonMessage, PREFIX, text, channel) and true or false
 end
 
--- After claiming: the copy whose Name-Realm sorts first among same-moment
--- claimers wins. Its result is what counts, and only it posts.
-local function Finish(id, posting)
-    local winner, result = MyName() or "", posting
-    for name, theirs in pairs(rivals[id] or {}) do
-        if name < winner then winner, result = name, theirs end
+-- The window closes: the claim whose Name-Realm sorts first wins. Every copy,
+-- claimer or bystander, records the winner's result, and only the winner posts.
+local function CloseWindow(id)
+    local claims = windows[id]
+    windows[id] = nil
+    local me = MyName() or ""
+    local winner
+    for name in pairs(claims) do
+        if not winner or name < winner then winner = name end
     end
-    local mine = winner == (MyName() or "")
-    rivals[id], busy[id] = nil, nil
-    Record(id, result)
-    if mine and posting then ns.Post(TRIGGER_BY_ID[id].key, true) end
+    if claims[me] ~= nil then busy[id] = nil end
+    Record(id, claims[winner])
+    if winner == me and claims[me] then ns.Post(TRIGGER_BY_ID[id].key, true) end
+end
+
+-- The first claim for an event, ours or another copy's, opens a short window;
+-- claims made at almost the same moment land in it too. Settled when it closes,
+-- whatever this copy's cooldown is, so every copy's count stays the same.
+local function AddClaim(id, name, posted)
+    if windows[id] then
+        windows[id][name] = posted
+        return
+    end
+    windows[id] = { [name] = posted }
+    After(CONFIRM, function() CloseWindow(id) end)
 end
 
 -- Returns true if a post was scheduled (it may still lose to another copy or the dice).
@@ -248,10 +280,11 @@ function ns.AutoTrigger(id)
         -- number of people running the add-on.
         local posting = math.random(100) <= ns.AutoChance(id)
         if Broadcast(id, posting) then
-            rivals[id] = {}
-            After(CONFIRM, function() Finish(id, posting) end)
-        else
-            Finish(id, posting)
+            AddClaim(id, MyName() or "", posting)
+        else -- solo: nobody to agree with
+            busy[id] = nil
+            Record(id, posting)
+            if posting then ns.Post(TRIGGER_BY_ID[id].key, true) end
         end
     end)
     return true
@@ -262,8 +295,7 @@ end
 ---------------------------------------------------------------------------
 
 local inEncounter = false
-local currentInstance, leftInstanceAt -- for "first in each dungeon or raid"
-local FRESH_AFTER = 30 * 60           -- back in the same place after this long counts as a new run
+local FRESH_AFTER = 30 * 60 -- back in the same place after this long away counts as a new run
 local groupWiped = false -- so one group wipe gives one line, until someone's alive again
 
 local function WatchingWipes()
@@ -380,11 +412,17 @@ local handlers = {
     READY_CHECK = function()
         ns.AutoTrigger("pull")
     end,
-    PLAYER_ENTERING_WORLD = function()
+    PLAYER_ENTERING_WORLD = function(isInitialLogin)
         inEncounter = false -- zoned or reloaded mid-fight: ENCOUNTER_END may never come
+        local run = RunState(true)
+        if isInitialLogin and run.loggedOutAt and (Clock() - run.loggedOutAt) > FRESH_AFTER then
+            run.instance, run.leftAt = nil, nil -- logged out a while: whatever comes next is a new run
+            ns.ResetAutoCounts()
+        end
+        run.loggedOutAt = nil
         local inInstance = IsInInstance and IsInInstance()
         if not inInstance then
-            if currentInstance and not leftInstanceAt then leftInstanceAt = Now() end
+            if run.instance and not run.leftAt then run.leftAt = Clock() end
             return
         end
         local key
@@ -393,9 +431,14 @@ local handlers = {
             key = tostring(instanceID or name) .. ":" .. tostring(difficulty)
         end
         key = key or "instance"
-        local stale = leftInstanceAt and (Now() - leftInstanceAt) > FRESH_AFTER
-        if key ~= currentInstance or stale then ns.ResetAutoCounts() end -- not on a corpse run
-        currentInstance, leftInstanceAt = key, nil
+        local stale = run.leftAt and (Clock() - run.leftAt) > FRESH_AFTER
+        -- A corpse run or /reload in the same place carries on; anywhere else starts over.
+        if key ~= run.instance or stale then ns.ResetAutoCounts() end
+        run.instance, run.leftAt = key, nil
+    end,
+    PLAYER_LOGOUT = function()
+        local run = RunState(false)
+        if run then run.loggedOutAt = Clock() end
     end,
     PLAYER_DEAD = CheckPlayer,
     PLAYER_ALIVE = CheckPlayer,
@@ -408,12 +451,7 @@ local handlers = {
         if ns.HandleWho(text, channel, sender) then return end
         local id, flag = (text or ""):match("^CLAIM:(%a+):?([01]?)$")
         if not (id and TRIGGER_BY_ID[id]) then return end
-        local posted = flag ~= "0"
-        if rivals[id] then
-            rivals[id][FullName(sender)] = posted -- settled when our confirmation window ends
-        elseif not TooSoon(id) then
-            Record(id, posted)                    -- the first claim heard for this event counts
-        end
+        AddClaim(id, FullName(sender), flag ~= "0") -- a claim without a result counts as posted
         lastFired[id] = Now()
     end,
 }

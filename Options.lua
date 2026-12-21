@@ -50,7 +50,7 @@ end
 
 local function AddHeading(parent, y, text)
     local heading = parent:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-    heading:SetPoint("TOPLEFT", 16, y)
+    heading:SetPoint("TOPLEFT", 0, y)
     heading:SetText(text)
     return heading
 end
@@ -148,33 +148,49 @@ local function BuildAutomationPage()
     local panel = CreateFrame("Frame")
     panel.name = AUTO_PANEL_NAME
 
-    AddTitle(panel, AUTO_PANEL_NAME, "Post a line automatically when something happens. Lines go to party, raid or "
-        .. "instance chat. The game doesn't let add-ons post in Say in the open world on their own, so solo outdoors "
-        .. "nothing is posted. If others in your group run CorpCelebrate, only one of you posts.")
+    local _, intro = AddTitle(panel, AUTO_PANEL_NAME, "Post a line automatically when something happens, in party, "
+        .. "raid or instance chat. Solo outdoors nothing is posted. If others in your group run CorpCelebrate, "
+        .. "only one of you posts.")
+
+    -- Everything below the intro scrolls, so it fits however tall the intro wraps or the window is.
+    local scrollFrame = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate")
+    scrollFrame:SetPoint("TOPLEFT", intro, "BOTTOMLEFT", 0, -10)
+    scrollFrame:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -34, FOOTER_HEIGHT)
+    local area = CreateFrame("Frame", nil, scrollFrame)
+    area:SetSize(560, 1)
+    scrollFrame:SetScrollChild(area)
+    scrollFrame:SetScript("OnSizeChanged", function()
+        local w = scrollFrame.GetWidth and scrollFrame:GetWidth()
+        if w and w > 0 then area:SetWidth(w) end
+    end)
 
     local refreshParts = {}
-    local y = -72
+    local y = 0
 
-    local master = AddCheckbox(panel, 16, y, "Post automatically", function(on) ns.SetAuto("enabled", on) end)
+    local master = AddCheckbox(area, 0, y, "Post automatically", function(on) ns.SetAuto("enabled", on) end)
     refreshParts[#refreshParts + 1] = function() master:SetChecked(ns.GetAuto("enabled")) end
     y = y - 40
 
-    AddHeading(panel, y, "When")
+    AddHeading(area, y, "When")
     y = y - 22
     for _, trigger in ipairs(ns.AUTO_TRIGGERS) do
         local id = trigger.id
-        local cb = AddCheckbox(panel, 16, y, trigger.label .. "  |cff999999(" .. trigger.command .. ")|r",
+        local cb = AddCheckbox(area, 0, y, trigger.label .. "  |cff999999(" .. trigger.command .. ")|r",
             function(on) ns.SetAuto("triggers", id, on) end)
-        local chance = AddButton(panel, 110, "", function()
+        local chance = AddButton(area, 110, "", function()
             ns.SetAuto("chance", id, NextIn(ns.AUTO_CHANCES, ns.GetAuto("chance", id)))
         end)
-        chance:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -16, y - 3)
-        local first = CreateFrame("CheckButton", nil, panel, "UICheckButtonTemplate")
+        chance:SetPoint("TOPRIGHT", area, "TOPRIGHT", -4, y - 3)
+        local first = CreateFrame("CheckButton", nil, area, "UICheckButtonTemplate")
         first:SetPoint("RIGHT", chance, "LEFT", -120, 0)
         first:SetScript("OnClick", function(self) ns.SetAuto("first", id, self:GetChecked() and true or false) end)
         local firstLabel = first:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
         firstLabel:SetPoint("LEFT", first, "RIGHT", 2, 1)
         firstLabel:SetText("Always the first")
+        -- Long trigger names are cut short rather than running into "Always the first".
+        cb.label:SetPoint("RIGHT", first, "LEFT", -8, 0)
+        cb.label:SetJustifyH("LEFT")
+        if cb.label.SetWordWrap then cb.label:SetWordWrap(false) end
         refreshParts[#refreshParts + 1] = function()
             cb:SetChecked(ns.GetAuto("triggers", id))
             first:SetChecked(ns.GetAuto("first", id))
@@ -183,34 +199,37 @@ local function BuildAutomationPage()
         y = y - 30
     end
 
-    local rising = AddCheckbox(panel, 16, y, "Raise the chance each time it doesn't post (back to the start once it does)",
+    local rising = AddCheckbox(area, 0, y, "Raise the chance each time it doesn't post (back to the start once it does)",
         function(on) ns.SetAuto("rising", on) end)
+    rising.label:SetPoint("RIGHT", area, "RIGHT", -4, 0)
+    rising.label:SetJustifyH("LEFT")
     refreshParts[#refreshParts + 1] = function() rising:SetChecked(ns.GetAuto("rising")) end
     y = y - 30
 
-    local note = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-    note:SetPoint("TOPLEFT", 20, y)
-    note:SetPoint("RIGHT", panel, "RIGHT", -16, 0)
+    local note = area:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    note:SetPoint("TOPLEFT", 4, y)
+    note:SetPoint("RIGHT", area, "RIGHT", -4, 0)
     note:SetJustifyH("LEFT")
     note:SetText("\"Always the first\" means the first of its kind in each dungeon or raid. With a 20% chance that "
         .. "rises, the next ones go 20%, 40%, 60%, 80%, then always.")
     y = y - 34
 
-    AddHeading(panel, y, "Where")
+    AddHeading(area, y, "Where")
     y = y - 22
     for _, place in ipairs(ns.AUTO_PLACES) do
         local id = place.id
-        local cb = AddCheckbox(panel, 16, y, place.label, function(on) ns.SetAuto("places", id, on) end)
+        local cb = AddCheckbox(area, 0, y, place.label, function(on) ns.SetAuto("places", id, on) end)
         refreshParts[#refreshParts + 1] = function() cb:SetChecked(ns.GetAuto("places", id)) end
         y = y - 30
     end
     y = y - 12
 
-    local cooldownLabel = AddHeading(panel, y, "At most one line of each kind every")
-    local cooldown = AddButton(panel, 110, "", function()
+    local cooldownLabel = AddHeading(area, y, "At most one line of each kind every")
+    local cooldown = AddButton(area, 110, "", function()
         ns.SetAuto("cooldown", NextIn(ns.AUTO_COOLDOWNS, ns.GetAuto("cooldown")))
     end)
     cooldown:SetPoint("LEFT", cooldownLabel, "RIGHT", 10, 0)
+    area:SetHeight(-y + 40)
     refreshParts[#refreshParts + 1] = function()
         cooldown:SetText(string.format("%d seconds", ns.GetAuto("cooldown")))
     end

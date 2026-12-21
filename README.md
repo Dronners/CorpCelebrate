@@ -80,7 +80,7 @@ CorpCelebrate can post for you when something happens. It's **off until you turn
 
 The chance **rises each time it doesn't post** and drops back once it does, a "pity timer". At 20% the next bosses go 20%, 40%, 60%, 80%, then always. So you get a line every few bosses, never a long silence, and rarely two in a row. At 25%, wipes go 25%, 50%, 75%, then always.
 
-"First" starts over when you enter a different dungeon or raid, or the same one after half an hour away. A corpse run back in doesn't count as a new start.
+"First" starts over when you enter a different dungeon or raid, or the same one after half an hour away. A corpse run, a `/reload` or a quick relog doesn't count as a new start.
 
 `/corpafk` stays manual, because the game can't tell you're about to step away.
 
