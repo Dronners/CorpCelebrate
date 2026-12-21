@@ -1,0 +1,6 @@
+# BigWigs packager settings: what goes into the CurseForge zip.
+package-as: CorpCelebrate
+
+ignore:
+  - tests
+  - README.md

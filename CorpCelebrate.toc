@@ -3,6 +3,7 @@
 ## Notes: Posts random, cringey corporate-jargon lines after boss kills, wipes, loot, pulls and AFK, by command or automatically. /corp
 ## Version: 1.4.2
 ## SavedVariables: CorpCelebrateDB
+## X-Curse-Project-ID: 1891859
 
 CorpCelebrate.lua
 Personas\Influencer.lua

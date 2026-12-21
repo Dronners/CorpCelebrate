@@ -167,6 +167,15 @@ lua5.1 tests/test_corpcelebrate.lua
 
 GitHub Actions runs the same checks on every push.
 
+## Releasing
+
+New versions are uploaded to [CurseForge](https://www.curseforge.com/wow/addons) by GitHub Actions:
+
+1. Bump `## Version:` in `CorpCelebrate.toc` and commit.
+2. Tag that commit with the same version and push the tag: `git tag v1.4.3 && git push origin v1.4.3`.
+
+The release workflow checks the tag matches the `.toc`, runs the tests, then the [BigWigs packager](https://github.com/BigWigsMods/packager) builds the zip, writes the changelog from the commits since the last tag, and uploads it. `.pkgmeta` keeps the tests and README out of the zip. It needs a repository secret called `CF_API_KEY`, a token from [wow.curseforge.com/account/api-tokens](https://wow.curseforge.com/account/api-tokens).
+
 ## License
 
 [MIT](LICENSE)

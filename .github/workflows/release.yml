@@ -1,0 +1,47 @@
+name: Release
+
+# Push a tag such as v1.4.3 to test, package and upload that version to CurseForge.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write # lets the packager create the GitHub release too
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the changelog is built from commits since the last tag
+
+      - name: Check the CurseForge token is set
+        run: |
+          if [ -z "$CF_API_KEY" ]; then
+            echo "::error::Add a repository secret called CF_API_KEY (from wow.curseforge.com/account/api-tokens)."
+            exit 1
+          fi
+
+      - name: Check the tag matches the .toc version
+        run: |
+          toc=$(grep '^## Version:' CorpCelebrate.toc | awk '{print $3}' | tr -d '\r')
+          if [ "v$toc" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match ## Version: $toc in CorpCelebrate.toc."
+            exit 1
+          fi
+
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+
+      - name: Test
+        run: |
+          luac5.1 -p *.lua Personas/*.lua tests/test_corpcelebrate.lua
+          lua5.1 tests/test_corpcelebrate.lua
+
+      - name: Package and upload
+        uses: BigWigsMods/packager@v2
