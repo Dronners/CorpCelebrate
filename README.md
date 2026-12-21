@@ -51,7 +51,7 @@ Drag the macro to an action bar. Do the same for `/corpwipe` and `/corploot`.
 
 ## "Out of date" add-on
 
-The `.toc` targets `## Interface: 11507` (Classic Era). If your client shows CorpCelebrate as out of date, you have two options:
+The `.toc` targets `## Interface: 16001` (WoW Forever). If your client shows CorpCelebrate as out of date, you have two options:
 
 - **Quick fix:** on the character select screen, click **AddOns** and tick **Load out of date AddOns**.
 - **Proper fix:** find your client's interface number by typing this in game:

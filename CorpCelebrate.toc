@@ -1,4 +1,4 @@
-## Interface: 11507
+## Interface: 16001
 ## Title: CorpCelebrate
 ## Notes: Posts random, cringey corporate-jargon lines after boss kills, wipes and loot. /corpwin /corpwipe /corploot
 ## Version: 1.0.0
