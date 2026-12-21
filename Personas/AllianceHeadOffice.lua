@@ -22,6 +22,11 @@ ns.RegisterPersona({
         "Boss defeated! This victory has been approved by Stormwind, Ironforge, Darnassus and Gnomeregan. Gnomeregan approved it from a temporary office.",
         "Fantastic result, team. Somewhere in Orgrimmar, a goblin is updating his CV.",
         "We did it! Let's carry this energy into Monday, which in Stormwind is always raining.",
+        "Boss down! I've emailed Jaina to share the good news. She replied 'k'. From Jaina, that's practically a parade.",
+        "Victory! The King has personally sent his congratulations. Well, his office did. Well, a pigeon did. It's the thought.",
+        "We won! Magni Bronzebeard asked me to pass on that this kill was 'nae bad'. In Ironforge, that's a pay rise.",
+        "That's a kill! Lady Prestor in HR says she's very proud of us, and asked where we'll all be sleeping tonight. Odd, but supportive.",
+        "Victory! A full debrief has already gone to SI:7. Well, to the cheese shop in the Trade District. Which is just a cheese shop. Lovely brie.",
     },
 
     wipes = {
@@ -35,6 +40,9 @@ ns.RegisterPersona({
         "That wipe has been logged with SI:7 as a 'learning event'. Ironforge has logged it as 'Tuesday'.",
         "Quick retro. What went well: the buffs. What didn't: everything after the buffs.",
         "Chin up. Stormwind was burnt to the ground once, and they rebuilt it with better plumbing. We can rebuild a pull.",
+        "Wipe. I bumped into Jaina in the lift and mentioned it. The lift is now frozen. So is my pension.",
+        "We wiped. I've drafted the report to the King eleven times. Every version just says 'sorry'.",
+        "That wipe will be minuted at the next Alliance summit. Jaina will read it out. Slowly. Without blinking.",
     },
 
     loot = {
@@ -46,6 +54,9 @@ ns.RegisterPersona({
         "Well deserved. I'm putting you forward for the Order of the Silver Hand, or at least the staff newsletter.",
         "Loot drop! The gnomes want to take it apart to see how it works. Please say no.",
         "Congratulations. This is what meritocracy looks like when it also rolls a 100.",
+        "Lovely drop. Jaina says it's a bit last season, but she says that about anything that isn't frost.",
+        "Congratulations. The King would like to borrow that for a portrait. You will not be getting it back.",
+        "Congratulations. I've been asked to pass the details to Elling Trias at the cheese shop. No reason. He just likes to know about loot. And cheese.",
     },
 
     pulls = {
@@ -54,6 +65,9 @@ ns.RegisterPersona({
         "Ready check passed. We're the Alliance: we stand together, we fight together, and we file the paperwork together.",
         "Tank, you're our shield wall. Healers, you're our Light. DPS, you're our... enthusiasm. Pull.",
         "This is our moment. Stormwind is watching. Mostly from the Pig and Whistle, but watching.",
+        "Ready check done. Rexxar has declined the meeting invite. He doesn't do teams. He has a bear.",
+        "Quick reminder before we pull: the King is watching, Jaina is watching, and somewhere a gnome is taking notes for your appraisal.",
+        "Before we pull: if anyone sees the man from the cheese shop hiding behind the boss, he is just there for the cheese. Carry on.",
     },
 
     afk = {
@@ -62,5 +76,8 @@ ns.RegisterPersona({
         "Just nipping to the Ironforge Bank. If I'm not back in five, the queue has claimed me.",
         "Stepping away to feed the gryphon. It's been on hold for ages.",
         "BRB, someone in Goldshire is dancing on a table again and HR needs a witness.",
+        "AFK, Jaina has asked for 'a quick chat'. If I'm not back in five, I'm an ice sculpture.",
+        "BRB, I've accidentally replied-all to Thrall. Cross-faction comms are going to want a word.",
+        "Nipping to the cheese shop in the Trade District. For cheese. Definitely just for cheese. Back in two.",
     },
 })

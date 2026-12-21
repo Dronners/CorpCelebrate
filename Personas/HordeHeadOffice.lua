@@ -22,6 +22,11 @@ ns.RegisterPersona({
         "That's a win! The trolls have proposed a team-building voodoo session. It's optional. It's not optional.",
         "Victory! Throm-Ka! The Kor'kron are handing out commemorative axes at the door. Please don't use them on each other.",
         "We crushed it. Literally. Peons, please sweep up.",
+        "Victory! Thrall sent his congratulations. It's mostly about the elements. I've no idea what the elements want, but they seem pleased.",
+        "Boss down! Rexxar's been invited to the celebration drinks. He won't come. He never comes. He'll send the bear.",
+        "That's a kill! Sylvanas would like to congratulate the team. She smiled. Nobody's comfortable about it.",
+        "We won! Cairne says he's proud of us, and he's nine foot of tauren, so that's nine foot of proud.",
+        "Victory! Our sources confirm Stormwind is furious. Our source is a cheese shop in the Trade District. Don't ask, the gouda is excellent.",
     },
 
     wipes = {
@@ -35,6 +40,9 @@ ns.RegisterPersona({
         "The goblins are already billing us for the repairs. In advance. With interest.",
         "Team, that wasn't a wipe. That was a strategic return to the Earth Mother. Now get up.",
         "When the orcs came through the Dark Portal, they had a plan. Well, a sort of plan. More of a shout. Let's shout better.",
+        "Wipe. I told Thrall. He didn't shout. He just looked out of the window and said 'for the Horde', very quietly. Worst one-to-one of my life.",
+        "We wiped. Sylvanas says death is just a career change, and the Forsaken are hiring.",
+        "That was rough. Even Rexxar would have struggled, and he solo-queues everything with a bear.",
     },
 
     loot = {
@@ -46,6 +54,8 @@ ns.RegisterPersona({
         "Well earned. Wear it with pride, or sell it to a goblin for slightly less pride and a lot more gold.",
         "Loot! Need, Greed, or Horde, which is Need but louder.",
         "Congrats on the gear. The Kor'kron will be round to inspect it. Act natural.",
+        "Shiny! Rexxar says real heroes don't need loot. Rexxar also wears the same outfit every day. Take the loot.",
+        "Congrats on the drop. Sylvanas would like to have it 'appraised'. Do not let it out of your sight.",
     },
 
     pulls = {
@@ -54,6 +64,8 @@ ns.RegisterPersona({
         "Strength and honour. And a clean pull. Mostly the clean pull.",
         "Right, for the Horde! Tank pulls, everyone else waits. Yes, orcs, waiting is a skill.",
         "Zug zug. That's orcish for 'let's align on execution'.",
+        "Ready check done. Thrall's sent his best wishes and a thunderstorm. The thunderstorm is for the boss. Probably.",
+        "Before we pull: Jaina's dialled in from the Alliance side, so be polite, nobody mention the incident, and nobody ask which incident.",
     },
 
     afk = {
@@ -62,5 +74,7 @@ ns.RegisterPersona({
         "BRB, my wolf needs walking, and it's not the patient kind.",
         "Stepping out, someone's started a fight in Barrens chat again and I'm the moderator.",
         "Two minutes, I'm on the zeppelin. If it crashes, start without me.",
+        "AFK, Rexxar's asked me to mind his bear. The bear has not asked to be minded.",
+        "Nipping out. Thrall wants a one-to-one about my connection to the elements. I've a feeling it's about the kettle.",
     },
 })
