@@ -1,6 +1,6 @@
 # CorpCelebrate
 
-A lightweight World of Warcraft add-on that posts random, cringey corporate-jargon lines to chat after boss kills, wipes and loot drops.
+A lightweight World of Warcraft add-on that posts random, cringey corporate-jargon lines to chat after boss kills, wipes, loot drops, pre-pull waits and AFK breaks.
 
 > **[Party]** You: I'm humbled and honoured to announce that we have successfully actioned the boss. Thank you to everyone who leaned in. Agree?
 
@@ -11,6 +11,8 @@ A lightweight World of Warcraft add-on that posts random, cringey corporate-jarg
 | `/corpwin`  | After a boss kill                  | "Synergy!" / "Boss offboarded."       |
 | `/corpwipe` | After a wipe or an accidental pull | "Learning opportunity." / "Scope creep." |
 | `/corploot` | Rolling on, winning or losing gear | "Procurement approved." / "Trickle-down loot." |
+| `/corppull` | Before pulling a boss              | "Just waiting on stakeholder sign-off to engage." |
+| `/corpafk`  | Stepping away or bio breaks        | "Stepping away for a quick mindfulness break. Back in 5." |
 
 The add-on picks the chat channel for you:
 
@@ -23,18 +25,25 @@ It never posts the same line twice in a row, and it only posts when you type a c
 
 ## Personas
 
-Each persona has its own celebrations, wipe excuses and loot lines. Tick as many as you like: the commands pick at random from every ticked persona, so you can have one small list or one big one.
+Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines and AFK excuses. Tick as many as you like: the commands pick at random from every ticked persona, so you can have one small list or one big one.
 
 | Persona | What they're like | Lines |
 |---|---|---|
-| **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 146 |
-| **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 34 |
-| **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 30 |
-| **David Brent** | A mate first, a boss second. Has brought his guitar. | 27 |
-| **Gordon Gekko** | Wall Street raider. Greed is good, and loot is better. | 27 |
-| **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 26 |
-| **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 26 |
-| **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 26 |
+| **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 172 |
+| **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 50 |
+| **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 45 |
+| **David Brent** | A mate first, a boss second. Has brought his guitar. | 43 |
+| **Gordon Gekko** | Wall Street raider. Greed is good, and loot is better. | 42 |
+| **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 42 |
+| **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 42 |
+| **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 42 |
+| **Agile Scrum Master** | Not a boss, a 'servant leader'. Wants to put your corpse run in Jira. | 34 |
+| **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 34 |
+| **Alan Partridge** | Smell my cheese. Fiercely defensive. Blames Lynn. | 34 |
+| **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 34 |
+| **Big 4 Consultant** | Charges 500g/hr to recommend hitting the boss until it dies. | 34 |
+| **Gordon Ramsay** | Boiling mad, profanity-filter safe. Calls the wipe raw. | 34 |
+| **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 34 |
 
 Only the LinkedIn Influencer is ticked to start with. If you untick everything, it's used anyway, so the commands always have something to say.
 
@@ -87,7 +96,7 @@ Press **Esc → Macros → New**, pick an icon, and put one command in the body:
 /corpwin
 ```
 
-Drag the macro to an action bar. Do the same for `/corpwipe` and `/corploot`.
+Drag the macro to an action bar. Do the same for `/corpwipe`, `/corploot`, `/corppull` and `/corpafk`.
 
 ## "Out of date" add-on
 
@@ -104,7 +113,7 @@ The `.toc` targets `## Interface: 16001` (WoW Forever). If your client shows Cor
 
 ## Adding your own lines
 
-Each persona is a file in `Personas/`. Open one and add strings to its `celebrations`, `wipes` or `loot` tables. Keep each line under 255 characters, which is WoW's chat limit.
+Each persona is a file in `Personas/`. Open one and add strings to its `celebrations`, `wipes`, `loot`, `pulls` or `afk` tables. Keep each line under 255 characters, which is WoW's chat limit.
 
 ## Adding a persona
 

@@ -5,7 +5,8 @@ local _, ns = ...
 
 local PANEL_NAME = "CorpCelebrate"
 local ROW_HEIGHT = 40
-local FIRST_ROW_Y = -84
+local TOP_LIST_Y = -68
+local FOOTER_HEIGHT = 44
 
 function ns.BuildOptions()
     if ns.optionsCategory then return true end
@@ -25,23 +26,40 @@ function ns.BuildOptions()
     intro:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -8)
     intro:SetPoint("RIGHT", panel, "RIGHT", -16, 0)
     intro:SetJustifyH("LEFT")
-    intro:SetText("Tick the personas you want in the mix. /corpwin, /corpwipe and /corploot pick at random "
-        .. "from every ticked persona. If nothing is ticked, the default persona is used.")
+    intro:SetText("Tick the personas you want in the mix. /corpwin, /corpwipe, /corploot, /corppull and /corpafk "
+        .. "pick at random from every ticked persona. If nothing is ticked, the default persona is used.")
+
+    local scrollFrame = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate")
+    scrollFrame:SetPoint("TOPLEFT", 16, TOP_LIST_Y)
+    scrollFrame:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -34, FOOTER_HEIGHT)
+
+    local content = CreateFrame("Frame", nil, scrollFrame)
+    local totalHeight = math.max(1, #ns.personaOrder * ROW_HEIGHT)
+    content:SetSize(560, totalHeight)
+    scrollFrame:SetScrollChild(content)
+
+    local function SyncContentWidth()
+        if scrollFrame.GetWidth then
+            local w = scrollFrame:GetWidth()
+            if w and w > 0 then content:SetWidth(w) end
+        end
+    end
+    scrollFrame:SetScript("OnSizeChanged", SyncContentWidth)
 
     local checkboxes = {}
-    local rowY = FIRST_ROW_Y
+    local rowY = 0
 
     for _, id in ipairs(ns.personaOrder) do
         local persona = ns.personas[id]
 
-        local preview = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
+        local preview = CreateFrame("Button", nil, content, "UIPanelButtonTemplate")
         preview:SetSize(80, 22)
-        preview:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -16, rowY - 4)
+        preview:SetPoint("TOPRIGHT", content, "TOPRIGHT", -4, rowY - 4)
         preview:SetText("Preview")
         preview:SetScript("OnClick", function() ns.PreviewPersona(id) end)
 
-        local cb = CreateFrame("CheckButton", nil, panel, "UICheckButtonTemplate")
-        cb:SetPoint("TOPLEFT", 16, rowY)
+        local cb = CreateFrame("CheckButton", nil, content, "UICheckButtonTemplate")
+        cb:SetPoint("TOPLEFT", 0, rowY)
         cb:SetScript("OnClick", function(self)
             ns.SetPersonaEnabled(id, self:GetChecked() and true or false)
         end)
@@ -61,6 +79,7 @@ function ns.BuildOptions()
     end
 
     local function Refresh()
+        SyncContentWidth()
         for id, cb in pairs(checkboxes) do
             cb:SetChecked(ns.IsPersonaEnabled(id))
         end
@@ -68,7 +87,7 @@ function ns.BuildOptions()
 
     local tickAll = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
     tickAll:SetSize(120, 22)
-    tickAll:SetPoint("TOPLEFT", 16, rowY - 12)
+    tickAll:SetPoint("BOTTOMLEFT", 16, 12)
     tickAll:SetText("Tick all")
     tickAll:SetScript("OnClick", function() ns.SetAllPersonas(true) end)
 

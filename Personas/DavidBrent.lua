@@ -17,6 +17,8 @@ ns.RegisterPersona({
         "That's what happens when you mix work and fun. I call it wun. Or fork. Still workshopping it.",
         "Victory. Reminds me of when I was in a band. We were going to be massive. Anyway, loot's over there.",
         "Am I proud? Yes. Am I surprised? No. Because I trained you. Unofficially. Through osmosis.",
+        "Easy, weren't it. Like shooting fish in a barrel. Actually, shouldn't say that. Big fan of fish. Do a lot of work for the aquarium.",
+        "Not saying I carried, but if this raid was The Beatles, I'm Lennon, McCartney, and the manager. Tank's Ringo. Love Ringo.",
     },
 
     wipes = {
@@ -29,6 +31,8 @@ ns.RegisterPersona({
         "I'm not blaming anyone. But if this was a pub quiz, the healer would be the round we lost.",
         "No, look, I'm cool. I'm just going to play a little song while we run back. It's called Respawn. I wrote it.",
         "Some people would call that a failure. I call it a gig where the audience wasn't ready.",
+        "Whoops. A bit of a fumble. Like when you lean in for a kiss on a first date and headbutt her dad. Happens to the best of us.",
+        "Right, blame the tank if you want. I prefer not to judge. Some of my best mates are terrible at their jobs. Not me, obviously.",
     },
 
     loot = {
@@ -40,5 +44,23 @@ ns.RegisterPersona({
         "Congratulations on winning. Really. Fair play. I'd have won if I'd tried, but fair play.",
         "That's going on my mantelpiece. Next to my guitar and my Most Approachable Manager certificate. I made that one.",
         "Just to be clear, I'm not jealous. I'm a team player. I'm just going to stand here and look at your trinket.",
+        "I didn't even want it anyway. Bit tacky. Probably looks better on you anyway. Gives off a bit of a... yeah. Enjoy it.",
+        "If I win this, I'll donate 10% of the vendor price to charity. Not saying which one. Keeps it humble.",
+    },
+
+    pulls = {
+        "Ready when you are, lads. And ladies. Gotta stay inclusive. Say the word and I'll kick it off.",
+        "Bit tense before the pull, innit. Want me to do a quick gag to lighten the mood? Too late, pulling.",
+        "Right, gather round. Pretend this boss is the bloke from Swindon. Wait -- I'm chill. Let's go.",
+        "Everybody ready? Check your buffs, check your vibes. Vibes look a bit low, to be honest.",
+        "Hold on, just tuning the guitar before we go in. No? Okay, fine, no atmosphere.",
+    },
+
+    afk = {
+        "Two ticks, just popping to the loo. Don't start without the star of the show.",
+        "BRB, putting the kettle on. Anybody want a brew? Obviously I can't send it, it's a game, just a joke.",
+        "Just nipping out for a quick stretch. Look after the group, try not to be boring.",
+        "Give us two minutes. Got a fan ringing me. Might be my agent. Probably my mum. BRB.",
+        "Away for a sec. Feel free to talk about how good my last pull was.",
     },
 })

@@ -3,8 +3,21 @@
 
 local ROOT = arg[1] or "."
 local ADDON_NAME = "CorpCelebrate"
-local CMDS = { win = "CORPCELEBRATE_WIN", wipe = "CORPCELEBRATE_WIPE", loot = "CORPCELEBRATE_LOOT" }
-local KEY_FOR = { win = "celebrations", wipe = "wipes", loot = "loot" }
+local CMDS = {
+    win = "CORPCELEBRATE_WIN",
+    wipe = "CORPCELEBRATE_WIPE",
+    loot = "CORPCELEBRATE_LOOT",
+    pull = "CORPCELEBRATE_PULL",
+    afk = "CORPCELEBRATE_AFK",
+}
+local KEY_FOR = {
+    win = "celebrations",
+    wipe = "wipes",
+    loot = "loot",
+    pull = "pulls",
+    afk = "afk",
+}
+local MIN_LINES = { celebrations = 8, wipes = 8, loot = 8, pulls = 5, afk = 5 }
 
 local failures, checks = 0, 0
 local function check(cond, label)
@@ -121,7 +134,7 @@ local function Corp(input) Run("CORPCELEBRATE", input) end
 local function LineSet(...)
     local set, count = {}, 0
     for _, id in ipairs({ ... }) do
-        for _, key in ipairs({ "celebrations", "wipes", "loot" }) do
+        for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk" }) do
             for _, line in ipairs(ns.personas[id][key]) do
                 if not set[line] then set[line] = key; count = count + 1 end
             end
@@ -157,7 +170,7 @@ local function LastPrinted() return printed[#printed] or "" end
 ---------------------------------------------------------------------------
 
 Load()
-check(#ns.personaOrder == 8, "8 personas registered (got " .. #ns.personaOrder .. ")")
+check(#ns.personaOrder == 15, "15 personas registered (got " .. #ns.personaOrder .. ")")
 check(ns.personaOrder[1] == "influencer", "default persona listed first")
 local defaults = 0
 for _, id in ipairs(ns.personaOrder) do
@@ -165,8 +178,9 @@ for _, id in ipairs(ns.personaOrder) do
     if p.enabledByDefault then defaults = defaults + 1 end
     check(type(p.name) == "string" and type(p.description) == "string", id .. ": has a name and description")
     local seenInPersona = {}
-    for _, key in ipairs({ "celebrations", "wipes", "loot" }) do
-        check(type(p[key]) == "table" and #p[key] >= 8, id .. ": at least 8 " .. key)
+    for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk" }) do
+        local minCount = MIN_LINES[key]
+        check(type(p[key]) == "table" and #p[key] >= minCount, id .. ": at least " .. minCount .. " " .. key)
         for _, line in ipairs(p[key] or {}) do
             check(type(line) == "string" and #line > 0 and #line <= 255, id .. ": line under 255 chars: " .. tostring(line))
             check(not line:find("[\128-\255]"), id .. ": plain ASCII: " .. line)
@@ -186,6 +200,8 @@ Load()
 check(SLASH_CORPCELEBRATE_WIN1 == "/corpwin", "/corpwin registered")
 check(SLASH_CORPCELEBRATE_WIPE1 == "/corpwipe", "/corpwipe registered")
 check(SLASH_CORPCELEBRATE_LOOT1 == "/corploot", "/corploot registered")
+check(SLASH_CORPCELEBRATE_PULL1 == "/corppull", "/corppull registered")
+check(SLASH_CORPCELEBRATE_AFK1 == "/corpafk", "/corpafk registered")
 check(SLASH_CORPCELEBRATE1 == "/corp", "/corp registered")
 for _, cmd in pairs(CMDS) do check(type(SlashCmdList[cmd]) == "function", cmd .. " handler") end
 
@@ -203,7 +219,7 @@ local cases = {
 for _, c in ipairs(cases) do
     Load(c[2])
     for _, cmd in pairs(CMDS) do Run(cmd) end
-    check(#sent == 3, c[1] .. ": 3 messages sent (got " .. #sent .. ")")
+    check(#sent == 5, c[1] .. ": 5 messages sent (got " .. #sent .. ")")
     for _, s in ipairs(sent) do
         check(s.chan == c[3], c[1] .. ": expected " .. c[3] .. ", got " .. tostring(s.chan))
     end
@@ -281,8 +297,10 @@ check(AllFrom(seen, LineSet("gekko")), "saved settings: Gekko only after reload"
 Load()
 Corp("on Bill Lumbergh")
 check(ns.IsPersonaEnabled("lumbergh"), "matches by full name with spaces")
+Corp("on gek")
+check(ns.IsPersonaEnabled("gekko"), "matches by a unique start of the id")
 Corp("on gord")
-check(ns.IsPersonaEnabled("gekko"), "matches by a unique start of the name")
+check(LastPrinted():find("no persona matches"), "ambiguous prefix 'gord' prints a hint")
 Corp("on nobody")
 check(LastPrinted():find("no persona matches"), "unknown persona prints a hint")
 Corp("on ")
@@ -292,7 +310,8 @@ Corp("preview tucker")
 check(#printed == before + 1 and LastPrinted():find("Malcolm Tucker"), "preview prints a line locally")
 check(#sent == 0, "preview sends nothing to chat")
 Corp("list")
-check(LastPrinted():find("Gavin Belson"), "/corp list shows personas")
+local listed = table.concat(printed, "\n")
+check(listed:find("Gavin Belson") and listed:find("Patrick Bateman"), "/corp list shows personas")
 Corp("nonsense")
 check(LastPrinted():find("/corp preview"), "unknown subcommand shows help")
 
@@ -309,6 +328,7 @@ check(LastPrinted():find("/corp preview"), "/corp without Settings API shows hel
 Load({ settings = true })
 local cat = settingsState.registered
 check(cat and cat.name == "CorpCelebrate", "options category registered")
+check(#FramesOfKind("ScrollFrame") == 1, "options panel uses a ScrollFrame")
 local boxes = FramesOfKind("CheckButton")
 check(#boxes == #ns.personaOrder, "one tick box per persona (got " .. #boxes .. ")")
 check(boxes[1]._checked == true, "default persona box starts ticked")
@@ -335,7 +355,7 @@ check(defaultOnly ~= nil and tickAll ~= nil, "Tick all and Default only buttons 
 defaultOnly:Click()
 check(boxes[1]._checked and not boxes[2]._checked, "Default only button resets the boxes")
 tickAll:Click()
-check(boxes[8]._checked, "Tick all button ticks every box")
+check(boxes[#ns.personaOrder]._checked, "Tick all button ticks every box")
 
 Corp("")
 check(settingsState.opened == 7, "/corp opens the options panel")

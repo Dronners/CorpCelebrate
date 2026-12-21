@@ -63,6 +63,10 @@ ns.RegisterPersona({
         "Gold stars all round! Certificates will be printed on the good paper and left on your desks by Monday.",
         "Celebrating this team win. And also me, for my leadership. #Blessed #ServantLeader",
         "Friday drinks are on me. Well, on the cost centre. Well, on the cost centre if procurement approve it by Thursday.",
+        "The boss had 40,000 HP, a raid-wide wipe mechanic, and a dream. We had a spreadsheet and a healer who skipped lunch. Hustle wins. #B2B",
+        "Unpopular opinion: boss kills aren't about DPS. They're about relationships. (We also did 400k DPS.) Agree?",
+        "Just took a selfie next to the corpse. Dropping a 14-part carousel on Friday breaking down what this taught me about hiring.",
+        "Let's give a massive virtual clap to the rogue who died at 94%. Visibility matters, even when you're on the floor.",
     },
 
     wipes = {
@@ -118,6 +122,9 @@ ns.RegisterPersona({
         "Let's raise a ticket, assign it to the hunter's pet, and agree never to speak of this outside the quarterly review.",
         "I want to thank everyone who died today. Your sacrifice will be acknowledged in a brief bullet point on slide 47.",
         "The board wanted a kill. We delivered a robust dataset on how not to get one. I'd call that value-add.",
+        "My wife left me this morning. Then we wiped on trash. Both taught me the same thing about cold outreach. Thread below.",
+        "Someone asked if we should stop standing in the fire. I asked: what if fire is just feedback we haven't had the courage to hear?",
+        "Huge respect to the tank for failing out loud. That takes psychological safety. It also takes 40 silver in repairs.",
     },
 
     loot = {
@@ -167,6 +174,31 @@ ns.RegisterPersona({
         "On reflection, I'm going to pass. The item's values just don't align with ours. Also I rolled a 3.",
         "Just to manage expectations: loot will be distributed fairly, transparently, and according to a spreadsheet only I have access to.",
         "Please give a warm welcome to my new trinket. It joins us from the boss's inventory and I know it'll be a great culture fit.",
+        "Just hit 'Need' on a healing mace as a warrior. Not because I can use it, but because growth happens outside your comfort zone.",
+        "Congrats on winning the roll! I've popped a quick 15-minute 'Loot Retro' in your calendar to unpack how you're planning to justify that.",
+        "Vendor trash? No. Unmonetised heritage inventory.",
+    },
+
+    pulls = {
+        "Just waiting on stakeholder sign-off to engage.",
+        "Checking my calendar -- can we push this pull to Tuesday?",
+        "Before we pull, let's take a quick five to align on what 'alive' looks like.",
+        "Are we pulling on three, or pulling on 'go'? Let's avoid ambiguity.",
+        "Tank is empowering the team with a 45-second strategic pause. #Leadership",
+        "Let's circle up, double-check our buffs, and execute with intent. Pulling in 3... 2...",
+        "Remember: we're not just pulling a boss, we're initiating a high-impact engagement.",
+        "Quick sanity check before launch: is everyone's pet on passive? Asking for a friend.",
+    },
+
+    afk = {
+        "Stepping away for a quick mindfulness break. Back in 5.",
+        "Experiencing temporary latency in my deliverable pipeline. BRB.",
+        "AFK to hydrate and reset my headspace. Hold the line, rockstars.",
+        "Popping offline for an unscheduled bio sync. Do not pull without me.",
+        "Hard stop for two minutes -- family stakeholder escalation. BRB.",
+        "Putting myself on Do Not Disturb to refill my coffee ROI. Agree?",
+        "Quick bio break. Feel free to use this time for peer reflection.",
+        "Away from keyboard, but never away from the mission. Back shortly.",
     },
 
 })

@@ -21,6 +21,8 @@ ns.RegisterPersona({
         "Party awards tonight! Categories include Best Tank, Spiciest Healer and Least Likely to Pull. The rogue is nominated for nothing.",
         "Improv tip for the boss: always say yes. He said yes to dying. Good scene, buddy.",
         "That was so hard. And so long. That's what she said. Twice. I'm on fire today.",
+        "Yes! Take that, boss! That's what she said! Boom, roasted!",
+        "I'm so proud I could burst. We are the dream team. Like the Avengers. I'm Iron Man, obviously. Tank is... the guy with the arrows.",
     },
 
     wipes = {
@@ -34,6 +36,8 @@ ns.RegisterPersona({
         "Somebody is getting a disciplinary. Not me. I'm the one giving it. That's how it works.",
         "Conference room, five minutes. Bring snacks. This is going to be a long one.",
         "Who shouted Leeroy? Was it me? It was me, wasn't it.",
+        "Okay, I hear you, you're upset. What if we take a 20-minute ice cream break and pretend that pull was Toby's fault?",
+        "WHO BROUGHT THE CURSE? Was it the warlock? I bet it was the warlock. Look at his face. Guilty.",
     },
 
     loot = {
@@ -47,5 +51,23 @@ ns.RegisterPersona({
         "Everybody gets a trinket! No. Only I get a trinket. But everybody gets a hug.",
         "Can I expense this? Asking for me.",
         "I'm going to go really big on this roll. That's what she said.",
+        "I lost the roll to a hunter. A HUNTER. This is literally the worst thing that has ever happened to me in my entire life.",
+        "I'm calling dibs. Dibs is legally binding in international waters and inside instances.",
+    },
+
+    pulls = {
+        "Everybody ready? Hands in! One, two, three... PARTY!",
+        "Hold on, hold on, I'm not ready! Oh wait, I am ready. Okay, wait, hold on.",
+        "Just wait until I finish my pre-pull pump-up song. Nobody pull! Nobody!",
+        "On three! Wait, do we pull on three, or one-two-three-go? Too late, I pulled.",
+        "I am going in. Remember me as a hero. Or a really cool boss. Both.",
+    },
+
+    afk = {
+        "BRB, bathroom. Please don't have fun without me.",
+        "Stepping away for two minutes! Pretend I'm still here! Talk about how cool I am!",
+        "AFK! Got a call from corporate. Might be a promotion. Might be a warning. Probably both.",
+        "Quick snack break! Anybody else want string cheese? I can't share it, it's digital, just teasing.",
+        "Wait for me! If you pull while I'm gone I will literally tell everyone you did.",
     },
 })

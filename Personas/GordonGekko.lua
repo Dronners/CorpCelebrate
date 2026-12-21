@@ -17,6 +17,7 @@ ns.RegisterPersona({
         "The boss is dead. The market is open. Let's go shopping.",
         "You want loyalty, buy a hunter pet. You want results, stick with me.",
         "Nice work. Now, who's ready to make some real gold?",
+        "You don't kill a raid boss with friendship. You kill him with cold steel and a deeply leveraged tank.",
     },
 
     wipes = {
@@ -28,6 +29,8 @@ ns.RegisterPersona({
         "I didn't wipe. I took a calculated loss to drive down the boss's share price.",
         "You call that a strategy? I've seen better plans scribbled on a napkin.",
         "Don't get emotional about a pull. That's how you lose. Get up.",
+        "I've seen better risk management at a casino run by murlocs. Rebuff and stop crying.",
+        "That pull just wiped 12% off my repair bill and 100% off my patience. Somebody's getting delisted.",
     },
 
     loot = {
@@ -40,5 +43,23 @@ ns.RegisterPersona({
         "I don't roll for upgrades. I roll so you don't get one.",
         "Diversify my portfolio? I am. Into everything that drops.",
         "The only thing better than winning loot is watching someone else lose it.",
+        "DKP is a fiat currency backed by nothing. That sword is a hard asset. Hand it over.",
+        "I'll give you 10 gold for it now, or nothing when I replace you with a guy from trade chat. Clock's ticking.",
+    },
+
+    pulls = {
+        "Stop talking, start pulling. Time is gold and you're bleeding both.",
+        "Ready check's up. If you're not clicking yes, you're out of the trade.",
+        "The market's open, pal. Pull the boss before someone else takes our position.",
+        "Enough chit-chat. We didn't come here to admire the architecture. Engage.",
+        "Timing is everything. Wait any longer and you're just paying rent on an empty dungeon.",
+    },
+
+    afk = {
+        "Two minutes. Taking a call from a guy who moves markets. Don't move a muscle.",
+        "BRB. Gotta check my auction house positions before the close.",
+        "Stepping away for 60 seconds. If you pull without me, you're shorting your own survival.",
+        "Quick break. Try not to lose all our capital while I'm gone.",
+        "Away from the desk. Keep the engine running.",
     },
 })

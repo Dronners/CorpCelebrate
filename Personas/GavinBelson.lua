@@ -16,6 +16,8 @@ ns.RegisterPersona({
         "This kill will be the centrepiece of my keynote. Black turtleneck. Dramatic pause. Standing ovation.",
         "Our kill-to-wipe ratio is now best in category. I'm announcing a Series B.",
         "Congratulations, team. You are all now founding members of a boss-free future.",
+        "Consider the dragon. Thousands of years old, apex predator. Like the dinosaur, obsolete. We are the meteor. Also, subscribe to our newsletter.",
+        "This kill proves our guild is Carbon Neutral. Mostly because the mage's corpse isn't emitting anything anymore.",
     },
 
     wipes = {
@@ -28,6 +30,8 @@ ns.RegisterPersona({
         "We'll iterate. Version two of this pull will have fewer bugs and more healers.",
         "This is a temporary setback in our mission to make the dungeon a better place.",
         "Somebody leaked our strategy to the boss. I'm suing. Everyone.",
+        "Do you know how many failed rockets it took to get to the moon? I don't either, I pay a guy to know. Fix it.",
+        "I'm pulling our entire healing budget and reallocating it into a proprietary AI that tells us why we died.",
     },
 
     loot = {
@@ -39,5 +43,23 @@ ns.RegisterPersona({
         "Lost the roll? I'll just build a competitor sword. Ours will be better. Eventually. After funding.",
         "That trinket is the future, and I am the future's largest shareholder.",
         "Don't think of it as me winning loot. Think of it as an exit.",
+        "I've copyrighted the colour purple. Every time an epic drops, you owe me a licensing fee.",
+        "Give me the trinket. If I don't get it, I will buy the dungeon, turn it into a parking lot, and vendor your mount.",
+    },
+
+    pulls = {
+        "Wait. Before we pull, let's ask: does this boss even align with our vision?",
+        "Initiating disruption in 3, 2, 1. Or whenever my advisor finishes aligning my chakras.",
+        "Hold the pull. I'm having someone paint a huge mural of us standing here looking visionary.",
+        "Are we ready to ship this pull to production? No staging environment. I like danger.",
+        "Let's move fast, pull recklessly, and blame the beta testers if anything goes wrong.",
+    },
+
+    afk = {
+        "Taking five minutes for a cold plunge and a blood-oxygen reset. Stand by.",
+        "Stepping away for a quick call with my spiritual advisor. Do not innovate without me.",
+        "AFK briefly. My chef brought me an artisan bone broth.",
+        "BRB. I'm firing an entire floor of developers in another tab.",
+        "Two minutes. Putting the raid on standby while I acquire a coffee chain.",
     },
 })

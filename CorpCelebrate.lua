@@ -1,14 +1,14 @@
 -- CorpCelebrate core
--- Random corporate-jargon chat lines for boss kills, wipes and loot.
+-- Random corporate-jargon chat lines for boss kills, wipes, loot, pulls and AFK.
 -- Lines live in Personas\*.lua; tick personas in Esc > Options > AddOns.
--- Slash commands: /corpwin  /corpwipe  /corploot  /corp
+-- Slash commands: /corpwin  /corpwipe  /corploot  /corppull  /corpafk  /corp
 
 local ADDON_NAME, ns = ...
 
 ns.personas = {}
 ns.personaOrder = {}
 
-local CATEGORIES = { "celebrations", "wipes", "loot" }
+local CATEGORIES = { "celebrations", "wipes", "loot", "pulls", "afk" }
 
 ---------------------------------------------------------------------------
 -- Helpers
@@ -191,6 +191,12 @@ SlashCmdList["CORPCELEBRATE_WIPE"] = function() Post("wipes") end
 SLASH_CORPCELEBRATE_LOOT1 = "/corploot"
 SlashCmdList["CORPCELEBRATE_LOOT"] = function() Post("loot") end
 
+SLASH_CORPCELEBRATE_PULL1 = "/corppull"
+SlashCmdList["CORPCELEBRATE_PULL"] = function() Post("pulls") end
+
+SLASH_CORPCELEBRATE_AFK1 = "/corpafk"
+SlashCmdList["CORPCELEBRATE_AFK"] = function() Post("afk") end
+
 local function Normalise(s)
     return (s or ""):lower():gsub("[^%w]", "")
 end
@@ -215,7 +221,7 @@ end
 
 local function ShowHelp()
     Print("commands:")
-    Print("  /corpwin, /corpwipe, /corploot - post a line")
+    Print("  /corpwin, /corpwipe, /corploot, /corppull, /corpafk - post a line")
     Print("  /corp - open the options panel")
     Print("  /corp list - show personas")
     Print("  /corp on <persona>, /corp off <persona>")

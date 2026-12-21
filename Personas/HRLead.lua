@@ -1,0 +1,57 @@
+-- Persona: HR "People & Culture" Lead
+local _, ns = ...
+
+ns.RegisterPersona({
+    id = "hr",
+    name = "HR Business Partner",
+    description = "Weaponised empathy. Mandatory fun. Already drafting your exit interview.",
+
+    celebrations = {
+        "Just want to hold space for how wonderfully collaborative that massacre was. Friday snacks on me (bring your own potions).",
+        "Please remember to fill out the anonymous post-kill pulse survey! (It asks for your character name and class.)",
+        "So proud of how authentically everyone showed up for that boss kill. Big virtual hugs all round!",
+        "That victory is a shining example of our core values: Synergy, Accountability, and Showing Up With Mana.",
+        "I'll be adding a gold star badge to everyone's internal profile! Redeemable for absolutely nothing.",
+        "Love seeing this level of psychological safety on the damage meters. Even the rogue felt safe doing half DPS!",
+        "Amazing teamwork! I've ordered everyone a branded stress ball to commemorate the trauma. Ships in 6-8 weeks.",
+        "Let's carry this positive, inclusive energy into the next trash pack, team!",
+    },
+
+    wipes = {
+        "Friendly reminder that yelling 'TAUNT' in all caps creates a hostile raiding environment. Let's use 'I' statements.",
+        "I'm hearing a lot of frustration. Have we tried turning our cameras on and sharing one thing we're grateful for about dying?",
+        "Before we point fingers, let's remember we're all people first and raiders second. Also, I've scheduled a 1-on-1 with the hunter.",
+        "I'm sensing some tense communication in party chat. Let's take three deep breaths while the durability bill sinks in.",
+        "Nobody is being blamed here. We are simply documenting patterns of underperformance for future alignment conversations.",
+        "Let's reframe 'who pulled?' as 'how can we better support our teammates' impulse control moving forward?'",
+        "That wipe has been logged for our quarterly wellness review. Please complete the mandatory 45-minute fire-safety module.",
+        "Just a gentle nudge that rage-quitting without two weeks' notice affects your rehire eligibility.",
+    },
+
+    loot = {
+        "We've noticed an inequity in loot distribution this evening. Everyone please step away from the chest while I form a committee.",
+        "While I respect your roll, that item is being reallocated to foster diversity of gear across my own equipment slots.",
+        "Before rolling, let's check our privilege. And by privilege, I mean my loot priority.",
+        "Friendly reminder that rolling Need on someone else's upgrade is a micro-aggression. Unless I do it, then it's growth.",
+        "Congrats on winning the roll! Please sign this waiver confirming the item is for personal and not retaliatory use.",
+        "Loot is a sensitive topic, so let's keep the tone constructive while I politely take the trinket.",
+        "I'm logging your roll of 98 as 'overly competitive'. We'll unpack that during your annual review.",
+        "Let's practise radical transparency: I wanted it, so I took it. Thank you for respecting my boundaries.",
+    },
+
+    pulls = {
+        "Before we engage, is everyone emotionally prepared to commit to this boss? Give me a thumbs-up in chat.",
+        "Just a gentle check-in: does anyone have any boundaries they'd like honoured during this encounter?",
+        "Remember, consent matters. Make sure the tank has pulled before the DPS engage.",
+        "Let's step into this fight with curiosity, compassion, and fully stacked buffs.",
+        "Mandatory fun starts on my countdown! Ready? 3... 2... 1...",
+    },
+
+    afk = {
+        "Stepping away to honour my work-life balance for three minutes. BRB!",
+        "Taking a brief screen break to protect my mental wellbeing. Hold the pull, lovelies.",
+        "AFK momentarily to refill my herbal tea. Please keep chat positive while I'm gone.",
+        "Popping away for an urgent confidential HR matter (the kettle). Back soon.",
+        "Setting my status to Away to practise healthy boundaries. Be right back.",
+    },
+})

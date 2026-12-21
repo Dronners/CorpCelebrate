@@ -17,6 +17,8 @@ ns.RegisterPersona({
         "We won. Which means for one brief, shining moment, you lot are not an omnishambles.",
         "Well done. Genuinely. Don't get used to me saying it, it physically hurts.",
         "Look at you all, pleased with yourselves. Like puppies who've found the off switch on a hoover.",
+        "Don't start popping champagne, we killed a giant lizard in a cellar. We haven't cured anything, we've just been slightly less useless than usual.",
+        "Right, screenshot it, crop out the dead hunter, and stick it on Discord before anyone notices we nearly bottled it.",
     },
 
     wipes = {
@@ -29,6 +31,8 @@ ns.RegisterPersona({
         "Here's the line: it was a planned withdrawal. Anyone saying 'wipe' will be wiped.",
         "I want names. I want reasons. And I want them on my desk before you've finished running back.",
         "Congratulations, you've invented an entirely new kind of failure. I'll be informing the Nobel committee.",
+        "Who pulled? Because I am about to launch a public inquiry so brutal your repair bill will be read out in Parliament.",
+        "We didn't wipe, we suffered an unexpected kinetic restructuring of the front line. Stick to the script or I'll vendor your hearthstone.",
     },
 
     loot = {
@@ -40,5 +44,23 @@ ns.RegisterPersona({
         "Loot distribution is a matter of national importance and you are all clowns.",
         "You won the roll? Brilliant. Now explain it to the guild without sounding like a ninja. Go.",
         "Nobody touches the loot until I've decided how it looks. Optics, people. Optics.",
+        "Stop arguing over a blue ring like a bunch of starved seagulls fighting over a soggy chip. Roll and move on.",
+        "If one more person whispers me about 'off-spec priority', I will personally leak your parse logs to your mother.",
+    },
+
+    pulls = {
+        "Stop standing around like a broken escalator and PULL the thing!",
+        "Right, countdown's starting. Anyone pulls early and I'm putting your name on a brick.",
+        "Are we waiting for a papal decree or are we actually hitting this boss tonight?",
+        "Focus! Eyes front! One clean pull, no improvised heroics, no comedy deaths.",
+        "If that hunter moves one millimetre before the tank, I'm coming through the screen.",
+    },
+
+    afk = {
+        "Two minutes. Do NOT pull, do NOT breathe, do NOT talk to the guild.",
+        "Stepping away before I say something that gets me banned from the server. BRB.",
+        "AFK for a brew. If I come back to a corpse run, someone's getting reshuffled.",
+        "Hold everything. I've got an emergency on the other line. Try not to implode.",
+        "Back in sixty seconds. Keep your hands off the taunt button.",
     },
 })

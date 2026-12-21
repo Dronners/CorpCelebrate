@@ -17,6 +17,7 @@ ns.RegisterPersona({
         "Yeahhh, I'm gonna go ahead and put that kill in the TPS report. With the new cover sheet.",
         "Good job. Really good. I'm gonna need you to come in on Sunday too, though. Mmmkay? Great.",
         "Hiii, team. What's happening. Just wanted to say nice kill. Also, I'm gonna need that stapler back.",
+        "Yeahhh, noticed the rogue dipped below benchmark in phase two. Not a big deal. Just gonna go ahead and CC the guild master on that.",
     },
 
     wipes = {
@@ -30,6 +31,8 @@ ns.RegisterPersona({
         "Yeahhh, if you could just go ahead and not stand in the fire, that would be great.",
         "I'm not angry. I'm just gonna go ahead and note this in your TPS report. Mmmkay.",
         "Yeahhh, we've got a little bit of a wipe situation here. I'm gonna need you to go ahead and fix that.",
+        "Mmmkay, so I'm looking at the damage meter, and I'm seeing a lot of... creativity. If we could stick to the template, that'd be great.",
+        "Yeahhh, I know it's 11:45pm, but I'm gonna need everyone to go ahead and stay until we get a clean pull. And maybe bring a flask.",
     },
 
     loot = {
@@ -43,5 +46,23 @@ ns.RegisterPersona({
         "Great roll. Really great. I'm gonna go ahead and need it, though. Mmmkay? Great.",
         "Yeahhh, budget cuts. So we're gonna go ahead and split that sword into quarters.",
         "So, loot. If you could go ahead and route that through me first, that would be great.",
+        "Yeahhh, I see you rolled Need on that. Interesting. Let's go ahead and keep that in the guild bank until I've had a chance to look at it.",
+        "Mmmkay, technically you won the roll, yeah. I'm just gonna go ahead and override that pending a review of your attendance.",
+    },
+
+    pulls = {
+        "Yeahhh, if you could just go ahead and wait for my countdown, that'd be great.",
+        "Mmmkay, so we're gonna go ahead and pull in about five minutes. Or whenever I finish this coffee.",
+        "Hiii, what's happening. Did everyone get the memo about ready checks? I'll send another copy.",
+        "Yeahhh, I'm gonna need you to go ahead and hold threat this time. Mmmkay? Thanks.",
+        "So if you could just go ahead and pull when I say pull, and not before, that'd be terrific.",
+    },
+
+    afk = {
+        "Yeahhh, I'm gonna go ahead and step away for a couple minutes. If you could not wipe while I'm gone, that'd be great.",
+        "Mmmkay, quick bio break. I'm gonna need everyone to just sit tight. Mmmkay? Thanks.",
+        "Hiii. Stepping away to fill my mug. Keep an eye on that stapler for me.",
+        "Yeahhh, taking a quick break. Gonna need you all to keep working late while I'm gone.",
+        "So I'll be right back. If you could go ahead and finish clearing that trash before I get back, that'd be terrific.",
     },
 })

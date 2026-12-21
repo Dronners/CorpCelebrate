@@ -1,0 +1,57 @@
+-- Persona: Big 4 Management Consultant
+local _, ns = ...
+
+ns.RegisterPersona({
+    id = "consultant",
+    name = "Big 4 Consultant",
+    description = "Charges 500g/hr to recommend hitting the boss until it dies.",
+
+    celebrations = {
+        "As our deck projected on slide 34, applying sustained DPS to the red bar drove HP to zero. Invoice is in your mailbox.",
+        "We'll circulate a high-level exec summary of this kill once the junior DPS finish formatting the damage meters.",
+        "That outcome aligns with our target operating model. Next step: a six-figure retainer to discuss the next boss.",
+        "Benchmarking against best-in-class guilds, that kill puts us squarely in the upper quartile. Slide coming Monday.",
+        "Great execution against the roadmap. Let's ring-fence this momentum and leverage it into Q4 trash pulls.",
+        "To put a fine point on it: we optimised the kill funnel and extracted maximum shareholder loot. Clean work.",
+        "Notice how our three-pillar framework -- Tank, Spank, Loot -- delivered immediately? You're welcome.",
+        "I'll update the steering committee that the boss initiative has moved to 'realised benefits'.",
+    },
+
+    wipes = {
+        "Per our preliminary analysis, the core competency gap appears to be 'remaining alive'. We recommend a 6-week discovery phase.",
+        "To be transparent, our model assumed the tank would dodge the giant glowing circle. That assumption has been flagged.",
+        "That wipe represents a material variance from forecast. Suggesting a 20% reduction in headcount -- starting with the rogue.",
+        "In the spirit of candour, we need to boil the ocean less and interrupt the cast more. Let's take that offline.",
+        "Our recommendation is straightforward: stop dying. Detailed implementation plan available for an additional 200 gold.",
+        "Let's double-click on what went wrong there. Mostly everything, but specifically the part where we all died.",
+        "It's not a failure, it's an operational stress test. And the stress won.",
+        "We're seeing clear signs of sub-optimal synergy between the floor and the healer. Re-baseline and run back.",
+    },
+
+    loot = {
+        "We recommend outsourcing this item's ownership to a neutral third party. Namely, our firm. Namely, me.",
+        "Based on a 2x2 matrix of Need vs. Vibes, this trinket sits firmly in the top-right quadrant for my alt.",
+        "I've run the ROI on giving you that sword vs. giving it to me. The numbers are frankly indisputable.",
+        "Rolling Need as a value-preserving strategic hedge. Please direct all objections to our legal team.",
+        "That epic carries significant synergy upside in my current loadout. Suggesting immediate transfer.",
+        "Let's avoid over-indexing on 'class restrictions' and focus on the broader strategic narrative: I want it.",
+        "Losing that roll suggests a breakdown in governance. I'll be drafting a white paper on loot reform tonight.",
+        "Consider this item a modest advisory fee for the strategic clarity I brought to the pull.",
+    },
+
+    pulls = {
+        "Quick pre-pull alignment: are we comfortable moving forward with the Phase 1 tank-engagement hypothesis?",
+        "Let's pull on the hour. Actually, let's push it 15 minutes so we can double-check the buff matrix.",
+        "Before we hit the boss, can I confirm everyone read the 62-page pre-read I sent in guild mail?",
+        "High-level plan: hit it until HP reaches zero. Let's execute with discipline and circle back afterwards.",
+        "Initiating engagement phase. Please track your own billable DPS hours.",
+    },
+
+    afk = {
+        "Stepping out for a brief client call. Don't initiate the next workstream without me.",
+        "Taking two minutes to grab an overpriced oat latte. Keep the slide deck warm.",
+        "AFK briefly to update my timesheet. Back before the next pull.",
+        "Hard stop for three minutes -- overlapping stand-up with another guild. BRB.",
+        "Stepping away from the keyboard. Please hold all questions until the Q&A.",
+    },
+})
