@@ -8,13 +8,13 @@ ns.RegisterPersona({
 
     celebrations = {
         "Impressive. Very nice. Let's see the other guild's parse.",
-        "I have to return some auction house bids. Excellent kill. Do you like Phil Collins?",
-        "Their early boss kills were a little too chaotic for my taste. But when this pull came out, we really came into our own.",
-        "Cool it with the celebratory emotes. The kill was adequate. My DPS was pristine.",
+        "Excellent kill. Truly excellent. I'd stay and celebrate, but I have to return some auction house bids. Do you like Phil Collins?",
+        "Our early pulls were a little too chaotic for my taste. But that kill? That's when we really came into our own. Crisp. Mature. Pristine.",
+        "A clean kill. Very nice. Hold the emotes, though. Celebrate with quiet dignity, like I do, from the top of the damage meter.",
         "Look at that clean combat log. The crisp formatting of it. Oh my God, not even a single overheal.",
         "I feel lethal. On the verge of frenzy. Actually, no, that was just a very clean phase two.",
         "Brilliant execution. I'm going to reward myself with a 40-minute morning skincare routine and a flask.",
-        "I simply am not there. Except on the top of the damage meter, where I very clearly am.",
+        "Victory. And look at the damage meter. Number one. I'd say I'm surprised, but I'm not.",
     },
 
     wipes = {

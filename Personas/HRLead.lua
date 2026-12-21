@@ -8,7 +8,7 @@ ns.RegisterPersona({
 
     celebrations = {
         "Just want to hold space for how wonderfully collaborative that massacre was. Friday snacks on me (bring your own potions).",
-        "Please remember to fill out the anonymous post-kill pulse survey! (It asks for your character name and class.)",
+        "Wonderful kill, everyone! Please fill out the anonymous post-kill pulse survey! (It asks for your character name and class.)",
         "So proud of how authentically everyone showed up for that boss kill. Big virtual hugs all round!",
         "That victory is a shining example of our core values: Synergy, Accountability, and Showing Up With Mana.",
         "I'll be adding a gold star badge to everyone's internal profile! Redeemable for absolutely nothing.",

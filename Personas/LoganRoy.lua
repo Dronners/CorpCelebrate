@@ -10,15 +10,15 @@ ns.RegisterPersona({
         "Fine. You did your job. Do you want a medal? You're not getting one.",
         "We won. Good. Now get out of my sight and do it again.",
         "That's what winning looks like. Remember it, because most of you won't be here next quarter.",
-        "I built this party from nothing. You were just standing near it when it worked.",
+        "We won because I built this party from nothing. You were just standing near it when it worked.",
         "Don't hug me. Don't thank me. Just loot the body and keep moving.",
         "That boss thought he was serious. He wasn't a serious person.",
         "Good. Adequate. Barely. Next.",
         "Victory is the minimum. I don't clap for the minimum.",
         "I'll allow a brief celebration. That was it. It's over.",
         "Well done, I suppose. My father would have done it in half the time with a stick.",
-        "Congratulations. You beat a programmed script with four hours of practice. My toaster's got more initiative.",
-        "Good. Now stop grinning like a bunch of pigeons waiting for bread.",
+        "We won. Against a programmed script, after four hours of practice. Fine. Take the win. Don't get used to it.",
+        "We won. Good. Now stop grinning like pigeons waiting for bread and loot the thing.",
     },
 
     wipes = {

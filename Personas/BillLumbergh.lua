@@ -17,7 +17,7 @@ ns.RegisterPersona({
         "Yeahhh, I'm gonna go ahead and put that kill in the TPS report. With the new cover sheet.",
         "Good job. Really good. I'm gonna need you to come in on Sunday too, though. Mmmkay? Great.",
         "Hiii, team. What's happening. Just wanted to say nice kill. Also, I'm gonna need that stapler back.",
-        "Yeahhh, noticed the rogue dipped below benchmark in phase two. Not a big deal. Just gonna go ahead and CC the guild master on that.",
+        "Yeahhh, so that's a kill. Great. I did notice the rogue dipped below benchmark in phase two, so I'll go ahead and CC the guild master. Mmmkay?",
     },
 
     wipes = {

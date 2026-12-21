@@ -10,7 +10,7 @@ ns.RegisterPersona({
         "Greed is good. Winning is better. Looting is best.",
         "That boss thought he was a player. He was a position. And we just liquidated him.",
         "In this dungeon, you either eat or you get eaten. Tonight, we dine.",
-        "Money never sleeps, pal. Neither does this party. Next pull.",
+        "Boss down. Nice. But money never sleeps, pal, and neither does this party. Next pull.",
         "I don't celebrate. I count. And I count one dead boss and a lot of undervalued loot.",
         "That wasn't a boss kill. That was a hostile takeover. Strip the assets.",
         "Winners take everything. Losers take screenshots.",

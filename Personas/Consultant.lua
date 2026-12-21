@@ -8,7 +8,7 @@ ns.RegisterPersona({
 
     celebrations = {
         "As our deck projected on slide 34, applying sustained DPS to the red bar drove HP to zero. Invoice is in your mailbox.",
-        "We'll circulate a high-level exec summary of this kill once the junior DPS finish formatting the damage meters.",
+        "Kill confirmed. Outstanding results. We'll circulate an exec summary once the junior DPS finish formatting the damage meters.",
         "That outcome aligns with our target operating model. Next step: a six-figure retainer to discuss the next boss.",
         "Benchmarking against best-in-class guilds, that kill puts us squarely in the upper quartile. Slide coming Monday.",
         "Great execution against the roadmap. Let's ring-fence this momentum and leverage it into Q4 trash pulls.",
