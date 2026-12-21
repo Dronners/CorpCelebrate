@@ -394,7 +394,7 @@ check(#FramesOfKind("ScrollFrame") == 1, "options panel uses a ScrollFrame")
 local allBoxes = FramesOfKind("CheckButton")
 local boxes = {}
 for i = 1, #ns.personaOrder do boxes[i] = allBoxes[i] end
-check(#allBoxes == #ns.personaOrder + 9, "persona boxes plus 9 automation boxes (got " .. #allBoxes .. ")")
+check(#allBoxes == #ns.personaOrder + 14, "persona boxes plus 14 automation boxes (got " .. #allBoxes .. ")")
 check(boxes[1]._checked == true, "default persona box starts ticked")
 check(boxes[2]._checked == false, "other persona boxes start unticked")
 
@@ -455,7 +455,9 @@ check(#sent == 0, "automation off: boss kill posts nothing")
 
 -- Defaults.
 check(ns.GetAuto("places", "raid") == true and ns.GetAuto("places", "pvp") == false, "defaults: raids on, battlegrounds off")
-check(ns.GetAuto("chance", "win") == 100 and ns.GetAuto("chance", "loot") == 50, "defaults: 100% kills, 50% loot")
+check(ns.GetAuto("chance", "win") == 20 and ns.GetAuto("chance", "wipe") == 25 and ns.GetAuto("chance", "loot") == 20, "defaults: 20% kills, 25% wipes, 20% loot")
+check(ns.GetAuto("first", "win") and ns.GetAuto("first", "wipe") and not ns.GetAuto("first", "loot"), "defaults: first kill and wipe always, loot not")
+check(ns.GetAuto("rising") == true, "defaults: chance rises")
 check(ns.GetAuto("cooldown") == 30, "defaults: 30 second cooldown")
 
 -- /corp auto on|off.
@@ -473,7 +475,7 @@ check(#sent == 0, "boss kill: waits a moment before posting")
 RunTimers()
 check(#sent == 1 and sent[1].chan == "PARTY", "boss kill: one line in party chat")
 check(InPool(sent[1].msg, "celebrations"), "boss kill: a celebration line")
-check(#addonSent == 1 and addonSent[1].text == "CLAIM:win" and addonSent[1].chan == "PARTY", "boss kill: claim sent to other copies")
+check(#addonSent == 1 and addonSent[1].text == "CLAIM:win:1" and addonSent[1].chan == "PARTY", "boss kill: claim sent to other copies")
 
 -- Boss wipe.
 FireEvent("ENCOUNTER_START", 2, "Boss2", 1, 5)
@@ -612,6 +614,8 @@ check(#sent == 1, "after a boss wipe: still-dead group doesn't post again")
 -- Chance is rolled after claiming, so every event is claimed.
 AutoParty()
 ns.SetAuto("chance", "win", 25)
+ns.SetAuto("first", "win", false)
+ns.SetAuto("rising", false)
 local runs = 2000
 for _ = 1, runs do
     FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
@@ -654,11 +658,18 @@ for i = #ns.personaOrder + 1, #all do autoBoxes[#autoBoxes + 1] = all[i] end
 check(autoBoxes[1]._checked == false, "master box starts unticked")
 autoBoxes[1]:Click()
 check(ns.GetAuto("enabled") == true, "master box turns automation on")
-check(autoBoxes[2]._checked and autoBoxes[3]._checked, "trigger boxes start ticked")
+-- Box order: master, then per trigger (on, always the first), rising, then places.
+check(autoBoxes[2]._checked and autoBoxes[4]._checked, "trigger boxes start ticked")
 autoBoxes[2]:Click()
 check(ns.GetAuto("triggers", "win") == false, "trigger box unticks a trigger")
-check(autoBoxes[8]._checked and not autoBoxes[9]._checked, "raids ticked, battlegrounds unticked")
-autoBoxes[9]:Click()
+check(autoBoxes[3]._checked and not autoBoxes[7]._checked, "always the first: kills ticked, loot unticked")
+autoBoxes[7]:Click()
+check(ns.GetAuto("first", "loot") == true, "always the first box ticks loot")
+check(autoBoxes[10]._checked, "rising box starts ticked")
+autoBoxes[10]:Click()
+check(ns.GetAuto("rising") == false, "rising box unticks rising")
+check(autoBoxes[13]._checked and not autoBoxes[14]._checked, "raids ticked, battlegrounds unticked")
+autoBoxes[14]:Click()
 check(ns.GetAuto("places", "pvp") == true, "battlegrounds box ticks battlegrounds")
 local chanceButtons, cooldownButton, defaultsButton = {}, nil, nil
 for _, b in ipairs(FramesOfKind("Button")) do
@@ -666,11 +677,11 @@ for _, b in ipairs(FramesOfKind("Button")) do
     if b._text and b._text:find("seconds$") then cooldownButton = b end
     if b._text == "Defaults" then defaultsButton = b end
 end
-check(#chanceButtons == 4 and chanceButtons[1]._text == "Chance: 100%", "chance buttons show the chance")
+check(#chanceButtons == 4 and chanceButtons[1]._text == "Chance: 20%", "chance buttons show the chance")
 chanceButtons[1]:Click()
-check(ns.GetAuto("chance", "win") == 75 and chanceButtons[1]._text == "Chance: 75%", "chance button cycles 100 -> 75")
-for _ = 1, 3 do chanceButtons[1]:Click() end
-check(ns.GetAuto("chance", "win") == 100, "chance button wraps round to 100")
+check(ns.GetAuto("chance", "win") == 25 and chanceButtons[1]._text == "Chance: 25%", "chance button cycles 20 -> 25")
+for _ = 1, 5 do chanceButtons[1]:Click() end
+check(ns.GetAuto("chance", "win") == 10, "chance button wraps round from 100 to 10")
 check(cooldownButton and cooldownButton._text == "30 seconds", "cooldown button shows 30 seconds")
 cooldownButton:Click()
 check(ns.GetAuto("cooldown") == 60 and cooldownButton._text == "60 seconds", "cooldown button cycles 30 -> 60")
@@ -801,6 +812,109 @@ check(CorpCelebrateDB.auto == nil, "showing the Automation page stores nothing")
 Load()
 Corp("auto onn")
 check(LastPrinted():find("/corp auto on or /corp auto off") and ns.GetAuto("enabled") == false, "/corp auto typo: usage hint")
+
+
+-- How often: always the first, then a chance that rises ---------------------
+
+-- Make every roll miss unless the chance is 100%.
+local realRandom = math.random
+local function AlwaysMiss() math.random = function(n) if n then return n end return 0.5 end end
+local function RealDice() math.random = realRandom end
+
+local function Kills(n)
+    for _ = 1, n do
+        FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+        now = now + 31
+    end
+end
+
+Load({ home = true, instance = "party" })
+Corp("auto on")
+AlwaysMiss()
+Kills(1)
+check(#sent == 1, "first boss always posts")
+Kills(4)
+check(#sent == 1, "20% rising: next four bosses (20/40/60/80%) miss")
+check(ns.AutoChance("win") == 100, "after four misses the chance is 100%")
+Kills(1)
+check(#sent == 2, "fifth boss after the first: always posts")
+check(ns.AutoChance("win") == 20, "after posting the chance drops back to 20%")
+check(addonSent[#addonSent].text == "CLAIM:win:1" and addonSent[#addonSent - 1].text == "CLAIM:win:0",
+    "claims carry the result")
+
+-- Wipes: first always, then 25/50/75/100.
+FireEvent("ENCOUNTER_END", 2, "Boss2", 1, 5, 0); RunTimers(); now = now + 31
+check(#sent == 3, "first wipe always posts")
+for _ = 1, 3 do FireEvent("ENCOUNTER_END", 2, "Boss2", 1, 5, 0); RunTimers(); now = now + 31 end
+check(#sent == 3, "25% rising: next three wipes miss")
+FireEvent("ENCOUNTER_END", 2, "Boss2", 1, 5, 0); RunTimers(); now = now + 31
+check(#sent == 4, "fourth wipe after the first: always posts")
+
+-- Rising off: the chance stays put.
+ns.SetAuto("rising", false)
+Kills(10)
+check(ns.AutoChance("win") == 20 and #sent == 4, "rising off: chance stays at 20%")
+ns.SetAuto("rising", true)
+
+-- Loot isn't "always the first" by default.
+world.lootQuality[31] = 4
+FireEvent("START_LOOT_ROLL", 31, 60); RunTimers()
+check(#sent == 4, "first loot roll isn't guaranteed by default")
+RealDice()
+
+-- A new dungeon starts over; a corpse run back into the same one doesn't.
+GetInstanceInfo = function() return world.instanceName, "party", 1, "Normal", 5, 0, false, world.instanceID end
+AlwaysMiss()
+world.instanceName, world.instanceID = "Deadmines", 36
+Load({ home = true, instance = "party" })
+Corp("auto on")
+GetInstanceInfo = function() return world.instanceName, "party", 1, "Normal", 5, 0, false, world.instanceID end
+FireEvent("PLAYER_ENTERING_WORLD", true, false)
+Kills(1)
+check(#sent == 1, "first boss in the Deadmines posts")
+world.instance = nil; FireEvent("PLAYER_ENTERING_WORLD", false, false) -- died, released
+now = now + 120
+world.instance = "party"; FireEvent("PLAYER_ENTERING_WORLD", false, false) -- ran back in
+Kills(1)
+check(#sent == 1, "corpse run: the next boss isn't 'first' again")
+world.instance = nil; FireEvent("PLAYER_ENTERING_WORLD", false, false)
+world.instance, world.instanceName, world.instanceID = "party", "Wailing Caverns", 43
+FireEvent("PLAYER_ENTERING_WORLD", false, false)
+Kills(1)
+check(#sent == 2, "new dungeon: first boss posts again")
+world.instance = nil; FireEvent("PLAYER_ENTERING_WORLD", false, false)
+now = now + 31 * 60
+world.instance = "party"; FireEvent("PLAYER_ENTERING_WORLD", false, false)
+Kills(1)
+check(#sent == 3, "same dungeon after half an hour away: a fresh run")
+RealDice()
+GetInstanceInfo = nil
+
+-- Every copy keeps the same count from the claims it hears.
+AutoParty()
+ns.SetAuto("chance", "win", 20)
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Other")
+check(ns.AutoChance("win") == 20, "heard a posted claim: first is used up, chance at the start")
+now = now + 31
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Other")
+check(ns.AutoChance("win") == 40, "heard a missed claim: chance rises")
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Third")
+check(ns.AutoChance("win") == 40, "two claims for one event count once")
+now = now + 31
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "PARTY", "Other")
+check(ns.AutoChance("win") == 20, "a claim without a result counts as posted")
+
+-- Same-moment claims: the winner's result is the one everyone records.
+AutoParty()
+ns.SetAuto("first", "win", false)
+ns.SetAuto("chance", "win", 20)
+AlwaysMiss()
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+RunNextTimer() -- we claim, and miss
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Aaron") -- Aaron sorts first and posted
+RunTimers()
+check(#sent == 0 and ns.AutoChance("win") == 20, "rival wins: we record their post, not our miss")
+RealDice()
 
 print(string.format("%d/%d checks passed", checks - failures, checks))
 os.exit(failures == 0 and 0 or 1)

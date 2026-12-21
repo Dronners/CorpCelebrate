@@ -70,25 +70,30 @@ Your choices are saved between sessions.
 
 CorpCelebrate can post for you when something happens. It's **off until you turn it on**: tick **Post automatically** in **Esc → Options → AddOns → CorpCelebrate → Automation**, or type `/corp auto on`.
 
-| When | Posts a line like | Default chance |
-|---|---|---|
-| A boss is killed | `/corpwin` | 100% |
-| A boss wipes you, or the whole group is dead | `/corpwipe` | 100% |
-| A loot roll starts on a blue or better item | `/corploot` | 50% |
-| Someone starts a ready check | `/corppull` | 50% |
+| When | Posts a line like | First in each dungeon or raid | After that |
+|---|---|---|---|
+| A boss is killed | `/corpwin` | always | 20% |
+| A boss wipes you, or the whole group is dead | `/corpwipe` | always | 25% |
+| A loot roll starts on a blue or better item | `/corploot` | 20% | 20% |
+| Someone starts a ready check | `/corppull` | always | 20% |
+
+The chance **rises each time it doesn't post** and drops back once it does, a "pity timer". At 20% the next bosses go 20%, 40%, 60%, 80%, then always. So you get a line every few bosses, never a long silence, and rarely two in a row. At 25%, wipes go 25%, 50%, 75%, then always.
+
+"First" starts over when you enter a different dungeon or raid, or the same one after half an hour away. A corpse run back in doesn't count as a new start.
 
 `/corpafk` stays manual, because the game can't tell you're about to step away.
 
 On the Automation page you can:
 
-- switch each trigger on or off, and set its chance (100%, 75%, 50% or 25%)
+- switch each trigger on or off, choose whether the first one always posts, and set its chance (10% to 100%)
+- turn the rising chance off, so the chance stays the same every time
 - choose **where** it posts: open world, dungeons, raids, battlegrounds and arenas. Battlegrounds and arenas start unticked.
 - set how often it can post: at most one line of each kind every 10, 30, 60 or 120 seconds (30 to start with)
 
 Good to know:
 
 - Lines go to party, raid or instance chat. The game doesn't let add-ons post in Say in the open world on their own, so when you're solo outdoors nothing is posted. Solo inside a dungeon, it posts in Say.
-- If several people in your group run CorpCelebrate, only one of them posts. Each copy waits a moment at random, then tells the others it's answering with a hidden add-on message. If two copies answer at the same moment, they hear each other and the one whose character name sorts first posts.
+- If several people in your group run CorpCelebrate, only one of them posts, and they all share one chance and one count. Each copy waits a moment at random, then tells the others it's answering with a hidden add-on message. If two copies answer at the same moment, they hear each other and the one whose character name sorts first posts.
 - Lines arrive two to four seconds after the event, not on the same instant.
 
 ## Installation

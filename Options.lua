@@ -169,13 +169,32 @@ local function BuildAutomationPage()
             ns.SetAuto("chance", id, NextIn(ns.AUTO_CHANCES, ns.GetAuto("chance", id)))
         end)
         chance:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -16, y - 3)
+        local first = CreateFrame("CheckButton", nil, panel, "UICheckButtonTemplate")
+        first:SetPoint("RIGHT", chance, "LEFT", -120, 0)
+        first:SetScript("OnClick", function(self) ns.SetAuto("first", id, self:GetChecked() and true or false) end)
+        local firstLabel = first:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+        firstLabel:SetPoint("LEFT", first, "RIGHT", 2, 1)
+        firstLabel:SetText("Always the first")
         refreshParts[#refreshParts + 1] = function()
             cb:SetChecked(ns.GetAuto("triggers", id))
+            first:SetChecked(ns.GetAuto("first", id))
             chance:SetText(string.format("Chance: %d%%", ns.GetAuto("chance", id)))
         end
         y = y - 30
     end
-    y = y - 12
+
+    local rising = AddCheckbox(panel, 16, y, "Raise the chance each time it doesn't post (back to the start once it does)",
+        function(on) ns.SetAuto("rising", on) end)
+    refreshParts[#refreshParts + 1] = function() rising:SetChecked(ns.GetAuto("rising")) end
+    y = y - 30
+
+    local note = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    note:SetPoint("TOPLEFT", 20, y)
+    note:SetPoint("RIGHT", panel, "RIGHT", -16, 0)
+    note:SetJustifyH("LEFT")
+    note:SetText("\"Always the first\" means the first of its kind in each dungeon or raid. With a 20% chance that "
+        .. "rises, the next ones go 20%, 40%, 60%, 80%, then always.")
+    y = y - 34
 
     AddHeading(panel, y, "Where")
     y = y - 22

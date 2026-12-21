@@ -10,6 +10,12 @@
 -- message. Copies that hear that first stay quiet. Copies that claim at almost
 -- the same moment hear each other during a short confirmation window, and the
 -- one whose Name-Realm sorts first posts, so the group gets one line.
+--
+-- How often: the first of each trigger in a dungeon or raid can always post.
+-- After that each event has a chance, which rises by the same amount every
+-- time it doesn't post and drops back once it does (a pity timer). The copy
+-- that claims an event rolls the dice and sends the result with its claim,
+-- so every copy in the group keeps the same count.
 
 local _, ns = ...
 
@@ -21,8 +27,8 @@ local LOOT_MIN_QUALITY = 3               -- 3 = blue (rare), 4 = purple (epic)
 
 ns.AUTO_TRIGGERS = {
     { id = "win",  key = "celebrations", label = "Boss killed",                         command = "/corpwin" },
-    { id = "wipe", key = "wipes",        label = "Boss wipe, or the whole group dead",  command = "/corpwipe" },
-    { id = "loot", key = "loot",         label = "Loot roll on a blue or better item",  command = "/corploot" },
+    { id = "wipe", key = "wipes",        label = "Boss wipe or group wipe",             command = "/corpwipe" },
+    { id = "loot", key = "loot",         label = "Loot roll, blue or better",           command = "/corploot" },
     { id = "pull", key = "pulls",        label = "Ready check",                         command = "/corppull" },
 }
 ns.AUTO_PLACES = {
@@ -31,13 +37,15 @@ ns.AUTO_PLACES = {
     { id = "raid",    label = "Raids" },
     { id = "pvp",     label = "Battlegrounds and arenas" },
 }
-ns.AUTO_CHANCES = { 100, 75, 50, 25 }
+ns.AUTO_CHANCES = { 10, 20, 25, 33, 50, 75, 100 }
 ns.AUTO_COOLDOWNS = { 10, 30, 60, 120 }
 
 local DEFAULTS = {
     enabled  = false,
     triggers = { win = true, wipe = true, loot = true, pull = true },
-    chance   = { win = 100, wipe = 100, loot = 50, pull = 50 },
+    first    = { win = true, wipe = true, loot = false, pull = true },
+    chance   = { win = 20, wipe = 25, loot = 20, pull = 20 },
+    rising   = true,
     places   = { world = true, dungeon = true, raid = true, pvp = false },
     cooldown = 30,
 }
@@ -52,7 +60,7 @@ for _, t in ipairs(ns.AUTO_TRIGGERS) do TRIGGER_BY_ID[t.id] = t end
 local function AutoDB()
     local db = ns.GetDB()
     if type(db.auto) ~= "table" then db.auto = {} end
-    for _, section in ipairs({ "triggers", "chance", "places" }) do
+    for _, section in ipairs({ "triggers", "first", "chance", "places" }) do
         if type(db.auto[section]) ~= "table" then db.auto[section] = {} end
     end
     return db.auto
@@ -178,7 +186,27 @@ end
 -- When each trigger last fired here, or was claimed by another copy.
 local lastFired = {}
 local busy = {}     -- [id] = true while a post is waiting or confirming
-local rivals = {}   -- [id] = { names that claimed it during our confirmation window }
+local rivals = {}   -- [id] = { [Name-Realm] = posted? } for claims heard during our confirmation window
+local seen = {}     -- [id] = true once it has come up in this dungeon or raid
+local misses = {}   -- [id] = events in a row that didn't post
+
+-- The chance this event posts, in percent.
+function ns.AutoChance(id)
+    if ns.GetAuto("first", id) and not seen[id] then return 100 end
+    local chance = ns.GetAuto("chance", id)
+    if ns.GetAuto("rising") then chance = chance * ((misses[id] or 0) + 1) end
+    return math.min(chance, 100)
+end
+
+-- Every copy applies the claimer's result, so the group shares one count.
+local function Record(id, posted)
+    seen[id] = true
+    misses[id] = posted and 0 or (misses[id] or 0) + 1
+end
+
+function ns.ResetAutoCounts()
+    seen, misses = {}, {}
+end
 
 local function TooSoon(id)
     local t = lastFired[id]
@@ -186,24 +214,24 @@ local function TooSoon(id)
 end
 
 -- Returns true if the claim went out (false solo, where there's nobody to tell).
-local function Broadcast(id)
+local function Broadcast(id, posting)
     local channel = ns.GetChatChannel()
     if channel == "SAY" or not (C_ChatInfo and C_ChatInfo.SendAddonMessage) then return false end
-    return pcall(C_ChatInfo.SendAddonMessage, PREFIX, "CLAIM:" .. id, channel) and true or false
+    local text = "CLAIM:" .. id .. ":" .. (posting and "1" or "0")
+    return pcall(C_ChatInfo.SendAddonMessage, PREFIX, text, channel) and true or false
 end
 
--- After claiming: post unless a rival copy claimed at the same moment and sorts first.
-local function Finish(id)
-    local me = MyName() or ""
-    for name in pairs(rivals[id] or {}) do
-        if name < me then me = nil break end
+-- After claiming: the copy whose Name-Realm sorts first among same-moment
+-- claimers wins. Its result is what counts, and only it posts.
+local function Finish(id, posting)
+    local winner, result = MyName() or "", posting
+    for name, theirs in pairs(rivals[id] or {}) do
+        if name < winner then winner, result = name, theirs end
     end
+    local mine = winner == (MyName() or "")
     rivals[id], busy[id] = nil, nil
-    -- Roll the chance after claiming, so the group's odds don't grow
-    -- with the number of people running the add-on.
-    if me and math.random(100) <= ns.GetAuto("chance", id) then
-        ns.Post(TRIGGER_BY_ID[id].key, true)
-    end
+    Record(id, result)
+    if mine and posting then ns.Post(TRIGGER_BY_ID[id].key, true) end
 end
 
 -- Returns true if a post was scheduled (it may still lose to another copy or the dice).
@@ -216,11 +244,14 @@ function ns.AutoTrigger(id)
     After(DELAY_MIN + math.random() * DELAY_SPREAD, function()
         if TooSoon(id) then busy[id] = nil return end -- another copy answered while we waited
         lastFired[id] = Now()
-        if Broadcast(id) then
+        -- One roll for the whole group, so the odds don't grow with the
+        -- number of people running the add-on.
+        local posting = math.random(100) <= ns.AutoChance(id)
+        if Broadcast(id, posting) then
             rivals[id] = {}
-            After(CONFIRM, function() Finish(id) end)
+            After(CONFIRM, function() Finish(id, posting) end)
         else
-            Finish(id)
+            Finish(id, posting)
         end
     end)
     return true
@@ -231,6 +262,8 @@ end
 ---------------------------------------------------------------------------
 
 local inEncounter = false
+local currentInstance, leftInstanceAt -- for "first in each dungeon or raid"
+local FRESH_AFTER = 30 * 60           -- back in the same place after this long counts as a new run
 local groupWiped = false -- so one group wipe gives one line, until someone's alive again
 
 local function WatchingWipes()
@@ -277,6 +310,20 @@ local handlers = {
     end,
     PLAYER_ENTERING_WORLD = function()
         inEncounter = false -- zoned or reloaded mid-fight: ENCOUNTER_END may never come
+        local inInstance = IsInInstance and IsInInstance()
+        if not inInstance then
+            if currentInstance and not leftInstanceAt then leftInstanceAt = Now() end
+            return
+        end
+        local key
+        if GetInstanceInfo then
+            local name, _, difficulty, _, _, _, _, instanceID = GetInstanceInfo()
+            key = tostring(instanceID or name) .. ":" .. tostring(difficulty)
+        end
+        key = key or "instance"
+        local stale = leftInstanceAt and (Now() - leftInstanceAt) > FRESH_AFTER
+        if key ~= currentInstance or stale then ns.ResetAutoCounts() end -- not on a corpse run
+        currentInstance, leftInstanceAt = key, nil
     end,
     PLAYER_DEAD = CheckPlayer,
     PLAYER_ALIVE = CheckPlayer,
@@ -286,10 +333,15 @@ local handlers = {
     end,
     CHAT_MSG_ADDON = function(prefix, text, _, sender)
         if prefix ~= PREFIX or IsMe(sender) then return end
-        local id = text and text:match("^CLAIM:(%a+)$")
+        local id, flag = (text or ""):match("^CLAIM:(%a+):?([01]?)$")
         if not (id and TRIGGER_BY_ID[id]) then return end
+        local posted = flag ~= "0"
+        if rivals[id] then
+            rivals[id][FullName(sender)] = posted -- settled when our confirmation window ends
+        elseif not TooSoon(id) then
+            Record(id, posted)                    -- the first claim heard for this event counts
+        end
         lastFired[id] = Now()
-        if rivals[id] then rivals[id][FullName(sender)] = true end
     end,
 }
 
