@@ -2,6 +2,7 @@
 -- Random corporate-jargon chat lines for boss kills, wipes, loot, pulls and AFK.
 -- Lines live in Personas\*.lua; tick personas in Esc > Options > AddOns.
 -- Slash commands: /corpwin  /corpwipe  /corploot  /corppull  /corpafk  /corp
+-- Automatic posting on game events lives in Automation.lua.
 
 local ADDON_NAME, ns = ...
 
@@ -28,6 +29,7 @@ local function GetDB()
     if type(CorpCelebrateDB.enabled) ~= "table" then CorpCelebrateDB.enabled = {} end
     return CorpCelebrateDB
 end
+ns.GetDB = GetDB
 
 ---------------------------------------------------------------------------
 -- Persona registry
@@ -169,14 +171,26 @@ local function GetChatChannel()
     return "SAY"
 end
 
-local function Post(key)
+ns.GetChatChannel = GetChatChannel
+
+-- auto = true for posts the add-on makes itself (Automation.lua). The game only
+-- lets add-ons post to Say outside instances straight after a key press, so
+-- automatic posts skip Say there rather than trigger a "blocked action" error.
+local function Post(key, auto)
+    local channel = GetChatChannel()
+    if auto and channel == "SAY" and not (IsInInstance and IsInInstance()) then
+        return false
+    end
+
     local msg = PickMessage(key)
-    if not msg then return end
+    if not msg then return false end
     if #msg > 255 then msg = msg:sub(1, 255) end
 
-    local ok = pcall(SendChat, msg, GetChatChannel())
-    if not ok then Print(msg) end
+    local ok = pcall(SendChat, msg, channel)
+    if not ok and not auto then Print(msg) end
+    return ok
 end
+ns.Post = Post
 
 ---------------------------------------------------------------------------
 -- Slash commands
@@ -228,6 +242,7 @@ local function ShowHelp()
     Print("  /corp all - tick every persona")
     Print("  /corp reset - back to the default persona only")
     Print("  /corp preview <persona> - show a sample line (only you see it)")
+    Print("  /corp auto on, /corp auto off - post automatically on boss kills, wipes, loot and ready checks")
 end
 
 local function ListPersonas()
@@ -265,6 +280,11 @@ SlashCmdList["CORPCELEBRATE"] = function(input)
     elseif cmd == "reset" then
         ns.ResetPersonas()
         Print("back to the default persona only.")
+    elseif cmd == "auto" and ns.GetAuto then
+        rest = rest:lower()
+        if rest == "on" or rest == "off" then ns.SetAuto("enabled", rest == "on") end
+        Print("automatic posting is " .. (ns.GetAuto("enabled") and "on" or "off")
+            .. ". Fine-tune it in Esc > Options > AddOns > CorpCelebrate > Automation.")
     else
         ShowHelp()
     end

@@ -1,41 +1,85 @@
--- CorpCelebrate options panel: Esc > Options > AddOns > CorpCelebrate
--- One tick box per persona. Ticked personas' lines are mixed into one list.
+-- CorpCelebrate options: Esc > Options > AddOns > CorpCelebrate
+--   Main page:  one tick box per persona; ticked personas' lines are mixed into one list.
+--   Automation: post automatically on boss kills, wipes, loot rolls and ready checks.
 
 local _, ns = ...
 
 local PANEL_NAME = "CorpCelebrate"
+local AUTO_PANEL_NAME = "Automation"
 local ROW_HEIGHT = 40
 local TOP_LIST_Y = -68
 local FOOTER_HEIGHT = 44
 
-function ns.BuildOptions()
-    if ns.optionsCategory then return true end
-    if not (CreateFrame and Settings and Settings.RegisterCanvasLayoutCategory
-            and Settings.RegisterAddOnCategory) then
-        return false
-    end
+-- Every page registers a refresh function; settings changes refresh them all.
+local refreshers = {}
+function ns.RefreshOptions()
+    for _, refresh in ipairs(refreshers) do refresh() end
+end
 
+local function AddTitle(panel, text, intro)
+    local title = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+    title:SetPoint("TOPLEFT", 16, -16)
+    title:SetText(text)
+
+    local body = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    body:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -8)
+    body:SetPoint("RIGHT", panel, "RIGHT", -16, 0)
+    body:SetJustifyH("LEFT")
+    body:SetText(intro)
+    return title, body
+end
+
+local function AddCheckbox(parent, x, y, labelText, onClick)
+    local cb = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
+    cb:SetPoint("TOPLEFT", x, y)
+    cb:SetScript("OnClick", function(self) onClick(self:GetChecked() and true or false) end)
+    local label = cb:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+    label:SetPoint("LEFT", cb, "RIGHT", 4, 1)
+    label:SetText(labelText)
+    cb.label = label
+    return cb
+end
+
+local function AddButton(parent, width, text, onClick)
+    local button = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
+    button:SetSize(width, 22)
+    button:SetText(text)
+    button:SetScript("OnClick", onClick)
+    return button
+end
+
+local function AddHeading(parent, y, text)
+    local heading = parent:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+    heading:SetPoint("TOPLEFT", 16, y)
+    heading:SetText(text)
+    return heading
+end
+
+-- The next value after current in a list, wrapping round.
+local function NextIn(list, current)
+    for i, v in ipairs(list) do
+        if v == current then return list[i % #list + 1] end
+    end
+    return list[1]
+end
+
+---------------------------------------------------------------------------
+-- Main page: personas
+---------------------------------------------------------------------------
+
+local function BuildPersonaPage()
     local panel = CreateFrame("Frame")
     panel.name = PANEL_NAME
 
-    local title = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
-    title:SetPoint("TOPLEFT", 16, -16)
-    title:SetText(PANEL_NAME)
-
-    local intro = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-    intro:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -8)
-    intro:SetPoint("RIGHT", panel, "RIGHT", -16, 0)
-    intro:SetJustifyH("LEFT")
-    intro:SetText("Tick the personas you want in the mix. /corpwin, /corpwipe, /corploot, /corppull and /corpafk "
-        .. "pick at random from every ticked persona. If nothing is ticked, the default persona is used.")
+    AddTitle(panel, PANEL_NAME, "Tick the personas you want in the mix. /corpwin, /corpwipe, /corploot, /corppull "
+        .. "and /corpafk pick at random from every ticked persona. If nothing is ticked, the default persona is used.")
 
     local scrollFrame = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate")
     scrollFrame:SetPoint("TOPLEFT", 16, TOP_LIST_Y)
     scrollFrame:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -34, FOOTER_HEIGHT)
 
     local content = CreateFrame("Frame", nil, scrollFrame)
-    local totalHeight = math.max(1, #ns.personaOrder * ROW_HEIGHT)
-    content:SetSize(560, totalHeight)
+    content:SetSize(560, math.max(1, #ns.personaOrder * ROW_HEIGHT))
     scrollFrame:SetScrollChild(content)
 
     local function SyncContentWidth()
@@ -52,11 +96,8 @@ function ns.BuildOptions()
     for _, id in ipairs(ns.personaOrder) do
         local persona = ns.personas[id]
 
-        local preview = CreateFrame("Button", nil, content, "UIPanelButtonTemplate")
-        preview:SetSize(80, 22)
+        local preview = AddButton(content, 80, "Preview", function() ns.PreviewPersona(id) end)
         preview:SetPoint("TOPRIGHT", content, "TOPRIGHT", -4, rowY - 4)
-        preview:SetText("Preview")
-        preview:SetScript("OnClick", function() ns.PreviewPersona(id) end)
 
         local cb = CreateFrame("CheckButton", nil, content, "UICheckButtonTemplate")
         cb:SetPoint("TOPLEFT", 0, rowY)
@@ -85,29 +126,118 @@ function ns.BuildOptions()
         end
     end
 
-    local tickAll = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
-    tickAll:SetSize(120, 22)
+    local tickAll = AddButton(panel, 120, "Tick all", function() ns.SetAllPersonas(true) end)
     tickAll:SetPoint("BOTTOMLEFT", 16, 12)
-    tickAll:SetText("Tick all")
-    tickAll:SetScript("OnClick", function() ns.SetAllPersonas(true) end)
-
-    local defaultOnly = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
-    defaultOnly:SetSize(120, 22)
+    local defaultOnly = AddButton(panel, 120, "Default only", function() ns.ResetPersonas() end)
     defaultOnly:SetPoint("LEFT", tickAll, "RIGHT", 8, 0)
-    defaultOnly:SetText("Default only")
-    defaultOnly:SetScript("OnClick", function() ns.ResetPersonas() end)
 
-    -- Settings are saved as soon as a box is clicked, so commit has nothing to do.
+    -- Settings are saved as soon as something is clicked, so commit has nothing to do.
     panel.OnCommit = function() end
     panel.OnDefault = function() ns.ResetPersonas() end
     panel.OnRefresh = Refresh
     panel:SetScript("OnShow", Refresh)
-    ns.RefreshOptions = Refresh
+    refreshers[#refreshers + 1] = Refresh
+    return panel
+end
 
-    local category = Settings.RegisterCanvasLayoutCategory(panel, PANEL_NAME)
-    Settings.RegisterAddOnCategory(category)
+---------------------------------------------------------------------------
+-- Automation page
+---------------------------------------------------------------------------
+
+local function BuildAutomationPage()
+    local panel = CreateFrame("Frame")
+    panel.name = AUTO_PANEL_NAME
+
+    AddTitle(panel, AUTO_PANEL_NAME, "Post a line automatically when something happens. Lines go to party, raid or "
+        .. "instance chat. The game doesn't let add-ons post in Say in the open world on their own, so solo outdoors "
+        .. "nothing is posted. If others in your group run CorpCelebrate, only one of you posts.")
+
+    local refreshParts = {}
+    local y = -72
+
+    local master = AddCheckbox(panel, 16, y, "Post automatically", function(on) ns.SetAuto("enabled", on) end)
+    refreshParts[#refreshParts + 1] = function() master:SetChecked(ns.GetAuto("enabled")) end
+    y = y - 40
+
+    AddHeading(panel, y, "When")
+    y = y - 22
+    for _, trigger in ipairs(ns.AUTO_TRIGGERS) do
+        local id = trigger.id
+        local cb = AddCheckbox(panel, 16, y, trigger.label .. "  |cff999999(" .. trigger.command .. ")|r",
+            function(on) ns.SetAuto("triggers", id, on) end)
+        local chance = AddButton(panel, 110, "", function()
+            ns.SetAuto("chance", id, NextIn(ns.AUTO_CHANCES, ns.GetAuto("chance", id)))
+        end)
+        chance:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -16, y - 3)
+        refreshParts[#refreshParts + 1] = function()
+            cb:SetChecked(ns.GetAuto("triggers", id))
+            chance:SetText(string.format("Chance: %d%%", ns.GetAuto("chance", id)))
+        end
+        y = y - 30
+    end
+    y = y - 12
+
+    AddHeading(panel, y, "Where")
+    y = y - 22
+    for _, place in ipairs(ns.AUTO_PLACES) do
+        local id = place.id
+        local cb = AddCheckbox(panel, 16, y, place.label, function(on) ns.SetAuto("places", id, on) end)
+        refreshParts[#refreshParts + 1] = function() cb:SetChecked(ns.GetAuto("places", id)) end
+        y = y - 30
+    end
+    y = y - 12
+
+    local cooldownLabel = AddHeading(panel, y, "At most one line of each kind every")
+    local cooldown = AddButton(panel, 110, "", function()
+        ns.SetAuto("cooldown", NextIn(ns.AUTO_COOLDOWNS, ns.GetAuto("cooldown")))
+    end)
+    cooldown:SetPoint("LEFT", cooldownLabel, "RIGHT", 10, 0)
+    refreshParts[#refreshParts + 1] = function()
+        cooldown:SetText(string.format("%d seconds", ns.GetAuto("cooldown")))
+    end
+
+    local defaults = AddButton(panel, 120, "Defaults", function() ns.ResetAuto() end)
+    defaults:SetPoint("BOTTOMLEFT", 16, 12)
+
+    local function Refresh()
+        for _, part in ipairs(refreshParts) do part() end
+    end
+
+    panel.OnCommit = function() end
+    panel.OnDefault = function() ns.ResetAuto() end
+    panel.OnRefresh = Refresh
+    panel:SetScript("OnShow", Refresh)
+    refreshers[#refreshers + 1] = Refresh
+    return panel
+end
+
+---------------------------------------------------------------------------
+-- Registration
+---------------------------------------------------------------------------
+
+function ns.BuildOptions()
+    if ns.optionsCategory then return true end
+    if not (CreateFrame and Settings and Settings.RegisterCanvasLayoutCategory
+            and Settings.RegisterAddOnCategory) then
+        return false
+    end
+
+    local category = Settings.RegisterCanvasLayoutCategory(BuildPersonaPage(), PANEL_NAME)
     ns.optionsCategory = category
-    Refresh()
+
+    if ns.GetAuto then
+        local autoPanel = BuildAutomationPage()
+        if Settings.RegisterCanvasLayoutSubcategory then
+            ns.automationCategory = Settings.RegisterCanvasLayoutSubcategory(category, autoPanel, AUTO_PANEL_NAME)
+        else
+            -- Older settings code without sub-pages: give Automation its own entry.
+            ns.automationCategory = Settings.RegisterCanvasLayoutCategory(autoPanel, PANEL_NAME .. " " .. AUTO_PANEL_NAME)
+            Settings.RegisterAddOnCategory(ns.automationCategory)
+        end
+    end
+
+    Settings.RegisterAddOnCategory(category)
+    ns.RefreshOptions()
     return true
 end
 

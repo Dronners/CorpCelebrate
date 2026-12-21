@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: CorpCelebrate
-## Notes: Posts random, cringey corporate-jargon lines after boss kills, wipes, loot, pulls and AFK. /corpwin /corpwipe /corploot /corppull /corpafk /corp
-## Version: 1.2.0
+## Notes: Posts random, cringey corporate-jargon lines after boss kills, wipes, loot, pulls and AFK, by command or automatically. /corp
+## Version: 1.3.0
 ## SavedVariables: CorpCelebrateDB
 
 CorpCelebrate.lua
@@ -20,4 +20,5 @@ Personas\DwightSchrute.lua
 Personas\Consultant.lua
 Personas\GordonRamsay.lua
 Personas\PatrickBateman.lua
+Automation.lua
 Options.lua

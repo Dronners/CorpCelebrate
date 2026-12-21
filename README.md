@@ -62,8 +62,34 @@ You can do the same from chat:
 | `/corp all` | Tick every persona |
 | `/corp reset` | Back to the default persona only |
 | `/corp preview lumbergh` | Show yourself a sample line |
+| `/corp auto on` / `/corp auto off` | Turn automatic posting on or off |
 
 Your choices are saved between sessions.
+
+## Automatic posting
+
+CorpCelebrate can post for you when something happens. It's **off until you turn it on**: tick **Post automatically** in **Esc → Options → AddOns → CorpCelebrate → Automation**, or type `/corp auto on`.
+
+| When | Posts a line like | Default chance |
+|---|---|---|
+| A boss is killed | `/corpwin` | 100% |
+| A boss wipes you, or the whole group is dead | `/corpwipe` | 100% |
+| A loot roll starts on a blue or better item | `/corploot` | 50% |
+| Someone starts a ready check | `/corppull` | 50% |
+
+`/corpafk` stays manual, because the game can't tell you're about to step away.
+
+On the Automation page you can:
+
+- switch each trigger on or off, and set its chance (100%, 75%, 50% or 25%)
+- choose **where** it posts: open world, dungeons, raids, battlegrounds and arenas. Battlegrounds and arenas start unticked.
+- set how often it can post: at most one line of each kind every 10, 30, 60 or 120 seconds (30 to start with)
+
+Good to know:
+
+- Lines go to party, raid or instance chat. The game doesn't let add-ons post in Say in the open world on their own, so when you're solo outdoors nothing is posted. Solo inside a dungeon, it posts in Say.
+- If several people in your group run CorpCelebrate, only one of them posts. Each copy waits a moment at random, then tells the others it's answering with a hidden add-on message.
+- Lines arrive a second or two after the event, not on the same instant.
 
 ## Installation
 
@@ -79,6 +105,7 @@ The finished layout should look like this:
 Interface/AddOns/CorpCelebrate/
 ├── CorpCelebrate.toc
 ├── CorpCelebrate.lua
+├── Automation.lua
 ├── Options.lua
 └── Personas/
     ├── Influencer.lua
@@ -119,17 +146,17 @@ Each persona is a file in `Personas/`. Open one and add strings to its `celebrat
 
 1. Copy one of the files in `Personas/` and give it a new name, e.g. `Personas/AgileCoach.lua`.
 2. Change the `id` (short, lowercase, no spaces), `name` and `description`, and replace the lines.
-3. Add the file to `CorpCelebrate.toc`, after the other persona files and before `Options.lua`.
+3. Add the file to `CorpCelebrate.toc`, after the other persona files and before `Automation.lua`.
 
 It appears in the options panel and in `/corp list` automatically. To remove a persona, delete its file and its line in the `.toc`.
 
 ## Testing
 
-The tests load the add-on outside the game, in `.toc` order, with stand-ins for WoW's chat, group, frame and settings functions. They check channel selection, slash commands, persona mixing and saved choices, the options panel's tick boxes, no back-to-back repeats, every line's length, and the fallback when a message can't be sent. You need Lua 5.1, the version WoW uses:
+The tests load the add-on outside the game, in `.toc` order, with stand-ins for WoW's chat, group, frame, timer, event and settings functions. They check channel selection, slash commands, persona mixing and saved choices, the options panel's tick boxes, automatic posting (triggers, places, chance, cooldown, group wipes and the one-copy-posts rule), no back-to-back repeats, every line's length, and the fallback when a message can't be sent. You need Lua 5.1, the version WoW uses:
 
 ```sh
 sudo apt install lua5.1                                  # Debian / Ubuntu
-luac5.1 -p CorpCelebrate.lua Options.lua Personas/*.lua  # syntax check
+luac5.1 -p *.lua Personas/*.lua                         # syntax check
 lua5.1 tests/test_corpcelebrate.lua
 ```
 

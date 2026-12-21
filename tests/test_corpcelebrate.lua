@@ -42,6 +42,7 @@ end
 ---------------------------------------------------------------------------
 
 local sent, printed, frames, ns, settingsState
+local addonSent, timers, now, world -- automation stand-ins
 
 local function NewFrame(kind)
     local f = { _kind = kind, _scripts = {}, _events = {}, _checked = false }
@@ -69,11 +70,14 @@ local function FramesOfKind(kind)
 end
 
 -- opts: api = "modern"|"legacy", raid/home/inst = group state, cChatInfo,
--- sendErrors, settings (provide the Settings API), db (saved variables).
+-- sendErrors, settings (provide the Settings API; "nosub" = without sub-pages),
+-- db (saved variables), instance = nil|"party"|"raid"|"pvp"|"arena" (where we are).
 local function Load(opts)
     opts = opts or {}
     sent, printed, frames, ns = {}, {}, {}, {}
     settingsState = {}
+    addonSent, timers, now = {}, {}, 1000
+    world = { instance = opts.instance, dead = {}, offline = {}, lootQuality = {} }
 
     SlashCmdList = {}
     IsInRaid, IsInGroup, GetNumRaidMembers, GetNumPartyMembers = nil, nil, nil, nil
@@ -85,7 +89,24 @@ local function Load(opts)
         if opts.sendErrors then error("protected") end
         sent[#sent + 1] = { msg = msg, chan = chan }
     end
-    if opts.cChatInfo then C_ChatInfo = { SendChatMessage = sender } else SendChatMessage = sender end
+    C_ChatInfo = {
+        RegisterAddonMessagePrefix = function() end,
+        SendAddonMessage = function(prefix, text, chan)
+            addonSent[#addonSent + 1] = { prefix = prefix, text = text, chan = chan }
+        end,
+    }
+    if opts.cChatInfo then C_ChatInfo.SendChatMessage = sender else SendChatMessage = sender end
+    C_Timer = { After = function(delay, fn) timers[#timers + 1] = { at = now + delay, fn = fn } end }
+    GetTime = function() return now end
+    IsInInstance = function()
+        if world.instance then return true, world.instance end
+        return false, "none"
+    end
+    UnitName = function() return "Me" end
+    UnitExists = function() return true end
+    UnitIsConnected = function(unit) return not world.offline[unit] end
+    UnitIsDeadOrGhost = function(unit) return world.dead[unit] or false end
+    GetLootRollItemInfo = function(rollID) return "icon", "Item", 1, world.lootQuality[rollID] end
     DEFAULT_CHAT_FRAME = { AddMessage = function(_, m) printed[#printed + 1] = m end }
     CreateFrame = function(kind) return NewFrame(kind) end
 
@@ -101,6 +122,14 @@ local function Load(opts)
         GetNumRaidMembers = function() return opts.raid and 10 or 0 end
         GetNumPartyMembers = function() return opts.home and 4 or 0 end
     end
+    GetNumGroupMembers = nil
+    if (opts.api or "modern") == "modern" then
+        GetNumGroupMembers = function()
+            if opts.raid then return 10 end
+            if opts.home or opts.inst then return 5 end
+            return 0
+        end
+    end
 
     if opts.settings then
         Settings = {
@@ -112,6 +141,12 @@ local function Load(opts)
             RegisterAddOnCategory = function(c) settingsState.registered = c end,
             OpenToCategory = function(id) settingsState.opened = id end,
         }
+        if opts.settings ~= "nosub" then
+            Settings.RegisterCanvasLayoutSubcategory = function(parent, panel, name)
+                settingsState.sub = { parent = parent, panel = panel, name = name }
+                return settingsState.sub
+            end
+        end
     end
 
     for _, path in ipairs(TocFiles()) do
@@ -129,6 +164,22 @@ local function Load(opts)
 end
 
 local function Run(cmd, input) SlashCmdList[cmd](input or "") end
+
+local function FireEvent(event, ...)
+    for _, f in ipairs(frames) do
+        if f._events[event] and f._scripts.OnEvent then f._scripts.OnEvent(f, event, ...) end
+    end
+end
+
+-- Run every pending C_Timer callback in time order, moving the clock forward.
+local function RunTimers()
+    while #timers > 0 do
+        table.sort(timers, function(a, b) return a.at < b.at end)
+        local t = table.remove(timers, 1)
+        if t.at > now then now = t.at end
+        t.fn()
+    end
+end
 local function Corp(input) Run("CORPCELEBRATE", input) end
 
 local function LineSet(...)
@@ -313,7 +364,7 @@ Corp("list")
 local listed = table.concat(printed, "\n")
 check(listed:find("Gavin Belson") and listed:find("Patrick Bateman"), "/corp list shows personas")
 Corp("nonsense")
-check(LastPrinted():find("/corp preview"), "unknown subcommand shows help")
+check(LastPrinted():find("/corp auto"), "unknown subcommand shows help")
 
 ---------------------------------------------------------------------------
 -- Options panel
@@ -322,15 +373,17 @@ check(LastPrinted():find("/corp preview"), "unknown subcommand shows help")
 -- Without the Settings API: /corp shows help instead of erroring.
 Load()
 check(pcall(Corp, ""), "/corp without Settings API does not error")
-check(LastPrinted():find("/corp preview"), "/corp without Settings API shows help")
+check(LastPrinted():find("/corp auto"), "/corp without Settings API shows help")
 
 -- With the Settings API.
 Load({ settings = true })
 local cat = settingsState.registered
 check(cat and cat.name == "CorpCelebrate", "options category registered")
 check(#FramesOfKind("ScrollFrame") == 1, "options panel uses a ScrollFrame")
-local boxes = FramesOfKind("CheckButton")
-check(#boxes == #ns.personaOrder, "one tick box per persona (got " .. #boxes .. ")")
+local allBoxes = FramesOfKind("CheckButton")
+local boxes = {}
+for i = 1, #ns.personaOrder do boxes[i] = allBoxes[i] end
+check(#allBoxes == #ns.personaOrder + 9, "persona boxes plus 9 automation boxes (got " .. #allBoxes .. ")")
 check(boxes[1]._checked == true, "default persona box starts ticked")
 check(boxes[2]._checked == false, "other persona boxes start unticked")
 
@@ -359,6 +412,266 @@ check(boxes[#ns.personaOrder]._checked, "Tick all button ticks every box")
 
 Corp("")
 check(settingsState.opened == 7, "/corp opens the options panel")
+
+---------------------------------------------------------------------------
+-- Automation
+---------------------------------------------------------------------------
+
+local function InPool(msg, key)
+    for _, id in ipairs(ns.personaOrder) do
+        if ns.IsPersonaEnabled(id) then
+            for _, line in ipairs(ns.personas[id][key] or {}) do if line == msg then return true end end
+        end
+    end
+    return false
+end
+
+-- A dungeon party with automation on, every trigger at 100%.
+local function AutoParty(extra)
+    local opts = { home = true, instance = "party" }
+    for k, v in pairs(extra or {}) do opts[k] = v end
+    Load(opts)
+    Corp("auto on")
+    for _, t in ipairs(ns.AUTO_TRIGGERS) do ns.SetAuto("chance", t.id, 100) end
+end
+
+-- Off by default.
+Load({ home = true, instance = "party" })
+check(ns.GetAuto("enabled") == false, "automation is off by default")
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+RunTimers()
+check(#sent == 0, "automation off: boss kill posts nothing")
+
+-- Defaults.
+check(ns.GetAuto("places", "raid") == true and ns.GetAuto("places", "pvp") == false, "defaults: raids on, battlegrounds off")
+check(ns.GetAuto("chance", "win") == 100 and ns.GetAuto("chance", "loot") == 50, "defaults: 100% kills, 50% loot")
+check(ns.GetAuto("cooldown") == 30, "defaults: 30 second cooldown")
+
+-- /corp auto on|off.
+Corp("auto on")
+check(ns.GetAuto("enabled") == true and LastPrinted():find("is on"), "/corp auto on turns it on")
+Corp("auto off")
+check(ns.GetAuto("enabled") == false and LastPrinted():find("is off"), "/corp auto off turns it off")
+Corp("auto")
+check(LastPrinted():find("is off"), "/corp auto shows the status")
+
+-- Boss kill in a dungeon party.
+AutoParty()
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+check(#sent == 0, "boss kill: waits a moment before posting")
+RunTimers()
+check(#sent == 1 and sent[1].chan == "PARTY", "boss kill: one line in party chat")
+check(InPool(sent[1].msg, "celebrations"), "boss kill: a celebration line")
+check(#addonSent == 1 and addonSent[1].text == "CLAIM:win" and addonSent[1].chan == "PARTY", "boss kill: claim sent to other copies")
+
+-- Boss wipe.
+FireEvent("ENCOUNTER_START", 2, "Boss2", 1, 5)
+FireEvent("ENCOUNTER_END", 2, "Boss2", 1, 5, 0)
+RunTimers()
+check(#sent == 2 and InPool(sent[2].msg, "wipes"), "boss wipe: a wipe line")
+
+-- Cooldown.
+AutoParty()
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+now = now + 20
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+check(#sent == 1, "cooldown: second kill within 30s posts nothing")
+now = now + 31
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+check(#sent == 2, "cooldown: posts again after 30s")
+ns.SetAuto("cooldown", 60)
+now = now + 45
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+check(#sent == 2, "cooldown setting: 60s respected")
+
+-- Another copy claims first: we stay quiet. Our own echo doesn't count.
+AutoParty()
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "PARTY", "Other-Realm")
+RunTimers()
+check(#sent == 0 and #addonSent == 0, "another copy claimed: no post, no claim")
+AutoParty()
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "PARTY", "Me-Realm")
+FireEvent("CHAT_MSG_ADDON", "OtherAddon", "CLAIM:win", "PARTY", "Other-Realm")
+RunTimers()
+check(#sent == 1, "own claim echo and other prefixes are ignored")
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:nonsense", "PARTY", "Other-Realm")
+check(true, "unknown claim doesn't error")
+
+-- Where: raids, battlegrounds, open world.
+AutoParty({ home = true, raid = true, instance = "raid" })
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 10, 1); RunTimers()
+check(#sent == 1 and sent[1].chan == "RAID", "raid: posts in raid chat by default")
+ns.SetAuto("places", "raid", false)
+now = now + 60
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 10, 1); RunTimers()
+check(#sent == 1, "raid unticked: no post")
+
+AutoParty({ home = false, inst = true, instance = "pvp" })
+FireEvent("READY_CHECK", "Someone", 30); RunTimers()
+check(#sent == 0, "battleground: off by default")
+ns.SetAuto("places", "pvp", true)
+FireEvent("READY_CHECK", "Someone", 30); RunTimers()
+check(#sent == 1 and sent[1].chan == "INSTANCE_CHAT", "battleground ticked: posts in instance chat")
+
+AutoParty({ instance = "arena" })
+check(ns.CurrentPlace() == "pvp", "arenas count as battlegrounds and arenas")
+
+AutoParty({ instance = false })
+FireEvent("READY_CHECK", "Someone", 30); RunTimers()
+check(#sent == 1 and sent[1].chan == "PARTY", "open world party: posts in party chat")
+ns.SetAuto("places", "world", false)
+now = now + 60
+FireEvent("READY_CHECK", "Someone", 30); RunTimers()
+check(#sent == 1, "open world unticked: no post")
+
+AutoParty({ home = false, instance = false })
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 1, 1); RunTimers()
+check(#sent == 0, "solo outdoors: never auto-posts to Say")
+check(#addonSent == 0, "solo: no claim broadcast")
+AutoParty({ home = false, instance = "party" })
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 1, 1); RunTimers()
+check(#sent == 1 and sent[1].chan == "SAY", "solo in a dungeon: Say is allowed")
+
+-- Loot rolls.
+AutoParty()
+world.lootQuality[11] = 2
+FireEvent("START_LOOT_ROLL", 11, 60); RunTimers()
+check(#sent == 0, "loot: greens are ignored")
+world.lootQuality[12] = 3
+world.lootQuality[13] = 4
+FireEvent("START_LOOT_ROLL", 12, 60)
+FireEvent("START_LOOT_ROLL", 13, 60)
+RunTimers()
+check(#sent == 1 and InPool(sent[1].msg, "loot"), "loot: blue/purple roll posts one loot line per batch")
+
+-- Ready check.
+AutoParty()
+FireEvent("READY_CHECK", "Leader", 30); RunTimers()
+check(#sent == 1 and InPool(sent[1].msg, "pulls"), "ready check: a pull line")
+
+-- Trigger switched off.
+AutoParty()
+ns.SetAuto("triggers", "win", false)
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+check(#sent == 0, "trigger unticked: no post")
+
+-- Group wipe outside a boss fight.
+AutoParty()
+local party = { "player", "party1", "party2", "party3", "party4" }
+for i = 1, 4 do world.dead[party[i]] = true end
+FireEvent("UNIT_HEALTH", "party3"); RunTimers()
+check(#sent == 0, "group wipe: not while someone's alive")
+world.dead.party4 = true
+FireEvent("UNIT_HEALTH", "party4"); RunTimers()
+check(#sent == 1 and InPool(sent[1].msg, "wipes"), "group wipe: everyone dead posts a wipe line")
+now = now + 60
+FireEvent("UNIT_HEALTH", "party2"); RunTimers()
+check(#sent == 1, "group wipe: one line per wipe")
+FireEvent("UNIT_HEALTH", "nameplate3"); RunTimers()
+check(#sent == 1, "group wipe: non-group units ignored")
+world.dead.player = nil
+FireEvent("PLAYER_ALIVE"); RunTimers()
+world.dead.player = true
+now = now + 60
+FireEvent("PLAYER_DEAD"); RunTimers()
+check(#sent == 2, "group wipe: next wipe posts again")
+
+-- Offline members count as dead.
+AutoParty()
+for i = 1, 4 do world.dead[party[i]] = true end
+world.offline.party4 = true
+FireEvent("PLAYER_DEAD"); RunTimers()
+check(#sent == 1, "group wipe: offline members don't block it")
+
+-- During a boss fight, the boss wipe is reported once, not twice.
+AutoParty()
+FireEvent("ENCOUNTER_START", 5, "Boss", 1, 5)
+for _, u in ipairs(party) do world.dead[u] = true end
+FireEvent("UNIT_HEALTH", "party4"); RunTimers()
+check(#sent == 0, "in a boss fight: group scan stays quiet")
+FireEvent("ENCOUNTER_END", 5, "Boss", 1, 5, 0); RunTimers()
+check(#sent == 1, "in a boss fight: ENCOUNTER_END reports the wipe")
+now = now + 60
+FireEvent("UNIT_HEALTH", "party1"); RunTimers()
+check(#sent == 1, "after a boss wipe: still-dead group doesn't post again")
+
+-- Chance is rolled after claiming, so every event is claimed.
+AutoParty()
+ns.SetAuto("chance", "win", 25)
+local runs = 2000
+for _ = 1, runs do
+    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+    now = now + 31
+end
+check(#addonSent == runs, "chance: every event is claimed (" .. #addonSent .. ")")
+check(#sent > runs * 0.2 and #sent < runs * 0.3, "chance 25%: about a quarter posted (" .. #sent .. "/" .. runs .. ")")
+
+-- Automatic posts never print the local fallback.
+AutoParty({ sendErrors = true })
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+local printedBefore = #printed
+check(pcall(RunTimers), "auto post send failure doesn't error")
+check(#printed == printedBefore, "auto post send failure stays silent")
+
+-- Without C_Timer, posts straight away.
+AutoParty()
+C_Timer = nil
+FireEvent("READY_CHECK", "Leader", 30)
+check(#sent == 1, "no C_Timer: posts immediately")
+
+-- Saved settings hold only changes; Defaults clears them.
+Load()
+Corp("auto on")
+ns.SetAuto("places", "raid", false)
+check(CorpCelebrateDB.auto.enabled == true and CorpCelebrateDB.auto.places.raid == false, "settings saved")
+check(CorpCelebrateDB.auto.places.dungeon == nil, "unchanged settings aren't stored")
+ns.ResetAuto()
+check(CorpCelebrateDB.auto == nil and ns.GetAuto("enabled") == false, "Defaults clears automation settings")
+Load({ db = { enabled = {}, auto = { enabled = true, chance = { loot = 25 } } } })
+check(ns.GetAuto("enabled") and ns.GetAuto("chance", "loot") == 25, "automation settings survive a reload")
+
+-- Automation options page.
+Load({ settings = true })
+check(settingsState.sub and settingsState.sub.name == "Automation" and settingsState.sub.parent == settingsState.registered,
+    "Automation page registered under CorpCelebrate")
+local autoBoxes = {}
+local all = FramesOfKind("CheckButton")
+for i = #ns.personaOrder + 1, #all do autoBoxes[#autoBoxes + 1] = all[i] end
+check(autoBoxes[1]._checked == false, "master box starts unticked")
+autoBoxes[1]:Click()
+check(ns.GetAuto("enabled") == true, "master box turns automation on")
+check(autoBoxes[2]._checked and autoBoxes[3]._checked, "trigger boxes start ticked")
+autoBoxes[2]:Click()
+check(ns.GetAuto("triggers", "win") == false, "trigger box unticks a trigger")
+check(autoBoxes[8]._checked and not autoBoxes[9]._checked, "raids ticked, battlegrounds unticked")
+autoBoxes[9]:Click()
+check(ns.GetAuto("places", "pvp") == true, "battlegrounds box ticks battlegrounds")
+local chanceButtons, cooldownButton, defaultsButton = {}, nil, nil
+for _, b in ipairs(FramesOfKind("Button")) do
+    if b._text and b._text:find("^Chance") then chanceButtons[#chanceButtons + 1] = b end
+    if b._text and b._text:find("seconds$") then cooldownButton = b end
+    if b._text == "Defaults" then defaultsButton = b end
+end
+check(#chanceButtons == 4 and chanceButtons[1]._text == "Chance: 100%", "chance buttons show the chance")
+chanceButtons[1]:Click()
+check(ns.GetAuto("chance", "win") == 75 and chanceButtons[1]._text == "Chance: 75%", "chance button cycles 100 -> 75")
+for _ = 1, 3 do chanceButtons[1]:Click() end
+check(ns.GetAuto("chance", "win") == 100, "chance button wraps round to 100")
+check(cooldownButton and cooldownButton._text == "30 seconds", "cooldown button shows 30 seconds")
+cooldownButton:Click()
+check(ns.GetAuto("cooldown") == 60 and cooldownButton._text == "60 seconds", "cooldown button cycles 30 -> 60")
+defaultsButton:Click()
+check(ns.GetAuto("enabled") == false and autoBoxes[1]._checked == false and cooldownButton._text == "30 seconds",
+    "Defaults button resets the page")
+Corp("auto on")
+check(autoBoxes[1]._checked == true, "/corp auto on updates the page")
+
+-- Older settings code without sub-pages: Automation gets its own entry.
+Load({ settings = "nosub" })
+check(ns.automationCategory and ns.automationCategory.name == "CorpCelebrate Automation", "no sub-pages: separate Automation entry")
+check(settingsState.registered.name == "CorpCelebrate", "no sub-pages: main page still registered")
 
 print(string.format("%d/%d checks passed", checks - failures, checks))
 os.exit(failures == 0 and 0 or 1)
