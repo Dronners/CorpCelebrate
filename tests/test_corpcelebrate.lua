@@ -77,7 +77,7 @@ local function Load(opts)
     sent, printed, frames, ns = {}, {}, {}, {}
     settingsState = {}
     addonSent, timers, now = {}, {}, 1000
-    world = { instance = opts.instance, dead = {}, offline = {}, lootQuality = {} }
+    world = { instance = opts.instance, dead = {}, offline = {}, lootQuality = {}, deathChecks = 0 }
 
     SlashCmdList = {}
     IsInRaid, IsInGroup, GetNumRaidMembers, GetNumPartyMembers = nil, nil, nil, nil
@@ -103,9 +103,17 @@ local function Load(opts)
         return false, "none"
     end
     UnitName = function() return "Me" end
+    GetNormalizedRealmName = nil
+    if not opts.noRealm then GetNormalizedRealmName = function() return "RealmA" end end
+    UnitFullName = nil
+    IsEncounterInProgress = nil
+    if opts.encounterAPI then IsEncounterInProgress = function() return world.encounter or false end end
     UnitExists = function() return true end
     UnitIsConnected = function(unit) return not world.offline[unit] end
-    UnitIsDeadOrGhost = function(unit) return world.dead[unit] or false end
+    UnitIsDeadOrGhost = function(unit)
+        world.deathChecks = world.deathChecks + 1
+        return world.dead[unit] or false
+    end
     GetLootRollItemInfo = function(rollID) return "icon", "Item", 1, world.lootQuality[rollID] end
     DEFAULT_CHAT_FRAME = { AddMessage = function(_, m) printed[#printed + 1] = m end }
     CreateFrame = function(kind) return NewFrame(kind) end
@@ -171,14 +179,17 @@ local function FireEvent(event, ...)
     end
 end
 
--- Run every pending C_Timer callback in time order, moving the clock forward.
+-- Run the next pending C_Timer callback, moving the clock forward.
+local function RunNextTimer()
+    table.sort(timers, function(a, b) return a.at < b.at end)
+    local t = table.remove(timers, 1)
+    if t.at > now then now = t.at end
+    t.fn()
+end
+
+-- Run every pending C_Timer callback in time order.
 local function RunTimers()
-    while #timers > 0 do
-        table.sort(timers, function(a, b) return a.at < b.at end)
-        local t = table.remove(timers, 1)
-        if t.at > now then now = t.at end
-        t.fn()
-    end
+    while #timers > 0 do RunNextTimer() end
 end
 local function Corp(input) Run("CORPCELEBRATE", input) end
 
@@ -492,7 +503,8 @@ RunTimers()
 check(#sent == 0 and #addonSent == 0, "another copy claimed: no post, no claim")
 AutoParty()
 FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
-FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "PARTY", "Me-Realm")
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "PARTY", "Me-RealmA")
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "PARTY", "Me")
 FireEvent("CHAT_MSG_ADDON", "OtherAddon", "CLAIM:win", "PARTY", "Other-Realm")
 RunTimers()
 check(#sent == 1, "own claim echo and other prefixes are ignored")
@@ -672,6 +684,123 @@ check(autoBoxes[1]._checked == true, "/corp auto on updates the page")
 Load({ settings = "nosub" })
 check(ns.automationCategory and ns.automationCategory.name == "CorpCelebrate Automation", "no sub-pages: separate Automation entry")
 check(settingsState.registered.name == "CorpCelebrate", "no sub-pages: main page still registered")
+
+
+-- Review fixes ---------------------------------------------------------------
+
+-- Same name on another realm is a different player; ours (with or without realm) is us.
+AutoParty()
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "INSTANCE_CHAT", "Me-RealmB")
+RunTimers()
+check(#sent == 0, "same name on another realm: their claim is respected")
+AutoParty({ noRealm = true })
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "PARTY", "Me-Whatever")
+RunTimers()
+check(#sent == 1, "realm unknown: falls back to matching the name")
+
+-- Two copies claim at almost the same moment: the Name-Realm that sorts first posts.
+AutoParty()
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+RunNextTimer() -- our random wait ends: we claim
+check(#addonSent == 1 and #sent == 0, "claim sent, then a short wait for rival claims")
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "PARTY", "Aaron-RealmA")
+RunTimers()
+check(#sent == 0, "rival claim that sorts first wins: we stay quiet")
+AutoParty()
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+RunNextTimer()
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "PARTY", "Zed")
+RunTimers()
+check(#sent == 1, "rival claim that sorts later loses: we post")
+AutoParty()
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+RunNextTimer()
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "PARTY", "Me-Aardvark")
+RunTimers()
+check(#sent == 0, "same-name rival on a realm that sorts first wins")
+AutoParty({ home = false, instance = "party" })
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 1, 1)
+RunNextTimer()
+check(#sent == 1 and #timers == 0, "solo: no claim, so no confirmation wait")
+
+-- Several loot rolls at once schedule one post.
+AutoParty()
+for roll = 21, 25 do world.lootQuality[roll] = 4; FireEvent("START_LOOT_ROLL", roll, 60) end
+check(#timers == 1, "five rolls at once: one timer (" .. #timers .. ")")
+RunTimers()
+check(#sent == 1, "five rolls at once: one loot line")
+
+-- Group scans: cheap when there's nothing to do.
+AutoParty({ home = true, raid = true, instance = "raid" })
+world.deathChecks = 0
+for _ = 1, 100 do FireEvent("UNIT_HEALTH", "raid7") end
+check(world.deathChecks == 100, "living raider's health: one check each, no group scan (" .. world.deathChecks .. ")")
+world.dead.raid7 = true
+world.deathChecks = 0
+FireEvent("UNIT_HEALTH", "raid7")
+check(world.deathChecks > 1 and world.deathChecks <= 10, "a death scans the group, stopping at the first living member")
+Load({ home = true, raid = true, instance = "raid" }) -- automation off
+world.deathChecks = 0
+for _ = 1, 100 do FireEvent("UNIT_HEALTH", "raid7") end
+check(world.deathChecks == 0, "automation off: health updates do nothing")
+AutoParty({ home = true, raid = true, instance = "raid" })
+ns.SetAuto("triggers", "wipe", false)
+world.deathChecks = 0
+FireEvent("UNIT_HEALTH", "raid7")
+check(world.deathChecks == 0, "wipe trigger unticked: health updates do nothing")
+AutoParty({ home = false, inst = true, instance = "pvp" })
+world.deathChecks = 0
+FireEvent("UNIT_HEALTH", "raid7")
+check(world.deathChecks == 0, "battleground unticked: health updates do nothing")
+
+-- Raid wipe outside a boss fight.
+AutoParty({ home = true, raid = true, instance = "raid" })
+for i = 1, 10 do world.dead["raid" .. i] = true end
+FireEvent("UNIT_HEALTH", "raid10"); RunTimers()
+check(#sent == 1 and sent[1].chan == "RAID" and InPool(sent[1].msg, "wipes"), "raid wipe: one wipe line in raid chat")
+
+-- The player dying with everyone else offline isn't a group wipe.
+AutoParty()
+world.dead.player = true
+for i = 1, 4 do world.offline["party" .. i] = true end
+FireEvent("PLAYER_DEAD"); RunTimers()
+check(#sent == 0, "only the player online and dead: not a wipe")
+
+-- A missed ENCOUNTER_END doesn't switch off group-wipe detection for good.
+AutoParty()
+FireEvent("ENCOUNTER_START", 9, "Boss", 1, 5)
+FireEvent("PLAYER_ENTERING_WORLD", false, false)
+for _, u in ipairs(party) do world.dead[u] = true end
+FireEvent("PLAYER_DEAD"); RunTimers()
+check(#sent == 1, "zoning after a missed ENCOUNTER_END: wipes detected again")
+AutoParty({ encounterAPI = true })
+world.encounter = true
+FireEvent("ENCOUNTER_START", 9, "Boss", 1, 5)
+world.encounter = false -- the fight ended without ENCOUNTER_END
+for _, u in ipairs(party) do world.dead[u] = true end
+FireEvent("PLAYER_DEAD"); RunTimers()
+check(#sent == 1, "IsEncounterInProgress says it's over: wipes detected again")
+AutoParty({ encounterAPI = true })
+world.encounter = true
+FireEvent("ENCOUNTER_START", 9, "Boss", 1, 5)
+for _, u in ipairs(party) do world.dead[u] = true end
+FireEvent("PLAYER_DEAD"); RunTimers()
+check(#sent == 0, "fight still in progress: group scan stays quiet")
+
+-- Reading settings never writes to saved variables.
+Load()
+for _, t in ipairs(ns.AUTO_TRIGGERS) do ns.GetAuto("triggers", t.id); ns.GetAuto("chance", t.id) end
+ns.GetAuto("enabled"); ns.GetAuto("places", "raid"); ns.GetAuto("cooldown")
+check(CorpCelebrateDB.auto == nil, "reading automation settings stores nothing")
+Load({ settings = true })
+check(CorpCelebrateDB.auto == nil, "showing the Automation page stores nothing")
+
+-- /corp auto with a typo says how to use it, and changes nothing.
+Load()
+Corp("auto onn")
+check(LastPrinted():find("/corp auto on or /corp auto off") and ns.GetAuto("enabled") == false, "/corp auto typo: usage hint")
 
 print(string.format("%d/%d checks passed", checks - failures, checks))
 os.exit(failures == 0 and 0 or 1)

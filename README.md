@@ -88,8 +88,8 @@ On the Automation page you can:
 Good to know:
 
 - Lines go to party, raid or instance chat. The game doesn't let add-ons post in Say in the open world on their own, so when you're solo outdoors nothing is posted. Solo inside a dungeon, it posts in Say.
-- If several people in your group run CorpCelebrate, only one of them posts. Each copy waits a moment at random, then tells the others it's answering with a hidden add-on message.
-- Lines arrive a second or two after the event, not on the same instant.
+- If several people in your group run CorpCelebrate, only one of them posts. Each copy waits a moment at random, then tells the others it's answering with a hidden add-on message. If two copies answer at the same moment, they hear each other and the one whose character name sorts first posts.
+- Lines arrive two to four seconds after the event, not on the same instant.
 
 ## Installation
 

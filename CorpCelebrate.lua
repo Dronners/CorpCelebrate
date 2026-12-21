@@ -282,7 +282,12 @@ SlashCmdList["CORPCELEBRATE"] = function(input)
         Print("back to the default persona only.")
     elseif cmd == "auto" and ns.GetAuto then
         rest = rest:lower()
-        if rest == "on" or rest == "off" then ns.SetAuto("enabled", rest == "on") end
+        if rest == "on" or rest == "off" then
+            ns.SetAuto("enabled", rest == "on")
+        elseif rest ~= "" then
+            Print("use /corp auto on or /corp auto off.")
+            return
+        end
         Print("automatic posting is " .. (ns.GetAuto("enabled") and "on" or "off")
             .. ". Fine-tune it in Esc > Options > AddOns > CorpCelebrate > Automation.")
     else
