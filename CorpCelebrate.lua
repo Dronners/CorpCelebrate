@@ -177,6 +177,11 @@ ns.GetChatChannel = GetChatChannel
 -- lets add-ons post to Say outside instances straight after a key press, so
 -- automatic posts skip Say there rather than trigger a "blocked action" error.
 local function Post(key, auto)
+    if auto and ns.GetAuto and ns.GetAuto("test") then -- test mode: only you see it
+        local msg = PickMessage(key)
+        if msg then Print("|cff999999(test, only you see this)|r " .. msg) end
+        return msg ~= nil
+    end
     local channel = GetChatChannel()
     if auto and channel == "SAY" and not (IsInInstance and IsInInstance()) then
         return false
@@ -243,6 +248,7 @@ local function ShowHelp()
     Print("  /corp reset - back to the default persona only")
     Print("  /corp preview <persona> - show a sample line (only you see it)")
     Print("  /corp auto on, /corp auto off - post automatically on boss kills, wipes, loot and ready checks")
+    Print("  /corp test on, /corp test off - automatic lines show only in your chat window")
     Print("  /corp who - list who in your group has CorpCelebrate")
 end
 
@@ -283,6 +289,20 @@ SlashCmdList["CORPCELEBRATE"] = function(input)
         Print("back to the default persona only.")
     elseif cmd == "who" and ns.Who then
         ns.Who()
+    elseif cmd == "test" and ns.GetAuto then
+        rest = rest:lower()
+        if rest == "on" or rest == "off" then
+            ns.SetAuto("test", rest == "on")
+        elseif rest ~= "" then
+            Print("use /corp test on or /corp test off.")
+            return
+        end
+        if ns.GetAuto("test") then
+            Print("test mode is on: automatic lines show only in your chat window"
+                .. (ns.GetAuto("enabled") and "." or ". Automatic posting is off, so turn it on with /corp auto on."))
+        else
+            Print("test mode is off: automatic lines go to your group.")
+        end
     elseif cmd == "auto" and ns.GetAuto then
         rest = rest:lower()
         if rest == "on" or rest == "off" then

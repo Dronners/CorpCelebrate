@@ -65,6 +65,7 @@ You can do the same from chat:
 | `/corp reset` | Back to the default persona only |
 | `/corp preview lumbergh` | Show yourself a sample line |
 | `/corp auto on` / `/corp auto off` | Turn automatic posting on or off |
+| `/corp test on` / `/corp test off` | Test mode: automatic lines show only in your own chat window |
 | `/corp who` | List who in your group has CorpCelebrate |
 
 Your choices are saved between sessions.
@@ -85,6 +86,10 @@ CorpCelebrate can post for you when something happens. It's **off until you turn
 "First" starts over when you enter a different dungeon or raid, or the same one after half an hour away. A corpse run, a `/reload` or a quick relog doesn't count as a new start.
 
 `/corpafk` stays manual, because the game can't tell you're about to step away.
+
+### Test mode
+
+Want to see how it behaves before your group does? Tick **Test mode** on the Automation page, or type `/corp test on`. Automatic lines then show only in your own chat window, even solo in the open world, and when the chance says no you're told so, with the chance for next time. Your group sees nothing, and anyone else running CorpCelebrate posts as normal. Type `/corp test off` when you're happy.
 
 On the Automation page you can:
 

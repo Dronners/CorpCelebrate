@@ -46,6 +46,7 @@ ns.AUTO_COOLDOWNS = { 10, 30, 60, 120 }
 
 local DEFAULTS = {
     enabled  = false,
+    test     = false, -- lines go to your own chat window only
     triggers = { win = true, wipe = true, loot = true, pull = true },
     first    = { win = true, wipe = true, loot = false, pull = true },
     odds     = { win = 5, wipe = 4, loot = 5, pull = 5 },
@@ -270,6 +271,13 @@ local function AddClaim(id, name, posted)
     After(CONFIRM, function() CloseWindow(id) end)
 end
 
+-- Test mode: say what the dice did, so the chance can be watched working.
+local function TestReport(id, posting, odds)
+    if posting then return end
+    ns.Print(string.format("test mode: %s, no line this time (%d%%). Next time: %d%%.",
+        TRIGGER_BY_ID[id].label:lower(), ns.OddsPercent(odds), ns.OddsPercent(ns.AutoOdds(id))))
+end
+
 -- Returns true if a post was scheduled (it may still lose to another copy or the dice).
 function ns.AutoTrigger(id)
     if not TRIGGER_BY_ID[id] or not ns.GetAuto("enabled") or not ns.GetAuto("triggers", id) then return false end
@@ -282,8 +290,14 @@ function ns.AutoTrigger(id)
         lastFired[id] = Now()
         -- One roll for the whole group, so the odds don't grow with the
         -- number of people running the add-on.
-        local posting = math.random(ns.AutoOdds(id)) == 1
-        if Broadcast(id, posting) then
+        local odds = ns.AutoOdds(id)
+        local posting = math.random(odds) == 1
+        if ns.GetAuto("test") then -- tell nobody, so the group's real posts carry on as normal
+            busy[id] = nil
+            Record(id, posting)
+            if posting then ns.Post(TRIGGER_BY_ID[id].key, true) end
+            TestReport(id, posting, odds)
+        elseif Broadcast(id, posting) then
             AddClaim(id, MyName() or "", posting)
         else -- solo: nobody to agree with
             busy[id] = nil
@@ -385,14 +399,14 @@ end
 -- Returns true if the message was part of /corp who.
 function ns.HandleWho(text, channel, sender)
     if text == "WHO" then
-        local reply = "HERE:" .. Version() .. ":" .. (ns.GetAuto("enabled") and "on" or "off")
+        local reply = "HERE:" .. Version() .. ":" .. (ns.GetAuto("enabled") and (ns.GetAuto("test") and "test" or "on") or "off")
         After(math.random() * REPLY_SPREAD, function() Send(reply, channel) end)
         return true
     end
     local version, auto = (text or ""):match("^HERE:([^:]+):(%a+)$")
     if version then
         if whoReplies then
-            whoReplies[FullName(sender)] = version .. ", automatic " .. (auto == "on" and "on" or "off")
+            whoReplies[FullName(sender)] = version .. ", automatic " .. (auto == "on" and "on" or auto == "test" and "in test mode" or "off")
         end
         return true
     end

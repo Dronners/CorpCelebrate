@@ -396,7 +396,7 @@ check(#FramesOfKind("ScrollFrame") == 2, "persona and Automation pages each use 
 local allBoxes = FramesOfKind("CheckButton")
 local boxes = {}
 for i = 1, #ns.personaOrder do boxes[i] = allBoxes[i] end
-check(#allBoxes == #ns.personaOrder + 13, "persona boxes plus 13 automation boxes (got " .. #allBoxes .. ")")
+check(#allBoxes == #ns.personaOrder + 14, "persona boxes plus 14 automation boxes (got " .. #allBoxes .. ")")
 check(boxes[1]._checked == true, "default persona box starts ticked")
 check(boxes[2]._checked == false, "other persona boxes start unticked")
 
@@ -1071,6 +1071,65 @@ FireEvent("PLAYER_ENTERING_WORLD", true, false)
 check(ns.AutoOdds("win") == 1, "logged out over half an hour: a new run")
 RealDice()
 GetInstanceInfo = nil
+
+-- Test mode: automatic lines go to your own chat window only.
+AutoParty()
+Corp("test on")
+check(ns.GetAuto("test") == true and LastPrinted():find("test mode is on"), "/corp test on turns it on")
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+check(#sent == 0, "test mode: nothing goes to the group")
+check(#addonSent == 0, "test mode: no claim sent, so other copies post as normal")
+check(LastPrinted():find("only you see this", 1, true) and InPool((LastPrinted():gsub("^.-only you see this%)|r ", "")), "celebrations"),
+    "test mode: the line shows in your own chat window")
+Corp("test off")
+check(ns.GetAuto("test") == false and LastPrinted():find("test mode is off"), "/corp test off turns it off")
+now = now + 31
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+check(#sent == 1, "test mode off: posts to the group again")
+Corp("test maybe")
+check(LastPrinted():find("use /corp test on"), "/corp test with another word explains itself")
+
+Load({ home = true, instance = "party" })
+Corp("test on")
+check(LastPrinted():find("/corp auto on", 1, true), "/corp test on with automation off says how to turn it on")
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+check(#printed == 1, "test mode alone doesn't post: automation is still off")
+
+Load({ home = false })
+Corp("auto on"); Corp("test on")
+FireEvent("READY_CHECK"); RunTimers()
+check(#sent == 0 and LastPrinted():find("only you see this", 1, true), "test mode works solo in the open world")
+
+-- Test mode says when the dice said no, and what the chance is next time.
+Load({ home = true, instance = "party" })
+Corp("auto on"); Corp("test on")
+AlwaysMiss()
+Kills(1)
+check(LastPrinted():find("only you see this", 1, true), "test mode: the first boss posts")
+Kills(1)
+check(LastPrinted():find("boss killed, no line this time (20%). Next time: 25%.", 1, true), "test mode reports a miss and the next chance")
+check(#sent == 0, "test mode: misses send nothing")
+RealDice()
+
+-- Test mode and /corp who.
+Load({ home = true, instance = "party" })
+Corp("auto on"); Corp("test on")
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "WHO", "PARTY", "Bob"); RunTimers()
+check(addonSent[1] and addonSent[1].text:find(":test$"), "answers WHO with test mode")
+Corp("who")
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "HERE:1.6.0:test", "PARTY", "Bob")
+RunTimers()
+check(printed[#printed - 1]:find("Bob (1.6.0, automatic in test mode)", 1, true), "/corp who shows who's in test mode")
+
+-- Test mode tick box sits on the Automation page, after the others.
+Load({ settings = true })
+local all2 = FramesOfKind("CheckButton")
+local testBox = all2[#all2]
+check(#all2 == #ns.personaOrder + 14 and testBox._checked == false, "test mode box starts unticked")
+testBox:Click()
+check(ns.GetAuto("test") == true, "test mode box turns it on")
+Corp("test off")
+check(testBox._checked == false, "/corp test off updates the page")
 
 print(string.format("%d/%d checks passed", checks - failures, checks))
 os.exit(failures == 0 and 0 or 1)

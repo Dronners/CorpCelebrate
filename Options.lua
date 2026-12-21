@@ -169,7 +169,8 @@ local function BuildAutomationPage()
 
     local master = AddCheckbox(area, 0, y, "Post automatically", function(on) ns.SetAuto("enabled", on) end)
     refreshParts[#refreshParts + 1] = function() master:SetChecked(ns.GetAuto("enabled")) end
-    y = y - 40
+    local testY = y - 30 -- the test mode box goes here; made last so the boxes above keep their order
+    y = y - 70
 
     AddHeading(area, y, "When")
     y = y - 22
@@ -228,6 +229,10 @@ local function BuildAutomationPage()
     refreshParts[#refreshParts + 1] = function()
         cooldown:SetText(string.format("%d seconds", ns.GetAuto("cooldown")))
     end
+
+    local test = AddCheckbox(area, 0, testY, "Test mode: automatic lines show only in your chat window",
+        function(on) ns.SetAuto("test", on) end)
+    refreshParts[#refreshParts + 1] = function() test:SetChecked(ns.GetAuto("test")) end
 
     local defaults = AddButton(panel, 120, "Defaults", function() ns.ResetAuto() end)
     defaults:SetPoint("BOTTOMLEFT", 16, 12)
