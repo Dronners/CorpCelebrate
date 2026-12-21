@@ -183,6 +183,10 @@ New versions are uploaded to [CurseForge](https://www.curseforge.com/wow/addons)
 
 The release workflow checks the tag matches the `.toc`, runs the tests, then the [BigWigs packager](https://github.com/BigWigsMods/packager) builds the zip, writes the changelog from the commits since the last tag, and uploads it. `.pkgmeta` keeps the tests and README out of the zip. It needs a repository secret called `CF_API_KEY`, a token from [wow.curseforge.com/account/api-tokens](https://wow.curseforge.com/account/api-tokens).
 
+## Feedback
+
+Found a bug, or got a line that deserves to be in here? Open an issue on [GitHub](https://github.com/Dronners/CorpCelebrate/issues), or whisper **Cantankerous Girth** in WoW Forever.
+
 ## License
 
 [MIT](LICENSE)

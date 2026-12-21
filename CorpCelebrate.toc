@@ -2,7 +2,7 @@
 ## Title: CorpCelebrate
 ## Notes: Posts random, cringey corporate-jargon lines after boss kills, wipes, loot, pulls and AFK, by command or automatically. /corp
 ## Version: 1.6.0
-## Author: Dronners
+## Author: Dronners (Cantankerous Girth in game)
 ## IconTexture: Interface\Icons\INV_Misc_Note_01
 ## Category: Chat
 ## X-Website: https://github.com/Dronners/CorpCelebrate
