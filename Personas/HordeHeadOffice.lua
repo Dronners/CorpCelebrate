@@ -28,6 +28,8 @@ ns.RegisterPersona({
         "We won! Cairne says he's proud of us, and he's nine foot of tauren, so that's nine foot of proud.",
         "Victory! Our sources confirm Stormwind is furious. Our source is a cheese shop in the Trade District. Don't ask, the gouda is excellent.",
         "Boss down! Drinks are on Marin Noggenfogger in Gadgetzan. You might shrink, float or turn into a skeleton. The Forsaken don't see the problem.",
+        "Victory! Ragnaros sends his congratulations. Well, he said 'TOO SOON', but he says that about everything.",
+        "Boss down! Hemet Nesingwary wants the head for his lodge, next to the pages of a book nobody has ever finished.",
     },
 
     wipes = {
@@ -44,6 +46,8 @@ ns.RegisterPersona({
         "Wipe. I told Thrall. He didn't shout. He just looked out of the window and said 'for the Horde', very quietly. Worst one-to-one of my life.",
         "We wiped. Sylvanas says death is just a career change, and the Forsaken are hiring.",
         "That was rough. Even Rexxar would have struggled, and he solo-queues everything with a bear.",
+        "We wiped. Mankrik is still looking for his wife, and frankly he's having more success than this group.",
+        "That was a full Leeroy. Next time, could we at least have chicken?",
     },
 
     loot = {
@@ -58,6 +62,7 @@ ns.RegisterPersona({
         "Shiny! Rexxar says real heroes don't need loot. Rexxar also wears the same outfit every day. Take the loot.",
         "Congrats on the drop. Sylvanas would like to have it 'appraised'. Do not let it out of your sight.",
         "Lovely drop. The goblins in Gadgetzan will swap it for a crate of Noggenfogger. Don't take the deal. Grukk from accounts took the deal. Grukk is a skeleton now.",
+        "Congrats! Take it to Booty Bay and the goblins will value it at 'nothing', then sell it back to you for 'everything'.",
     },
 
     pulls = {
@@ -69,6 +74,7 @@ ns.RegisterPersona({
         "Ready check done. Thrall's sent his best wishes and a thunderstorm. The thunderstorm is for the boss. Probably.",
         "Before we pull: Jaina's dialled in from the Alliance side, so be polite, nobody mention the incident, and nobody ask which incident.",
         "Ready check done. Reminder: Noggenfogger is not a performance enhancer. Last time the tank went tiny mid-pull and the boss stepped on him.",
+        "Ready check done. Nat Pagle says patience wins the day. Nat Pagle also hasn't left his boat in years. Pull when ready.",
     },
 
     afk = {
@@ -79,5 +85,6 @@ ns.RegisterPersona({
         "Two minutes, I'm on the zeppelin. If it crashes, start without me.",
         "AFK, Rexxar's asked me to mind his bear. The bear has not asked to be minded.",
         "Nipping out. Thrall wants a one-to-one about my connection to the elements. I've a feeling it's about the kettle.",
+        "BRB, the murlocs have got into the break room again. Mrglglgl, apparently. HR is investigating.",
     },
 })

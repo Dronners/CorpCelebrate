@@ -28,6 +28,8 @@ ns.RegisterPersona({
         "That's a kill! Lady Prestor in HR says she's very proud of us, and asked where we'll all be sleeping tonight. Odd, but supportive.",
         "Victory! A full debrief has already gone to SI:7. Well, to the cheese shop in the Trade District. Which is just a cheese shop. Lovely brie.",
         "Victory! To celebrate, Head Office has swapped the coffee machine for Noggenfogger Elixir. Side effects may include shrinking, floating or becoming a skeleton. Productivity has never been higher.",
+        "Boss down! Hemet Nesingwary has asked for the head for his wall. To be fair, he asks for everyone's head. He just likes heads.",
+        "Victory! Silas Darkmoon has offered us a slot at the Faire. Our act is called 'surviving'. We've been rehearsing.",
     },
 
     wipes = {
@@ -45,6 +47,8 @@ ns.RegisterPersona({
         "We wiped. I've drafted the report to the King eleven times. Every version just says 'sorry'.",
         "That wipe will be minuted at the next Alliance summit. Jaina will read it out. Slowly. Without blinking.",
         "We wiped. Who put Noggenfogger in the healers' water? I can see three skeletons and a gnome who's somehow even smaller.",
+        "We wiped. Nat Pagle heard about it in Dustwallow and went straight back to fishing. Honestly, that's the healthiest response.",
+        "That was the most chaotic pull since Leeroy Jenkins. At least he had chicken.",
     },
 
     loot = {
@@ -59,6 +63,7 @@ ns.RegisterPersona({
         "Lovely drop. Jaina says it's a bit last season, but she says that about anything that isn't frost.",
         "Congratulations. The King would like to borrow that for a portrait. You will not be getting it back.",
         "Congratulations. I've been asked to pass the details to Elling Trias at the cheese shop. No reason. He just likes to know about loot. And cheese.",
+        "Lovely drop. Baron Revilgaz in Booty Bay has offered to 'look after it'. In Booty Bay, that means it's his now.",
     },
 
     pulls = {
@@ -70,6 +75,7 @@ ns.RegisterPersona({
         "Ready check done. Rexxar has declined the meeting invite. He doesn't do teams. He has a bear.",
         "Quick reminder before we pull: the King is watching, Jaina is watching, and somewhere a gnome is taking notes for your appraisal.",
         "Before we pull: if anyone sees the man from the cheese shop hiding behind the boss, he is just there for the cheese. Carry on.",
+        "Ready check done. Anyone who pulls early is being reassigned to Hogger duty in Elwynn. Nobody comes back from Hogger duty.",
     },
 
     afk = {
@@ -82,5 +88,6 @@ ns.RegisterPersona({
         "BRB, I've accidentally replied-all to Thrall. Cross-faction comms are going to want a word.",
         "Nipping to the cheese shop in the Trade District. For cheese. Definitely just for cheese. Back in two.",
         "AFK, I've had a Noggenfogger and I'm now about four inches tall. Give me a minute to climb back onto the chair.",
+        "AFK, I'm helping a Horde chap look for Mankrik's wife. Again. She's never where he says she is.",
     },
 })
