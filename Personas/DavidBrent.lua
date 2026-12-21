@@ -58,7 +58,7 @@ ns.RegisterPersona({
 
     afk = {
         "Two ticks, just popping to the loo. Don't start without the star of the show.",
-        "BRB, putting the kettle on. Anybody want a brew? Obviously I can't send it, it's a game, just a joke.",
+        "BRB, putting the kettle on. Anybody want a brew? Course you do. I'm known for my brews. Legendary.",
         "Just nipping out for a quick stretch. Look after the group, try not to be boring.",
         "Give us two minutes. Got a fan ringing me. Might be my agent. Probably my mum. BRB.",
         "Away for a sec. Feel free to talk about how good my last pull was.",

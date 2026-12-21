@@ -67,7 +67,7 @@ ns.RegisterPersona({
         "BRB, bathroom. Please don't have fun without me.",
         "Stepping away for two minutes! Pretend I'm still here! Talk about how cool I am!",
         "AFK! Got a call from corporate. Might be a promotion. Might be a warning. Probably both.",
-        "Quick snack break! Anybody else want string cheese? I can't share it, it's digital, just teasing.",
+        "Quick snack break! Anybody want string cheese? Too late, I've eaten it all. Back in two.",
         "Wait for me! If you pull while I'm gone I will literally tell everyone you did.",
     },
 })

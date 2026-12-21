@@ -26,7 +26,7 @@ ns.RegisterPersona({
         "Hey! Panini head! Are you actually trying to heal the boss, or are you just asleep at the pass?!",
         "Disgraceful. Dreadful. Bland. Even the trash mobs are embarrassed to be associated with that pull.",
         "That boss just sliced through our party like it was frozen microwave lasagna. Run back and wake up!",
-        "Stop! Just stop! If you stand in one more red circle, I'm hanging up my apron and hearting out!",
+        "Stop! Just stop! If you stand in one more red circle, I'm hanging up my apron and walking out!",
     },
 
     loot = {
