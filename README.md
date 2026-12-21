@@ -21,6 +21,41 @@ The add-on picks the chat channel for you:
 
 It never posts the same line twice in a row, and it only posts when you type a command or press a macro.
 
+## Personas
+
+Each persona has its own celebrations, wipe excuses and loot lines. Tick as many as you like: the commands pick at random from every ticked persona, so you can have one small list or one big one.
+
+| Persona | What they're like | Lines |
+|---|---|---|
+| **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 146 |
+| **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 34 |
+| **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 30 |
+| **David Brent** | A mate first, a boss second. Has brought his guitar. | 27 |
+| **Gordon Gekko** | Wall Street raider. Greed is good, and loot is better. | 27 |
+| **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 26 |
+| **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 26 |
+| **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 26 |
+
+Only the LinkedIn Influencer is ticked to start with. If you untick everything, it's used anyway, so the commands always have something to say.
+
+### Choosing personas
+
+Open **Esc → Options → AddOns → CorpCelebrate**, or type `/corp`. There's a tick box for each persona, a **Preview** button that shows you a sample line (only you see it), and **Tick all** / **Default only** buttons.
+
+You can do the same from chat:
+
+| Command | What it does |
+|---|---|
+| `/corp` | Open the options panel |
+| `/corp list` | Show every persona and whether it's ticked |
+| `/corp on michael` | Tick a persona (by name, or the start of one) |
+| `/corp off influencer` | Untick a persona |
+| `/corp all` | Tick every persona |
+| `/corp reset` | Back to the default persona only |
+| `/corp preview lumbergh` | Show yourself a sample line |
+
+Your choices are saved between sessions.
+
 ## Installation
 
 1. Download the latest release, or click **Code → Download ZIP**.
@@ -34,7 +69,12 @@ The finished layout should look like this:
 ```
 Interface/AddOns/CorpCelebrate/
 ├── CorpCelebrate.toc
-└── CorpCelebrate.lua
+├── CorpCelebrate.lua
+├── Options.lua
+└── Personas/
+    ├── Influencer.lua
+    ├── MichaelScott.lua
+    └── ...
 ```
 
 The `tests/` folder and the other repository files can stay or go. WoW only loads the files listed in the `.toc`.
@@ -64,15 +104,23 @@ The `.toc` targets `## Interface: 16001` (WoW Forever). If your client shows Cor
 
 ## Adding your own lines
 
-Open `CorpCelebrate.lua` and add strings to the `celebrations`, `wipes` or `loot` tables. Keep each line under 255 characters, which is WoW's chat limit.
+Each persona is a file in `Personas/`. Open one and add strings to its `celebrations`, `wipes` or `loot` tables. Keep each line under 255 characters, which is WoW's chat limit.
+
+## Adding a persona
+
+1. Copy one of the files in `Personas/` and give it a new name, e.g. `Personas/AgileCoach.lua`.
+2. Change the `id` (short, lowercase, no spaces), `name` and `description`, and replace the lines.
+3. Add the file to `CorpCelebrate.toc`, after the other persona files and before `Options.lua`.
+
+It appears in the options panel and in `/corp list` automatically. To remove a persona, delete its file and its line in the `.toc`.
 
 ## Testing
 
-The tests run the add-on outside the game with stand-ins for WoW's chat and group functions. They check channel selection, slash command registration, no back-to-back repeats, and the fallback when a message can't be sent. You need Lua 5.1, the version WoW uses:
+The tests load the add-on outside the game, in `.toc` order, with stand-ins for WoW's chat, group, frame and settings functions. They check channel selection, slash commands, persona mixing and saved choices, the options panel's tick boxes, no back-to-back repeats, every line's length, and the fallback when a message can't be sent. You need Lua 5.1, the version WoW uses:
 
 ```sh
-sudo apt install lua5.1        # Debian / Ubuntu
-luac5.1 -p CorpCelebrate.lua   # syntax check
+sudo apt install lua5.1                                  # Debian / Ubuntu
+luac5.1 -p CorpCelebrate.lua Options.lua Personas/*.lua  # syntax check
 lua5.1 tests/test_corpcelebrate.lua
 ```
 

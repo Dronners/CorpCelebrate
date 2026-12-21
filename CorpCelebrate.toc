@@ -1,6 +1,16 @@
 ## Interface: 16001
 ## Title: CorpCelebrate
-## Notes: Posts random, cringey corporate-jargon lines after boss kills, wipes and loot. /corpwin /corpwipe /corploot
-## Version: 1.0.0
+## Notes: Posts random, cringey corporate-jargon lines after boss kills, wipes and loot. /corpwin /corpwipe /corploot /corp
+## Version: 1.1.0
+## SavedVariables: CorpCelebrateDB
 
 CorpCelebrate.lua
+Personas\Influencer.lua
+Personas\MichaelScott.lua
+Personas\BillLumbergh.lua
+Personas\DavidBrent.lua
+Personas\GordonGekko.lua
+Personas\MalcolmTucker.lua
+Personas\LoganRoy.lua
+Personas\GavinBelson.lua
+Options.lua
