@@ -27,6 +27,7 @@ ns.RegisterPersona({
         "That's a kill! Sylvanas would like to congratulate the team. She smiled. Nobody's comfortable about it.",
         "We won! Cairne says he's proud of us, and he's nine foot of tauren, so that's nine foot of proud.",
         "Victory! Our sources confirm Stormwind is furious. Our source is a cheese shop in the Trade District. Don't ask, the gouda is excellent.",
+        "Boss down! Drinks are on Marin Noggenfogger in Gadgetzan. You might shrink, float or turn into a skeleton. The Forsaken don't see the problem.",
     },
 
     wipes = {
@@ -56,6 +57,7 @@ ns.RegisterPersona({
         "Congrats on the gear. The Kor'kron will be round to inspect it. Act natural.",
         "Shiny! Rexxar says real heroes don't need loot. Rexxar also wears the same outfit every day. Take the loot.",
         "Congrats on the drop. Sylvanas would like to have it 'appraised'. Do not let it out of your sight.",
+        "Lovely drop. The goblins in Gadgetzan will swap it for a crate of Noggenfogger. Don't take the deal. Grukk from accounts took the deal. Grukk is a skeleton now.",
     },
 
     pulls = {
@@ -66,6 +68,7 @@ ns.RegisterPersona({
         "Zug zug. That's orcish for 'let's align on execution'.",
         "Ready check done. Thrall's sent his best wishes and a thunderstorm. The thunderstorm is for the boss. Probably.",
         "Before we pull: Jaina's dialled in from the Alliance side, so be polite, nobody mention the incident, and nobody ask which incident.",
+        "Ready check done. Reminder: Noggenfogger is not a performance enhancer. Last time the tank went tiny mid-pull and the boss stepped on him.",
     },
 
     afk = {

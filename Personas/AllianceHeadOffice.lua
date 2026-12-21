@@ -27,6 +27,7 @@ ns.RegisterPersona({
         "We won! Magni Bronzebeard asked me to pass on that this kill was 'nae bad'. In Ironforge, that's a pay rise.",
         "That's a kill! Lady Prestor in HR says she's very proud of us, and asked where we'll all be sleeping tonight. Odd, but supportive.",
         "Victory! A full debrief has already gone to SI:7. Well, to the cheese shop in the Trade District. Which is just a cheese shop. Lovely brie.",
+        "Victory! To celebrate, Head Office has swapped the coffee machine for Noggenfogger Elixir. Side effects may include shrinking, floating or becoming a skeleton. Productivity has never been higher.",
     },
 
     wipes = {
@@ -43,6 +44,7 @@ ns.RegisterPersona({
         "Wipe. I bumped into Jaina in the lift and mentioned it. The lift is now frozen. So is my pension.",
         "We wiped. I've drafted the report to the King eleven times. Every version just says 'sorry'.",
         "That wipe will be minuted at the next Alliance summit. Jaina will read it out. Slowly. Without blinking.",
+        "We wiped. Who put Noggenfogger in the healers' water? I can see three skeletons and a gnome who's somehow even smaller.",
     },
 
     loot = {
@@ -79,5 +81,6 @@ ns.RegisterPersona({
         "AFK, Jaina has asked for 'a quick chat'. If I'm not back in five, I'm an ice sculpture.",
         "BRB, I've accidentally replied-all to Thrall. Cross-faction comms are going to want a word.",
         "Nipping to the cheese shop in the Trade District. For cheese. Definitely just for cheese. Back in two.",
+        "AFK, I've had a Noggenfogger and I'm now about four inches tall. Give me a minute to climb back onto the chair.",
     },
 })
