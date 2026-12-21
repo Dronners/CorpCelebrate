@@ -12,8 +12,9 @@
 -- one whose Name-Realm sorts first posts, so the group gets one line.
 --
 -- How often: the first of each trigger in a dungeon or raid can always post.
--- After that each event has a chance, which rises by the same amount every
--- time it doesn't post and drops back once it does (a pity timer). The copy
+-- After that it's like drawing from a bag: "1 in 5" is a bag of five with one
+-- winner. Each miss takes one out (1 in 4, 1 in 3, 1 in 2, then certain), and
+-- the bag refills once it posts. So it posts once somewhere in every five. The copy
 -- that claims an event rolls the dice and sends the result with its claim,
 -- so every copy in the group keeps the same count.
 
@@ -37,15 +38,14 @@ ns.AUTO_PLACES = {
     { id = "raid",    label = "Raids" },
     { id = "pvp",     label = "Battlegrounds and arenas" },
 }
-ns.AUTO_CHANCES = { 10, 20, 25, 33, 50, 75, 100 }
+ns.AUTO_ODDS = { 1, 2, 3, 4, 5, 6, 8, 10 } -- "1 in N"; 1 = always
 ns.AUTO_COOLDOWNS = { 10, 30, 60, 120 }
 
 local DEFAULTS = {
     enabled  = false,
     triggers = { win = true, wipe = true, loot = true, pull = true },
     first    = { win = true, wipe = true, loot = false, pull = true },
-    chance   = { win = 20, wipe = 25, loot = 20, pull = 20 },
-    rising   = true,
+    odds     = { win = 5, wipe = 4, loot = 5, pull = 5 },
     places   = { world = true, dungeon = true, raid = false, pvp = false },
     cooldown = 30,
 }
@@ -60,13 +60,14 @@ for _, t in ipairs(ns.AUTO_TRIGGERS) do TRIGGER_BY_ID[t.id] = t end
 local function AutoDB()
     local db = ns.GetDB()
     if type(db.auto) ~= "table" then db.auto = {} end
-    for _, section in ipairs({ "triggers", "first", "chance", "places" }) do
+    db.auto.chance, db.auto.rising = nil, nil -- settings from before the bag
+    for _, section in ipairs({ "triggers", "first", "odds", "places" }) do
         if type(db.auto[section]) ~= "table" then db.auto[section] = {} end
     end
     return db.auto
 end
 
--- ns.GetAuto("enabled"), ns.GetAuto("chance", "loot"). Reading never creates saved tables.
+-- ns.GetAuto("enabled"), ns.GetAuto("odds", "loot"). Reading never creates saved tables.
 function ns.GetAuto(section, key)
     local auto = CorpCelebrateDB and CorpCelebrateDB.auto
     local saved
@@ -205,13 +206,13 @@ local function RunState(create)
     return run
 end
 
--- The chance this event posts, in percent.
-function ns.AutoChance(id)
+-- This event's odds: it posts with a chance of 1 in the number returned.
+-- A bag of N with one winner, one taken out per miss.
+function ns.AutoOdds(id)
     local run = RunState(false)
-    if ns.GetAuto("first", id) and not (run and run.seen[id]) then return 100 end
-    local chance = ns.GetAuto("chance", id)
-    if ns.GetAuto("rising") then chance = chance * (((run and run.misses[id]) or 0) + 1) end
-    return math.min(chance, 100)
+    if ns.GetAuto("first", id) and not (run and run.seen[id]) then return 1 end
+    local left = ns.GetAuto("odds", id) - ((run and run.misses[id]) or 0)
+    return math.max(left, 1)
 end
 
 -- Every copy records the winning claim's result, so the group shares one count.
@@ -278,7 +279,7 @@ function ns.AutoTrigger(id)
         lastFired[id] = Now()
         -- One roll for the whole group, so the odds don't grow with the
         -- number of people running the add-on.
-        local posting = math.random(100) <= ns.AutoChance(id)
+        local posting = math.random(ns.AutoOdds(id)) == 1
         if Broadcast(id, posting) then
             AddClaim(id, MyName() or "", posting)
         else -- solo: nobody to agree with

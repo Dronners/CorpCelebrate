@@ -178,7 +178,7 @@ local function BuildAutomationPage()
         local cb = AddCheckbox(area, 0, y, trigger.label .. "  |cff999999(" .. trigger.command .. ")|r",
             function(on) ns.SetAuto("triggers", id, on) end)
         local chance = AddButton(area, 110, "", function()
-            ns.SetAuto("chance", id, NextIn(ns.AUTO_CHANCES, ns.GetAuto("chance", id)))
+            ns.SetAuto("odds", id, NextIn(ns.AUTO_ODDS, ns.GetAuto("odds", id)))
         end)
         chance:SetPoint("TOPRIGHT", area, "TOPRIGHT", -4, y - 3)
         local first = CreateFrame("CheckButton", nil, area, "UICheckButtonTemplate")
@@ -194,24 +194,19 @@ local function BuildAutomationPage()
         refreshParts[#refreshParts + 1] = function()
             cb:SetChecked(ns.GetAuto("triggers", id))
             first:SetChecked(ns.GetAuto("first", id))
-            chance:SetText(string.format("Chance: %d%%", ns.GetAuto("chance", id)))
+            local odds = ns.GetAuto("odds", id)
+            chance:SetText(odds == 1 and "Every time" or string.format("Chance: 1 in %d", odds))
         end
         y = y - 30
     end
-
-    local rising = AddCheckbox(area, 0, y, "Raise the chance each time it doesn't post (back to the start once it does)",
-        function(on) ns.SetAuto("rising", on) end)
-    rising.label:SetPoint("RIGHT", area, "RIGHT", -4, 0)
-    rising.label:SetJustifyH("LEFT")
-    refreshParts[#refreshParts + 1] = function() rising:SetChecked(ns.GetAuto("rising")) end
-    y = y - 30
 
     local note = area:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     note:SetPoint("TOPLEFT", 4, y)
     note:SetPoint("RIGHT", area, "RIGHT", -4, 0)
     note:SetJustifyH("LEFT")
-    note:SetText("\"Always the first\" means the first of its kind in each dungeon or raid. With a 20% chance that "
-        .. "rises, the next ones go 20%, 40%, 60%, 80%, then always.")
+    note:SetText("\"Always the first\" means the first of its kind in each dungeon or raid. \"1 in 5\" is like "
+        .. "drawing from a bag of five: each miss takes one out (1 in 4, 1 in 3, 1 in 2), so it always posts by the "
+        .. "fifth, then the bag refills.")
     y = y - 34
 
     AddHeading(area, y, "Where")

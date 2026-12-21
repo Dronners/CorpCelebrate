@@ -396,7 +396,7 @@ check(#FramesOfKind("ScrollFrame") == 2, "persona and Automation pages each use 
 local allBoxes = FramesOfKind("CheckButton")
 local boxes = {}
 for i = 1, #ns.personaOrder do boxes[i] = allBoxes[i] end
-check(#allBoxes == #ns.personaOrder + 14, "persona boxes plus 14 automation boxes (got " .. #allBoxes .. ")")
+check(#allBoxes == #ns.personaOrder + 13, "persona boxes plus 13 automation boxes (got " .. #allBoxes .. ")")
 check(boxes[1]._checked == true, "default persona box starts ticked")
 check(boxes[2]._checked == false, "other persona boxes start unticked")
 
@@ -445,7 +445,7 @@ local function AutoParty(extra)
     for k, v in pairs(extra or {}) do opts[k] = v end
     Load(opts)
     Corp("auto on")
-    for _, t in ipairs(ns.AUTO_TRIGGERS) do ns.SetAuto("chance", t.id, 100) end
+    for _, t in ipairs(ns.AUTO_TRIGGERS) do ns.SetAuto("odds", t.id, 1) end
     ns.SetAuto("places", "raid", true) -- raids are off by default; these tests cover them
 end
 
@@ -459,9 +459,8 @@ check(#sent == 0, "automation off: boss kill posts nothing")
 -- Defaults.
 check(ns.GetAuto("places", "raid") == false and ns.GetAuto("places", "pvp") == false, "defaults: raids and battlegrounds off")
 check(ns.GetAuto("places", "dungeon") == true and ns.GetAuto("places", "world") == true, "defaults: dungeons and open world on")
-check(ns.GetAuto("chance", "win") == 20 and ns.GetAuto("chance", "wipe") == 25 and ns.GetAuto("chance", "loot") == 20, "defaults: 20% kills, 25% wipes, 20% loot")
+check(ns.GetAuto("odds", "win") == 5 and ns.GetAuto("odds", "wipe") == 4 and ns.GetAuto("odds", "loot") == 5, "defaults: 1 in 5 kills, 1 in 4 wipes, 1 in 5 loot")
 check(ns.GetAuto("first", "win") and ns.GetAuto("first", "wipe") and not ns.GetAuto("first", "loot"), "defaults: first kill and wipe always, loot not")
-check(ns.GetAuto("rising") == true, "defaults: chance rises")
 check(ns.GetAuto("cooldown") == 30, "defaults: 30 second cooldown")
 
 -- /corp auto on|off.
@@ -615,18 +614,30 @@ now = now + 60
 FireEvent("UNIT_HEALTH", "party1"); RunTimers()
 check(#sent == 1, "after a boss wipe: still-dead group doesn't post again")
 
--- Chance is rolled after claiming, so every event is claimed.
+-- The bag: 1 in 4 posts once somewhere in every four, each place equally likely.
 AutoParty()
-ns.SetAuto("chance", "win", 25)
+ns.SetAuto("odds", "win", 4)
 ns.SetAuto("first", "win", false)
-ns.SetAuto("rising", false)
-local runs = 2000
+local runs = 4000
+local gaps, gap, longest = { 0, 0, 0, 0 }, 0, 0
 for _ = 1, runs do
+    local before = #sent
     FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
     now = now + 31
+    gap = gap + 1
+    if #sent > before then
+        if gap > longest then longest = gap end
+        if gaps[gap] then gaps[gap] = gaps[gap] + 1 end
+        gap = 0
+    end
 end
-check(#addonSent == runs, "chance: every event is claimed (" .. #addonSent .. ")")
-check(#sent > runs * 0.2 and #sent < runs * 0.3, "chance 25%: about a quarter posted (" .. #sent .. "/" .. runs .. ")")
+check(#addonSent == runs, "bag: every event is claimed (" .. #addonSent .. ")")
+check(longest <= 4, "bag of 4: never more than four kills per line (longest " .. longest .. ")")
+check(#sent > runs * 0.36 and #sent < runs * 0.44, "bag of 4: posts about 2 in 5 kills on average (" .. #sent .. "/" .. runs .. ")")
+local lines = gaps[1] + gaps[2] + gaps[3] + gaps[4]
+local even = true
+for i = 1, 4 do if gaps[i] < lines * 0.2 or gaps[i] > lines * 0.3 then even = false end end
+check(even, string.format("bag of 4: 1st-4th kill equally likely (%d/%d/%d/%d)", gaps[1], gaps[2], gaps[3], gaps[4]))
 
 -- Automatic posts never print the local fallback.
 AutoParty({ sendErrors = true })
@@ -649,8 +660,12 @@ check(CorpCelebrateDB.auto.enabled == true and CorpCelebrateDB.auto.places.raid 
 check(CorpCelebrateDB.auto.places.dungeon == nil, "unchanged settings aren't stored")
 ns.ResetAuto()
 check(CorpCelebrateDB.auto == nil and ns.GetAuto("enabled") == false, "Defaults clears automation settings")
-Load({ db = { enabled = {}, auto = { enabled = true, chance = { loot = 25 } } } })
-check(ns.GetAuto("enabled") and ns.GetAuto("chance", "loot") == 25, "automation settings survive a reload")
+Load({ db = { enabled = {}, auto = { enabled = true, odds = { loot = 3 } } } })
+check(ns.GetAuto("enabled") and ns.GetAuto("odds", "loot") == 3, "automation settings survive a reload")
+Load({ db = { enabled = {}, auto = { enabled = true, chance = { win = 100 }, rising = false } } })
+ns.SetAuto("places", "raid", true)
+check(CorpCelebrateDB.auto.chance == nil and CorpCelebrateDB.auto.rising == nil and ns.GetAuto("odds", "win") == 5,
+    "old percentage settings are dropped")
 
 -- Automation options page.
 Load({ settings = true })
@@ -662,18 +677,15 @@ for i = #ns.personaOrder + 1, #all do autoBoxes[#autoBoxes + 1] = all[i] end
 check(autoBoxes[1]._checked == false, "master box starts unticked")
 autoBoxes[1]:Click()
 check(ns.GetAuto("enabled") == true, "master box turns automation on")
--- Box order: master, then per trigger (on, always the first), rising, then places.
+-- Box order: master, then per trigger (on, always the first), then places.
 check(autoBoxes[2]._checked and autoBoxes[4]._checked, "trigger boxes start ticked")
 autoBoxes[2]:Click()
 check(ns.GetAuto("triggers", "win") == false, "trigger box unticks a trigger")
 check(autoBoxes[3]._checked and not autoBoxes[7]._checked, "always the first: kills ticked, loot unticked")
 autoBoxes[7]:Click()
 check(ns.GetAuto("first", "loot") == true, "always the first box ticks loot")
-check(autoBoxes[10]._checked, "rising box starts ticked")
-autoBoxes[10]:Click()
-check(ns.GetAuto("rising") == false, "rising box unticks rising")
-check(autoBoxes[12]._checked and not autoBoxes[13]._checked and not autoBoxes[14]._checked, "dungeons ticked, raids and battlegrounds unticked")
-autoBoxes[14]:Click()
+check(autoBoxes[11]._checked and not autoBoxes[12]._checked and not autoBoxes[13]._checked, "dungeons ticked, raids and battlegrounds unticked")
+autoBoxes[13]:Click()
 check(ns.GetAuto("places", "pvp") == true, "battlegrounds box ticks battlegrounds")
 local chanceButtons, cooldownButton, defaultsButton = {}, nil, nil
 for _, b in ipairs(FramesOfKind("Button")) do
@@ -681,11 +693,11 @@ for _, b in ipairs(FramesOfKind("Button")) do
     if b._text and b._text:find("seconds$") then cooldownButton = b end
     if b._text == "Defaults" then defaultsButton = b end
 end
-check(#chanceButtons == 4 and chanceButtons[1]._text == "Chance: 20%", "chance buttons show the chance")
+check(#chanceButtons == 4 and chanceButtons[1]._text == "Chance: 1 in 5", "chance buttons show the odds")
 chanceButtons[1]:Click()
-check(ns.GetAuto("chance", "win") == 25 and chanceButtons[1]._text == "Chance: 25%", "chance button cycles 20 -> 25")
-for _ = 1, 5 do chanceButtons[1]:Click() end
-check(ns.GetAuto("chance", "win") == 10, "chance button wraps round from 100 to 10")
+check(ns.GetAuto("odds", "win") == 6 and chanceButtons[1]._text == "Chance: 1 in 6", "chance button cycles 1 in 5 -> 1 in 6")
+for _ = 1, 3 do chanceButtons[1]:Click() end
+check(ns.GetAuto("odds", "win") == 1 and chanceButtons[1]._text == "Every time", "chance button wraps round from 1 in 10 to every time")
 check(cooldownButton and cooldownButton._text == "30 seconds", "cooldown button shows 30 seconds")
 cooldownButton:Click()
 check(ns.GetAuto("cooldown") == 60 and cooldownButton._text == "60 seconds", "cooldown button cycles 30 -> 60")
@@ -806,7 +818,7 @@ check(#sent == 0, "fight still in progress: group scan stays quiet")
 
 -- Reading settings never writes to saved variables.
 Load()
-for _, t in ipairs(ns.AUTO_TRIGGERS) do ns.GetAuto("triggers", t.id); ns.GetAuto("chance", t.id) end
+for _, t in ipairs(ns.AUTO_TRIGGERS) do ns.GetAuto("triggers", t.id); ns.GetAuto("odds", t.id) end
 ns.GetAuto("enabled"); ns.GetAuto("places", "raid"); ns.GetAuto("cooldown")
 check(CorpCelebrateDB.auto == nil, "reading automation settings stores nothing")
 Load({ settings = true })
@@ -838,11 +850,11 @@ AlwaysMiss()
 Kills(1)
 check(#sent == 1, "first boss always posts")
 Kills(4)
-check(#sent == 1, "20% rising: next four bosses (20/40/60/80%) miss")
-check(ns.AutoChance("win") == 100, "after four misses the chance is 100%")
+check(#sent == 1, "1 in 5: next four bosses (1 in 5, 4, 3, 2) miss")
+check(ns.AutoOdds("win") == 1, "after four misses it's certain")
 Kills(1)
 check(#sent == 2, "fifth boss after the first: always posts")
-check(ns.AutoChance("win") == 20, "after posting the chance drops back to 20%")
+check(ns.AutoOdds("win") == 5, "after posting the bag refills to 1 in 5")
 check(addonSent[#addonSent].text == "CLAIM:win:1" and addonSent[#addonSent - 1].text == "CLAIM:win:0",
     "claims carry the result")
 
@@ -850,15 +862,11 @@ check(addonSent[#addonSent].text == "CLAIM:win:1" and addonSent[#addonSent - 1].
 FireEvent("ENCOUNTER_END", 2, "Boss2", 1, 5, 0); RunTimers(); now = now + 31
 check(#sent == 3, "first wipe always posts")
 for _ = 1, 3 do FireEvent("ENCOUNTER_END", 2, "Boss2", 1, 5, 0); RunTimers(); now = now + 31 end
-check(#sent == 3, "25% rising: next three wipes miss")
+check(#sent == 3, "1 in 4: next three wipes miss")
 FireEvent("ENCOUNTER_END", 2, "Boss2", 1, 5, 0); RunTimers(); now = now + 31
 check(#sent == 4, "fourth wipe after the first: always posts")
 
 -- Rising off: the chance stays put.
-ns.SetAuto("rising", false)
-Kills(10)
-check(ns.AutoChance("win") == 20 and #sent == 4, "rising off: chance stays at 20%")
-ns.SetAuto("rising", true)
 
 -- Loot isn't "always the first" by default.
 world.lootQuality[31] = 4
@@ -896,55 +904,55 @@ GetInstanceInfo = nil
 
 -- Every copy keeps the same count from the claims it hears.
 AutoParty()
-ns.SetAuto("chance", "win", 20)
+ns.SetAuto("odds", "win", 5)
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Other"); RunTimers()
-check(ns.AutoChance("win") == 20, "heard a posted claim: first is used up, chance at the start")
+check(ns.AutoOdds("win") == 5, "heard a posted claim: first is used up, chance at the start")
 now = now + 31
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Other"); RunTimers()
-check(ns.AutoChance("win") == 40, "heard a missed claim: chance rises")
+check(ns.AutoOdds("win") == 4, "heard a missed claim: chance rises")
 now = now + 31
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Other")
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Third")
 RunTimers()
-check(ns.AutoChance("win") == 60, "two claims for one event count once")
+check(ns.AutoOdds("win") == 3, "two claims for one event count once")
 now = now + 31
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "PARTY", "Other"); RunTimers()
-check(ns.AutoChance("win") == 20, "a claim without a result counts as posted")
+check(ns.AutoOdds("win") == 5, "a claim without a result counts as posted")
 
 -- Bystander hears two same-moment claims, the loser's first: records the winner's result.
 AutoParty()
-ns.SetAuto("chance", "win", 20)
+ns.SetAuto("odds", "win", 5)
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Other"); RunTimers() -- use up "first"
 now = now + 31
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Zed")
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Alice")
 RunTimers()
-check(ns.AutoChance("win") == 20, "bystander: Alice (posted) beats Zed (missed), so no miss recorded")
+check(ns.AutoOdds("win") == 5, "bystander: Alice (posted) beats Zed (missed), so no miss recorded")
 now = now + 31
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Zed")
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Alice")
 RunTimers()
-check(ns.AutoChance("win") == 40, "bystander: Alice (missed) beats Zed (posted), so a miss is recorded")
+check(ns.AutoOdds("win") == 4, "bystander: Alice (missed) beats Zed (posted), so a miss is recorded")
 
 -- A long cooldown here doesn't stop us counting a teammate's claim.
 AutoParty()
-ns.SetAuto("chance", "win", 20)
+ns.SetAuto("odds", "win", 5)
 ns.SetAuto("cooldown", 120)
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Other"); RunTimers()
 now = now + 60
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Other"); RunTimers()
-check(ns.AutoChance("win") == 40, "our 120s cooldown: a teammate's claim 60s later still counts")
+check(ns.AutoOdds("win") == 4, "our 120s cooldown: a teammate's claim 60s later still counts")
 
 -- Same-moment claims: the winner's result is the one everyone records.
 AutoParty()
 ns.SetAuto("first", "win", false)
-ns.SetAuto("chance", "win", 20)
+ns.SetAuto("odds", "win", 5)
 AlwaysMiss()
 FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
 RunNextTimer() -- we claim, and miss
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Aaron") -- Aaron sorts first and posted
 RunTimers()
-check(#sent == 0 and ns.AutoChance("win") == 20, "rival wins: we record their post, not our miss")
+check(#sent == 0 and ns.AutoOdds("win") == 5, "rival wins: we record their post, not our miss")
 RealDice()
 
 
@@ -1041,21 +1049,21 @@ Load({ home = true, instance = "party" })
 Corp("auto on")
 FireEvent("PLAYER_ENTERING_WORLD", true, false)
 Kills(2) -- first posts, second misses
-check(#sent == 1 and ns.AutoChance("win") == 40, "before reload: first used, one miss")
+check(#sent == 1 and ns.AutoOdds("win") == 4, "before reload: first used, one miss")
 local saved = CorpCelebrateDB
 Load({ home = true, instance = "party", db = saved, keepClock = true }) -- /reload
 FireEvent("PLAYER_ENTERING_WORLD", false, true)
-check(ns.AutoChance("win") == 40, "after /reload in the same dungeon: counts carry on")
+check(ns.AutoOdds("win") == 4, "after /reload in the same dungeon: counts carry on")
 FireEvent("PLAYER_LOGOUT")
 now = now + 10
 Load({ home = true, instance = "party", db = saved, keepClock = true })
 FireEvent("PLAYER_ENTERING_WORLD", true, false)
-check(ns.AutoChance("win") == 40, "log out and straight back in: counts carry on")
+check(ns.AutoOdds("win") == 4, "log out and straight back in: counts carry on")
 FireEvent("PLAYER_LOGOUT")
 now = now + 31 * 60
 Load({ home = true, instance = "party", db = saved, keepClock = true })
 FireEvent("PLAYER_ENTERING_WORLD", true, false)
-check(ns.AutoChance("win") == 100, "logged out over half an hour: a new run")
+check(ns.AutoOdds("win") == 1, "logged out over half an hour: a new run")
 RealDice()
 GetInstanceInfo = nil
 

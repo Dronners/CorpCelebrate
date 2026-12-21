@@ -73,12 +73,12 @@ CorpCelebrate can post for you when something happens. It's **off until you turn
 
 | When | Posts a line like | First in each dungeon or raid | After that |
 |---|---|---|---|
-| A boss is killed | `/corpwin` | always | 20% |
-| A boss wipes you, or the whole group is dead | `/corpwipe` | always | 25% |
-| A loot roll starts on a blue or better item | `/corploot` | 20% | 20% |
-| Someone starts a ready check | `/corppull` | always | 20% |
+| A boss is killed | `/corpwin` | always | 1 in 5 |
+| A boss wipes you, or the whole group is dead | `/corpwipe` | always | 1 in 4 |
+| A loot roll starts on a blue or better item | `/corploot` | 1 in 5 | 1 in 5 |
+| Someone starts a ready check | `/corppull` | always | 1 in 5 |
 
-The chance **rises each time it doesn't post** and drops back once it does, a "pity timer". At 20% the next bosses go 20%, 40%, 60%, 80%, then always. So you get a line every few bosses, never a long silence, and rarely two in a row. At 25%, wipes go 25%, 50%, 75%, then always.
+"1 in 5" works like **drawing from a bag of five** with one winner in it. Each time it doesn't post, one is taken out, so the next boss is 1 in 4, then 1 in 3, then 1 in 2, then certain. Once it posts, the bag refills. You get one line somewhere in every five bosses, equally likely to be any of them, and never a long silence.
 
 "First" starts over when you enter a different dungeon or raid, or the same one after half an hour away. A corpse run, a `/reload` or a quick relog doesn't count as a new start.
 
@@ -86,8 +86,7 @@ The chance **rises each time it doesn't post** and drops back once it does, a "p
 
 On the Automation page you can:
 
-- switch each trigger on or off, choose whether the first one always posts, and set its chance (10% to 100%)
-- turn the rising chance off, so the chance stays the same every time
+- switch each trigger on or off, choose whether the first one always posts, and set its chance (every time, or 1 in 2 up to 1 in 10)
 - choose **where** it posts: open world, dungeons, raids, battlegrounds and arenas. Raids, battlegrounds and arenas start unticked.
 - set how often it can post: at most one line of each kind every 10, 30, 60 or 120 seconds (30 to start with)
 
