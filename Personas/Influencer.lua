@@ -138,7 +138,7 @@ ns.RegisterPersona({
         "Raising a purchase order.",
         "Strategic acquisition.",
         "Need-based resourcing.",
-        "That's in my budget line.",
+        "Already in my budget. Rolling Need.",
         "Asset secured.",
         "Depreciating that over five years.",
         "Awaiting finance approval.",
