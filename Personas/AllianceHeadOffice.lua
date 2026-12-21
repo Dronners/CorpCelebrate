@@ -30,6 +30,9 @@ ns.RegisterPersona({
         "Victory! To celebrate, Head Office has swapped the coffee machine for Noggenfogger Elixir. Side effects may include shrinking, floating or becoming a skeleton. Productivity has never been higher.",
         "Boss down! Hemet Nesingwary has asked for the head for his wall. To be fair, he asks for everyone's head. He just likes heads.",
         "Victory! Silas Darkmoon has offered us a slot at the Faire. Our act is called 'surviving'. We've been rehearsing.",
+        "Boss down! Edwin VanCleef sends his regards from the Deadmines. Lesson learnt, Stormwind: always pay your stonemasons.",
+        "Victory! Whitemane wants to resurrect it so we can kill it again. She calls it 'internal mobility'. Mograine calls it Tuesday.",
+        "That's a kill! Our biggest win since we finally put Hogger down. Some of us still have the scars.",
     },
 
     wipes = {
@@ -49,6 +52,8 @@ ns.RegisterPersona({
         "We wiped. Who put Noggenfogger in the healers' water? I can see three skeletons and a gnome who's somehow even smaller.",
         "We wiped. Nat Pagle heard about it in Dustwallow and went straight back to fishing. Honestly, that's the healthiest response.",
         "That was the most chaotic pull since Leeroy Jenkins. At least he had chicken.",
+        "Wipe. Onyxia took a deep breath, and frankly so did I when I saw the damage meters.",
+        "We wiped. Like Lord Kazzak, this boss gets stronger every time one of us dies. Unlike Kazzak, it isn't even trying.",
     },
 
     loot = {
@@ -64,6 +69,7 @@ ns.RegisterPersona({
         "Congratulations. The King would like to borrow that for a portrait. You will not be getting it back.",
         "Congratulations. I've been asked to pass the details to Elling Trias at the cheese shop. No reason. He just likes to know about loot. And cheese.",
         "Lovely drop. Baron Revilgaz in Booty Bay has offered to 'look after it'. In Booty Bay, that means it's his now.",
+        "Congratulations! Unlike Baron Rivendare's horse, that actually dropped. Your promotion remains in the loot table.",
     },
 
     pulls = {
@@ -76,6 +82,7 @@ ns.RegisterPersona({
         "Quick reminder before we pull: the King is watching, Jaina is watching, and somewhere a gnome is taking notes for your appraisal.",
         "Before we pull: if anyone sees the man from the cheese shop hiding behind the boss, he is just there for the cheese. Carry on.",
         "Ready check done. Anyone who pulls early is being reassigned to Hogger duty in Elwynn. Nobody comes back from Hogger duty.",
+        "Ready check done. Millhouse Manastorm has asked to join us. He will narrate every spell he casts. Out loud. All of them.",
     },
 
     afk = {
@@ -89,5 +96,6 @@ ns.RegisterPersona({
         "Nipping to the cheese shop in the Trade District. For cheese. Definitely just for cheese. Back in two.",
         "AFK, I've had a Noggenfogger and I'm now about four inches tall. Give me a minute to climb back onto the chair.",
         "AFK, I'm helping a Horde chap look for Mankrik's wife. Again. She's never where he says she is.",
+        "AFK, Azuregos has teleported me to Azshara for a mandatory one-to-one. Back when the flight path allows.",
     },
 })

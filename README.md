@@ -44,8 +44,8 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines 
 | **Big 4 Consultant** | Charges 500g/hr to recommend hitting the boss until it dies. | 34 |
 | **Gordon Ramsay** | Boiling mad, profanity-filter safe. Calls the wipe raw. | 34 |
 | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 34 |
-| **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 69 |
-| **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 66 |
+| **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 77 |
+| **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 74 |
 
 Only the LinkedIn Influencer is ticked to start with. If you untick everything, it's used anyway, so the commands always have something to say.
 
