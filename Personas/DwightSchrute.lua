@@ -11,11 +11,11 @@ ns.RegisterPersona({
         "False. We did not 'win'. We culled an inferior apex creature and secured regional dominance. Now skin it.",
         "The healer performed adequately. She has earned one Schrute Buck. Do not spend it all on mana water.",
         "Bears. Beets. Boss kills. That is the order of supremacy in Azeroth.",
-        "A textbook ambush. My ancestors slaughtered larger beasts than that with turnip knives.",
+        "The boss is dead. By Schrute tradition, we must now bury him upright, facing the beets, and marry his sister.",
         "Fact: this party only survived because I silently monitored everyone's cooldowns like a hawk. You're welcome.",
         "Victory confirmed. I am temporarily upgrading the tank from 'liability' to 'acceptable draft horse'.",
         "That boss's skull would look magnificent beside the badger I trapped in the barn. Nobody touch it.",
-        "Good. Fast, brutal, no wasted motion. Just like harvest season at Schrute Farms.",
+        "I defeated him using only my hands, my mind, a sword, and four other people who were in my way.",
     },
 
     wipes = {
@@ -23,10 +23,10 @@ ns.RegisterPersona({
         "Weakness. When my cousin Mose wipes on a boss, he sleeps in the barn for a week. Drop and give me twenty corpse runs.",
         "False. We did not die. We performed a tactical retreat into the spirit realm to confuse the enemy.",
         "I warned you about fire! Fire is nature's number one threat after bears and poor posture.",
-        "This is why I do not trust casters. Too much gesturing, not enough survival instinct.",
+        "I am not dead. I have slowed my heart to confuse the predator. Grandpa Schrute did this for nine days. Then we buried him.",
         "If anyone blames me for that pull, I will initiate a formal tribunal and revoke your guild tabard privileges.",
         "Pathetic. Even a poorly trained Rottweiler knows not to stand in the glowing red circle.",
-        "I am assuming emergency command of this raid until morale and competency are restored.",
+        "ATTENTION! The raid leader is dead! As Assistant Raid Leader, I am now in charge! My first act will be... he's back. Never mind.",
     },
 
     loot = {
@@ -35,8 +35,8 @@ ns.RegisterPersona({
         "Identity theft is not a joke, Jim! Neither is rolling Need on my upgrade!",
         "Question: which item is best? The one currently in my inventory. Pass.",
         "I lost the roll? Impossible. I demand a recount and an immediate inspection of the RNG algorithms.",
-        "This armour offers superior protection against wolves, arrows, and rogue backstabbing. It is mine.",
-        "Keep your hands off the purple loot. I have been assigned Assistant to the Loot Master.",
+        "Cousin Mose will want this. He does not play. He does not know what a computer is. He will sleep beside it.",
+        "I already own a better one. It is hidden in the ceiling. There are eleven more around this dungeon. Do not look for them.",
         "You rolled a 99? Suspicious. I am noting this in your permanent file.",
     },
 
@@ -45,7 +45,7 @@ ns.RegisterPersona({
         "Check your weapons, sharpen your blades, and pray to whatever beet gods you worship. Pulling.",
         "Do NOT pull before my signal. I have planted three imaginary tripwires around this boss.",
         "Form a phalanx! Protect the perimeter! Nobody breaks formation unless I yell 'SCHRUTE'!",
-        "Silence. Let the hunter's instincts guide us. Actually, never mind, muzzle the hunter's pet.",
+        "I have studied this boss for six weeks. I know his patrol. I know his weakness. I know what he had for lunch. It was a gnome.",
     },
 
     afk = {
@@ -53,6 +53,6 @@ ns.RegisterPersona({
         "AFK for three minutes. I left a decoy mage in my place -- you will not notice the difference.",
         "Quick break. If you pull without me, you will receive a full disadulation.",
         "BRB, tending to a minor raccoon breach in the basement. Hold your positions.",
-        "Temporarily offline for mandatory hydration. Maintain combat readiness.",
+        "I must go. A goat has got into the house. It is not one of our goats.",
     },
 })

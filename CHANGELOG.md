@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.1
+
+- **Seven personas with a lot more personality,** 57 new lines in all:
+  - Michael Scott has meltdowns.
+  - Malcolm Tucker has been [REDACTED].
+  - Logan Roy hardly says a word.
+  - Alan Partridge is live on air.
+  - Dwight Schrute is following family tradition.
+  - Patrick Bateman is perfectly calm.
+  - The Agile Scrum Master has raised a ticket.
+
 ## 1.7.0
 
 - **Seven new personas.** For World of Warcraft: Corporate Murloc (with translations), Overworked Peon and DKP Raid Leader. And a new group, Announcers: Train Station Announcer, Football Pundit, David Attenborough and Airline Captain. They start unticked.

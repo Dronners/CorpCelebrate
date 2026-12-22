@@ -14,18 +14,18 @@ ns.RegisterPersona({
         "A clean kill. Very nice. Hold the emotes, though. Celebrate with quiet dignity, like I do, from the top of the damage meter.",
         "Look at that clean combat log. The crisp formatting of it. Oh my God, not even a single overheal.",
         "I feel lethal. On the verge of frenzy. Actually, no, that was just a very clean phase two.",
-        "Brilliant execution. I'm going to reward myself with a 40-minute morning skincare routine and a flask.",
-        "Victory. And look at the damage meter. Number one. I'd say I'm surprised, but I'm not.",
+        "Lovely kill. Clean. Tasteful. I have a freezer that would fit him. Fit in. The kitchen. It would fit in the kitchen.",
+        "Well done, everyone. I'm so happy for you. I'm smiling. This is the smile. Is it on correctly?",
     },
 
     wipes = {
         "Look at that subtle off-white bone pile. The tasteful thickness of it. Oh my God, we even wiped on trash.",
         "Excuse me, I need to scream into a guild tabard for ten minutes. Do not touch my macros.",
-        "I can't believe they prefer the other tank's threat table to mine. Absolutely unacceptable.",
+        "What a mess. For blood, you want cold water, never hot. I read that. In a magazine.",
         "My disappointment is immense, and my repair bill is an insult to fine tailoring.",
         "Do you have any idea how much it costs to replace this cloak's sheen after standing in shadowflame?",
         "I'm sweating. Why am I sweating? Did the hunter just pull another pack?",
-        "That wipe lacked structure, discipline, and basic aesthetic sensibility. I need a reservation at Dorsia immediately.",
+        "It's fine. Everybody dies. Some sooner than they've planned. I mean the tank. I mean in the game.",
         "Don't talk to me during the corpse run. I'm focusing entirely on keeping my jaw unclenched.",
     },
 
@@ -36,15 +36,15 @@ ns.RegisterPersona({
         "That shade of purple clashes horribly with my bracers. I'm rolling on it anyway so nobody else has it.",
         "You won the trinket? Funny. I didn't realise we were dressing clowns tonight.",
         "Look at the font weight on that tooltip. Silian Rail. Truly museum-grade itemisation.",
-        "I'm not greedy, I simply appreciate fine craftsmanship. Hand over the sword before things get awkward.",
-        "If I don't win this roll, I may have to carefully reconsider who's invited to the next dungeon.",
+        "Congratulations. It really suits you. Do you live alone? Just making conversation.",
+        "Nice cloak. Bone stitching. Eggshell lining. I'm perfectly calm. WHY IS IT BETTER THAN MINE?",
     },
 
     pulls = {
         "Wait. Before we pull, let me reapply my sharpening stone, check my hair, and align my action bars symmetrically.",
         "I have a reservation at Dorsia at nine, so let's make this pull immaculate.",
         "Have you ever noticed how clean the boss's idle animation is? Truly underrated. Pulling in three.",
-        "Stand cleanly, keep your spacing crisp, and engage with quiet, terrifying precision.",
+        "I've put some plastic sheeting down. For the boss. It's for the boss.",
         "Do you like Huey Lewis and the News? Never mind. Pull.",
     },
 
@@ -52,7 +52,7 @@ ns.RegisterPersona({
         "Excuse me, I have to return some videotapes. BRB.",
         "Stepping away to do a thousand crunches. Do not pull before I'm back.",
         "AFK for three minutes. Just applying a deep-pore cleansing balm to my character portrait.",
-        "Quick break. Try not to wrinkle your cloaks while I'm gone.",
+        "Back in five. If you hear a chainsaw, that's the neighbours.",
         "Taking a moment in the restroom to stare intensely into a mirror. Back shortly.",
     },
 })
