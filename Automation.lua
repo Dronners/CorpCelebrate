@@ -27,13 +27,13 @@ local CONFIRM = 1.2                      -- seconds to listen for rival claims a
 local LOOT_MIN_QUALITY = 3               -- 3 = blue (rare), 4 = purple (epic)
 
 ns.AUTO_TRIGGERS = {
-    { id = "win",  key = "celebrations", label = "Boss killed",                         command = "/corpwin" },
-    { id = "wipe", key = "wipes",        label = "Boss wipe or group wipe",             command = "/corpwipe" },
-    { id = "loot", key = "loot",         label = "Loot roll, blue or better",           command = "/corploot" },
-    { id = "pull", key = "pulls",        label = "Ready check",                         command = "/corppull" },
+    { id = "win",  key = "celebrations", label = "Boss killed", },
+    { id = "wipe", key = "wipes",        label = "Boss wipe or group wipe", },
+    { id = "loot", key = "loot",         label = "Loot roll, blue or better", },
+    { id = "pull", key = "pulls",        label = "Ready check", },
 }
 ns.AUTO_PLACES = {
-    { id = "world",   label = "Open world (party and raid chat only)" },
+    { id = "world",   label = "Open world (when you're in a group)" },
     { id = "dungeon", label = "Dungeons" },
     { id = "raid",    label = "Raids" },
     { id = "pvp",     label = "Battlegrounds and arenas" },
@@ -93,6 +93,18 @@ function ns.SetAuto(section, key, value)
         auto[section][key] = value
     end
     if ns.RefreshOptions then ns.RefreshOptions() end
+end
+
+-- "Post automatically" and test mode as the single choice the options page shows:
+-- "off", "test" (only you see the lines) or "group".
+function ns.GetMode()
+    if not ns.GetAuto("enabled") then return "off" end
+    return ns.GetAuto("test") and "test" or "group"
+end
+
+function ns.SetMode(mode)
+    ns.SetAuto("test", mode == "test")
+    ns.SetAuto("enabled", mode ~= "off")
 end
 
 function ns.ResetAuto()

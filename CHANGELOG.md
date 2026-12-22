@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.0
+
+- **Clearer options page.** Automatic posting is now one choice at the top of the page `/corp` opens: Off, Just me (try it out) or My group.
+- **Untick all** button and `/corp none`, so you can clear the personas and pick your own.
+- Chances and timings have - and + buttons instead of one button that cycled round.
+- Previewed lines show on the options page as well as in chat.
+- Settings that do nothing because their event is unticked are greyed out.
+
 ## 1.6.0
 
 - **Two new personas:** Alliance Head Office and Horde Head Office. Stormwind and Orgrimmar middle management, with awkward run-ins with Jaina, Thrall, Sylvanas, Rexxar's bear, Onyxia, Hogger and a cheese shop that is definitely just a cheese shop. Both start unticked, so tick them on the options page.

@@ -1,14 +1,16 @@
 -- CorpCelebrate options: Esc > Options > AddOns > CorpCelebrate
---   Main page:  one tick box per persona; ticked personas' lines are mixed into one list.
---   Automation: post automatically on boss kills, wipes, loot rolls and ready checks.
+--   Main page:  who sees automatic lines (nobody, just you, your group), and which personas are in the mix.
+--   Automation: the detail. Which events post, how often, and where.
 
 local _, ns = ...
 
 local PANEL_NAME = "CorpCelebrate"
 local AUTO_PANEL_NAME = "Automation"
 local ROW_HEIGHT = 40
-local TOP_LIST_Y = -68
 local FOOTER_HEIGHT = 44
+local PREVIEW_HEIGHT = 48 -- room above the footer for a previewed line
+
+local LABEL_CLICK_WIDTH = 200
 
 -- Every page registers a refresh function; settings changes refresh them all.
 local refreshers = {}
@@ -37,6 +39,7 @@ local function AddCheckbox(parent, x, y, labelText, onClick)
     label:SetPoint("LEFT", cb, "RIGHT", 4, 1)
     label:SetText(labelText)
     cb.label = label
+    cb:SetHitRectInsets(0, -LABEL_CLICK_WIDTH, 0, 0) -- clicking the words works too
     return cb
 end
 
@@ -55,28 +58,131 @@ local function AddHeading(parent, y, text)
     return heading
 end
 
--- The next value after current in a list, wrapping round.
-local function NextIn(list, current)
-    for i, v in ipairs(list) do
-        if v == current then return list[i % #list + 1] end
+-- A setting with - and + either side: [-] 20% [+]. list runs in the order + moves
+-- through it. Returns the frame and a function that redraws it.
+local function AddStepper(parent, width, list, get, set, format)
+    local frame = CreateFrame("Frame", nil, parent)
+    frame:SetSize(width, 22)
+    local function IndexOf(value)
+        for i, v in ipairs(list) do if v == value then return i end end
+        return 1
     end
-    return list[1]
+    local function Step(by)
+        local value = list[IndexOf(get()) + by]
+        if value then set(value) end
+    end
+    local minus = AddButton(frame, 24, "-", function() Step(-1) end)
+    minus:SetPoint("LEFT", frame, "LEFT", 0, 0)
+    local plus = AddButton(frame, 24, "+", function() Step(1) end)
+    plus:SetPoint("RIGHT", frame, "RIGHT", 0, 0)
+    local value = frame:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+    value:SetPoint("CENTER", frame, "CENTER", 0, 0)
+
+    return frame, function(enabled)
+        local i = IndexOf(get())
+        value:SetText(format(list[i]))
+        minus:SetEnabled(enabled and i > 1)
+        plus:SetEnabled(enabled and i < #list)
+        frame:SetAlpha(enabled and 1 or 0.4)
+    end
 end
 
 ---------------------------------------------------------------------------
--- Main page: personas
+-- "Automatic posting: Off / Just me / My group", at the top of both pages
 ---------------------------------------------------------------------------
 
-local function BuildPersonaPage()
+local MODES = {
+    { id = "off",   label = "Off",
+      status = "Nothing posts by itself. You can still type /corpwin, /corpwipe, /corploot, /corppull or /corpafk." },
+    { id = "test",  label = "Just me (try it out)",
+      status = "Automatic lines show only in your own chat window. Your group sees nothing." },
+    { id = "group", label = "My group",
+      status = "Automatic lines go to your group's chat. If others have CorpCelebrate, only one of you posts." },
+}
+
+-- Returns its lowest piece of text (to anchor the rest of the page to) and a refresh function.
+local function AddModeChoice(panel, above)
+    local heading = panel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+    heading:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -14)
+    heading:SetText("Automatic posting")
+
+    local radios, previous = {}, nil
+    for _, mode in ipairs(MODES) do
+        local radio = CreateFrame("CheckButton", nil, panel, "UIRadioButtonTemplate")
+        radio:SetSize(16, 16)
+        if previous then
+            radio:SetPoint("LEFT", previous, "RIGHT", 24, 0)
+        else
+            radio:SetPoint("TOPLEFT", heading, "BOTTOMLEFT", 0, -8)
+        end
+        local label = radio:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+        label:SetPoint("LEFT", radio, "RIGHT", 5, 0)
+        label:SetText(mode.label)
+        radio:SetHitRectInsets(0, mode.id == "test" and -130 or -40, -4, -4)
+        radio:SetScript("OnClick", function() ns.SetMode(mode.id) end)
+        radios[mode.id] = radio
+        previous = label
+    end
+
+    local status = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    status:SetPoint("TOPLEFT", radios[MODES[1].id], "BOTTOMLEFT", 0, -8)
+    status:SetPoint("RIGHT", panel, "RIGHT", -16, 0)
+    status:SetJustifyH("LEFT")
+
+    return status, function()
+        local current = ns.GetMode()
+        for _, mode in ipairs(MODES) do
+            radios[mode.id]:SetChecked(mode.id == current)
+            if mode.id == current then status:SetText("|cff999999" .. mode.status .. "|r") end
+        end
+    end
+end
+
+---------------------------------------------------------------------------
+-- Main page
+---------------------------------------------------------------------------
+
+local function OpenCategory(category)
+    local id = category and ((category.GetID and category:GetID()) or category.ID)
+    return id and Settings.OpenToCategory and pcall(Settings.OpenToCategory, id) or false
+end
+
+local function PersonaSummary()
+    local ticked, default = 0, nil
+    for _, id in ipairs(ns.personaOrder) do
+        if ns.IsPersonaEnabled(id) then ticked = ticked + 1 end
+        if ns.personas[id].enabledByDefault then default = default or ns.personas[id].name end
+    end
+    if ticked == 0 then return "none ticked, so " .. (default or "the default") .. " is used" end
+    return string.format("%d of %d ticked", ticked, #ns.personaOrder)
+end
+
+local function BuildMainPage()
     local panel = CreateFrame("Frame")
     panel.name = PANEL_NAME
 
-    AddTitle(panel, PANEL_NAME, "Tick the personas you want in the mix. /corpwin, /corpwipe, /corploot, /corppull "
-        .. "and /corpafk pick at random from every ticked persona. If nothing is ticked, the default persona is used.")
+    local _, above = AddTitle(panel, PANEL_NAME, "Corporate jargon for your boss kills, wipes, loot and ready checks.")
+
+    local refreshMode
+    if ns.GetAuto then
+        above, refreshMode = AddModeChoice(panel, above)
+        local details = AddButton(panel, 150, "When and where...", function()
+            if not OpenCategory(ns.automationCategory) then
+                ns.Print("open Esc > Options > AddOns > " .. PANEL_NAME .. " > " .. AUTO_PANEL_NAME .. ".")
+            end
+        end)
+        details:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -34, -60) -- level with the heading
+    end
+
+    local heading = panel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+    heading:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -16)
+    heading:SetText("Personas: who does the talking?")
+    local summary = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    summary:SetPoint("LEFT", heading, "RIGHT", 10, 0)
 
     local scrollFrame = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate")
-    scrollFrame:SetPoint("TOPLEFT", 16, TOP_LIST_Y)
-    scrollFrame:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -34, FOOTER_HEIGHT)
+    scrollFrame:SetPoint("TOPLEFT", heading, "BOTTOMLEFT", 0, -8)
+    scrollFrame:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -34, FOOTER_HEIGHT + PREVIEW_HEIGHT)
 
     local content = CreateFrame("Frame", nil, scrollFrame)
     content:SetSize(560, math.max(1, #ns.personaOrder * ROW_HEIGHT))
@@ -90,30 +196,35 @@ local function BuildPersonaPage()
     end
     scrollFrame:SetScript("OnSizeChanged", SyncContentWidth)
 
+    -- Previewed lines show here as well as in chat, which this window can cover.
+    local previewText = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    previewText:SetPoint("TOPLEFT", scrollFrame, "BOTTOMLEFT", 0, -6)
+    previewText:SetPoint("RIGHT", panel, "RIGHT", -16, 0)
+    previewText:SetJustifyH("LEFT")
+    previewText:SetText("|cff999999Click Preview to see a sample line here. Only you see it.|r")
+
     local checkboxes = {}
     local rowY = 0
 
     for _, id in ipairs(ns.personaOrder) do
         local persona = ns.personas[id]
 
-        local preview = AddButton(content, 80, "Preview", function() ns.PreviewPersona(id) end)
+        local preview = AddButton(content, 80, "Preview", function()
+            previewText:SetText(ns.PreviewPersona(id) or "")
+        end)
         preview:SetPoint("TOPRIGHT", content, "TOPRIGHT", -4, rowY - 4)
 
-        local cb = CreateFrame("CheckButton", nil, content, "UICheckButtonTemplate")
-        cb:SetPoint("TOPLEFT", 0, rowY)
-        cb:SetScript("OnClick", function(self)
-            ns.SetPersonaEnabled(id, self:GetChecked() and true or false)
-        end)
-
-        local label = cb:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-        label:SetPoint("TOPLEFT", cb, "TOPRIGHT", 4, -2)
-        label:SetText(persona.name)
+        local cb = AddCheckbox(content, 0, rowY, persona.name
+            .. (persona.enabledByDefault and "  |cff999999(default)|r" or ""),
+            function(on) ns.SetPersonaEnabled(id, on) end)
+        cb.label:ClearAllPoints()
+        cb.label:SetPoint("TOPLEFT", cb, "TOPRIGHT", 4, -2)
 
         local desc = cb:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-        desc:SetPoint("TOPLEFT", label, "BOTTOMLEFT", 0, -3)
+        desc:SetPoint("TOPLEFT", cb.label, "BOTTOMLEFT", 0, -3)
         desc:SetPoint("RIGHT", preview, "LEFT", -8, 0)
         desc:SetJustifyH("LEFT")
-        desc:SetText(string.format("%s  (%d lines)", persona.description or "", ns.CountLines(id)))
+        desc:SetText(persona.description or "")
 
         checkboxes[id] = cb
         rowY = rowY - ROW_HEIGHT
@@ -121,6 +232,8 @@ local function BuildPersonaPage()
 
     local function Refresh()
         SyncContentWidth()
+        if refreshMode then refreshMode() end
+        summary:SetText("|cff999999" .. PersonaSummary() .. "|r")
         for id, cb in pairs(checkboxes) do
             cb:SetChecked(ns.IsPersonaEnabled(id))
         end
@@ -128,8 +241,8 @@ local function BuildPersonaPage()
 
     local tickAll = AddButton(panel, 120, "Tick all", function() ns.SetAllPersonas(true) end)
     tickAll:SetPoint("BOTTOMLEFT", 16, 12)
-    local defaultOnly = AddButton(panel, 120, "Default only", function() ns.ResetPersonas() end)
-    defaultOnly:SetPoint("LEFT", tickAll, "RIGHT", 8, 0)
+    local untickAll = AddButton(panel, 120, "Untick all", function() ns.SetAllPersonas(false) end)
+    untickAll:SetPoint("LEFT", tickAll, "RIGHT", 8, 0)
 
     -- Settings are saved as soon as something is clicked, so commit has nothing to do.
     panel.OnCommit = function() end
@@ -144,95 +257,94 @@ end
 -- Automation page
 ---------------------------------------------------------------------------
 
+-- Column centres, measured from the right edge.
+local FIRST_X, CHANCE_X, STEPPER_WIDTH = -190, -56, 104
+
 local function BuildAutomationPage()
     local panel = CreateFrame("Frame")
     panel.name = AUTO_PANEL_NAME
 
-    local _, intro = AddTitle(panel, AUTO_PANEL_NAME, "Post a line automatically when something happens, in party, "
-        .. "raid or instance chat. Solo outdoors nothing is posted. If others in your group run CorpCelebrate, "
-        .. "only one of you posts.")
+    local _, intro = AddTitle(panel, AUTO_PANEL_NAME, "Choose what CorpCelebrate posts about by itself, how often, and where.")
+    local status, refreshMode = AddModeChoice(panel, intro)
 
-    -- Everything below the intro scrolls, so it fits however tall the intro wraps or the window is.
+    -- Everything below scrolls, so it fits however tall the text wraps or the window is.
     local scrollFrame = CreateFrame("ScrollFrame", nil, panel, "UIPanelScrollFrameTemplate")
-    scrollFrame:SetPoint("TOPLEFT", intro, "BOTTOMLEFT", 0, -10)
+    scrollFrame:SetPoint("TOPLEFT", status, "BOTTOMLEFT", 0, -16)
     scrollFrame:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -34, FOOTER_HEIGHT)
     local area = CreateFrame("Frame", nil, scrollFrame)
     area:SetSize(560, 1)
     scrollFrame:SetScrollChild(area)
-    scrollFrame:SetScript("OnSizeChanged", function()
+    local function SyncWidth()
         local w = scrollFrame.GetWidth and scrollFrame:GetWidth()
         if w and w > 0 then area:SetWidth(w) end
-    end)
+    end
+    scrollFrame:SetScript("OnSizeChanged", SyncWidth)
 
-    local refreshParts = {}
+    local refreshParts = { SyncWidth, refreshMode }
     local y = 0
 
-    local master = AddCheckbox(area, 0, y, "Post automatically", function(on) ns.SetAuto("enabled", on) end)
-    refreshParts[#refreshParts + 1] = function() master:SetChecked(ns.GetAuto("enabled")) end
-    local testY = y - 30 -- the test mode box goes here; made last so the boxes above keep their order
-    y = y - 70
+    local function AddColumn(x, text)
+        local column = area:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+        column:SetPoint("TOP", area, "TOPRIGHT", x, y)
+        column:SetText(text)
+    end
+    AddHeading(area, y, "Post about")
+    AddColumn(FIRST_X, "Always the first")
+    AddColumn(CHANCE_X, "Chance after that")
+    y = y - 20
 
-    AddHeading(area, y, "When")
-    y = y - 22
+    -- Bags run from big to small, so + makes a line more likely.
+    local odds = {}
+    for i = #ns.AUTO_ODDS, 1, -1 do odds[#odds + 1] = ns.AUTO_ODDS[i] end
+
     for _, trigger in ipairs(ns.AUTO_TRIGGERS) do
         local id = trigger.id
-        local cb = AddCheckbox(area, 0, y, trigger.label .. "  |cff999999(" .. trigger.command .. ")|r",
-            function(on) ns.SetAuto("triggers", id, on) end)
-        local chance = AddButton(area, 110, "", function()
-            ns.SetAuto("odds", id, NextIn(ns.AUTO_ODDS, ns.GetAuto("odds", id)))
-        end)
-        chance:SetPoint("TOPRIGHT", area, "TOPRIGHT", -4, y - 3)
+        local cb = AddCheckbox(area, 0, y, trigger.label, function(on) ns.SetAuto("triggers", id, on) end)
         local first = CreateFrame("CheckButton", nil, area, "UICheckButtonTemplate")
-        first:SetPoint("RIGHT", chance, "LEFT", -120, 0)
+        first:SetPoint("TOP", area, "TOPRIGHT", FIRST_X, y)
         first:SetScript("OnClick", function(self) ns.SetAuto("first", id, self:GetChecked() and true or false) end)
-        local firstLabel = first:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-        firstLabel:SetPoint("LEFT", first, "RIGHT", 2, 1)
-        firstLabel:SetText("Always the first")
-        -- Long trigger names are cut short rather than running into "Always the first".
-        cb.label:SetPoint("RIGHT", first, "LEFT", -8, 0)
-        cb.label:SetJustifyH("LEFT")
-        if cb.label.SetWordWrap then cb.label:SetWordWrap(false) end
+        local chance, refreshChance = AddStepper(area, STEPPER_WIDTH, odds,
+            function() return ns.GetAuto("odds", id) end,
+            function(n) ns.SetAuto("odds", id, n) end,
+            function(n) return ns.OddsPercent(n) .. "%" end)
+        chance:SetPoint("TOP", area, "TOPRIGHT", CHANCE_X, y - 5)
         refreshParts[#refreshParts + 1] = function()
-            cb:SetChecked(ns.GetAuto("triggers", id))
+            local on = ns.GetAuto("triggers", id)
+            cb:SetChecked(on)
             first:SetChecked(ns.GetAuto("first", id))
-            local odds = ns.GetAuto("odds", id)
-            chance:SetText(string.format("Chance: %d%%", ns.OddsPercent(odds)))
+            first:SetEnabled(on) -- an unticked event's other settings do nothing, so grey them out
+            first:SetAlpha(on and 1 or 0.4)
+            refreshChance(on)
         end
         y = y - 30
     end
 
     local note = area:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-    note:SetPoint("TOPLEFT", 4, y)
+    note:SetPoint("TOPLEFT", 4, y - 4)
     note:SetPoint("RIGHT", area, "RIGHT", -4, 0)
     note:SetJustifyH("LEFT")
-    note:SetText("\"Always the first\" means the first of its kind in each dungeon or raid. 20% works like "
-        .. "drawing from a bag of five with one winner: each miss takes one out (25%, 33%, 50%, then certain), so it "
-        .. "always posts by the fifth, then the bag refills.")
-    y = y - 34
+    note:SetText("|cff999999\"The first\" means the first in each dungeon or raid. The chance goes up each time "
+        .. "nothing posts, and starts again once something does.|r")
+    y = y - 44
 
-    AddHeading(area, y, "Where")
-    y = y - 22
+    AddHeading(area, y, "Post in")
+    y = y - 20
     for _, place in ipairs(ns.AUTO_PLACES) do
         local id = place.id
         local cb = AddCheckbox(area, 0, y, place.label, function(on) ns.SetAuto("places", id, on) end)
         refreshParts[#refreshParts + 1] = function() cb:SetChecked(ns.GetAuto("places", id)) end
         y = y - 30
     end
-    y = y - 12
+    y = y - 14
 
-    local cooldownLabel = AddHeading(area, y, "At most one line of each kind every")
-    local cooldown = AddButton(area, 110, "", function()
-        ns.SetAuto("cooldown", NextIn(ns.AUTO_COOLDOWNS, ns.GetAuto("cooldown")))
-    end)
-    cooldown:SetPoint("LEFT", cooldownLabel, "RIGHT", 10, 0)
+    local cooldownLabel = AddHeading(area, y, "Shortest gap between two of the same kind")
+    local cooldown, refreshCooldown = AddStepper(area, 150, ns.AUTO_COOLDOWNS,
+        function() return ns.GetAuto("cooldown") end,
+        function(n) ns.SetAuto("cooldown", n) end,
+        function(n) return n .. " seconds" end)
+    cooldown:SetPoint("LEFT", cooldownLabel, "RIGHT", 12, 0)
+    refreshParts[#refreshParts + 1] = function() refreshCooldown(true) end
     area:SetHeight(-y + 40)
-    refreshParts[#refreshParts + 1] = function()
-        cooldown:SetText(string.format("%d seconds", ns.GetAuto("cooldown")))
-    end
-
-    local test = AddCheckbox(area, 0, testY, "Test mode: automatic lines show only in your chat window",
-        function(on) ns.SetAuto("test", on) end)
-    refreshParts[#refreshParts + 1] = function() test:SetChecked(ns.GetAuto("test")) end
 
     local defaults = AddButton(panel, 120, "Defaults", function() ns.ResetAuto() end)
     defaults:SetPoint("BOTTOMLEFT", 16, 12)
@@ -260,7 +372,7 @@ function ns.BuildOptions()
         return false
     end
 
-    local category = Settings.RegisterCanvasLayoutCategory(BuildPersonaPage(), PANEL_NAME)
+    local category = Settings.RegisterCanvasLayoutCategory(BuildMainPage(), PANEL_NAME)
     ns.optionsCategory = category
 
     if ns.GetAuto then
@@ -281,10 +393,7 @@ end
 
 function ns.OpenOptions()
     if not ns.BuildOptions() then return false end
-    local category = ns.optionsCategory
-    local id = (category.GetID and category:GetID()) or category.ID
-    local ok = Settings.OpenToCategory and pcall(Settings.OpenToCategory, id)
-    if not ok then
+    if not OpenCategory(ns.optionsCategory) then
         ns.Print("open Esc > Options > AddOns > " .. PANEL_NAME .. ".")
     end
     return true

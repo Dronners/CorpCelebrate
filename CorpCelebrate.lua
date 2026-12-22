@@ -140,7 +140,9 @@ function ns.PreviewPersona(id)
     if not persona then return end
     local lines = persona[CATEGORIES[math.random(#CATEGORIES)]]
     if lines and #lines > 0 then
-        Print("|cffffd100" .. persona.name .. ":|r " .. lines[math.random(#lines)])
+        local text = "|cffffd100" .. persona.name .. ":|r " .. lines[math.random(#lines)]
+        Print(text)
+        return text -- the options page shows it too
     end
 end
 
@@ -244,7 +246,7 @@ local function ShowHelp()
     Print("  /corp - open the options panel")
     Print("  /corp list - show personas")
     Print("  /corp on <persona>, /corp off <persona>")
-    Print("  /corp all - tick every persona")
+    Print("  /corp all, /corp none - tick or untick every persona")
     Print("  /corp reset - back to the default persona only")
     Print("  /corp preview <persona> - show a sample line (only you see it)")
     Print("  /corp auto on, /corp auto off - post automatically on boss kills, wipes, loot and ready checks")
@@ -284,6 +286,9 @@ SlashCmdList["CORPCELEBRATE"] = function(input)
     elseif cmd == "all" then
         ns.SetAllPersonas(true)
         Print("every persona ticked.")
+    elseif cmd == "none" then
+        ns.SetAllPersonas(false)
+        Print("every persona unticked. Until you tick one, the default is used.")
     elseif cmd == "reset" then
         ns.ResetPersonas()
         Print("back to the default persona only.")

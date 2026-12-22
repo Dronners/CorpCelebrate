@@ -51,7 +51,7 @@ Only the LinkedIn Influencer is ticked to start with. If you untick everything, 
 
 ### Choosing personas
 
-Open **Esc → Options → AddOns → CorpCelebrate**, or type `/corp`. There's a tick box for each persona, a **Preview** button that shows you a sample line (only you see it), and **Tick all** / **Default only** buttons.
+Open **Esc → Options → AddOns → CorpCelebrate**, or type `/corp`. There's a tick box for each persona, a **Preview** button that shows you a sample line (only you see it), and **Tick all** / **Untick all** buttons. If nothing is ticked, the default persona (LinkedIn Influencer) is used.
 
 You can do the same from chat:
 
@@ -61,7 +61,7 @@ You can do the same from chat:
 | `/corp list` | Show every persona and whether it's ticked |
 | `/corp on michael` | Tick a persona (by name, or the start of one) |
 | `/corp off influencer` | Untick a persona |
-| `/corp all` | Tick every persona |
+| `/corp all` / `/corp none` | Tick or untick every persona |
 | `/corp reset` | Back to the default persona only |
 | `/corp preview lumbergh` | Show yourself a sample line |
 | `/corp auto on` / `/corp auto off` | Turn automatic posting on or off |
@@ -72,7 +72,7 @@ Your choices are saved between sessions.
 
 ## Automatic posting
 
-CorpCelebrate can post for you when something happens. It's **off until you turn it on**: tick **Post automatically** in **Esc → Options → AddOns → CorpCelebrate → Automation**, or type `/corp auto on`.
+CorpCelebrate can post for you when something happens. It's **off until you turn it on**: type `/corp` and choose **My group** under **Automatic posting**, or type `/corp auto on`.
 
 | When | Posts a line like | First in each dungeon or raid | After that |
 |---|---|---|---|
@@ -89,9 +89,11 @@ CorpCelebrate can post for you when something happens. It's **off until you turn
 
 ### Test mode
 
-Want to see how it behaves before your group does? Tick **Test mode** on the Automation page, or type `/corp test on`. Automatic lines then show only in your own chat window, even solo in the open world, and when the chance says no you're told so, with the chance for next time. Your group sees nothing, and anyone else running CorpCelebrate posts as normal. Type `/corp test off` when you're happy.
+Want to see how it behaves before your group does? Type `/corp` and choose **Just me (try it out)**, or type `/corp auto on` and `/corp test on`. Automatic lines then show only in your own chat window, even solo in the open world, and when the chance says no you're told so, with the chance for next time. Your group sees nothing, and anyone else running CorpCelebrate posts as normal. When you're happy, choose **My group**, or type `/corp test off`.
 
-On the Automation page you can:
+### Fine-tuning
+
+On the Automation page (the **When and where...** button takes you there) you can:
 
 - switch each trigger on or off, choose whether the first one always posts, and set its chance: 100%, 50%, 33%, 25%, 20% or 10% (bags of 1, 2, 3, 4, 5 and 10)
 - choose **where** it posts: open world, dungeons, raids, battlegrounds and arenas. Raids, battlegrounds and arenas start unticked.

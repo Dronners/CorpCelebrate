@@ -54,13 +54,26 @@ local function NewFrame(kind)
     f.SetChecked = function(self, v) self._checked = v and true or false end
     f.GetChecked = function(self) return self._checked end
     f.CreateFontString = function() return NewFrame("FontString") end
+    f._enabled = true
+    f.SetEnabled = function(self, v) self._enabled = v and true or false end
     -- Like WoW, a check button flips its state before OnClick runs.
     f.Click = function(self)
+        if not self._enabled then return end
         if self._kind == "CheckButton" then self._checked = not self._checked end
         if self._scripts.OnClick then self._scripts.OnClick(self) end
     end
     frames[#frames + 1] = f
     return f
+end
+
+-- Controls are found by the words a player sees, not by the order they're made in.
+local function WithText(kind, pattern)
+    local out = {}
+    for _, f in ipairs(frames) do
+        local text = rawget(f, "_text") or (kind == "CheckButton" and rawget(f, "label") and f.label._text)
+        if f._kind == kind and text and text:find(pattern) then out[#out + 1] = f end
+    end
+    return out
 end
 
 local function FramesOfKind(kind)
@@ -118,7 +131,11 @@ local function Load(opts)
     end
     GetLootRollItemInfo = function(rollID) return "icon", "Item", 1, world.lootQuality[rollID] end
     DEFAULT_CHAT_FRAME = { AddMessage = function(_, m) printed[#printed + 1] = m end }
-    CreateFrame = function(kind) return NewFrame(kind) end
+    CreateFrame = function(kind, _, _, template)
+        local f = NewFrame(kind)
+        f._template = template
+        return f
+    end
 
     if (opts.api or "modern") == "modern" then
         LE_PARTY_CATEGORY_HOME, LE_PARTY_CATEGORY_INSTANCE = 1, 2
@@ -153,7 +170,7 @@ local function Load(opts)
         }
         if opts.settings ~= "nosub" then
             Settings.RegisterCanvasLayoutSubcategory = function(parent, panel, name)
-                settingsState.sub = { parent = parent, panel = panel, name = name }
+                settingsState.sub = { parent = parent, panel = panel, name = name, ID = 8 }
                 return settingsState.sub
             end
         end
@@ -393,10 +410,11 @@ Load({ settings = true })
 local cat = settingsState.registered
 check(cat and cat.name == "CorpCelebrate", "options category registered")
 check(#FramesOfKind("ScrollFrame") == 2, "persona and Automation pages each use a ScrollFrame")
-local allBoxes = FramesOfKind("CheckButton")
 local boxes = {}
-for i = 1, #ns.personaOrder do boxes[i] = allBoxes[i] end
-check(#allBoxes == #ns.personaOrder + 14, "persona boxes plus 14 automation boxes (got " .. #allBoxes .. ")")
+for i, id in ipairs(ns.personaOrder) do
+    boxes[i] = WithText("CheckButton", "^" .. ns.personas[id].name:gsub("%p", "%%%0"))[1]
+end
+check(#boxes == #ns.personaOrder, "one box per persona")
 check(boxes[1]._checked == true, "default persona box starts ticked")
 check(boxes[2]._checked == false, "other persona boxes start unticked")
 
@@ -411,17 +429,30 @@ local allTicked = true
 for _, b in ipairs(boxes) do allTicked = allTicked and b._checked end
 check(allTicked, "/corp all updates the tick boxes")
 
-local buttons = FramesOfKind("Button")
-local tickAll, defaultOnly
-for _, b in ipairs(buttons) do
-    if b._text == "Tick all" then tickAll = b end
-    if b._text == "Default only" then defaultOnly = b end
-end
-check(defaultOnly ~= nil and tickAll ~= nil, "Tick all and Default only buttons exist")
-defaultOnly:Click()
-check(boxes[1]._checked and not boxes[2]._checked, "Default only button resets the boxes")
+local tickAll, untickAll = WithText("Button", "^Tick all$")[1], WithText("Button", "^Untick all$")[1]
+check(tickAll and untickAll, "Tick all and Untick all buttons exist")
+untickAll:Click()
+local anyTicked = false
+for _, b in ipairs(boxes) do anyTicked = anyTicked or b._checked end
+check(not anyTicked, "Untick all clears every box, the default included")
+check(#WithText("FontString", "none ticked, so " .. ns.personas.influencer.name) == 1, "nothing ticked: the page says who's used instead")
+Run("CORPCELEBRATE_WIN")
+check(#sent == 1, "nothing ticked: still posts, from the default persona")
+boxes[2]:Click()
+check(#WithText("FontString", "1 of " .. #ns.personaOrder .. " ticked") == 1, "the page counts ticked personas")
 tickAll:Click()
-check(boxes[#ns.personaOrder]._checked, "Tick all button ticks every box")
+allTicked = true
+for _, b in ipairs(boxes) do allTicked = allTicked and b._checked end
+check(allTicked, "Tick all button ticks every box")
+Corp("none")
+check(not boxes[1]._checked and not boxes[2]._checked and LastPrinted():find("unticked"), "/corp none unticks every box")
+
+local printedCount = #printed
+WithText("Button", "^Preview$")[2]:Click()
+check(#printed == printedCount + 1 and #WithText("FontString", "^|cffffd100" .. ns.personas[ns.personaOrder[2]].name) == 1,
+    "Preview shows the line on the page as well as in chat")
+WithText("Button", "^When and where")[1]:Click()
+check(settingsState.opened == 8, "When and where button opens the Automation page")
 
 Corp("")
 check(settingsState.opened == 7, "/corp opens the options panel")
@@ -671,46 +702,76 @@ check(CorpCelebrateDB.auto.chance == nil and CorpCelebrateDB.auto.rising == nil 
 Load({ settings = true })
 check(settingsState.sub and settingsState.sub.name == "Automation" and settingsState.sub.parent == settingsState.registered,
     "Automation page registered under CorpCelebrate")
-local autoBoxes = {}
-local all = FramesOfKind("CheckButton")
-for i = #ns.personaOrder + 1, #all do autoBoxes[#autoBoxes + 1] = all[i] end
-check(autoBoxes[1]._checked == false, "master box starts unticked")
-autoBoxes[1]:Click()
-check(ns.GetAuto("enabled") == true, "master box turns automation on")
--- Box order: master, then per trigger (on, always the first), then places.
-check(autoBoxes[2]._checked and autoBoxes[4]._checked, "trigger boxes start ticked")
-autoBoxes[2]:Click()
-check(ns.GetAuto("triggers", "win") == false, "trigger box unticks a trigger")
-check(autoBoxes[3]._checked and not autoBoxes[7]._checked, "always the first: kills ticked, loot unticked")
-autoBoxes[7]:Click()
-check(ns.GetAuto("first", "loot") == true, "always the first box ticks loot")
-check(autoBoxes[11]._checked and not autoBoxes[12]._checked and not autoBoxes[13]._checked, "dungeons ticked, raids and battlegrounds unticked")
-autoBoxes[13]:Click()
-check(ns.GetAuto("places", "pvp") == true, "battlegrounds box ticks battlegrounds")
-local chanceButtons, cooldownButton, defaultsButton = {}, nil, nil
-for _, b in ipairs(FramesOfKind("Button")) do
-    if b._text and b._text:find("^Chance") then chanceButtons[#chanceButtons + 1] = b end
-    if b._text and b._text:find("seconds$") then cooldownButton = b end
-    if b._text == "Defaults" then defaultsButton = b end
+-- Who sees it: one choice, shown on both pages.
+local radios = {}
+for _, f in ipairs(FramesOfKind("CheckButton")) do
+    if f._template == "UIRadioButtonTemplate" then radios[#radios + 1] = f end
 end
-check(#chanceButtons == 4 and chanceButtons[1]._text == "Chance: 20%", "chance buttons show a percentage")
-check(chanceButtons[2]._text == "Chance: 25%", "wipes show 25%")
-chanceButtons[1]:Click()
-check(ns.GetAuto("odds", "win") == 10 and chanceButtons[1]._text == "Chance: 10%", "chance button cycles 20% -> 10% (bag of 10)")
-chanceButtons[1]:Click()
-check(ns.GetAuto("odds", "win") == 1 and chanceButtons[1]._text == "Chance: 100%", "chance button wraps round from 10% to 100%")
-chanceButtons[1]:Click()
-check(chanceButtons[1]._text == "Chance: 50%", "100% -> 50% (bag of 2)")
-chanceButtons[1]:Click()
-check(chanceButtons[1]._text == "Chance: 33%", "50% -> 33% (bag of 3)")
-check(cooldownButton and cooldownButton._text == "30 seconds", "cooldown button shows 30 seconds")
-cooldownButton:Click()
-check(ns.GetAuto("cooldown") == 60 and cooldownButton._text == "60 seconds", "cooldown button cycles 30 -> 60")
-defaultsButton:Click()
-check(ns.GetAuto("enabled") == false and autoBoxes[1]._checked == false and cooldownButton._text == "30 seconds",
-    "Defaults button resets the page")
+check(#radios == 6, "Off / Just me / My group on both pages")
+local function Chosen()
+    local s = ""
+    for _, r in ipairs(radios) do s = s .. (r._checked and "x" or "-") end
+    return s
+end
+check(Chosen() == "x--x--", "automatic posting starts Off")
+radios[2]:Click()
+check(ns.GetAuto("enabled") and ns.GetAuto("test") and Chosen() == "-x--x-", "Just me: on, in test mode, on both pages")
+radios[6]:Click()
+check(ns.GetAuto("enabled") and not ns.GetAuto("test") and Chosen() == "--x--x", "My group: on, test mode off")
+radios[6]:Click()
+check(Chosen() == "--x--x", "clicking the chosen one again keeps it chosen")
+radios[1]:Click()
+check(not ns.GetAuto("enabled") and not ns.GetAuto("test") and Chosen() == "x--x--", "Off: both off")
 Corp("auto on")
-check(autoBoxes[1]._checked == true, "/corp auto on updates the page")
+check(Chosen() == "--x--x", "/corp auto on updates both pages")
+Corp("test on")
+check(Chosen() == "-x--x-", "/corp test on updates both pages")
+Corp("test off"); Corp("auto off")
+check(Chosen() == "x--x--", "/corp auto off updates both pages")
+
+local function Box(pattern) return WithText("CheckButton", pattern)[1] end
+check(Box("^Boss killed")._checked and Box("^Loot roll")._checked, "trigger boxes start ticked")
+check(Box("^Dungeons")._checked and not Box("^Raids")._checked and not Box("^Battlegrounds")._checked,
+    "dungeons ticked, raids and battlegrounds unticked")
+Box("^Battlegrounds"):Click()
+check(ns.GetAuto("places", "pvp") == true, "battlegrounds box ticks battlegrounds")
+
+-- "Always the first" boxes have no words of their own: they're the ones left over, in trigger order.
+local firsts = {}
+for _, f in ipairs(FramesOfKind("CheckButton")) do
+    if f._template == "UICheckButtonTemplate" and not rawget(f, "label") then firsts[#firsts + 1] = f end
+end
+check(#firsts == 4 and firsts[1]._checked and not firsts[3]._checked, "always the first: kills ticked, loot unticked")
+firsts[3]:Click()
+check(ns.GetAuto("first", "loot") == true, "always the first box ticks loot")
+
+-- Steppers: win, wipe, loot, pull, then the gap.
+local minus, plus = WithText("Button", "^%-$"), WithText("Button", "^%+$")
+local values = WithText("FontString", "^%d+%%$")
+check(#minus == 5 and #plus == 5, "a - and + for each chance and for the gap")
+check(#values == 4 and values[1]._text == "20%" and values[2]._text == "25%", "chances shown as percentages")
+plus[1]:Click()
+check(ns.GetAuto("odds", "win") == 4 and values[1]._text == "25%", "+ makes a line more likely")
+minus[1]:Click(); minus[1]:Click()
+check(ns.GetAuto("odds", "win") == 10 and values[1]._text == "10%" and not minus[1]._enabled, "- stops at 10%")
+minus[1]:Click()
+check(ns.GetAuto("odds", "win") == 10, "- does nothing at the end: no wrapping round")
+for _ = 1, 10 do plus[1]:Click() end
+check(ns.GetAuto("odds", "win") == 1 and values[1]._text == "100%" and not plus[1]._enabled and minus[1]._enabled, "+ stops at 100%")
+local gap = WithText("FontString", "seconds$")[1]
+check(gap and gap._text == "30 seconds", "gap shows 30 seconds")
+plus[5]:Click()
+check(ns.GetAuto("cooldown") == 60 and gap._text == "60 seconds", "+ lengthens the gap")
+
+Box("^Boss killed"):Click()
+check(ns.GetAuto("triggers", "win") == false, "trigger box unticks a trigger")
+check(not firsts[1]._enabled and not minus[1]._enabled and not plus[1]._enabled and firsts[2]._enabled,
+    "an unticked trigger's other settings are greyed out")
+
+ns.SetMode("group")
+WithText("Button", "^Defaults$")[1]:Click()
+check(Chosen() == "x--x--" and gap._text == "30 seconds" and firsts[1]._enabled and values[1]._text == "20%",
+    "Defaults button resets the page")
 
 -- Older settings code without sub-pages: Automation gets its own entry.
 Load({ settings = "nosub" })
@@ -1120,16 +1181,6 @@ Corp("who")
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "HERE:1.6.0:test", "PARTY", "Bob")
 RunTimers()
 check(printed[#printed - 1]:find("Bob (1.6.0, automatic in test mode)", 1, true), "/corp who shows who's in test mode")
-
--- Test mode tick box sits on the Automation page, after the others.
-Load({ settings = true })
-local all2 = FramesOfKind("CheckButton")
-local testBox = all2[#all2]
-check(#all2 == #ns.personaOrder + 14 and testBox._checked == false, "test mode box starts unticked")
-testBox:Click()
-check(ns.GetAuto("test") == true, "test mode box turns it on")
-Corp("test off")
-check(testBox._checked == false, "/corp test off updates the page")
 
 print(string.format("%d/%d checks passed", checks - failures, checks))
 os.exit(failures == 0 and 0 or 1)
