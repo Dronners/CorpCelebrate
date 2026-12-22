@@ -47,7 +47,7 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines 
 |  | **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 42 |
 |  | **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 42 |
 |  | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 42 |
-|  | **Gordon Ramsay** | Boiling mad, profanity-filter safe. Calls the wipe raw. | 34 |
+|  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 40 |
 |  | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 34 |
 | Announcers | **Train Station Announcer** | We apologise for the late running of this boss kill. | 38 |
 |  | **Football Pundit** | At the end of the day, the boss had health and we took it off him. | 38 |
