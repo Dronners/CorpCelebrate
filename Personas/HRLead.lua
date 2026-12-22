@@ -4,6 +4,7 @@ local _, ns = ...
 ns.RegisterPersona({
     id = "hr",
     name = "HR Business Partner",
+    group = "types",
     description = "Weaponised empathy. Mandatory fun. Already drafting your exit interview.",
 
     celebrations = {

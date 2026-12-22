@@ -9,6 +9,15 @@ local ADDON_NAME, ns = ...
 ns.personas = {}
 ns.personaOrder = {}
 
+-- Headings the personas are listed under, in order. A persona without one of these goes under Others.
+local GROUPS = {
+    { id = "types",    label = "Office types" },
+    { id = "awkward",  label = "Awkward bosses" },
+    { id = "ruthless", label = "Ruthless bosses" },
+    { id = "azeroth",  label = "Azeroth" },
+    { id = "others",   label = "Others" },
+}
+
 local CATEGORIES = { "celebrations", "wipes", "loot", "pulls", "afk" }
 
 ---------------------------------------------------------------------------
@@ -68,7 +77,28 @@ function ns.SetPersonaEnabled(id, on)
 end
 
 function ns.SetAllPersonas(on)
+    ns.SetPersonas(ns.personaOrder, on)
+end
+
+-- The groups that have personas in them: { { label = "Office types", ids = { ... } }, ... }
+function ns.PersonaGroups()
+    local list, byId = {}, {}
+    for _, g in ipairs(GROUPS) do
+        byId[g.id] = { label = g.label, ids = {} }
+        list[#list + 1] = byId[g.id]
+    end
     for _, id in ipairs(ns.personaOrder) do
+        local group = byId[ns.personas[id].group or "others"] or byId.others
+        group.ids[#group.ids + 1] = id
+    end
+    for i = #list, 1, -1 do
+        if #list[i].ids == 0 then table.remove(list, i) end
+    end
+    return list
+end
+
+function ns.SetPersonas(ids, on)
+    for _, id in ipairs(ids) do
         GetDB().enabled[id] = on and true or false
     end
     ns.InvalidatePools()
@@ -256,10 +286,12 @@ end
 
 local function ListPersonas()
     Print("personas (ticked ones are in the mix):")
-    for _, id in ipairs(ns.personaOrder) do
-        local persona = ns.personas[id]
-        local box = ns.IsPersonaEnabled(id) and "|cff00ff00[x]|r" or "[ ]"
-        Print(string.format("  %s %s (%s) - %d lines", box, persona.name, id, ns.CountLines(id)))
+    for _, group in ipairs(ns.PersonaGroups()) do
+        Print("|cffffd100" .. group.label .. "|r")
+        for _, id in ipairs(group.ids) do
+            local box = ns.IsPersonaEnabled(id) and "|cff00ff00[x]|r" or "[ ]"
+            Print(string.format("  %s %s (%s) - %d lines", box, ns.personas[id].name, id, ns.CountLines(id)))
+        end
     end
 end
 

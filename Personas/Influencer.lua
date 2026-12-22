@@ -4,6 +4,7 @@ local _, ns = ...
 ns.RegisterPersona({
     id = "influencer",
     name = "LinkedIn Influencer",
+    group = "types",
     description = "The original middle-management cringe. Agree?",
     enabledByDefault = true,
 

@@ -27,31 +27,31 @@ It never posts the same line twice in a row, and it only posts when you type a c
 
 Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines and AFK excuses. Tick as many as you like: the commands pick at random from every ticked persona, so you can have one small list or one big one.
 
-| Persona | What they're like | Lines |
-|---|---|---|
-| **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 172 |
-| **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 50 |
-| **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 45 |
-| **David Brent** | A mate first, a boss second. Has brought his guitar. | 43 |
-| **Gordon Gekko** | Wall Street raider. Greed is good, and loot is better. | 42 |
-| **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 42 |
-| **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 42 |
-| **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 42 |
-| **Agile Scrum Master** | Not a boss, a 'servant leader'. Wants to put your corpse run in Jira. | 34 |
-| **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 34 |
-| **Alan Partridge** | Smell my cheese. Fiercely defensive. Blames Lynn. | 34 |
-| **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 34 |
-| **Big 4 Consultant** | Charges 500g/hr to recommend hitting the boss until it dies. | 34 |
-| **Gordon Ramsay** | Boiling mad, profanity-filter safe. Calls the wipe raw. | 34 |
-| **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 34 |
-| **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 77 |
-| **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 74 |
+| Group | Persona | What they're like | Lines |
+|---|---|---|---|
+| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 172 |
+|  | **Agile Scrum Master** | Not a boss, a 'servant leader'. Wants to put your corpse run in Jira. | 34 |
+|  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 34 |
+|  | **Big 4 Consultant** | Charges 500g/hr to recommend hitting the boss until it dies. | 34 |
+| Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 50 |
+|  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 45 |
+|  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 43 |
+|  | **Alan Partridge** | Smell my cheese. Fiercely defensive. Blames Lynn. | 34 |
+|  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 34 |
+| Ruthless bosses | **Gordon Gekko** | Wall Street raider. Greed is good, and loot is better. | 42 |
+|  | **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 42 |
+|  | **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 42 |
+|  | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 42 |
+|  | **Gordon Ramsay** | Boiling mad, profanity-filter safe. Calls the wipe raw. | 34 |
+|  | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 34 |
+| Azeroth | **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 77 |
+|  | **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 74 |
 
 Only the LinkedIn Influencer is ticked to start with. If you untick everything, it's used anyway, so the commands always have something to say.
 
 ### Choosing personas
 
-Open **Esc → Options → AddOns → CorpCelebrate**, or type `/corp`. There's a tick box for each persona, a **Preview** button that shows you a sample line (only you see it), and **Tick all** / **Untick all** buttons. If nothing is ticked, the default persona (LinkedIn Influencer) is used.
+Open **Esc → Options → AddOns → CorpCelebrate**, or type `/corp`. There's a tick box for each persona, a **Preview** button that shows you a sample line (only you see it), and **Tick all** / **Untick all** buttons. Personas are listed in groups, and each group has a button that ticks or unticks all of it. If nothing is ticked, the default persona (LinkedIn Influencer) is used.
 
 You can do the same from chat:
 
@@ -159,7 +159,7 @@ Each persona is a file in `Personas/`. Open one and add strings to its `celebrat
 ## Adding a persona
 
 1. Copy one of the files in `Personas/` and give it a new name, e.g. `Personas/AgileCoach.lua`.
-2. Change the `id` (short, lowercase, no spaces), `name` and `description`, and replace the lines.
+2. Change the `id` (short, lowercase, no spaces), `name` and `description`, and replace the lines. Set `group` to `types`, `awkward`, `ruthless` or `azeroth`; without one it's listed under Others.
 3. Add the file to `CorpCelebrate.toc`, after the other persona files and before `Automation.lua`.
 
 It appears in the options panel and in `/corp list` automatically. To remove a persona, delete its file and its line in the `.toc`.

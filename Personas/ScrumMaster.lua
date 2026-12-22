@@ -4,6 +4,7 @@ local _, ns = ...
 ns.RegisterPersona({
     id = "scrum",
     name = "Agile Scrum Master",
+    group = "types",
     description = "Not a boss, a 'servant leader'. Wants to put your corpse run in Jira.",
 
     celebrations = {

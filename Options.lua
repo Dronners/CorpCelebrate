@@ -7,6 +7,8 @@ local _, ns = ...
 local PANEL_NAME = "CorpCelebrate"
 local AUTO_PANEL_NAME = "Automation"
 local ROW_HEIGHT = 40
+local GROUP_HEIGHT = 32 -- a group heading in the persona list
+local GROUP_INDENT = 12
 local FOOTER_HEIGHT = 44
 local PREVIEW_HEIGHT = 48 -- room above the footer for a previewed line
 
@@ -185,7 +187,7 @@ local function BuildMainPage()
     scrollFrame:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -34, FOOTER_HEIGHT + PREVIEW_HEIGHT)
 
     local content = CreateFrame("Frame", nil, scrollFrame)
-    content:SetSize(560, math.max(1, #ns.personaOrder * ROW_HEIGHT))
+    content:SetSize(560, 1)
     scrollFrame:SetScrollChild(content)
 
     local function SyncContentWidth()
@@ -203,10 +205,10 @@ local function BuildMainPage()
     previewText:SetJustifyH("LEFT")
     previewText:SetText("|cff999999Click Preview to see a sample line here. Only you see it.|r")
 
-    local checkboxes = {}
+    local checkboxes, refreshGroups = {}, {}
     local rowY = 0
 
-    for _, id in ipairs(ns.personaOrder) do
+    local function AddPersonaRow(id)
         local persona = ns.personas[id]
 
         local preview = AddButton(content, 80, "Preview", function()
@@ -214,7 +216,7 @@ local function BuildMainPage()
         end)
         preview:SetPoint("TOPRIGHT", content, "TOPRIGHT", -4, rowY - 4)
 
-        local cb = AddCheckbox(content, 0, rowY, persona.name
+        local cb = AddCheckbox(content, GROUP_INDENT, rowY, persona.name
             .. (persona.enabledByDefault and "  |cff999999(default)|r" or ""),
             function(on) ns.SetPersonaEnabled(id, on) end)
         cb.label:ClearAllPoints()
@@ -230,6 +232,32 @@ local function BuildMainPage()
         rowY = rowY - ROW_HEIGHT
     end
 
+    local function AddGroup(group)
+        local label = content:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+        label:SetPoint("TOPLEFT", 4, rowY - 10)
+        local function CountTicked()
+            local n = 0
+            for _, id in ipairs(group.ids) do if ns.IsPersonaEnabled(id) then n = n + 1 end end
+            return n
+        end
+        -- Ticks the whole group, or unticks it once they're all ticked.
+        local toggle = AddButton(content, 100, "", function()
+            ns.SetPersonas(group.ids, CountTicked() < #group.ids)
+        end)
+        toggle:SetPoint("TOPRIGHT", content, "TOPRIGHT", -4, rowY - 6)
+        refreshGroups[#refreshGroups + 1] = function()
+            local n = CountTicked()
+            label:SetText(string.format("|cffffffff%s|r  |cff999999%d of %d|r", group.label, n, #group.ids))
+            toggle:SetText(n < #group.ids and "Tick group" or "Untick group")
+        end
+        rowY = rowY - GROUP_HEIGHT
+        for _, id in ipairs(group.ids) do AddPersonaRow(id) end
+        rowY = rowY - 6
+    end
+
+    for _, group in ipairs(ns.PersonaGroups()) do AddGroup(group) end
+    content:SetHeight(math.max(1, -rowY))
+
     local function Refresh()
         SyncContentWidth()
         if refreshMode then refreshMode() end
@@ -237,6 +265,7 @@ local function BuildMainPage()
         for id, cb in pairs(checkboxes) do
             cb:SetChecked(ns.IsPersonaEnabled(id))
         end
+        for _, refresh in ipairs(refreshGroups) do refresh() end
     end
 
     local tickAll = AddButton(panel, 120, "Tick all", function() ns.SetAllPersonas(true) end)

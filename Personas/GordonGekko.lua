@@ -4,6 +4,7 @@ local _, ns = ...
 ns.RegisterPersona({
     id = "gekko",
     name = "Gordon Gekko",
+    group = "ruthless",
     description = "Wall Street raider. Greed is good, and loot is better.",
 
     celebrations = {

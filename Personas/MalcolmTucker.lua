@@ -5,6 +5,7 @@ local _, ns = ...
 ns.RegisterPersona({
     id = "tucker",
     name = "Malcolm Tucker",
+    group = "ruthless",
     description = "Government spin doctor. Furious damage control, all the time.",
 
     celebrations = {

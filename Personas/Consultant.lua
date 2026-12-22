@@ -4,6 +4,7 @@ local _, ns = ...
 ns.RegisterPersona({
     id = "consultant",
     name = "Big 4 Consultant",
+    group = "types",
     description = "Charges 500g/hr to recommend hitting the boss until it dies.",
 
     celebrations = {

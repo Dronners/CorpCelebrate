@@ -4,6 +4,7 @@ local _, ns = ...
 ns.RegisterPersona({
     id = "dwight",
     name = "Dwight Schrute",
+    group = "awkward",
     description = "Assistant (to the) Raid Leader. Trusts nobody, especially mages.",
 
     celebrations = {

@@ -4,6 +4,7 @@ local _, ns = ...
 ns.RegisterPersona({
     id = "brent",
     name = "David Brent",
+    group = "awkward",
     description = "A mate first, a boss second. Has brought his guitar.",
 
     celebrations = {

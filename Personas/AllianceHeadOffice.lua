@@ -5,6 +5,7 @@ local _, ns = ...
 ns.RegisterPersona({
     id = "alliance",
     name = "Alliance Head Office",
+    group = "azeroth",
     description = "Stormwind middle management. The Light, the King and the quarterly review.",
 
     celebrations = {

@@ -4,6 +4,7 @@ local _, ns = ...
 ns.RegisterPersona({
     id = "bateman",
     name = "Patrick Bateman",
+    group = "ruthless",
     description = "Terrifyingly pedantic about gear scores, fonts, and Huey Lewis.",
 
     celebrations = {

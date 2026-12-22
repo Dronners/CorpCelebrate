@@ -5,6 +5,7 @@ local _, ns = ...
 ns.RegisterPersona({
     id = "horde",
     name = "Horde Head Office",
+    group = "azeroth",
     description = "Orgrimmar middle management. Blood, thunder and blue-sky thinking.",
 
     celebrations = {
