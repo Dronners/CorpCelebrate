@@ -72,4 +72,12 @@ ns.RegisterPersona({
         "Thanks for {buff}. You'll be getting a mention at the gig. Tuesday. Slough. Plenty of tickets left.",
         "Thanks for {buff}. Didn't need it, obviously. Bit choked up, actually. Give us a minute.",
     },
+
+    campfire = {
+        "Budge up. Shame I haven't got my guitar. Oh, look at that. I have.",
+        "I don't see strangers round a fire. I see an audience. Thank you, you've been great.",
+        "Cheers for the fire. People say I bring the warmth. I don't say it. Well, I have said it.",
+        "Lovely, this. No bosses, no staff, just mates. I am technically the most senior, but forget that.",
+        "This one's called \"Embers of Slough\". It's eleven minutes. Nobody needs to be anywhere, do they?",
+    },
 })

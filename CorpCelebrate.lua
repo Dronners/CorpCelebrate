@@ -1,7 +1,7 @@
 -- CorpCelebrate core
--- Random corporate-jargon chat lines for boss kills, wipes, loot, pulls and AFK.
+-- Random corporate-jargon chat lines for boss kills, wipes, loot, pulls, AFK and campfires.
 -- Lines live in Personas\*.lua; tick personas in Esc > Options > AddOns.
--- Slash commands: /corpwin  /corpwipe  /corploot  /corppull  /corpafk  /corp
+-- Slash commands: /corpwin  /corpwipe  /corploot  /corppull  /corpafk  /corpfire  /corp
 -- Automatic posting on game events lives in Automation.lua; thank-you whispers in Thanks.lua.
 
 local ADDON_NAME, ns = ...
@@ -19,7 +19,7 @@ local GROUPS = {
     { id = "others",   label = "Others" },
 }
 
-local CATEGORIES = { "celebrations", "wipes", "loot", "pulls", "afk", "thanks" }
+local CATEGORIES = { "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "campfire" }
 
 ---------------------------------------------------------------------------
 -- Helpers
@@ -216,13 +216,14 @@ ns.GetChatChannel = GetChatChannel
 -- auto = true for posts the add-on makes itself (Automation.lua). The game only
 -- lets add-ons post to Say outside instances straight after a key press, so
 -- automatic posts skip Say there rather than trigger a "blocked action" error.
-local function Post(key, auto)
+-- channel is only needed to override the usual choice.
+local function Post(key, auto, channel)
     if auto and ns.GetAuto and ns.GetAuto("test") then -- test mode: only you see it
         local msg = PickMessage(key)
         if msg then Print("|cff999999(test, only you see this)|r " .. msg) end
         return msg ~= nil
     end
-    local channel = GetChatChannel()
+    channel = channel or GetChatChannel()
     if auto and channel == "SAY" and not (IsInInstance and IsInInstance()) then
         return false
     end
@@ -266,6 +267,10 @@ SlashCmdList["CORPCELEBRATE_PULL"] = function() Post("pulls") end
 SLASH_CORPCELEBRATE_AFK1 = "/corpafk"
 SlashCmdList["CORPCELEBRATE_AFK"] = function() Post("afk") end
 
+-- Always Say: the people round a campfire are often strangers.
+SLASH_CORPCELEBRATE_FIRE1 = "/corpfire"
+SlashCmdList["CORPCELEBRATE_FIRE"] = function() Post("campfire", false, "SAY") end
+
 local function Normalise(s)
     return (s or ""):lower():gsub("[^%w]", "")
 end
@@ -291,6 +296,7 @@ end
 local function ShowHelp()
     Print("commands:")
     Print("  /corpwin, /corpwipe, /corploot, /corppull, /corpafk - post a line")
+    Print("  /corpfire - say a line to everyone round the campfire")
     Print("  /corp - open the options panel")
     Print("  /corp list - show personas")
     Print("  /corp on <persona>, /corp off <persona>")

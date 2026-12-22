@@ -63,4 +63,12 @@ ns.RegisterPersona({
         "Thank you for {buff}! You're our Colleague of the Month. You don't work here, but we're very inclusive.",
         "Just a quick note to say thank you for {buff}. Please don't worry, this isn't a disciplinary.",
     },
+
+    campfire = {
+        "What a lovely turnout! This is not mandatory. I have written down who's here, though.",
+        "Thank you all for the fire! This is a safe space. Apart from the fire.",
+        "Let's go round and each share one thing we're grateful for, and one thing we'd like to report.",
+        "So nice to see everyone bonding naturally, with no help from my bonding pack. Thank you!",
+        "Welcome, everyone! The fire exits are in every direction.",
+    },
 })

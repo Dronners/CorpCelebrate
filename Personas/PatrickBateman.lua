@@ -63,4 +63,10 @@ ns.RegisterPersona({
         "How thoughtful. Thank you for {buff}. I'll be thinking about it during my thousand crunches.",
         "Thank you for {buff}. I'm smiling. I've checked in the mirror, and I'm definitely smiling.",
     },
+
+    campfire = {
+        "What a warm and pleasant fire. I'm copying everyone's facial expressions. Thank you.",
+        "Impressive logs. Look at that grain. Is that birch? Oh my God. It is birch.",
+        "Do you like Huey Lewis and the News? Nobody move. It's a long answer.",
+    },
 })

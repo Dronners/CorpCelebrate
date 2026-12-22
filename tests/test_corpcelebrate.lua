@@ -9,6 +9,7 @@ local CMDS = {
     loot = "CORPCELEBRATE_LOOT",
     pull = "CORPCELEBRATE_PULL",
     afk = "CORPCELEBRATE_AFK",
+    fire = "CORPCELEBRATE_FIRE",
 }
 local KEY_FOR = {
     win = "celebrations",
@@ -16,8 +17,9 @@ local KEY_FOR = {
     loot = "loot",
     pull = "pulls",
     afk = "afk",
+    fire = "campfire",
 }
-local MIN_LINES = { celebrations = 8, wipes = 8, loot = 8, pulls = 5, afk = 5, thanks = 5 }
+local MIN_LINES = { celebrations = 8, wipes = 8, loot = 8, pulls = 5, afk = 5, thanks = 5, campfire = 3 }
 
 local failures, checks = 0, 0
 local function check(cond, label)
@@ -227,7 +229,7 @@ local function Corp(input) Run("CORPCELEBRATE", input) end
 local function LineSet(...)
     local set, count = {}, 0
     for _, id in ipairs({ ... }) do
-        for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk" }) do
+        for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk", "campfire" }) do
             for _, line in ipairs(ns.personas[id][key]) do
                 if not set[line] then set[line] = key; count = count + 1 end
             end
@@ -271,7 +273,7 @@ for _, id in ipairs(ns.personaOrder) do
     if p.enabledByDefault then defaults = defaults + 1 end
     check(type(p.name) == "string" and type(p.description) == "string", id .. ": has a name and description")
     local seenInPersona = {}
-    for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk", "thanks" }) do
+    for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "campfire" }) do
         local minCount = MIN_LINES[key]
         check(type(p[key]) == "table" and #p[key] >= minCount, id .. ": at least " .. minCount .. " " .. key)
         for _, line in ipairs(p[key] or {}) do
@@ -301,6 +303,7 @@ check(SLASH_CORPCELEBRATE_WIPE1 == "/corpwipe", "/corpwipe registered")
 check(SLASH_CORPCELEBRATE_LOOT1 == "/corploot", "/corploot registered")
 check(SLASH_CORPCELEBRATE_PULL1 == "/corppull", "/corppull registered")
 check(SLASH_CORPCELEBRATE_AFK1 == "/corpafk", "/corpafk registered")
+check(SLASH_CORPCELEBRATE_FIRE1 == "/corpfire", "/corpfire registered")
 check(SLASH_CORPCELEBRATE1 == "/corp", "/corp registered")
 for _, cmd in pairs(CMDS) do check(type(SlashCmdList[cmd]) == "function", cmd .. " handler") end
 
@@ -317,11 +320,13 @@ local cases = {
 }
 for _, c in ipairs(cases) do
     Load(c[2])
-    for _, cmd in pairs(CMDS) do Run(cmd) end
+    for which, cmd in pairs(CMDS) do if which ~= "fire" then Run(cmd) end end
     check(#sent == 5, c[1] .. ": 5 messages sent (got " .. #sent .. ")")
     for _, s in ipairs(sent) do
         check(s.chan == c[3], c[1] .. ": expected " .. c[3] .. ", got " .. tostring(s.chan))
     end
+    Run(CMDS.fire)
+    check(sent[6] and sent[6].chan == "SAY", c[1] .. ": /corpfire always uses Say")
 end
 
 Load({ sendErrors = true })

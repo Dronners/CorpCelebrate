@@ -68,4 +68,12 @@ ns.RegisterPersona({
         "Now arriving at platform me: the 14:05 {buff}. Thank you for travelling out of your way.",
         "Thank you for {buff}. If you see something kind, say something kind. See it. Say it. Buffed.",
     },
+
+    campfire = {
+        "The campfire now burning is for all buffs. Please let other passengers sit down first.",
+        "We apologise for the comfort and convenience of this campfire. Normal service will resume shortly.",
+        "This campfire is not in quiet mode. Please feel free to talk to a stranger, just this once.",
+        "Please stand behind the yellow line. The yellow line is on fire. Thank you.",
+        "Welcome aboard this campfire. A trolley service is not available, and never has been.",
+    },
 })

@@ -74,4 +74,12 @@ ns.RegisterPersona({
         "Yeahhh, thanks a bunch for {buff}. I'm gonna go ahead and mention you to the Bobs. In a good way.",
         "Yeahhh, thanks for {buff}. So I'm gonna go ahead and let you have Saturday off. Just the morning.",
     },
+
+    campfire = {
+        "Yeahhh, hi, everyone. If you could all go ahead and scooch over, that'd be great.",
+        "Hiii. What's happening. So I'm just gonna go ahead and sit here. For a while. Mmmkay?",
+        "Yeahhh, great fire. Did everybody get the memo about the logs? I'll send you another copy.",
+        "Mmmkay, so thanks for the buffs. I'm gonna need you all to come back and do this on Sunday, too.",
+        "Yeahhh, nobody's burning the building down here, so that's terrific. Thanks, everyone.",
+    },
 })

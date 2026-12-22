@@ -71,4 +71,12 @@ ns.RegisterPersona({
         "{buff} for zero down. Best deal I've made all year, and I didn't even have to lie. Thank you.",
         "Thank you for {buff}. Greed is good. But you're not so bad either.",
     },
+
+    campfire = {
+        "Nice fire. Who owns it? I'll give you double.",
+        "A free fire with free buffs? Somebody here's getting fleeced, and for once it's not my fault. Thank you.",
+        "Lunch is for wimps. Campfires, I'll allow. Thanks, everybody.",
+        "You see a campfire. I see three people giving away assets. Thank you. Never change.",
+        "I've made some of my best deals round a fire. Usually I started it.",
+    },
 })

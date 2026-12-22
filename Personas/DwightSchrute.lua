@@ -63,4 +63,12 @@ ns.RegisterPersona({
         "{buff}. A practical gift. Most people give candles. Thank you. You would survive a winter on the farm.",
         "Thank you for {buff}. You are now under my protection until sundown. Do not waste it.",
     },
+
+    campfire = {
+        "Adequate fire. I would have built it larger, and further from the enemy. Thank you.",
+        "In my family, whoever sits closest to the fire is in charge. Please move.",
+        "I have checked the perimeter twice. You may enjoy the fire. You have nine minutes.",
+        "Thank you for the fire. I brought beets. They are not for sharing. I'm only telling you.",
+        "A bear can smell this fire from miles away. Good. Let him come.",
+    },
 })

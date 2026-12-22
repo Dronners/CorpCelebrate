@@ -71,4 +71,12 @@ ns.RegisterPersona({
         "YES! {buff}! Fresh! Generous! And NOT RAW! Thank you!",
         "Oh, come HERE, you! {buff}, for a total STRANGER?! What a big HEART! Thank you!",
     },
+
+    campfire = {
+        "Who built this fire?! It's GORGEOUS! FINALLY, something round here that's actually COOKED!",
+        "RIGHT! We've got a fire! We've got heat! WHERE is the LAMB SAUCE?!",
+        "Who put this fish on?! It's still SWIMMING! Lovely fire, though! Thank you!",
+        "LOOK at that flame! Even! Hot! CONTROLLED! I could CRY! Thank you, all of you!",
+        "SIT DOWN! WARM UP! WELL DONE! See?! I can be NICE!",
+    },
 })

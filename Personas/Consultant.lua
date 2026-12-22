@@ -63,4 +63,12 @@ ns.RegisterPersona({
         "Key takeaways: 1. You gave me {buff}. 2. I'm grateful. 3. There's no slide for this. Thank you.",
         "Thank you for {buff}. I'll be presenting it to a client tomorrow as my own idea.",
     },
+
+    campfire = {
+        "We've assessed this fire and it's warm. Full report to follow. Thank you all.",
+        "Excellent fire. Have you considered moving it offshore?",
+        "Thank you for the fire. I didn't build it, fuel it or light it, but I will be taking the credit.",
+        "Three people, three buffs, one fire. We'd recommend losing one of the people.",
+        "I normally charge 500 gold an hour to sit and stare at something. This one's on me. Thank you.",
+    },
 })

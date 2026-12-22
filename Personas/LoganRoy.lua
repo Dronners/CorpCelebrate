@@ -71,4 +71,10 @@ ns.RegisterPersona({
         "Thank you for {buff}. You are a serious person.",
         "Thank you for {buff}. I don't say that. Ask anyone.",
     },
+
+    campfire = {
+        "It's a fire. Good. Sit down. Don't sing.",
+        "Who built this? You? Good. You're ahead of my kids.",
+        "Nice fire. I'll be buying the hill.",
+    },
 })

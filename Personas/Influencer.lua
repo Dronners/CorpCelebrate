@@ -209,4 +209,12 @@ ns.RegisterPersona({
         "Huge thanks for {buff}! Companies don't buff people. People buff people. Let's connect.",
         "Humbled to receive {buff} today. Some people walk past. You leaned in. Thank you.",
     },
+
+    campfire = {
+        "We came for the buffs. We stayed for the networking. Thank you, everyone. Agree?",
+        "I just sat round a fire with total strangers. No slides. No agenda. Here are 7 things it taught me about B2B sales.",
+        "Your network is your net worth. And tonight, my network is on some logs. Thank you all.",
+        "Nobody at this fire asked for my job title. I told them anyway. Humbled. Thank you.",
+        "Some people see a campfire. I see a warm lead. Thank you for having me, everyone!",
+    },
 })

@@ -68,4 +68,12 @@ ns.RegisterPersona({
         "Thank you for {buff}. Right person, right time, no reminder needed. I've had to sit down.",
         "Thank you for {buff}. I've added a tab to the spreadsheet called \"Nice People\". So far it's just you.",
     },
+
+    campfire = {
+        "Everyone at this fire gets 5 DKP. Anyone who stands IN the fire loses 50.",
+        "Lovely fire. Finally, one you're all sitting next to instead of in. Thank you.",
+        "Good attendance tonight. I've taken a register. Thank you all for the buffs.",
+        "Thanks for the fire. This is the first time I've sat down with people who turned up on time.",
+        "Full buffs, everyone seated, nobody pulling early. I don't want to leave. Thank you.",
+    },
 })

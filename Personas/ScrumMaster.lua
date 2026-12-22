@@ -63,4 +63,12 @@ ns.RegisterPersona({
         "We've deployed {buff} to production with zero defects. Thank you!",
         "Thank you for {buff}. In the retro, under \"What went well\", I'm just going to write your name.",
     },
+
+    campfire = {
+        "Since we're all in a circle anyway: what did you do yesterday, what are you doing today, and any blockers?",
+        "Thank you for the fire, team. This is the first stand-up I've been to where everyone's sitting down.",
+        "Great fire. Can we time-box the marshmallows to ten minutes?",
+        "Fantastic collaboration, everyone. The fire's done, the buffs are done. I have nothing to do. I'm frightened.",
+        "Lovely fire. I'll put some sticky notes near it. Actually, no. I've seen the risk. Thank you, all.",
+    },
 })

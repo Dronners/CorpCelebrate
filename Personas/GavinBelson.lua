@@ -71,4 +71,10 @@ ns.RegisterPersona({
         "Thank you for {buff}. I'll be unveiling it on stage next week as something we invented.",
         "I've never felt so empowered by somebody I don't pay. Thank you for {buff}.",
     },
+
+    campfire = {
+        "Fire. Community. Warmth. I'd like to announce that I have invented all three.",
+        "I don't want to live in a world where somebody else makes a campfire better than we do. Thank you.",
+        "What you've built here is beautiful. My lawyers will be in touch.",
+    },
 })

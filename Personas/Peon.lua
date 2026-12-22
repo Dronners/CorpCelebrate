@@ -68,4 +68,12 @@ ns.RegisterPersona({
         "Thank you for {buff}! Now Peon can work twice as hard. Please don't tell overseer.",
         "Thank you for {buff}! Peon going to tell everyone at the lumber mill. Peon has nice friend now.",
     },
+
+    campfire = {
+        "Peon sit down! First time since Tuesday. Nice fire. Thank you.",
+        "Peon chop wood for many fires. First time Peon allowed to sit at one. Thank you!",
+        "Ooh, warm. If overseer ask, Peon is guarding fire.",
+        "Is this what break is? Peon like break. Thank you, everybody!",
+        "Nice fire! Peon not on fire this time. Very good. Thank you.",
+    },
 })

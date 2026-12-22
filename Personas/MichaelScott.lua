@@ -79,4 +79,12 @@ ns.RegisterPersona({
         "Thank you for {buff}! That's the nicest thing anyone's done for me since I bought myself that mug.",
         "You're HIRED! Thank you for {buff}! I can't actually hire you. But in my heart, you have a desk.",
     },
+
+    campfire = {
+        "This is the best night of my LIFE! We should do this every year! What are your names?!",
+        "Campfire! Okay, ghost story. Once there was a boss that nobody hugged. It was me. I'm the boss.",
+        "Thank you all for coming to my campfire! I know it's not mine. But who's the one hosting?",
+        "I'm not saying we're a family. I'm saying I've already drawn us all as a family.",
+        "I burned my foot once. On a grill. I'm being SO brave right now. Thank you, everyone!",
+    },
 })

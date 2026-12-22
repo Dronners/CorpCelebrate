@@ -68,4 +68,12 @@ ns.RegisterPersona({
         "{buff}, on a free transfer! In this market! Unbelievable business. Thank you.",
         "Thank you for {buff}. It's been a game of two halves for me today, and you've just won me the second one.",
     },
+
+    campfire = {
+        "Good shape round this fire, Clive. Nice and compact. Nobody's drifted offside.",
+        "Great team, this. Three buffs from three players, and the fire's given a hundred and ten percent. Thank you.",
+        "You've got to say, that's a big, big fire at this level. Thanks, all.",
+        "It's half time, lads. Orange segments, warm legs, and nobody look at the scoreboard.",
+        "They'll be singing about this campfire for years, Gary. Not well, but they'll be singing.",
+    },
 })

@@ -63,4 +63,12 @@ ns.RegisterPersona({
         "Thank you for {buff}. The next record is for you. I don't have a record. Just hum something.",
         "Thank you for {buff}. Lynn, put this person on the Christmas card list. The good cards.",
     },
+
+    campfire = {
+        "Good evening, and welcome to Up With The Partridge: Fireside Special. Thank you for having me.",
+        "Lovely fire. I'll sit slightly back from it. These are driving slacks and they're forty percent nylon.",
+        "Is anybody eating that? I've got my own plate. It's a big plate. I had it specially made.",
+        "Aha! A roaring fire, good company, and a two-hour limit on the parking. Thank you all.",
+        "This reminds me of a travel tavern, except the staff are warmer. Thank you, everybody.",
+    },
 })

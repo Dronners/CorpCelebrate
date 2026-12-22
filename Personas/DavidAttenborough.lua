@@ -68,4 +68,20 @@ ns.RegisterPersona({
         "{buff}. A small gesture. But to a creature as fragile as I am, it may mean survival. Thank you.",
         "It was thought that kindness had died out in these parts. Then you gave me {buff}. Thank you.",
     },
+
+    campfire = {
+        "At dusk, they gather around the warmth. Strangers, all of them. And not one will make eye contact.",
+        "The fire is lit, and one by one they emerge from the undergrowth. Some have brought snacks.",
+        "Here, natural rivals sit side by side in peace. It will last until somebody mentions loot.",
+        "A newcomer approaches the group. Will it be accepted? It shuffles closer. Remarkable. Thank you.",
+        "For one precious minute, the adventurer is perfectly still. I may never witness this again.",
+        "The fire crackles. The mage stares into it. He could have made one himself, of course. But that is not the point.",
+        "Observe the warrior at rest. Without an enemy to hit, he is not entirely sure what to do with his hands.",
+        "The rogue has been here for some time. Nobody has noticed. That is how the rogue prefers it.",
+        "The hunter has brought her bear. The others make room. They always make room.",
+        "One of them has begun to dance. There is no music. Scientists have yet to explain this behaviour.",
+        "A gnome settles close to the flames. From a distance, it is easily mistaken for luggage.",
+        "Warmed and fed, the herd grows restless. Soon they will mount up and leave, without a single goodbye.",
+        "And so the fire burns low. They came as strangers. They leave as strangers, but slightly stronger ones. Thank you.",
+    },
 })

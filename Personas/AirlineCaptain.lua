@@ -68,4 +68,12 @@ ns.RegisterPersona({
         "Thank you for {buff}. We know you have a choice of people to buff, and we appreciate you choosing me.",
         "We've just taken on {buff}, which is one more thing working than when we took off. Thank you.",
     },
+
+    campfire = {
+        "Good evening, this is your captain. We'll be parked at this fire for around ten minutes. Please stretch your legs.",
+        "If you look out to the left, you'll see a fire. For once, that's perfectly normal. Thank you all.",
+        "The seatbelt sign is off, and the temperature at the campfire is a very pleasant toasty. Thank you, everyone.",
+        "Thank you for the fire, folks. It's lovely to see flames and not have to fill in a form.",
+        "Cabin crew will be round shortly with a hot towel and a stick. Thank you for choosing this campfire.",
+    },
 })

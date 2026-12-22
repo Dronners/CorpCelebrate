@@ -68,4 +68,12 @@ ns.RegisterPersona({
         "Mmmrrggl! (Translation: many thanks for {buff}. A fish is in the post.)",
         "Grglrgl! (Translation: thanks for {buff}. I'll be telling the tadpoles about you.)",
     },
+
+    campfire = {
+        "Mrglglgl! (Translation: what a lovely fire. Please don't look at me as if I'm dinner.)",
+        "Mrgl mrgl! (Translation: thank you for having me. I've never been this dry.)",
+        "Aaaaughibbrgubugbugrguburgle! (Translation: is this seat taken?)",
+        "Mmmrrggl! (Translation: whoever is cooking fish, we need to talk. He was in Accounts.)",
+        "Grglmrgl! (Translation: thank you, everyone. This is the warmest welcome I've had without a sword in it.)",
+    },
 })

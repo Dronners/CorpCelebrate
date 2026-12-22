@@ -72,4 +72,12 @@ ns.RegisterPersona({
         "Thank you for {buff}. I work with forty people and not one of them has ever done that. You're a diamond.",
         "Thank you for {buff}. If anybody asks, I was gracious about it. Get that in the papers.",
     },
+
+    campfire = {
+        "Look at this. Strangers, sat together, being nice. What the [REDACTED] is going on?",
+        "Thank you for the fire. It's nice to see one that I haven't been sent to put out.",
+        "Nobody talk to the press about this. If anybody asks, we're all [REDACTED] miserable.",
+        "This is lovely. If any of you ever repeats that, I'll use your lute as kindling.",
+        "Five minutes' peace and quiet. No ministers, no phones, no [REDACTED] idiots. Thank you, all of you.",
+    },
 })

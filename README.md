@@ -13,6 +13,7 @@ A lightweight World of Warcraft add-on that posts random, cringey corporate-jarg
 | `/corploot` | Rolling on, winning or losing gear | "Procurement approved." / "Trickle-down loot." |
 | `/corppull` | Before pulling a boss              | "Just waiting on stakeholder sign-off to engage." |
 | `/corpafk`  | Stepping away or bio breaks        | "Stepping away for a quick mindfulness break. Back in 5." |
+| `/corpfire` | Sitting round a campfire            | "I see a warm lead. Thank you for having me, everyone!" |
 
 The add-on picks the chat channel for you:
 
@@ -21,38 +22,40 @@ The add-on picks the chat channel for you:
 - **Say** when you're solo
 - **Instance chat** when you're only in an instance group, such as a battleground
 
-It never posts the same line twice in a row, and it only posts when you type a command or press a macro.
+`/corpfire` is the exception. It always uses **Say**, because the people round a campfire are often strangers.
+
+It never posts the same line twice in a row, and it only posts when you type a command or press a macro, unless you turn on [automatic posting](#automatic-posting).
 
 ## Personas
 
-Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines, AFK excuses and thank-yous. Tick as many as you like: the commands pick at random from every ticked persona, so you can have one small list or one big one.
+Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines, AFK excuses, thank-yous and campfire small talk. Tick as many as you like: the commands pick at random from every ticked persona, so you can have one small list or one big one.
 
 | Group | Persona | What they're like | Lines |
 |---|---|---|---|
-| World of Warcraft | **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 82 |
-|  | **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 79 |
-|  | **Corporate Murloc** | Mrglglgl. Comes with a translation. | 43 |
-|  | **Overworked Peon** | Work, work. Would like a word about work-life balance. | 43 |
-|  | **DKP Raid Leader** | Performance management by spreadsheet. Everything costs you points. | 43 |
-| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 177 |
-|  | **Agile Scrum Master** | Not a boss, a 'servant leader'. Wants to put your corpse run in Jira. | 39 |
-|  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 39 |
-|  | **Big 4 Consultant** | Charges 500g/hr to recommend hitting the boss until it dies. | 39 |
-| Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 55 |
-|  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 50 |
-|  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 48 |
-|  | **Alan Partridge** | Smell my cheese. Fiercely defensive. Blames Lynn. | 39 |
-|  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 39 |
-| Ruthless bosses | **Gordon Gekko** | Wall Street raider. Greed is good, and loot is better. | 47 |
-|  | **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 47 |
-|  | **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 47 |
-|  | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 47 |
-|  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 46 |
-|  | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 39 |
-| Announcers | **Train Station Announcer** | We apologise for the late running of this boss kill. | 43 |
-|  | **Football Pundit** | At the end of the day, the boss had health and we took it off him. | 43 |
-|  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 43 |
-|  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 43 |
+| World of Warcraft | **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 87 |
+|  | **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 84 |
+|  | **Corporate Murloc** | Mrglglgl. Comes with a translation. | 48 |
+|  | **Overworked Peon** | Work, work. Would like a word about work-life balance. | 48 |
+|  | **DKP Raid Leader** | Performance management by spreadsheet. Everything costs you points. | 48 |
+| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 182 |
+|  | **Agile Scrum Master** | Not a boss, a 'servant leader'. Wants to put your corpse run in Jira. | 44 |
+|  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 44 |
+|  | **Big 4 Consultant** | Charges 500g/hr to recommend hitting the boss until it dies. | 44 |
+| Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 60 |
+|  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 55 |
+|  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 53 |
+|  | **Alan Partridge** | Smell my cheese. Fiercely defensive. Blames Lynn. | 44 |
+|  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 44 |
+| Ruthless bosses | **Gordon Gekko** | Wall Street raider. Greed is good, and loot is better. | 52 |
+|  | **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 52 |
+|  | **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 50 |
+|  | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 50 |
+|  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 51 |
+|  | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 42 |
+| Announcers | **Train Station Announcer** | We apologise for the late running of this boss kill. | 48 |
+|  | **Football Pundit** | At the end of the day, the boss had health and we took it off him. | 48 |
+|  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 56 |
+|  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 48 |
 
 Only the LinkedIn Influencer is ticked to start with. If you untick everything, it's used anyway, so the commands always have something to say.
 
@@ -93,7 +96,7 @@ CorpCelebrate can post for you when something happens. It's **off until you turn
 
 "First" starts over when you enter a different dungeon or raid, or the same one after half an hour away. A corpse run, a `/reload` or a quick relog doesn't count as a new start.
 
-`/corpafk` stays manual, because the game can't tell you're about to step away.
+`/corpafk` stays manual, because the game can't tell you're about to step away. So does `/corpfire`, because the game only lets add-ons use Say outdoors when you've just pressed something.
 
 ### Test mode
 
@@ -161,7 +164,7 @@ Press **Esc → Macros → New**, pick an icon, and put one command in the body:
 /corpwin
 ```
 
-Drag the macro to an action bar. Do the same for `/corpwipe`, `/corploot`, `/corppull` and `/corpafk`.
+Drag the macro to an action bar. Do the same for `/corpwipe`, `/corploot`, `/corppull`, `/corpafk` and `/corpfire`.
 
 ## "Out of date" add-on
 
@@ -178,7 +181,7 @@ The `.toc` targets `## Interface: 16001, 16002` (WoW Forever 1.60.1 and 1.60.2).
 
 ## Adding your own lines
 
-Each persona is a file in `Personas/`. Open one and add strings to its `celebrations`, `wipes`, `loot`, `pulls`, `afk` or `thanks` tables. Keep each line under 255 characters, which is WoW's chat limit. In `thanks` lines, write `{buff}` where the buff's name should go, and keep them under 200 so long buff names fit.
+Each persona is a file in `Personas/`. Open one and add strings to its `celebrations`, `wipes`, `loot`, `pulls`, `afk`, `thanks` or `campfire` tables. Keep each line under 255 characters, which is WoW's chat limit. In `thanks` lines, write `{buff}` where the buff's name should go, and keep them under 200 so long buff names fit.
 
 ## Adding a persona
 

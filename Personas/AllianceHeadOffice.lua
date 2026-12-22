@@ -107,4 +107,12 @@ ns.RegisterPersona({
         "Thank you for {buff}! Your kindness has been minuted, stamped and filed in triplicate.",
         "Thank you for {buff}. In return, may I recommend a cheese shop? It's definitely just a cheese shop.",
     },
+
+    campfire = {
+        "On behalf of Stormwind Head Office, welcome to this fire. Please sign in, and keep your cloak away from the edge.",
+        "Lovely fire. The King would have come himself, but he's been kidnapped again. Thank you, everyone.",
+        "By the Light, what a turnout! Shall we go round and each say our name and favourite cathedral?",
+        "Thank you all for the fire. I've brought cheese. Please don't ask which shop.",
+        "Stormwind Head Office has approved this fire for morale purposes. Morale will be checked on the way out.",
+    },
 })

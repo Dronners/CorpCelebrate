@@ -104,4 +104,12 @@ ns.RegisterPersona({
         "{buff}! You have strength, honour and, unusually, manners. Thank you!",
         "Thank you for {buff}. A wolf never forgets a kindness. Neither does our expenses team.",
     },
+
+    campfire = {
+        "Sit, warriors! Tonight we share fire, stories and the quarterly figures! Thank you all!",
+        "Orgrimmar Head Office thanks you for this fire! It burns with honour, and within budget!",
+        "A good fire! In Durotar we call this \"a meeting room\". Thank you, all of you.",
+        "Lok'tar, colleagues! Rest now. The blood and thunder resumes at nine sharp.",
+        "Strong fire. Strong company. Weak coffee. Thank you all!",
+    },
 })
