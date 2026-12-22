@@ -1430,7 +1430,7 @@ for _ = 1, 300 do if (ns.PreviewPersona("logan") or ""):find("{", 1, true) then 
 check(not strayBuff, "Preview fills in a buff name")
 
 Load({ settings = true })
-local thanksBox = WithText("CheckButton", "^A stranger buffs you")[1]
+local thanksBox = WithText("CheckButton", "^Whisper a thank%-you")[1]
 check(thanksBox and not thanksBox._checked, "options: thanks starts unticked")
 thanksBox:Click()
 check(ns.GetAuto("thanks") == true, "options: ticking it turns thanks on")

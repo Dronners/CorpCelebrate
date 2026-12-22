@@ -345,12 +345,6 @@ local function BuildAutomationPage()
         y = y - 30
     end
 
-    -- Thank-yous have no chance to set: one whisper per person every half hour (Thanks.lua).
-    local thanks = AddCheckbox(area, 0, y, "A stranger buffs you (whispers them a thank-you)",
-        function(on) ns.SetAuto("thanks", on) end)
-    refreshParts[#refreshParts + 1] = function() thanks:SetChecked(ns.GetAuto("thanks")) end
-    y = y - 30
-
     local note = area:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     note:SetPoint("TOPLEFT", 4, y - 4)
     note:SetPoint("RIGHT", area, "RIGHT", -4, 0)
@@ -367,7 +361,16 @@ local function BuildAutomationPage()
         refreshParts[#refreshParts + 1] = function() cb:SetChecked(ns.GetAuto("places", id)) end
         y = y - 30
     end
-    area:SetHeight(-y + 40)
+    y = y - 14
+
+    -- Whispers, not group posts, and with no chance to set: one per person every half hour (Thanks.lua).
+    AddHeading(area, y, "Say thanks")
+    y = y - 20
+    local thanks = AddCheckbox(area, 0, y, "Whisper a thank-you to strangers who buff you",
+        function(on) ns.SetAuto("thanks", on) end)
+    refreshParts[#refreshParts + 1] = function() thanks:SetChecked(ns.GetAuto("thanks")) end
+    y = y - 30
+    area:SetHeight(-y)
 
     local defaults = AddButton(panel, 120, "Defaults", function() ns.ResetAuto() end)
     defaults:SetPoint("BOTTOMLEFT", 16, 12)

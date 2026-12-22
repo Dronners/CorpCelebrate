@@ -120,7 +120,7 @@ Good to know:
 
 CorpCelebrate can whisper a thank-you to strangers who buff you. For example, from the LinkedIn Influencer: *"Huge thanks for Arcane Intellect! Companies don't buff people. People buff people. Let's connect."*
 
-It's off until you turn it on. Tick **A stranger buffs you** on the Automation page, or type `/corp thanks on`. It's part of automatic posting, so that has to be on too. With **Just me (try it out)** you see the whispers but nobody gets them.
+It's off until you turn it on. Tick **Whisper a thank-you to strangers who buff you** on the Automation page, or type `/corp thanks on`. It's part of automatic posting, so that has to be on too. With **Just me (try it out)** you see the whispers but nobody gets them.
 
 - Each person gets one whisper every half hour at most. If they cast several buffs in a row, the whisper names them all.
 - Topping up a buff you already have counts too.
