@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # the changelog is built from commits since the last tag
+          fetch-depth: 0 # the packager reads the tags
 
       - name: Check the CurseForge token is set
         run: |

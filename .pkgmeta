@@ -1,6 +1,10 @@
 # BigWigs packager settings: what goes into the CurseForge zip.
 package-as: CorpCelebrate
 
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
 ignore:
   - tests
   - README.md
