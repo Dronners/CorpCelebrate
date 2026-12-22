@@ -34,6 +34,7 @@ ns.RegisterPersona({
         "You! Hunter! What's THAT?! 'My pet, chef.' And what did it PULL?! 'Everything, chef.' GET OUT!",
         "My gran could survive that! She's NINETY! She's got ONE good hip and she'd STILL move out of the fire!",
         "This group is so UNDERCOOKED, a good healer could still SAVE it! Oh wait! We HAVEN'T GOT ONE!",
+        "WHO PULLED THAT?! YOU?! You absolute MELON! I've seen better timing from a MICROWAVE!",
     },
 
     loot = {
