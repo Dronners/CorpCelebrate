@@ -14,7 +14,7 @@ ns.RegisterPersona({
         "Boss down! Outstanding. I've updated the DKP spreadsheet. You don't get to see the DKP spreadsheet.",
         "We got it! That's what happens when people listen. Minus 5 DKP to whoever just said 'finally'.",
         "Kill confirmed! Bonus DKP to the healers. The rest of you know what you did.",
-        "Boss down! Great work, everyone. Voice chat in ten minutes to discuss why it wasn't great work.",
+        "Boss down! Great work, everyone. Voice chat in ten minutes to discuss why it wasn't. Not turning up is minus 20 DKP.",
         "That's a kill! Plus 50 DKP for the tank. The tank is my brother-in-law. These facts are unrelated.",
         "Boss dead! Top damage gets 20 DKP. Top damage is me. I don't make the rules. I do make the rules.",
         "We did it! Take a moment to enjoy that. Moment's over. That was 2 DKP.",
@@ -31,7 +31,7 @@ ns.RegisterPersona({
         "Wipe. I'm not shouting. This is my normal voice. Minus 10 DKP for saying I was shouting.",
         "We wiped because of one person. I won't say who. They know. Their DKP knows.",
         "Wipe. Some of you now have negative DKP. You owe the guild a sword.",
-        "Right, that's a wipe. Did anybody read the tactics I posted? All nine pages? Including the appendix?",
+        "Right, that's a wipe. Did anybody read the tactics I posted? All nine pages? That's 5 DKP for every page you skipped.",
     },
 
     loot = {
@@ -40,7 +40,7 @@ ns.RegisterPersona({
         "That's a big upgrade for someone with good attendance. So hands down, everyone who 'had a thing' on Tuesday.",
         "Grats on the loot! That's eight months of DKP for something you'll replace in a fortnight.",
         "Loot here is decided by DKP. I'm the only one who understands the DKP. That's the system working.",
-        "Lovely item. Whoever gets it, I'll be watching your damage. I was already watching your damage.",
+        "Lovely item. Whoever gets it, I'll be watching your damage. If it doesn't go up, your DKP goes down.",
         "Nice drop. You can have it on DKP finance: nothing now, and then your weekends until spring.",
         "Loot's down. Looking at it is free. Linking it in chat and asking 'is this good?' is 10 DKP.",
     },

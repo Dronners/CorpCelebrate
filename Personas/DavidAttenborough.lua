@@ -40,9 +40,9 @@ ns.RegisterPersona({
         "And there it is. Something shiny. In the wild, friendships have ended over less.",
         "One of the herd will win the loot. The others will show their respect with a single, joyless cry: 'grats'.",
         "Here we witness the greed roll, one of nature's quietest disappointments.",
-        "This item will be worn with pride for nine days, then sold to a vendor. Such is the way of things.",
+        "This item will be worn with pride for nine days, then shed, like a snakeskin, at the nearest vendor.",
         "The paladin circles the loot. Plate, cloth, a shield, a fishing rod. It has a use for all of them. It always has.",
-        "See how the winner puts the item on at once, and stands very still, waiting for someone to notice.",
+        "The winner displays its new plumage at once, and stands very still, hoping someone will notice.",
     },
 
     pulls = {

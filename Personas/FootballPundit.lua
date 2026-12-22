@@ -26,7 +26,7 @@ ns.RegisterPersona({
     wipes = {
         "It's a wipe, but everyone gave 110%. The trouble is, the boss gave 111.",
         "That's a wipe, and it's shocking defending. You can't give a boss that much space in the box.",
-        "We'll be disappointed with that. We've started well, then we've died, and from there it's always difficult.",
+        "We'll be disappointed with that, Clive. We've started well, we've kept our shape, then we've all died, and from there it's always difficult.",
         "For me, Clive, that's a wipe all day long. I've seen them given.",
         "You've got to ask questions of the healers there, Gary. And the tank. And whoever's idea this was.",
         "The gaffer's lost the dressing room. He's also lost the tank.",
@@ -35,18 +35,18 @@ ns.RegisterPersona({
     },
 
     loot = {
-        "What a signing! That'll go straight into the first team.",
-        "Lovely drop. And on a free transfer as well. You don't see that these days.",
-        "Great bit of business, that. A proper, old-fashioned piece of loot.",
+        "What a signing, Gary! Straight into the starting eleven, and the old one's off to Stoke on loan.",
+        "Lovely drop, Clive. And on a free transfer as well. You don't see that in the modern game.",
+        "Great bit of business, that, and right on transfer deadline day. The gaffer will be made up.",
         "Big roll coming up, Gary. It's all about who wants it more. It's not, it's random. But it's all about who wants it more.",
         "Whoever gets that will be over the moon. Everyone else will be sick as a parrot.",
         "There's been a late bid for that item, Clive. The agent's on the phone. The agent's a gnome.",
-        "Now that's an upgrade. You look at the old one and think, how was that ever getting a game?",
+        "Now that's an upgrade, Gary. You look at the old one and think, how did that ever make the squad?",
         "Watch the rogue here, Clive. Off the shoulder, late run into the box, and it's rolled need on a staff.",
     },
 
     pulls = {
-        "Big few minutes coming up. We've just got to keep it tight at the back and not stand in anything.",
+        "Big ninety minutes coming up. Keep it tight at the back, win your headers, and don't stand in anything.",
         "Ready check. There are no easy games at this level, Gary. Especially this one. It's got a massive sword.",
         "The gaffer's told them to go out there and express themselves. I'd rather they used the tactics.",
         "Two minutes to kick-off, and the mage still hasn't come out of the tunnel.",
