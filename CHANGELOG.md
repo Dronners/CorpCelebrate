@@ -4,7 +4,7 @@
 
 - **Campfire small talk.** Type `/corpfire` while you're sitting at a campfire and your personas have something to say to everyone round it. It always uses Say, even when you're in a group. David Attenborough has the most to say.
 - **Say thanks for buffs.** CorpCelebrate can whisper a thank-you to strangers who buff you, in the voice of your ticked personas, with five new lines each. It's off to start with: tick it on the Automation page, or type `/corp thanks on`. One whisper per person every half hour, naming every buff they just gave you, never while you're fighting, and never people in your group.
-- **Simpler Automation page.** The gap between two lines of the same kind is now always 30 seconds, so that setting has gone.
+- **Simpler options.** The first page is just for choosing personas, and everything about automatic posting is on the Automation page. The gap between two lines of the same kind is now always 30 seconds, so that setting has gone.
 - Gordon Ramsay has a new insult, and Logan Roy is offering biscuits.
 - Marked as compatible with WoW Forever 1.60.2, currently on the public test realm, as well as 1.60.1.
 

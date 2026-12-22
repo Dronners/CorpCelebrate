@@ -90,7 +90,7 @@ local function AddStepper(parent, width, list, get, set, format)
 end
 
 ---------------------------------------------------------------------------
--- "Automatic posting: Off / Just me / My group", at the top of both pages
+-- "Automatic posting: Off / Just me / My group", at the top of the Automation page
 ---------------------------------------------------------------------------
 
 local MODES = {
@@ -165,15 +165,13 @@ local function BuildMainPage()
 
     local _, above = AddTitle(panel, PANEL_NAME, "Corporate jargon for your boss kills, wipes, loot and ready checks.")
 
-    local refreshMode
     if ns.GetAuto then
-        above, refreshMode = AddModeChoice(panel, above)
-        local details = AddButton(panel, 150, "When and where...", function()
+        local automation = AddButton(panel, 120, "Automation...", function()
             if not OpenCategory(ns.automationCategory) then
                 ns.Print("open Esc > Options > AddOns > " .. PANEL_NAME .. " > " .. AUTO_PANEL_NAME .. ".")
             end
         end)
-        details:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -34, -60) -- level with the heading
+        automation:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -34, -12) -- level with the title
     end
 
     local heading = panel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
@@ -260,7 +258,6 @@ local function BuildMainPage()
 
     local function Refresh()
         SyncContentWidth()
-        if refreshMode then refreshMode() end
         summary:SetText("|cff999999" .. PersonaSummary() .. "|r")
         for id, cb in pairs(checkboxes) do
             cb:SetChecked(ns.IsPersonaEnabled(id))

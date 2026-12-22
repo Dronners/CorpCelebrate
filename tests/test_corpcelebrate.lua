@@ -501,8 +501,8 @@ check(toggles[1]._text == "Tick group" and #WithText("FontString", "World of War
 toggles[1]:Click(); toggles[1]:Click()
 check(not ns.IsPersonaEnabled("alliance") and not ns.IsPersonaEnabled("horde"), "Untick group clears it")
 
-WithText("Button", "^When and where")[1]:Click()
-check(settingsState.opened == 8, "When and where button opens the Automation page")
+WithText("Button", "^Automation%.%.%.")[1]:Click()
+check(settingsState.opened == 8, "Automation button opens the Automation page")
 
 Corp("")
 check(settingsState.opened == 7, "/corp opens the options panel")
@@ -756,27 +756,27 @@ local radios = {}
 for _, f in ipairs(FramesOfKind("CheckButton")) do
     if f._template == "UIRadioButtonTemplate" then radios[#radios + 1] = f end
 end
-check(#radios == 6, "Off / Just me / My group on both pages")
+check(#radios == 3, "Off / Just me / My group once, on the Automation page")
 local function Chosen()
     local s = ""
     for _, r in ipairs(radios) do s = s .. (r._checked and "x" or "-") end
     return s
 end
-check(Chosen() == "x--x--", "automatic posting starts Off")
+check(Chosen() == "x--", "automatic posting starts Off")
 radios[2]:Click()
-check(ns.GetAuto("enabled") and ns.GetAuto("test") and Chosen() == "-x--x-", "Just me: on, in test mode, on both pages")
-radios[6]:Click()
-check(ns.GetAuto("enabled") and not ns.GetAuto("test") and Chosen() == "--x--x", "My group: on, test mode off")
-radios[6]:Click()
-check(Chosen() == "--x--x", "clicking the chosen one again keeps it chosen")
+check(ns.GetAuto("enabled") and ns.GetAuto("test") and Chosen() == "-x-", "Just me: on, in test mode")
+radios[3]:Click()
+check(ns.GetAuto("enabled") and not ns.GetAuto("test") and Chosen() == "--x", "My group: on, test mode off")
+radios[3]:Click()
+check(Chosen() == "--x", "clicking the chosen one again keeps it chosen")
 radios[1]:Click()
-check(not ns.GetAuto("enabled") and not ns.GetAuto("test") and Chosen() == "x--x--", "Off: both off")
+check(not ns.GetAuto("enabled") and not ns.GetAuto("test") and Chosen() == "x--", "Off: both off")
 Corp("auto on")
-check(Chosen() == "--x--x", "/corp auto on updates both pages")
+check(Chosen() == "--x", "/corp auto on updates the page")
 Corp("test on")
-check(Chosen() == "-x--x-", "/corp test on updates both pages")
+check(Chosen() == "-x-", "/corp test on updates the page")
 Corp("test off"); Corp("auto off")
-check(Chosen() == "x--x--", "/corp auto off updates both pages")
+check(Chosen() == "x--", "/corp auto off updates the page")
 
 local function Box(pattern) return WithText("CheckButton", pattern)[1] end
 check(Box("^Boss killed")._checked and Box("^Loot roll")._checked, "trigger boxes start ticked")
@@ -815,7 +815,7 @@ check(not firsts[1]._enabled and not minus[1]._enabled and not plus[1]._enabled 
 
 ns.SetMode("group")
 WithText("Button", "^Defaults$")[1]:Click()
-check(Chosen() == "x--x--" and firsts[1]._enabled and values[1]._text == "20%",
+check(Chosen() == "x--" and firsts[1]._enabled and values[1]._text == "20%",
     "Defaults button resets the page")
 
 -- Older settings code without sub-pages: Automation gets its own entry.

@@ -83,7 +83,7 @@ Your choices are saved between sessions.
 
 ## Automatic posting
 
-CorpCelebrate can post for you when something happens. It's **off until you turn it on**: type `/corp` and choose **My group** under **Automatic posting**, or type `/corp auto on`.
+CorpCelebrate can post for you when something happens. It's **off until you turn it on**: type `/corp`, click **Automation...** and choose **My group**, or type `/corp auto on`.
 
 | When | Posts a line like | First in each dungeon or raid | After that |
 |---|---|---|---|
@@ -100,11 +100,11 @@ CorpCelebrate can post for you when something happens. It's **off until you turn
 
 ### Test mode
 
-Want to see how it behaves before your group does? Type `/corp` and choose **Just me (try it out)**, or type `/corp auto on` and `/corp test on`. Automatic lines then show only in your own chat window, even solo in the open world, and when the chance says no you're told so, with the chance for next time. Your group sees nothing, and anyone else running CorpCelebrate posts as normal. When you're happy, choose **My group**, or type `/corp test off`.
+Want to see how it behaves before your group does? Type `/corp`, click **Automation...** and choose **Just me (try it out)**, or type `/corp auto on` and `/corp test on`. Automatic lines then show only in your own chat window, even solo in the open world, and when the chance says no you're told so, with the chance for next time. Your group sees nothing, and anyone else running CorpCelebrate posts as normal. When you're happy, choose **My group**, or type `/corp test off`.
 
 ### Fine-tuning
 
-On the Automation page (the **When and where...** button takes you there) you can:
+Also on the Automation page, you can:
 
 - switch each trigger on or off, choose whether the first one always posts, and set its chance: 100%, 50%, 33%, 25%, 20% or 10% (bags of 1, 2, 3, 4, 5 and 10)
 - choose **where** it posts: open world, dungeons, raids, battlegrounds and arenas. Raids, battlegrounds and arenas start unticked.
