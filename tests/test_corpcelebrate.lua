@@ -394,7 +394,7 @@ Corp("list")
 local listed = table.concat(printed, "\n")
 check(listed:find("Gavin Belson") and listed:find("Patrick Bateman"), "/corp list shows personas")
 local at = {}
-for i, text in ipairs({ "Office types", "HR Business", "Awkward bosses", "Michael Scott", "Ruthless bosses", "Logan Roy", "Azeroth", "Horde Head" }) do
+for i, text in ipairs({ "World of Warcraft", "Horde Head", "Office types", "HR Business", "Awkward bosses", "Michael Scott", "Ruthless bosses", "Logan Roy" }) do
     at[i] = listed:find(text, 1, true) or 0
 end
 local inOrder = true
@@ -469,13 +469,13 @@ check(#printed == printedCount + 1 and #WithText("FontString", "^|cffffd100" .. 
 -- Group buttons.
 local toggles = WithText("Button", "^Tick group$")
 check(#toggles == 4, "each group has a button")
-toggles[4]:Click()
+toggles[1]:Click()
 check(ns.IsPersonaEnabled("alliance") and ns.IsPersonaEnabled("horde") and not ns.IsPersonaEnabled("michael"),
     "Tick group ticks that group only")
-check(toggles[4]._text == "Untick group" and #WithText("FontString", "Azeroth|r  |cff9999992 of 2") == 1, "the group shows 2 of 2")
+check(toggles[1]._text == "Untick group" and #WithText("FontString", "World of Warcraft|r  |cff9999992 of 2") == 1, "the group shows 2 of 2")
 ns.SetPersonaEnabled("horde", false)
-check(toggles[4]._text == "Tick group" and #WithText("FontString", "Azeroth|r  |cff9999991 of 2") == 1, "part-ticked: the button ticks the rest")
-toggles[4]:Click(); toggles[4]:Click()
+check(toggles[1]._text == "Tick group" and #WithText("FontString", "World of Warcraft|r  |cff9999991 of 2") == 1, "part-ticked: the button ticks the rest")
+toggles[1]:Click(); toggles[1]:Click()
 check(not ns.IsPersonaEnabled("alliance") and not ns.IsPersonaEnabled("horde"), "Untick group clears it")
 
 WithText("Button", "^When and where")[1]:Click()

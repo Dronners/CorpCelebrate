@@ -29,6 +29,8 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines 
 
 | Group | Persona | What they're like | Lines |
 |---|---|---|---|
+| World of Warcraft | **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 77 |
+|  | **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 74 |
 | Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 172 |
 |  | **Agile Scrum Master** | Not a boss, a 'servant leader'. Wants to put your corpse run in Jira. | 34 |
 |  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 34 |
@@ -44,8 +46,6 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines 
 |  | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 42 |
 |  | **Gordon Ramsay** | Boiling mad, profanity-filter safe. Calls the wipe raw. | 34 |
 |  | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 34 |
-| Azeroth | **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 77 |
-|  | **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 74 |
 
 Only the LinkedIn Influencer is ticked to start with. If you untick everything, it's used anyway, so the commands always have something to say.
 

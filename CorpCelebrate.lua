@@ -11,10 +11,10 @@ ns.personaOrder = {}
 
 -- Headings the personas are listed under, in order. A persona without one of these goes under Others.
 local GROUPS = {
+    { id = "azeroth",  label = "World of Warcraft" },
     { id = "types",    label = "Office types" },
     { id = "awkward",  label = "Awkward bosses" },
     { id = "ruthless", label = "Ruthless bosses" },
-    { id = "azeroth",  label = "Azeroth" },
     { id = "others",   label = "Others" },
 }
 
