@@ -369,6 +369,9 @@ local function BuildAutomationPage()
     local thanks = AddCheckbox(area, 0, y, "Whisper a thank-you to strangers who buff you",
         function(on) ns.SetAuto("thanks", on) end)
     refreshParts[#refreshParts + 1] = function() thanks:SetChecked(ns.GetAuto("thanks")) end
+    local thanksNote = area:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    thanksNote:SetPoint("LEFT", thanks.label, "RIGHT", 10, 0)
+    thanksNote:SetText("|cff999999Spam protection built in|r")
     y = y - 30
     area:SetHeight(-y)
 
