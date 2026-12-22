@@ -2,7 +2,7 @@
 
 ## 1.7.2
 
-- Gordon Ramsay has a new insult.
+- Gordon Ramsay has a new insult, and Logan Roy is offering biscuits.
 - Marked as compatible with WoW Forever 1.60.2, currently on the public test realm, as well as 1.60.1.
 
 ## 1.7.1

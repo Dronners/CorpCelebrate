@@ -8,7 +8,7 @@ ns.RegisterPersona({
     description = "Media tycoon. Contemptuous, terrifying, never satisfied.",
 
     celebrations = {
-        "Uh-huh.",
+        "You killed it. Uh-huh. Do you want a biscuit?",
         "We won. Good. Now get out of my sight and do it again.",
         "Who are you people?",
         "We won because I built this party from nothing. You were just standing near it when it worked.",
