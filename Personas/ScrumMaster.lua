@@ -60,7 +60,7 @@ ns.RegisterPersona({
         "Thank you for {buff}! That wasn't even in the sprint. I've put a kudos card on the board.",
         "BUFF-1, \"Stranger gives me {buff}\". Status: Done. No meeting required. Thank you!",
         "Unplanned work, delivered instantly, without a stand-up? Thank you for {buff}. Please join my team.",
-        "{buff} has been deployed to production with zero defects. Thank you!",
+        "We've deployed {buff} to production with zero defects. Thank you!",
         "Thank you for {buff}. In the retro, under \"What went well\", I'm just going to write your name.",
     },
 })

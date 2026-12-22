@@ -119,7 +119,8 @@ CorpCelebrate can whisper a thank-you to strangers who buff you. For example, fr
 
 It's off until you turn it on. Tick **A stranger buffs you** on the Automation page, or type `/corp thanks on`. It's part of automatic posting, so that has to be on too. With **Just me (try it out)** you see the whispers but nobody gets them.
 
-- Each person gets one whisper every half hour at most, however many buffs they give you.
+- Each person gets one whisper every half hour at most. If they cast several buffs in a row, the whisper names them all.
+- Topping up a buff you already have counts too.
 - Only buffs that last two minutes or more count, so heals and shields don't set it off.
 - Whispers go out a few seconds after the buff, and never while you're fighting. If a fight lasts more than a minute, that thank-you is skipped.
 - The game hides buff details from add-ons during some fights, so buffs cast then may be missed.

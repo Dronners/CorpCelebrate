@@ -134,7 +134,11 @@ local function Load(opts)
     world.casters, world.names, world.guids = {}, {}, { player = "Player-1-ME" }
     UnitGUID = function(unit) return world.guids[unit] end
     UnitNameFromGUID = function(guid) local n = world.names[guid]; if n then return n[1], n[2] end end
-    C_UnitAuras = { GetAuraCasterGUID = function(_, id) return world.casters[id] end }
+    world.auras = {}
+    C_UnitAuras = {
+        GetAuraCasterGUID = function(_, id) return world.casters[id] end,
+        GetAuraDataByAuraInstanceID = function(_, id) return world.auras[id] end,
+    }
     issecretvalue = function(v) return world.secret ~= nil and v == world.secret end
     canaccessvalue = nil
     GetLootRollItemInfo = function(rollID) return "icon", "Item", 1, world.lootQuality[rollID] end
@@ -1271,6 +1275,38 @@ table.sort(times)
 check(#times == 3 and times[2] - times[1] >= 4 - 1e-6 and times[3] - times[2] >= 4 - 1e-6, "thanks: one each, spaced out")
 RunTimers()
 check(#sent == 3, "thanks: three people, three whispers")
+
+-- Several buffs from one person: the whisper names them all, once each.
+Outdoors()
+Buff(BOB); Buff(BOB, { name = "Dampen Magic" }); Buff(BOB)
+RunTimers()
+check(#sent == 1 and sent[1].msg:find("Arcane Intellect and Dampen Magic", 1, true), "thanks: names both buffs")
+Outdoors()
+Buff(BOB); Buff(BOB, { name = "Dampen Magic" }); Buff(BOB, { name = "Amplify Magic" }); RunTimers()
+check(sent[1].msg:find("Arcane Intellect, Dampen Magic and Amplify Magic", 1, true), "thanks: names three")
+Outdoors()
+for i = 1, 20 do Buff(BOB, { name = "Quite A Long Buff Name " .. i }) end
+RunTimers()
+check(#sent == 1 and #sent[1].msg <= 255 and sent[1].msg:find(" and Quite A Long Buff Name %d"), "thanks: names as many as fit")
+
+-- Topping up a buff arrives as an update.
+local function Update(by, extra)
+    nextAura = nextAura + 1
+    local aura = { auraInstanceID = nextAura, name = "Arcane Intellect", isHelpful = true,
+        duration = 1800, expirationTime = now + 1800 }
+    for k, v in pairs(extra or {}) do aura[k] = v end
+    world.casters[nextAura], world.auras[nextAura] = by, aura
+    FireEvent("UNIT_AURA", "player", { updatedAuraInstanceIDs = { nextAura } })
+end
+Outdoors()
+Update(BOB); RunTimers()
+check(#sent == 1 and sent[1].target == "Bob", "thanks: a topped-up buff counts")
+Update(ANN, { expirationTime = now + 1700 }); RunTimers()
+check(#sent == 1, "thanks: an update that didn't restart the buff doesn't")
+check(pcall(FireEvent, "UNIT_AURA", "player", { updatedAuraInstanceIDs = { 99999 } }) and #timers == 0, "thanks: an update for a buff that's gone is skipped")
+world.secret = "SECRET"
+check(pcall(FireEvent, "UNIT_AURA", "player", { updatedAuraInstanceIDs = { "SECRET" } })
+    and pcall(FireEvent, "UNIT_AURA", "player", { updatedAuraInstanceIDs = "SECRET" }) and #timers == 0, "thanks: hidden updates are skipped")
 
 -- What doesn't count.
 local function Ignored(label, by, extra)
