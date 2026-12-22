@@ -31,6 +31,9 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines 
 |---|---|---|---|
 | World of Warcraft | **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 77 |
 |  | **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 74 |
+|  | **Corporate Murloc** | Mrglglgl. Comes with a translation. | 38 |
+|  | **Overworked Peon** | Work, work. Would like a word about work-life balance. | 38 |
+|  | **DKP Raid Leader** | Performance management by spreadsheet. Everything costs you points. | 38 |
 | Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 172 |
 |  | **Agile Scrum Master** | Not a boss, a 'servant leader'. Wants to put your corpse run in Jira. | 34 |
 |  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 34 |
@@ -46,6 +49,10 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines 
 |  | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 42 |
 |  | **Gordon Ramsay** | Boiling mad, profanity-filter safe. Calls the wipe raw. | 34 |
 |  | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 34 |
+| Announcers | **Train Station Announcer** | We apologise for the late running of this boss kill. | 38 |
+|  | **Football Pundit** | At the end of the day, the boss had health and we took it off him. | 38 |
+|  | **Nature Documentary** | Hushed narration. Observes the group, but must never interfere. | 38 |
+|  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 38 |
 
 Only the LinkedIn Influencer is ticked to start with. If you untick everything, it's used anyway, so the commands always have something to say.
 
@@ -159,7 +166,7 @@ Each persona is a file in `Personas/`. Open one and add strings to its `celebrat
 ## Adding a persona
 
 1. Copy one of the files in `Personas/` and give it a new name, e.g. `Personas/AgileCoach.lua`.
-2. Change the `id` (short, lowercase, no spaces), `name` and `description`, and replace the lines. Set `group` to `types`, `awkward`, `ruthless` or `azeroth`; without one it's listed under Others.
+2. Change the `id` (short, lowercase, no spaces), `name` and `description`, and replace the lines. Set `group` to `azeroth`, `types`, `awkward`, `ruthless` or `announcers`; without one it's listed under Others.
 3. Add the file to `CorpCelebrate.toc`, after the other persona files and before `Automation.lua`.
 
 It appears in the options panel and in `/corp list` automatically. To remove a persona, delete its file and its line in the `.toc`.

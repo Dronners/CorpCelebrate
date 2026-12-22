@@ -28,5 +28,12 @@ Personas\GordonRamsay.lua
 Personas\PatrickBateman.lua
 Personas\AllianceHeadOffice.lua
 Personas\HordeHeadOffice.lua
+Personas\Murloc.lua
+Personas\Peon.lua
+Personas\DKPRaidLeader.lua
+Personas\StationAnnouncer.lua
+Personas\FootballPundit.lua
+Personas\NatureDocumentary.lua
+Personas\AirlineCaptain.lua
 Automation.lua
 Options.lua

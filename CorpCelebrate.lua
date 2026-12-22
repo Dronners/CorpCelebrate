@@ -15,6 +15,7 @@ local GROUPS = {
     { id = "types",    label = "Office types" },
     { id = "awkward",  label = "Awkward bosses" },
     { id = "ruthless", label = "Ruthless bosses" },
+    { id = "announcers", label = "Announcers" },
     { id = "others",   label = "Others" },
 }
 

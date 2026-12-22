@@ -1,0 +1,63 @@
+-- Persona: Football Pundit
+-- half-time analysis from the studio sofa
+local _, ns = ...
+
+ns.RegisterPersona({
+    id = "pundit",
+    name = "Football Pundit",
+    group = "announcers",
+    description = "At the end of the day, the boss had health and we took it off him.",
+
+    celebrations = {
+        "Great win. At the end of the day, the boss had health, and we've taken it off him. Simple as that.",
+        "Massive result, Gary. You don't get three points for nearly killing a boss.",
+        "What a win! The boss has gone missing in the second half, and you can't do that at this level.",
+        "Get in! It's a game of two halves, and the boss was only alive for one of them.",
+        "Boss down! The gaffer will be delighted. He'll say he isn't. He'll be delighted.",
+        "Superb win. You can have all the tactics in the world, but sometimes you've just got to hit it with an axe.",
+        "Lovely win, that. The tank's put in a real shift. That'll hurt in the morning.",
+        "We've won it, Clive! It wasn't pretty, but nobody remembers pretty. They remember the loot.",
+        "Big, big win. But we're not getting carried away. We're taking it one boss at a time.",
+        "Cracking kill. People ask, could that boss do it on a wet Tuesday night in Westfall? Not now, he can't.",
+        "Winners! And credit to the boss, he's had a real go. But he's had nobody in midfield.",
+        "Full time! The boss is dead, and there'll be some sore heads in that dressing room tomorrow.",
+    },
+
+    wipes = {
+        "It's a wipe, but everyone gave 110%. The trouble is, the boss gave 111.",
+        "That's a wipe, and it's shocking defending. You can't give a boss that much space in the box.",
+        "We'll be disappointed with that. We've started well, then we've died, and from there it's always difficult.",
+        "For me, Clive, that's a wipe all day long. I've seen them given.",
+        "You've got to ask questions of the healers there, Gary. And the tank. And whoever's idea this was.",
+        "The gaffer's lost the dressing room. He's also lost the tank.",
+        "It's a wipe, but there are positives. I can't think of any now. I'll have them for you after the break.",
+        "The gaffer's got the full backing of the board after that wipe, so he'll be gone by the next pull.",
+    },
+
+    loot = {
+        "What a signing! That'll go straight into the first team.",
+        "Lovely drop. And on a free transfer as well. You don't see that these days.",
+        "Great bit of business, that. A proper, old-fashioned piece of loot.",
+        "Big roll coming up, Gary. It's all about who wants it more. It's not, it's random. But it's all about who wants it more.",
+        "Whoever gets that will be over the moon. Everyone else will be sick as a parrot.",
+        "There's been a late bid for that item, Clive. The agent's on the phone. The agent's a gnome.",
+        "Now that's an upgrade. You look at the old one and think, how was that ever getting a game?",
+        "Watch the rogue here, Clive. Off the shoulder, late run into the box, and it's rolled need on a staff.",
+    },
+
+    pulls = {
+        "Big few minutes coming up. We've just got to keep it tight at the back and not stand in anything.",
+        "Ready check. There are no easy games at this level, Gary. Especially this one. It's got a massive sword.",
+        "The gaffer's told them to go out there and express themselves. I'd rather they used the tactics.",
+        "Two minutes to kick-off, and the mage still hasn't come out of the tunnel.",
+        "Here we go, then. Massive pull, this. A real six-pointer. I don't know what that means here either.",
+    },
+
+    afk = {
+        "I'm subbing myself off. It's a tight hamstring and a full kettle.",
+        "We'll be right back after this short break. I might not be. I'm making a sandwich.",
+        "I'm coming off for five minutes, gaffer. Give me a round of applause as I go. I like that.",
+        "I'm AFK. VAR is checking whether that was the doorbell.",
+        "I'm going down the tunnel early to beat the traffic. Back in five.",
+    },
+})

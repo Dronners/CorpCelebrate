@@ -251,7 +251,7 @@ local function LastPrinted() return printed[#printed] or "" end
 ---------------------------------------------------------------------------
 
 Load()
-check(#ns.personaOrder == 17, "17 personas registered (got " .. #ns.personaOrder .. ")")
+check(#ns.personaOrder == 24, "24 personas registered (got " .. #ns.personaOrder .. ")")
 check(ns.personaOrder[1] == "influencer", "default persona listed first")
 local defaults = 0
 for _, id in ipairs(ns.personaOrder) do
@@ -403,11 +403,11 @@ check(at[1] > 0 and inOrder, "/corp list puts personas under their group")
 -- Every shipped persona has a group; one without still shows up.
 local groups, grouped = ns.PersonaGroups(), 0
 for _, g in ipairs(groups) do grouped = grouped + #g.ids end
-check(#groups == 4 and grouped == #ns.personaOrder, "every persona is in one of the four groups")
+check(#groups == 5 and grouped == #ns.personaOrder, "every persona is in one of the five groups")
 ns.RegisterPersona({ id = "stray", name = "Stray", celebrations = { "Hi" } })
 ns.RegisterPersona({ id = "typo", name = "Typo", group = "nosuch", celebrations = { "Hi" } })
 groups = ns.PersonaGroups()
-check(groups[5] and groups[5].label == "Others" and #groups[5].ids == 2, "a persona with no known group goes under Others")
+check(groups[6] and groups[6].label == "Others" and #groups[6].ids == 2, "a persona with no known group goes under Others")
 Corp("nonsense")
 check(LastPrinted():find("/corp who"), "unknown subcommand shows help")
 
@@ -468,13 +468,13 @@ check(#printed == printedCount + 1 and #WithText("FontString", "^|cffffd100" .. 
     "Preview shows the line on the page as well as in chat")
 -- Group buttons.
 local toggles = WithText("Button", "^Tick group$")
-check(#toggles == 4, "each group has a button")
+check(#toggles == 5, "each group has a button")
 toggles[1]:Click()
 check(ns.IsPersonaEnabled("alliance") and ns.IsPersonaEnabled("horde") and not ns.IsPersonaEnabled("michael"),
     "Tick group ticks that group only")
-check(toggles[1]._text == "Untick group" and #WithText("FontString", "World of Warcraft|r  |cff9999992 of 2") == 1, "the group shows 2 of 2")
+check(toggles[1]._text == "Untick group" and #WithText("FontString", "World of Warcraft|r  |cff9999995 of 5") == 1, "the group shows 5 of 5")
 ns.SetPersonaEnabled("horde", false)
-check(toggles[1]._text == "Tick group" and #WithText("FontString", "World of Warcraft|r  |cff9999991 of 2") == 1, "part-ticked: the button ticks the rest")
+check(toggles[1]._text == "Tick group" and #WithText("FontString", "World of Warcraft|r  |cff9999994 of 5") == 1, "part-ticked: the button ticks the rest")
 toggles[1]:Click(); toggles[1]:Click()
 check(not ns.IsPersonaEnabled("alliance") and not ns.IsPersonaEnabled("horde"), "Untick group clears it")
 

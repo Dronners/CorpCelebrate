@@ -1,0 +1,63 @@
+-- Persona: Corporate Murloc
+-- murloc noises, then what they mean in management-speak
+local _, ns = ...
+
+ns.RegisterPersona({
+    id = "murloc",
+    name = "Corporate Murloc",
+    group = "azeroth",
+    description = "Mrglglgl. Comes with a translation.",
+
+    celebrations = {
+        "Mrglglglgl! (Translation: great win, team. Let's circle back on the loot.)",
+        "Aaaaaughibbrgubugbugrguburgle! (Translation: boss down. Delighted. Full statement to follow.)",
+        "Mrgl mrgl! (Translation: the boss is dead, and so is the backlog.)",
+        "Mmmrrrggglll! (Translation: we won. I'd like to thank the tadpoles at home for their support.)",
+        "Grglmrgl! (Translation: a win, and a very strong quarter for the coastal team.)",
+        "Mrrrgl glrgl mrgl! (Translation: victory. Please reply-all with 'mrgl' so we know you're engaged.)",
+        "MRGLGLGL! (Translation: we did it. Sorry for shouting. It's the only volume I have.)",
+        "Mrgl. (Translation: outstanding kill. I have forty slides on why it was my idea.)",
+        "Glrglrgl mrgl mrrgl glgl mrgl mrglgl grrgl! (Translation: nice kill.)",
+        "Mrgl! (Translation: great news, the boss has been successfully transitioned to being dead.)",
+        "Mrglmrgl glub! (Translation: big win. Celebratory fish in the break room. Please label your fish.)",
+        "Rrrgl mrgl! (Translation: boss down. Twelve of my colleagues ran in uninvited, and I stand by every one of them.)",
+    },
+
+    wipes = {
+        "Mrgl. Mrrrgl mrgl. (Translation: per my last email, don't stand in the fire.)",
+        "Mrrrrgl... (Translation: we wiped. I'm taking this offline, by which I mean into the sea.)",
+        "Glub. (Translation: I have no further comment on that wipe.)",
+        "Mrglgl mrgl? (Translation: can someone walk me through what we thought was happening there?)",
+        "Mrgl mrgl mrgl. (Translation: lessons were learned. None of them by me.)",
+        "Grrrgl. (Translation: at 10% health I ran off to get help, as per company policy. I came back with six more problems.)",
+        "Mrgl glrgl. (Translation: let's not call it a wipe. Let's call it low tide.)",
+        "Mrglglgl! (Translation: I clearly said 'run'. It's not my fault nobody here did the language course.)",
+    },
+
+    loot = {
+        "Mrgl?! (Translation: is anyone rolling on that, or can I put it in my mouth?)",
+        "Mrglgl mrgl. (Translation: lovely drop. I have no pockets, but I'd like to be considered.)",
+        "Mrrrgl! (Translation: congratulations. It's shiny. That concludes my appraisal of the item.)",
+        "Glrgl mrgl. (Translation: need. I can't use it. I just need to feel valued.)",
+        "Mrgl mrgl glub. (Translation: loot is awarded on performance, seniority and number of fins.)",
+        "Mrglmrgl. (Translation: I can offer three clams and a lightly used fish for that.)",
+        "Glrgl! (Translation: it's a fantastic piece of kit. I assume it floats.)",
+        "Mrgl mrrrgl. (Translation: please submit all loot requests in writing. I can't read, so it's very fair.)",
+    },
+
+    pulls = {
+        "Mrglglgl? (Translation: is everyone ready? Blink sideways for yes.)",
+        "Mrgl mrgl mrgl! (Translation: ready check. If you pull one of us, you pull all of us. That's teamwork.)",
+        "Mrrrgl. (Translation: quick stand-up before we pull. I always stand like this.)",
+        "Glrgl! (Translation: the strategy is to run at it, screaming. It's worked on every beach so far.)",
+        "Mrgl? Mrgl. (Translation: any questions before we pull? No, me neither. I've understood nothing.)",
+    },
+
+    afk = {
+        "Mrgl. (Translation: back in five. I'm drying out.)",
+        "Mrglgl glub. (Translation: stepping away. If it's urgent, stand near the shore and I'll find you.)",
+        "Mrrrgl mrgl. (Translation: on a call with the coastal office. It's mostly just this noise.)",
+        "Glub glub. (Translation: I'm AFK. My out-of-office message is also this.)",
+        "Glrgl mrgl. (Translation: nipping out for sushi. It's awkward. I know most of them.)",
+    },
+})

@@ -1,0 +1,63 @@
+-- Persona: DKP Raid Leader
+-- runs the raid like a failing department; everything costs DKP
+local _, ns = ...
+
+ns.RegisterPersona({
+    id = "dkp",
+    name = "DKP Raid Leader",
+    group = "azeroth",
+    description = "Performance management by spreadsheet. Everything costs you points.",
+
+    celebrations = {
+        "Boss dead! Plus 10 DKP to everyone. Minus 10 DKP to everyone for taking that long.",
+        "That's a kill! I'm proud of you all. That'll be 5 DKP.",
+        "Boss down! Outstanding. I've updated the DKP spreadsheet. You don't get to see the DKP spreadsheet.",
+        "We got it! That's what happens when people listen. Minus 5 DKP to whoever just said 'finally'.",
+        "Kill confirmed! Bonus DKP to the healers. The rest of you know what you did.",
+        "Boss down! Great work, everyone. Voice chat in ten minutes to discuss why it wasn't great work.",
+        "That's a kill! Plus 50 DKP for the tank. The tank is my brother-in-law. These facts are unrelated.",
+        "Boss dead! Top damage gets 20 DKP. Top damage is me. I don't make the rules. I do make the rules.",
+        "We did it! Take a moment to enjoy that. Moment's over. That was 2 DKP.",
+        "Victory! I'd like to thank everyone I carried. You'll find the carrying fee on your DKP statement.",
+        "Boss down! Full DKP for anyone who was on time, flasked and silent. So, nobody. Well done, though.",
+        "It's dead! I only shouted four times, which is a guild record. Plus 1 DKP each.",
+    },
+
+    wipes = {
+        "That's a wipe. Whoever stood in that, minus 50 DKP and a meeting with me.",
+        "Wipe. Nobody release. Nobody speak. I'm opening the DKP spreadsheet.",
+        "We wiped. I've read the logs. I've named names. The document is forty pages.",
+        "That's a wipe. Minus 50 DKP for everyone, me included. Actually, not me.",
+        "Wipe. I'm not shouting. This is my normal voice. Minus 10 DKP for saying I was shouting.",
+        "We wiped because of one person. I won't say who. They know. Their DKP knows.",
+        "Wipe. Some of you now have negative DKP. You owe the guild a sword.",
+        "Right, that's a wipe. Did anybody read the tactics I posted? All nine pages? Including the appendix?",
+    },
+
+    loot = {
+        "Nice drop. Bidding starts at 100 DKP. If you have to ask how much you've got, you haven't got it.",
+        "Loot's up! The loot council has met. The loot council is me. It was a short meeting.",
+        "That's a big upgrade for someone with good attendance. So hands down, everyone who 'had a thing' on Tuesday.",
+        "Grats on the loot! That's eight months of DKP for something you'll replace in a fortnight.",
+        "Loot here is decided by DKP. I'm the only one who understands the DKP. That's the system working.",
+        "Lovely item. Whoever gets it, I'll be watching your damage. I was already watching your damage.",
+        "Nice drop. You can have it on DKP finance: nothing now, and then your weekends until spring.",
+        "Loot's down. Looking at it is free. Linking it in chat and asking 'is this good?' is 10 DKP.",
+    },
+
+    pulls = {
+        "Ready check. Not being ready is 10 DKP. Clicking 'ready' when you're not ready is 50.",
+        "Pulling in ten. Early pulls cost 50 DKP. Jokes cost 20.",
+        "Ready check. I'm explaining this fight once, for the fifth time. Questions are 5 DKP.",
+        "Flasks, food, silence. In that order. DKP is on the line. Pulling.",
+        "Ready check. I can see who hasn't eaten. I can always see who hasn't eaten. That's 5 DKP.",
+    },
+
+    afk = {
+        "I'm AFK for two minutes. Nobody pull, nobody talk, nobody touch the DKP spreadsheet.",
+        "AFK. Yes, I know going AFK is minus 10 DKP. It doesn't apply to me. Read the rules. I wrote them.",
+        "Back in five. I've left someone in charge of DKP. I'm not saying who. Behave as if it's everyone.",
+        "AFK. My mum needs the phone line. Minus 10 DKP, Mum.",
+        "Two minutes, everyone. I'm going to stand in the garden and think about your DKP.",
+    },
+})

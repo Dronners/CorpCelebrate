@@ -2,8 +2,9 @@
 
 ## 1.7.0
 
+- **Seven new personas.** For World of Warcraft: Corporate Murloc (with translations), Overworked Peon and DKP Raid Leader. And a new group, Announcers: Train Station Announcer, Football Pundit, Nature Documentary and Airline Captain. They start unticked.
 - **Clearer options page.** Automatic posting is now one choice at the top of the page `/corp` opens: Off, Just me (try it out) or My group.
-- **Personas are grouped:** World of Warcraft, Office types, Awkward bosses and Ruthless bosses. Each group has a button to tick or untick all of it.
+- **Personas are grouped:** World of Warcraft, Office types, Awkward bosses, Ruthless bosses and Announcers. Each group has a button to tick or untick all of it.
 - **Untick all** button and `/corp none`, so you can clear the personas and pick your own.
 - Chances and timings have - and + buttons instead of one button that cycled round.
 - Previewed lines show on the options page as well as in chat.
