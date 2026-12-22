@@ -55,4 +55,12 @@ ns.RegisterPersona({
         "Popping away for an urgent confidential HR matter (the kettle). Back soon.",
         "Setting my status to Away to practise healthy boundaries. Be right back.",
     },
+
+    thanks = {
+        "Thank you for {buff}! I've added a gold star to your file. Yes, you have a file.",
+        "Thank you for {buff}. You'll shortly receive a survey about how being kind made you feel.",
+        "I feel so seen, supported and buffed right now. Thank you for {buff}!",
+        "Thank you for {buff}! You're our Colleague of the Month. You don't work here, but we're very inclusive.",
+        "Just a quick note to say thank you for {buff}. Please don't worry, this isn't a disciplinary.",
+    },
 })

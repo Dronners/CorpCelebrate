@@ -99,4 +99,12 @@ ns.RegisterPersona({
         "AFK, I'm helping a Horde chap look for Mankrik's wife. Again. She's never where he says she is.",
         "AFK, Azuregos has teleported me to Azshara for a mandatory one-to-one. Back when the flight path allows.",
     },
+
+    thanks = {
+        "Stormwind Head Office thanks you for {buff}. The King has been informed. He said \"who?\", but warmly.",
+        "By the Light, {buff}! Thank you. A certificate is on its way to you by gryphon.",
+        "Thank you for {buff}. In recognition, you may now use the good chairs in Stormwind Keep.",
+        "Thank you for {buff}! Your kindness has been minuted, stamped and filed in triplicate.",
+        "Thank you for {buff}. In return, may I recommend a cheese shop? It's definitely just a cheese shop.",
+    },
 })

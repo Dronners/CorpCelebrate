@@ -63,4 +63,12 @@ ns.RegisterPersona({
         "BRB, checking the kettle. Don't burn anything while my back is turned.",
         "I'm going OUTSIDE! I need AIR! Nobody pull! Nobody COOK! Nobody even LOOK at the boss!",
     },
+
+    thanks = {
+        "{buff}?! For ME?! Finally, somebody who can COOK! Thank you! Beautiful!",
+        "{buff}! STUNNING! Done to PERFECTION! Thank you! Where have you BEEN all day?!",
+        "Look at that {buff}! LOOK at it! THAT'S how it's done! Thank you, you absolute STAR!",
+        "YES! {buff}! Fresh! Generous! And NOT RAW! Thank you!",
+        "Oh, come HERE, you! {buff}, for a total STRANGER?! What a big HEART! Thank you!",
+    },
 })

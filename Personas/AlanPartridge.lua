@@ -55,4 +55,12 @@ ns.RegisterPersona({
         "Stepping away for a quick boiled egg. Do not engage the boss while I'm eating.",
         "Back in a tick. Somebody tell a mildly amusing anecdote about dual carriageways while I'm gone.",
     },
+
+    thanks = {
+        "{buff}, from a total stranger? Back of the net! Thank you!",
+        "Thank you for {buff}. You're a credit to your county. Unless it's Suffolk.",
+        "Aha! {buff}! Thank you, kind stranger. I'd offer you a lift, but I've just had the car valeted.",
+        "Thank you for {buff}. The next record is for you. I don't have a record. Just hum something.",
+        "Thank you for {buff}. Lynn, put this person on the Christmas card list. The good cards.",
+    },
 })

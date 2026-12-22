@@ -60,4 +60,12 @@ ns.RegisterPersona({
         "Glub glub. (Translation: I'm AFK. My out-of-office message is also this.)",
         "Glrgl mrgl. (Translation: nipping out for sushi. It's awkward. I know most of them.)",
     },
+
+    thanks = {
+        "Mrglglgl! (Translation: thank you for {buff}. I'm genuinely touched. Also damp.)",
+        "Mrgl mrgl mrgl! (Translation: {buff}! Thank you. You're a credit to the shoreline.)",
+        "Aaaaughibbrgubugbugrguburgle! (Translation: thank you for {buff}. That was not a threat.)",
+        "Mmmrrggl! (Translation: many thanks for {buff}. A fish is in the post.)",
+        "Grglrgl! (Translation: thanks for {buff}. I'll be telling the tadpoles about you.)",
+    },
 })

@@ -63,4 +63,12 @@ ns.RegisterPersona({
         "Quick break. Try not to lose all our capital while I'm gone.",
         "Away from the desk. Keep the engine running.",
     },
+
+    thanks = {
+        "{buff}, for nothing? Kid, you've got a lot to learn about business. But thank you.",
+        "Thank you for {buff}. Rule one: never give it away for free. Please don't learn it.",
+        "{buff}, and you didn't ask for a cut? I should be worried. Thank you, pal.",
+        "{buff} for zero down. Best deal I've made all year, and I didn't even have to lie. Thank you.",
+        "Thank you for {buff}. Greed is good. But you're not so bad either.",
+    },
 })

@@ -60,4 +60,12 @@ ns.RegisterPersona({
         "I'm being held at a red signal. The signal is the doorbell. We'll be moving shortly.",
         "The driver has left the train to buy a sausage roll. We apologise for any inconvenience this may cause.",
     },
+
+    thanks = {
+        "This is a passenger announcement. Thank you to the person who provided {buff}. It's the best service we've had all year.",
+        "{buff} has arrived on time. We apologise for any confusion this may cause. Thank you.",
+        "Thank you for {buff}. Please mind the gap between you and everybody else today. It's enormous.",
+        "The 14:05 {buff} has now arrived at platform me. Thank you for travelling out of your way.",
+        "Thank you for {buff}. If you see something kind, say something kind. See it. Say it. Buffed.",
+    },
 })

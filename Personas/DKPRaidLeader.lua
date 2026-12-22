@@ -60,4 +60,12 @@ ns.RegisterPersona({
         "AFK. My mum needs the phone line. Minus 10 DKP, Mum.",
         "Two minutes, everyone. I'm going to stand in the garden and think about your DKP.",
     },
+
+    thanks = {
+        "Thank you for {buff}. That's plus 10 DKP. You're not in the guild, but I've started you a row.",
+        "{buff}, without being asked? I've been begging my own raid for that since March. Thank you. Plus 20 DKP.",
+        "Thank you for {buff}. We're recruiting, by the way. There's only a short exam.",
+        "Thank you for {buff}. Right person, right time, no reminder needed. I've had to sit down.",
+        "Thank you for {buff}. I've added a tab to the spreadsheet called \"Nice People\". So far it's just you.",
+    },
 })

@@ -64,4 +64,12 @@ ns.RegisterPersona({
         "Hold everything. I've got an emergency on the other line. Try not to implode.",
         "Two minutes. If anyone pulls, I will take that keyboard and [REDACTED]. Sideways. Kind regards, Malcolm.",
     },
+
+    thanks = {
+        "{buff}? From a total stranger? With no agenda? Who ARE you? Thank you.",
+        "Thank you for {buff}. That's the first competent thing I've seen anybody do all [REDACTED] day.",
+        "OFFICIAL STATEMENT: Thank you for {buff}. UNOFFICIAL STATEMENT: You're a [REDACTED] legend.",
+        "Thank you for {buff}. I work with forty people and not one of them has ever done that. You're a diamond.",
+        "Thank you for {buff}. If anybody asks, I was gracious about it. Get that in the papers.",
+    },
 })

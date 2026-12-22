@@ -202,4 +202,11 @@ ns.RegisterPersona({
         "Away from keyboard, but never away from the mission. Back shortly.",
     },
 
+    thanks = {
+        "A stranger just gave me {buff}. They didn't have to. They chose to. Here's what it taught me about leadership. Thank you.",
+        "I wasn't going to share this, but someone just gave me {buff}. No ask. No agenda. Just impact. Thank you. Agree?",
+        "Thank you for {buff}. I've endorsed you for three skills: Kindness, Buffs, and Walking Past At The Right Moment.",
+        "Huge thanks for {buff}! Companies don't buff people. People buff people. Let's connect.",
+        "Humbled to receive {buff} today. Some people walk past. You leaned in. Thank you.",
+    },
 })

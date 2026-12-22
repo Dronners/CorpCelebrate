@@ -66,4 +66,12 @@ ns.RegisterPersona({
         "Yeahhh, taking a quick break. Gonna need you all to keep working late while I'm gone.",
         "So I'll be right back. If you could go ahead and finish clearing that trash before I get back, that'd be terrific.",
     },
+
+    thanks = {
+        "Yeahhh, thanks for {buff}. If you could go ahead and do that every day, that'd be great.",
+        "Hiii. What's happening. Just wanted to say thanks for {buff}. Mmmkay? Great.",
+        "Mmmkay, so I got {buff}. Terrific. There was no cover sheet on it, but we'll let that go. Thanks.",
+        "Yeahhh, thanks a bunch for {buff}. I'm gonna go ahead and mention you to the Bobs. In a good way.",
+        "Yeahhh, thanks for {buff}. So I'm gonna go ahead and let you have Saturday off. Just the morning.",
+    },
 })

@@ -96,4 +96,12 @@ ns.RegisterPersona({
         "BRB, the murlocs have got into the break room again. Mrglglgl, apparently. HR is investigating.",
         "BRB, Azuregos has teleported me to Azshara for surprise team-building. I didn't bring a coat.",
     },
+
+    thanks = {
+        "{buff}! Orgrimmar Head Office salutes you! Blood and thunder! And thank you!",
+        "Lok'tar! Thank you for {buff}! You have honour. HR will confirm this in writing.",
+        "Thank you for {buff}. The Warchief will hear of this. It's on the agenda, under Any Other Business.",
+        "{buff}! You have strength, honour and, unusually, manners. Thank you!",
+        "Thank you for {buff}. A wolf never forgets a kindness. Neither does our expenses team.",
+    },
 })

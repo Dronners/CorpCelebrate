@@ -60,4 +60,12 @@ ns.RegisterPersona({
         "Peon back in five. Peon going to lie down near some wood so it look like work.",
         "Peon gone for lunch. Lunch is one turnip. Peon back in one turnip.",
     },
+
+    thanks = {
+        "Someone give Peon {buff}! Nobody ever give Peon anything. Thank you. Peon feel special.",
+        "{buff}? For Peon? Not for overseer? You sure? Thank you!",
+        "Peon get no pay rise. Peon get no holiday. But Peon get {buff}! Thank you!",
+        "Thank you for {buff}! Now Peon can work twice as hard. Please don't tell overseer.",
+        "Thank you for {buff}! Peon going to tell everyone at the lumber mill. Peon has nice friend now.",
+    },
 })

@@ -17,7 +17,7 @@ local KEY_FOR = {
     pull = "pulls",
     afk = "afk",
 }
-local MIN_LINES = { celebrations = 8, wipes = 8, loot = 8, pulls = 5, afk = 5 }
+local MIN_LINES = { celebrations = 8, wipes = 8, loot = 8, pulls = 5, afk = 5, thanks = 5 }
 
 local failures, checks = 0, 0
 local function check(cond, label)
@@ -49,6 +49,7 @@ local function NewFrame(kind)
     setmetatable(f, { __index = function() return function() end end })
     f.SetScript = function(self, name, fn) self._scripts[name] = fn end
     f.RegisterEvent = function(self, e) self._events[e] = true end
+    f.RegisterUnitEvent = function(self, e, unit) self._events[e] = unit end
     f.UnregisterEvent = function(self, e) self._events[e] = nil end
     f.SetText = function(self, t) self._text = t end
     f.SetChecked = function(self, v) self._checked = v and true or false end
@@ -99,9 +100,9 @@ local function Load(opts)
     C_ChatInfo, SendChatMessage, Settings = nil, nil, nil
     CorpCelebrateDB = opts.db
 
-    local sender = function(msg, chan)
+    local sender = function(msg, chan, _, target)
         if opts.sendErrors then error("protected") end
-        sent[#sent + 1] = { msg = msg, chan = chan }
+        sent[#sent + 1] = { msg = msg, chan = chan, target = target }
     end
     C_ChatInfo = {
         RegisterAddonMessagePrefix = function() end,
@@ -129,6 +130,13 @@ local function Load(opts)
         world.deathChecks = world.deathChecks + 1
         return world.dead[unit] or false
     end
+    -- Buffs: world.casters[auraInstanceID] = GUID; world.names[GUID] = { name, realm }.
+    world.casters, world.names, world.guids = {}, {}, { player = "Player-1-ME" }
+    UnitGUID = function(unit) return world.guids[unit] end
+    UnitNameFromGUID = function(guid) local n = world.names[guid]; if n then return n[1], n[2] end end
+    C_UnitAuras = { GetAuraCasterGUID = function(_, id) return world.casters[id] end }
+    issecretvalue = function(v) return world.secret ~= nil and v == world.secret end
+    canaccessvalue = nil
     GetLootRollItemInfo = function(rollID) return "icon", "Item", 1, world.lootQuality[rollID] end
     DEFAULT_CHAT_FRAME = { AddMessage = function(_, m) printed[#printed + 1] = m end }
     CreateFrame = function(kind, _, _, template)
@@ -259,7 +267,7 @@ for _, id in ipairs(ns.personaOrder) do
     if p.enabledByDefault then defaults = defaults + 1 end
     check(type(p.name) == "string" and type(p.description) == "string", id .. ": has a name and description")
     local seenInPersona = {}
-    for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk" }) do
+    for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk", "thanks" }) do
         local minCount = MIN_LINES[key]
         check(type(p[key]) == "table" and #p[key] >= minCount, id .. ": at least " .. minCount .. " " .. key)
         for _, line in ipairs(p[key] or {}) do
@@ -268,6 +276,12 @@ for _, id in ipairs(ns.personaOrder) do
             check(not line:lower():find("pizza"), id .. ": no pizza: " .. line)
             check(not seenInPersona[line], id .. ": no duplicate lines: " .. line)
             seenInPersona[line] = true
+            if key == "thanks" then -- the stranger has to be able to tell what it's for
+                check(line:find("{buff}", 1, true) and #line <= 200, id .. ": names the buff, with room for a long one: " .. line)
+                check(line:lower():find("thank") or line:find("[Cc]heers"), id .. ": says thanks: " .. line)
+            else
+                check(not line:find("{", 1, true), id .. ": no stray {buff}: " .. line)
+            end
         end
     end
 end
@@ -519,7 +533,6 @@ check(ns.GetAuto("places", "raid") == false and ns.GetAuto("places", "pvp") == f
 check(ns.GetAuto("places", "dungeon") == true and ns.GetAuto("places", "world") == true, "defaults: dungeons and open world on")
 check(ns.GetAuto("odds", "win") == 5 and ns.GetAuto("odds", "wipe") == 4 and ns.GetAuto("odds", "loot") == 5, "defaults: 1 in 5 kills, 1 in 4 wipes, 1 in 5 loot")
 check(ns.GetAuto("first", "win") and ns.GetAuto("first", "wipe") and not ns.GetAuto("first", "loot"), "defaults: first kill and wipe always, loot not")
-check(ns.GetAuto("cooldown") == 30, "defaults: 30 second cooldown")
 
 -- /corp auto on|off.
 Corp("auto on")
@@ -553,10 +566,10 @@ check(#sent == 1, "cooldown: second kill within 30s posts nothing")
 now = now + 31
 FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
 check(#sent == 2, "cooldown: posts again after 30s")
-ns.SetAuto("cooldown", 60)
+CorpCelebrateDB.auto.cooldown = 120 -- a setting from older versions
 now = now + 45
 FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
-check(#sent == 2, "cooldown setting: 60s respected")
+check(#sent == 3, "cooldown: a gap saved by an older version is ignored")
 
 -- Another copy claims first: we stay quiet. Our own echo doesn't count.
 AutoParty()
@@ -772,10 +785,10 @@ check(#firsts == 4 and firsts[1]._checked and not firsts[3]._checked, "always th
 firsts[3]:Click()
 check(ns.GetAuto("first", "loot") == true, "always the first box ticks loot")
 
--- Steppers: win, wipe, loot, pull, then the gap.
+-- Steppers: win, wipe, loot, pull.
 local minus, plus = WithText("Button", "^%-$"), WithText("Button", "^%+$")
 local values = WithText("FontString", "^%d+%%$")
-check(#minus == 5 and #plus == 5, "a - and + for each chance and for the gap")
+check(#minus == 4 and #plus == 4, "a - and + for each chance")
 check(#values == 4 and values[1]._text == "20%" and values[2]._text == "25%", "chances shown as percentages")
 plus[1]:Click()
 check(ns.GetAuto("odds", "win") == 4 and values[1]._text == "25%", "+ makes a line more likely")
@@ -785,10 +798,6 @@ minus[1]:Click()
 check(ns.GetAuto("odds", "win") == 10, "- does nothing at the end: no wrapping round")
 for _ = 1, 10 do plus[1]:Click() end
 check(ns.GetAuto("odds", "win") == 1 and values[1]._text == "100%" and not plus[1]._enabled and minus[1]._enabled, "+ stops at 100%")
-local gap = WithText("FontString", "seconds$")[1]
-check(gap and gap._text == "30 seconds", "gap shows 30 seconds")
-plus[5]:Click()
-check(ns.GetAuto("cooldown") == 60 and gap._text == "60 seconds", "+ lengthens the gap")
 
 Box("^Boss killed"):Click()
 check(ns.GetAuto("triggers", "win") == false, "trigger box unticks a trigger")
@@ -797,7 +806,7 @@ check(not firsts[1]._enabled and not minus[1]._enabled and not plus[1]._enabled 
 
 ns.SetMode("group")
 WithText("Button", "^Defaults$")[1]:Click()
-check(Chosen() == "x--x--" and gap._text == "30 seconds" and firsts[1]._enabled and values[1]._text == "20%",
+check(Chosen() == "x--x--" and firsts[1]._enabled and values[1]._text == "20%",
     "Defaults button resets the page")
 
 -- Older settings code without sub-pages: Automation gets its own entry.
@@ -912,7 +921,7 @@ check(#sent == 0, "fight still in progress: group scan stays quiet")
 -- Reading settings never writes to saved variables.
 Load()
 for _, t in ipairs(ns.AUTO_TRIGGERS) do ns.GetAuto("triggers", t.id); ns.GetAuto("odds", t.id) end
-ns.GetAuto("enabled"); ns.GetAuto("places", "raid"); ns.GetAuto("cooldown")
+ns.GetAuto("enabled"); ns.GetAuto("places", "raid")
 check(CorpCelebrateDB.auto == nil, "reading automation settings stores nothing")
 Load({ settings = true })
 check(CorpCelebrateDB.auto == nil, "showing the Automation page stores nothing")
@@ -1027,14 +1036,13 @@ FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Alice")
 RunTimers()
 check(ns.AutoOdds("win") == 4, "bystander: Alice (missed) beats Zed (posted), so a miss is recorded")
 
--- A long cooldown here doesn't stop us counting a teammate's claim.
+-- Having just posted doesn't stop us counting a teammate's claim.
 AutoParty()
 ns.SetAuto("odds", "win", 5)
-ns.SetAuto("cooldown", 120)
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Other"); RunTimers()
-now = now + 60
+now = now + 20
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Other"); RunTimers()
-check(ns.AutoOdds("win") == 4, "our 120s cooldown: a teammate's claim 60s later still counts")
+check(ns.AutoOdds("win") == 4, "a teammate's claim 20s later still counts")
 
 -- Same-moment claims: the winner's result is the one everyone records.
 AutoParty()
@@ -1208,6 +1216,185 @@ Corp("who")
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "HERE:1.6.0:test", "PARTY", "Bob")
 RunTimers()
 check(printed[#printed - 1]:find("Bob (1.6.0, automatic in test mode)", 1, true), "/corp who shows who's in test mode")
+
+---------------------------------------------------------------------------
+-- Thank-you whispers
+---------------------------------------------------------------------------
+
+local nextAura = 100
+-- Someone buffs us: by = GUID, extra = fields to change on the aura.
+local function Buff(by, extra)
+    nextAura = nextAura + 1
+    local aura = { auraInstanceID = nextAura, name = "Arcane Intellect", isHelpful = true,
+        duration = 1800, expirationTime = now + 1800 }
+    for k, v in pairs(extra or {}) do aura[k] = v end
+    world.casters[nextAura] = by
+    FireEvent("UNIT_AURA", "player", { addedAuras = { aura } })
+end
+local BOB, ANN, CAT = "Player-1-BOB", "Player-2-ANN", "Player-1-CAT"
+local function Outdoors(extra)
+    Load(extra)
+    Corp("auto on"); Corp("thanks on")
+    world.names = { [BOB] = { "Bob" }, [ANN] = { "Ann", "RealmB" }, [CAT] = { "Cat", "" } }
+end
+
+Load()
+check(ns.GetAuto("thanks") == false, "thanks: off by default")
+Corp("auto on")
+world.names = { [BOB] = { "Bob" } }
+Buff(BOB); RunTimers()
+check(#sent == 0, "thanks unticked: a buff gets no whisper")
+
+Outdoors()
+Buff(BOB)
+check(#sent == 0 and timers[1].at >= now + 3, "thanks: waits a few seconds")
+RunTimers()
+check(#sent == 1 and sent[1].chan == "WHISPER" and sent[1].target == "Bob", "thanks: whispers the caster")
+check(sent[1].msg:find("Arcane Intellect", 1, true) and not sent[1].msg:find("{", 1, true), "thanks: names the buff")
+Buff(BOB, { name = "Dampen Magic" }); RunTimers()
+check(#sent == 1, "thanks: once per person")
+now = now + 29 * 60; Buff(BOB); RunTimers()
+check(#sent == 1, "thanks: still quiet after 29 minutes")
+now = now + 2 * 60; Buff(BOB); RunTimers()
+check(#sent == 2, "thanks: again after half an hour")
+Buff(ANN); RunTimers()
+check(sent[3].target == "Ann-RealmB", "thanks: another realm's name is whole")
+Buff(CAT); RunTimers()
+check(sent[4].target == "Cat", "thanks: an empty realm adds nothing")
+
+-- Three buffs at once from one person, and several people at once.
+Outdoors()
+Buff(BOB); Buff(BOB); Buff(BOB); Buff(ANN); Buff(CAT)
+local times = {}
+for _, t in ipairs(timers) do times[#times + 1] = t.at end
+table.sort(times)
+check(#times == 3 and times[2] - times[1] >= 4 - 1e-6 and times[3] - times[2] >= 4 - 1e-6, "thanks: one each, spaced out")
+RunTimers()
+check(#sent == 3, "thanks: three people, three whispers")
+
+-- What doesn't count.
+local function Ignored(label, by, extra)
+    Outdoors()
+    world.guids.pet = "Pet-1"
+    Buff(by, extra); RunTimers()
+    check(#sent == 0, "thanks: ignores " .. label)
+end
+Ignored("your own buffs", "Player-1-ME")
+Ignored("NPC buffs", "Creature-0-1")
+Ignored("pets", "Pet-0-1")
+Ignored("a buff with no known caster", nil)
+Ignored("a caster with no name", "Player-9-WHO")
+Ignored("short buffs", BOB, { duration = 30, expirationTime = 1030 })
+Ignored("buffs with no end", BOB, { duration = 0, expirationTime = 0 })
+Ignored("debuffs", BOB, { isHelpful = false })
+Ignored("buffs you already had when you logged in", BOB, { duration = 1800, expirationTime = 1000 + 1700 })
+
+-- Buffs hidden during a fight are skipped without errors.
+Outdoors()
+world.secret = "SECRET"
+check(pcall(Buff, BOB, { expirationTime = "SECRET" }) and #timers == 0, "thanks: hidden timing is skipped")
+check(pcall(Buff, "SECRET") and #timers == 0, "thanks: a hidden caster is skipped")
+check(pcall(FireEvent, "UNIT_AURA", "player", "SECRET") and #timers == 0, "thanks: a hidden update is skipped")
+check(pcall(FireEvent, "UNIT_AURA", "player", { addedAuras = "SECRET" }) and #timers == 0, "thanks: a hidden list is skipped")
+check(pcall(FireEvent, "UNIT_AURA", "player", nil) and pcall(FireEvent, "UNIT_AURA", "player", { isFullUpdate = true }), "thanks: a full update is skipped")
+Buff(BOB, { name = "SECRET" }); RunTimers()
+check(#sent == 1 and sent[1].msg:find("that buff", 1, true), "thanks: a hidden name becomes 'that buff'")
+
+-- Not while fighting: it waits, then gives up.
+Outdoors()
+local fighting = true
+InCombatLockdown = function() return fighting end
+Buff(BOB); RunNextTimer(); RunNextTimer()
+check(#sent == 0 and #timers == 1, "thanks: waits while you're fighting")
+fighting = false; RunNextTimer()
+check(#sent == 1 and #timers == 0, "thanks: goes out once the fight ends")
+fighting = true
+Buff(ANN); RunTimers()
+check(#sent == 1 and #timers == 0, "thanks: gives up on a long fight")
+InCombatLockdown = nil
+
+-- Settings saved by an older version know nothing about thanks.
+Load({ db = { auto = { enabled = true, triggers = {} } } })
+check(ns.GetAuto("thanks") == false, "thanks: off for settings from an older version")
+
+-- Group members.
+Outdoors({ home = true })
+world.guids.party1 = BOB
+Buff(BOB); RunTimers()
+check(#sent == 0, "thanks: group members aren't whispered")
+Buff(ANN); RunTimers()
+check(#sent == 1 and sent[1].target == "Ann-RealmB", "thanks: strangers are, even in a group")
+
+-- Follows automatic posting, and the places.
+Outdoors(); Corp("auto off")
+Buff(BOB); RunTimers()
+check(#sent == 0, "thanks: nothing while automatic posting is off")
+Outdoors()
+Buff(BOB); Corp("thanks off"); RunTimers()
+check(#sent == 0, "thanks: switched off while waiting")
+Outdoors({ instance = "pvp" })
+Buff(BOB); RunTimers()
+check(#sent == 0, "thanks: not in battlegrounds unless they're ticked")
+Outdoors(); ns.SetAuto("places", "world", false)
+Buff(BOB); RunTimers()
+check(#sent == 1, "thanks: 'open world (when you're in a group)' is about group posts")
+
+-- Test mode: shown to you only, and it doesn't use up the real thank-you.
+Outdoors(); Corp("test on")
+Buff(BOB); RunTimers()
+check(#sent == 0 and LastPrinted():find("only you see this)|r To Bob: ", 1, true), "thanks: test mode shows it to you only")
+local before = #printed
+Buff(BOB); RunTimers()
+check(#printed == before, "thanks: once per person in test mode too")
+Corp("test off")
+Buff(BOB); RunTimers()
+check(#sent == 1, "thanks: test mode didn't use up the real one")
+
+-- Remembered across a /reload.
+Outdoors()
+Buff(BOB); RunTimers()
+Outdoors({ db = CorpCelebrateDB, keepClock = true })
+Buff(BOB); RunTimers()
+check(#sent == 0, "thanks: a /reload doesn't thank Bob twice")
+
+-- When add-ons aren't allowed to chat, it stays quiet and doesn't count.
+Outdoors()
+C_ChatInfo.InChatMessagingLockdown = function() return true end
+Buff(BOB); RunTimers()
+check(#sent == 0, "thanks: quiet during a chat lockdown")
+C_ChatInfo.InChatMessagingLockdown = function() return false end
+Buff(BOB); RunTimers()
+check(#sent == 1, "thanks: Bob can still be thanked afterwards")
+Outdoors({ sendErrors = true })
+Buff(BOB)
+check(pcall(RunTimers), "thanks: a blocked whisper causes no error")
+
+-- Older clients without GetAuraCasterGUID.
+Outdoors()
+C_UnitAuras = nil
+world.guids.target = BOB
+Buff(BOB, { sourceUnit = "target" }); RunTimers()
+check(#sent == 1 and sent[1].target == "Bob", "thanks: falls back to the caster's unit")
+
+-- /corp thanks, preview and the options page.
+Load()
+Corp("thanks on")
+check(ns.GetAuto("thanks") and LastPrinted():find("/corp auto on", 1, true), "/corp thanks on says automatic posting is off")
+Corp("thanks off")
+check(not ns.GetAuto("thanks") and LastPrinted():find("are off"), "/corp thanks off")
+Corp("thanks maybe")
+check(LastPrinted():find("use /corp thanks on"), "/corp thanks with another word explains itself")
+local strayBuff = false
+for _ = 1, 300 do if (ns.PreviewPersona("logan") or ""):find("{", 1, true) then strayBuff = true end end
+check(not strayBuff, "Preview fills in a buff name")
+
+Load({ settings = true })
+local thanksBox = WithText("CheckButton", "^A stranger buffs you")[1]
+check(thanksBox and not thanksBox._checked, "options: thanks starts unticked")
+thanksBox:Click()
+check(ns.GetAuto("thanks") == true, "options: ticking it turns thanks on")
+WithText("Button", "^Defaults$")[1]:Click()
+check(not ns.GetAuto("thanks") and not thanksBox._checked, "options: Defaults turns thanks off again")
 
 print(string.format("%d/%d checks passed", checks - failures, checks))
 os.exit(failures == 0 and 0 or 1)

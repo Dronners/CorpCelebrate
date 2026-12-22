@@ -25,34 +25,34 @@ It never posts the same line twice in a row, and it only posts when you type a c
 
 ## Personas
 
-Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines and AFK excuses. Tick as many as you like: the commands pick at random from every ticked persona, so you can have one small list or one big one.
+Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines, AFK excuses and thank-yous. Tick as many as you like: the commands pick at random from every ticked persona, so you can have one small list or one big one.
 
 | Group | Persona | What they're like | Lines |
 |---|---|---|---|
-| World of Warcraft | **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 77 |
-|  | **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 74 |
-|  | **Corporate Murloc** | Mrglglgl. Comes with a translation. | 38 |
-|  | **Overworked Peon** | Work, work. Would like a word about work-life balance. | 38 |
-|  | **DKP Raid Leader** | Performance management by spreadsheet. Everything costs you points. | 38 |
-| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 172 |
-|  | **Agile Scrum Master** | Not a boss, a 'servant leader'. Wants to put your corpse run in Jira. | 34 |
-|  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 34 |
-|  | **Big 4 Consultant** | Charges 500g/hr to recommend hitting the boss until it dies. | 34 |
-| Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 50 |
-|  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 45 |
-|  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 43 |
-|  | **Alan Partridge** | Smell my cheese. Fiercely defensive. Blames Lynn. | 34 |
-|  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 34 |
-| Ruthless bosses | **Gordon Gekko** | Wall Street raider. Greed is good, and loot is better. | 42 |
-|  | **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 42 |
-|  | **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 42 |
-|  | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 42 |
-|  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 41 |
-|  | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 34 |
-| Announcers | **Train Station Announcer** | We apologise for the late running of this boss kill. | 38 |
-|  | **Football Pundit** | At the end of the day, the boss had health and we took it off him. | 38 |
-|  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 38 |
-|  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 38 |
+| World of Warcraft | **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 82 |
+|  | **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 79 |
+|  | **Corporate Murloc** | Mrglglgl. Comes with a translation. | 43 |
+|  | **Overworked Peon** | Work, work. Would like a word about work-life balance. | 43 |
+|  | **DKP Raid Leader** | Performance management by spreadsheet. Everything costs you points. | 43 |
+| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 177 |
+|  | **Agile Scrum Master** | Not a boss, a 'servant leader'. Wants to put your corpse run in Jira. | 39 |
+|  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 39 |
+|  | **Big 4 Consultant** | Charges 500g/hr to recommend hitting the boss until it dies. | 39 |
+| Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 55 |
+|  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 50 |
+|  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 48 |
+|  | **Alan Partridge** | Smell my cheese. Fiercely defensive. Blames Lynn. | 39 |
+|  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 39 |
+| Ruthless bosses | **Gordon Gekko** | Wall Street raider. Greed is good, and loot is better. | 47 |
+|  | **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 47 |
+|  | **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 47 |
+|  | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 47 |
+|  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 46 |
+|  | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 39 |
+| Announcers | **Train Station Announcer** | We apologise for the late running of this boss kill. | 43 |
+|  | **Football Pundit** | At the end of the day, the boss had health and we took it off him. | 43 |
+|  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 43 |
+|  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 43 |
 
 Only the LinkedIn Influencer is ticked to start with. If you untick everything, it's used anyway, so the commands always have something to say.
 
@@ -73,6 +73,7 @@ You can do the same from chat:
 | `/corp preview lumbergh` | Show yourself a sample line |
 | `/corp auto on` / `/corp auto off` | Turn automatic posting on or off |
 | `/corp test on` / `/corp test off` | Test mode: automatic lines show only in your own chat window |
+| `/corp thanks on` / `/corp thanks off` | Whisper a thank-you to strangers who buff you |
 | `/corp who` | List who in your group has CorpCelebrate |
 
 Your choices are saved between sessions.
@@ -104,13 +105,27 @@ On the Automation page (the **When and where...** button takes you there) you ca
 
 - switch each trigger on or off, choose whether the first one always posts, and set its chance: 100%, 50%, 33%, 25%, 20% or 10% (bags of 1, 2, 3, 4, 5 and 10)
 - choose **where** it posts: open world, dungeons, raids, battlegrounds and arenas. Raids, battlegrounds and arenas start unticked.
-- set how often it can post: at most one line of each kind every 10, 30, 60 or 120 seconds (30 to start with)
 
 Good to know:
 
 - Lines go to party, raid or instance chat. The game doesn't let add-ons post in Say in the open world on their own, so when you're solo outdoors nothing is posted. Solo inside a dungeon, it posts in Say.
 - If several people in your group run CorpCelebrate, only one of them posts, and they all share one chance and one count. Each copy waits a moment at random, then tells the others it's answering with a hidden add-on message. If two copies answer at the same moment, they hear each other and the one whose character name sorts first posts. So a boss kill gets one line whether one person or the whole raid runs it. `/corp who` shows who else has it; if they show up, the messages are getting through.
+- It posts at most one line of each kind every 30 seconds.
 - Lines arrive two to four seconds after the event, not on the same instant.
+
+### Saying thanks
+
+CorpCelebrate can whisper a thank-you to strangers who buff you. For example, from the LinkedIn Influencer: *"Huge thanks for Arcane Intellect! Companies don't buff people. People buff people. Let's connect."*
+
+It's off until you turn it on. Tick **A stranger buffs you** on the Automation page, or type `/corp thanks on`. It's part of automatic posting, so that has to be on too. With **Just me (try it out)** you see the whispers but nobody gets them.
+
+- Each person gets one whisper every half hour at most, however many buffs they give you.
+- Only buffs that last two minutes or more count, so heals and shields don't set it off.
+- Whispers go out a few seconds after the buff, and never while you're fighting. If a fight lasts more than a minute, that thank-you is skipped.
+- The game hides buff details from add-ons during some fights, so buffs cast then may be missed.
+- People in your group aren't whispered.
+- Lines come from whichever personas you've ticked, like everything else.
+- It works anywhere in the open world. In dungeons, raids, battlegrounds and arenas it follows your **Post in** choices.
 
 ## Installation
 
@@ -127,6 +142,7 @@ Interface/AddOns/CorpCelebrate/
 ├── CorpCelebrate.toc
 ├── CorpCelebrate.lua
 ├── Automation.lua
+├── Thanks.lua
 ├── Options.lua
 └── Personas/
     ├── Influencer.lua
@@ -161,7 +177,7 @@ The `.toc` targets `## Interface: 16001, 16002` (WoW Forever 1.60.1 and 1.60.2).
 
 ## Adding your own lines
 
-Each persona is a file in `Personas/`. Open one and add strings to its `celebrations`, `wipes`, `loot`, `pulls` or `afk` tables. Keep each line under 255 characters, which is WoW's chat limit.
+Each persona is a file in `Personas/`. Open one and add strings to its `celebrations`, `wipes`, `loot`, `pulls`, `afk` or `thanks` tables. Keep each line under 255 characters, which is WoW's chat limit. In `thanks` lines, write `{buff}` where the buff's name should go, and keep them under 200 so long buff names fit.
 
 ## Adding a persona
 
@@ -173,7 +189,7 @@ It appears in the options panel and in `/corp list` automatically. To remove a p
 
 ## Testing
 
-The tests load the add-on outside the game, in `.toc` order, with stand-ins for WoW's chat, group, frame, timer, event and settings functions. They check channel selection, slash commands, persona mixing and saved choices, the options panel's tick boxes, automatic posting (triggers, places, chance, cooldown, group wipes and the one-copy-posts rule), no back-to-back repeats, every line's length, and the fallback when a message can't be sent. You need Lua 5.1, the version WoW uses:
+The tests load the add-on outside the game, in `.toc` order, with stand-ins for WoW's chat, group, frame, timer, event and settings functions. They check channel selection, slash commands, persona mixing and saved choices, the options panel's tick boxes, automatic posting (triggers, places, chance, cooldown, group wipes and the one-copy-posts rule), thank-you whispers, no back-to-back repeats, every line's length, and the fallback when a message can't be sent. You need Lua 5.1, the version WoW uses:
 
 ```sh
 sudo apt install lua5.1                                  # Debian / Ubuntu

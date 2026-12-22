@@ -60,4 +60,12 @@ ns.RegisterPersona({
         "Motionless. Silent. To the untrained eye, it appears to be playing. It is, in fact, in the kitchen.",
         "It has been called away by a larger creature, holding a bin bag. It will not win this fight.",
     },
+
+    thanks = {
+        "And here, something rarely seen in the wild. A stranger gives {buff}, and asks for nothing. Extraordinary. Thank you.",
+        "The stranger approaches, gives {buff}, and slips back into the long grass. Remarkable. Thank you.",
+        "In all my years, I have seldom witnessed such generosity. {buff}, freely given. Thank you.",
+        "{buff}. A small gesture. But to a creature as fragile as I am, it may mean survival. Thank you.",
+        "It was thought that kindness had died out in these parts. Then you gave me {buff}. Thank you.",
+    },
 })

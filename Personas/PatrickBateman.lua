@@ -55,4 +55,12 @@ ns.RegisterPersona({
         "Back in five. If you hear a chainsaw, that's the neighbours.",
         "Taking a moment in the restroom to stare intensely into a mirror. Back shortly.",
     },
+
+    thanks = {
+        "{buff}. Very nice. The subtle glow. The tasteful icon. My God. Thank you.",
+        "Thank you for {buff}. I'd shake your hand, but I've just moisturised.",
+        "Thank you for {buff}. Paul Allen has it too, but yours is better. I feel so much calmer.",
+        "How thoughtful. Thank you for {buff}. I'll be thinking about it during my thousand crunches.",
+        "Thank you for {buff}. I'm smiling. I've checked in the mirror, and I'm definitely smiling.",
+    },
 })

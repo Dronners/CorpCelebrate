@@ -55,4 +55,12 @@ ns.RegisterPersona({
         "BRB, tending to a minor raccoon breach in the basement. Hold your positions.",
         "I must go. A goat has got into the house. It is not one of our goats.",
     },
+
+    thanks = {
+        "You have given me {buff}. By Schrute law, I now owe you one goat. Thank you.",
+        "Thank you for {buff}. I had everything under control. But your loyalty has been noted in the ledger.",
+        "I have tested {buff} for poison. There was none. Thank you. You may approach.",
+        "{buff}. A practical gift. Most people give candles. Thank you. You would survive a winter on the farm.",
+        "Thank you for {buff}. You are now under my protection until sundown. Do not waste it.",
+    },
 })

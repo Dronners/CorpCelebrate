@@ -1,7 +1,9 @@
 # Changelog
 
-## 1.7.2
+## 1.8.0
 
+- **Say thanks for buffs.** CorpCelebrate can whisper a thank-you to strangers who buff you, in the voice of your ticked personas, with five new lines each. It's off to start with: tick it on the Automation page, or type `/corp thanks on`. One whisper per person every half hour, never while you're fighting, and never people in your group.
+- **Simpler Automation page.** The gap between two lines of the same kind is now always 30 seconds, so that setting has gone.
 - Gordon Ramsay has a new insult, and Logan Roy is offering biscuits.
 - Marked as compatible with WoW Forever 1.60.2, currently on the public test realm, as well as 1.60.1.
 

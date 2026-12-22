@@ -2,7 +2,7 @@
 -- Random corporate-jargon chat lines for boss kills, wipes, loot, pulls and AFK.
 -- Lines live in Personas\*.lua; tick personas in Esc > Options > AddOns.
 -- Slash commands: /corpwin  /corpwipe  /corploot  /corppull  /corpafk  /corp
--- Automatic posting on game events lives in Automation.lua.
+-- Automatic posting on game events lives in Automation.lua; thank-you whispers in Thanks.lua.
 
 local ADDON_NAME, ns = ...
 
@@ -19,7 +19,7 @@ local GROUPS = {
     { id = "others",   label = "Others" },
 }
 
-local CATEGORIES = { "celebrations", "wipes", "loot", "pulls", "afk" }
+local CATEGORIES = { "celebrations", "wipes", "loot", "pulls", "afk", "thanks" }
 
 ---------------------------------------------------------------------------
 -- Helpers
@@ -165,13 +165,20 @@ local function PickMessage(key)
     lastMessage[key] = pool.list[idx]
     return pool.list[idx]
 end
+ns.PickMessage = PickMessage
+
+-- Thank-you lines have {buff} where the buff's name goes.
+function ns.FillBuff(line, buff)
+    return (line:gsub("{buff}", function() return buff end))
+end
 
 function ns.PreviewPersona(id)
     local persona = ns.personas[id]
     if not persona then return end
     local lines = persona[CATEGORIES[math.random(#CATEGORIES)]]
     if lines and #lines > 0 then
-        local text = "|cffffd100" .. persona.name .. ":|r " .. lines[math.random(#lines)]
+        local text = "|cffffd100" .. persona.name .. ":|r "
+            .. ns.FillBuff(lines[math.random(#lines)], "Arcane Intellect")
         Print(text)
         return text -- the options page shows it too
     end
@@ -230,6 +237,16 @@ local function Post(key, auto)
 end
 ns.Post = Post
 
+-- Returns true if the whisper was handed to the game.
+function ns.Whisper(msg, name)
+    if C_ChatInfo and C_ChatInfo.InChatMessagingLockdown then
+        local ok, locked = pcall(C_ChatInfo.InChatMessagingLockdown)
+        if ok and locked then return false end -- add-ons can't chat just now (boss fights and the like)
+    end
+    if #msg > 255 then msg = msg:sub(1, 255) end
+    return (pcall(SendChat, msg, "WHISPER", nil, name))
+end
+
 ---------------------------------------------------------------------------
 -- Slash commands
 ---------------------------------------------------------------------------
@@ -282,6 +299,7 @@ local function ShowHelp()
     Print("  /corp preview <persona> - show a sample line (only you see it)")
     Print("  /corp auto on, /corp auto off - post automatically on boss kills, wipes, loot and ready checks")
     Print("  /corp test on, /corp test off - automatic lines show only in your chat window")
+    Print("  /corp thanks on, /corp thanks off - whisper a thank-you to strangers who buff you")
     Print("  /corp who - list who in your group has CorpCelebrate")
 end
 
@@ -340,6 +358,20 @@ SlashCmdList["CORPCELEBRATE"] = function(input)
                 .. (ns.GetAuto("enabled") and "." or ". Automatic posting is off, so turn it on with /corp auto on."))
         else
             Print("test mode is off: automatic lines go to your group.")
+        end
+    elseif cmd == "thanks" and ns.GetAuto then
+        rest = rest:lower()
+        if rest == "on" or rest == "off" then
+            ns.SetAuto("thanks", rest == "on")
+        elseif rest ~= "" then
+            Print("use /corp thanks on or /corp thanks off.")
+            return
+        end
+        if ns.GetAuto("thanks") then
+            Print("thank-you whispers are on" .. (ns.GetAuto("enabled") and "."
+                or ", but automatic posting is off, so turn that on with /corp auto on."))
+        else
+            Print("thank-you whispers are off.")
         end
     elseif cmd == "auto" and ns.GetAuto then
         rest = rest:lower()

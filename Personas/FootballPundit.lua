@@ -60,4 +60,12 @@ ns.RegisterPersona({
         "I'm AFK. VAR is checking whether that was the doorbell.",
         "I'm going down the tunnel early to beat the traffic. Back in five.",
     },
+
+    thanks = {
+        "{buff}! What a ball that is, Clive! They've picked me out from nowhere! Thank you!",
+        "Thank you for {buff}. You can't teach that, Gary. That's pure instinct.",
+        "What an assist! {buff}, right into my path. I couldn't miss. Thank you.",
+        "{buff}, on a free transfer! In this market! Unbelievable business. Thank you.",
+        "Thank you for {buff}. It's been a game of two halves for me today, and you've just won me the second one.",
+    },
 })

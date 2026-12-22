@@ -64,4 +64,12 @@ ns.RegisterPersona({
         "Give us two minutes. Got a fan ringing me. Might be my agent. Probably my mum. BRB.",
         "Away for a sec. Feel free to talk about how good my last pull was.",
     },
+
+    thanks = {
+        "{buff}? For me? Cheers. I'd do the same for you, but I can't. I could write you a song, though.",
+        "Cheers for {buff}. They say never meet your heroes. Well, you just have, and you've buffed him.",
+        "Thank you for {buff}. That's what it's all about, giving something back. You and me. Mainly you, this time.",
+        "Thanks for {buff}. You'll be getting a mention at the gig. Tuesday. Slough. Plenty of tickets left.",
+        "Thanks for {buff}. Didn't need it, obviously. Bit choked up, actually. Give us a minute.",
+    },
 })

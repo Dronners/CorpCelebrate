@@ -97,7 +97,7 @@ local MODES = {
     { id = "off",   label = "Off",
       status = "Nothing posts by itself. You can still type /corpwin, /corpwipe, /corploot, /corppull or /corpafk." },
     { id = "test",  label = "Just me (try it out)",
-      status = "Automatic lines show only in your own chat window. Your group sees nothing." },
+      status = "Automatic lines show only in your own chat window. Nobody else sees anything." },
     { id = "group", label = "My group",
       status = "Automatic lines go to your group's chat. If others have CorpCelebrate, only one of you posts." },
 }
@@ -348,6 +348,12 @@ local function BuildAutomationPage()
         y = y - 30
     end
 
+    -- Thank-yous have no chance to set: one whisper per person every half hour (Thanks.lua).
+    local thanks = AddCheckbox(area, 0, y, "A stranger buffs you (whispers them a thank-you)",
+        function(on) ns.SetAuto("thanks", on) end)
+    refreshParts[#refreshParts + 1] = function() thanks:SetChecked(ns.GetAuto("thanks")) end
+    y = y - 30
+
     local note = area:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     note:SetPoint("TOPLEFT", 4, y - 4)
     note:SetPoint("RIGHT", area, "RIGHT", -4, 0)
@@ -364,15 +370,6 @@ local function BuildAutomationPage()
         refreshParts[#refreshParts + 1] = function() cb:SetChecked(ns.GetAuto("places", id)) end
         y = y - 30
     end
-    y = y - 14
-
-    local cooldownLabel = AddHeading(area, y, "Shortest gap between two of the same kind")
-    local cooldown, refreshCooldown = AddStepper(area, 150, ns.AUTO_COOLDOWNS,
-        function() return ns.GetAuto("cooldown") end,
-        function(n) ns.SetAuto("cooldown", n) end,
-        function(n) return n .. " seconds" end)
-    cooldown:SetPoint("LEFT", cooldownLabel, "RIGHT", 12, 0)
-    refreshParts[#refreshParts + 1] = function() refreshCooldown(true) end
     area:SetHeight(-y + 40)
 
     local defaults = AddButton(panel, 120, "Defaults", function() ns.ResetAuto() end)

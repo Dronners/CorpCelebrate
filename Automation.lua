@@ -21,7 +21,7 @@
 local ADDON_NAME, ns = ...
 
 local PREFIX = "CorpCeleb"
-local MIN_GAP = 10                       -- seconds; also how long another copy's claim holds
+local MIN_GAP = 30                       -- seconds between two lines of the same kind
 local DELAY_MIN, DELAY_SPREAD = 0.5, 2.0 -- random wait before answering an event
 local CONFIRM = 1.2                      -- seconds to listen for rival claims after claiming
 local LOOT_MIN_QUALITY = 3               -- 3 = blue (rare), 4 = purple (epic)
@@ -42,7 +42,6 @@ ns.AUTO_ODDS = { 1, 2, 3, 4, 5, 10 } -- bag sizes: shown as 100%, 50%, 33%, 25%,
 
 -- A bag of N shown as a percentage.
 function ns.OddsPercent(n) return math.floor(100 / n + 0.5) end
-ns.AUTO_COOLDOWNS = { 10, 30, 60, 120 }
 
 local DEFAULTS = {
     enabled  = false,
@@ -51,7 +50,7 @@ local DEFAULTS = {
     first    = { win = true, wipe = true, loot = false, pull = true },
     odds     = { win = 5, wipe = 4, loot = 5, pull = 5 },
     places   = { world = true, dungeon = true, raid = false, pvp = false },
-    cooldown = 30,
+    thanks   = false, -- whisper strangers who buff you (Thanks.lua)
 }
 
 local TRIGGER_BY_ID = {}
@@ -64,7 +63,7 @@ for _, t in ipairs(ns.AUTO_TRIGGERS) do TRIGGER_BY_ID[t.id] = t end
 local function AutoDB()
     local db = ns.GetDB()
     if type(db.auto) ~= "table" then db.auto = {} end
-    db.auto.chance, db.auto.rising = nil, nil -- settings from before the bag
+    db.auto.chance, db.auto.rising, db.auto.cooldown = nil, nil, nil -- settings that no longer exist
     for _, section in ipairs({ "triggers", "first", "odds", "places" }) do
         if type(db.auto[section]) ~= "table" then db.auto[section] = {} end
     end
@@ -245,7 +244,7 @@ end
 
 local function TooSoon(id)
     local t = lastFired[id]
-    return t ~= nil and (Now() - t) < math.max(MIN_GAP, ns.GetAuto("cooldown"))
+    return t ~= nil and (Now() - t) < MIN_GAP
 end
 
 -- Returns true if the claim went out (false solo, where there's nobody to tell).
@@ -273,7 +272,7 @@ end
 
 -- The first claim for an event, ours or another copy's, opens a short window;
 -- claims made at almost the same moment land in it too. Settled when it closes,
--- whatever this copy's cooldown is, so every copy's count stays the same.
+-- even if this copy posted too recently to answer, so every copy's count stays the same.
 local function AddClaim(id, name, posted)
     if windows[id] then
         windows[id][name] = posted

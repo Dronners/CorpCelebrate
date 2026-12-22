@@ -55,4 +55,12 @@ ns.RegisterPersona({
         "Hard stop for three minutes -- overlapping stand-up with another guild. BRB.",
         "Stepping away from the keyboard. Please hold all questions until the Q&A.",
     },
+
+    thanks = {
+        "Thank you for {buff}. Our analysis shows that I am now better. I'd normally charge for that insight.",
+        "Thank you for {buff}. You've added more value in one second than we did in six months.",
+        "{buff}, free of charge? Fascinating business model. We'd advise against it. Thank you.",
+        "Key takeaways: 1. You gave me {buff}. 2. I'm grateful. 3. There's no slide for this. Thank you.",
+        "Thank you for {buff}. I'll be presenting it to a client tomorrow as my own idea.",
+    },
 })

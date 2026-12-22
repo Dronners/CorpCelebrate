@@ -60,4 +60,12 @@ ns.RegisterPersona({
         "I'm leaving the cockpit for a moment. The first officer has the controls. The first officer is a gnome on a box.",
         "This is your captain. I'm stepping out of the cockpit for five minutes. If anything beeps, it was already doing that.",
     },
+
+    thanks = {
+        "This is your captain speaking. Thanks to you, we've picked up {buff}, so it should be a much smoother flight from here.",
+        "Thank you for {buff}. On behalf of the whole crew, you've been upgraded to business class.",
+        "Folks, a very kind passenger has just given me {buff}. Let's have a round of applause. Thank you.",
+        "Thank you for {buff}. We know you have a choice of people to buff, and we appreciate you choosing me.",
+        "We've just taken on {buff}, which is one more thing working than when we took off. Thank you.",
+    },
 })

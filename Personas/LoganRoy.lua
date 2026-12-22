@@ -63,4 +63,12 @@ ns.RegisterPersona({
         "I'm on the phone.",
         "Back in a moment. Try to act like serious people while I'm away.",
     },
+
+    thanks = {
+        "{buff}. Fine. Thank you. Don't make a thing of it.",
+        "{buff}. What do you want? Nothing? Hm. Thank you.",
+        "You gave me {buff}. My own children never gave me {buff}. Thank you.",
+        "Thank you for {buff}. You are a serious person.",
+        "Thank you for {buff}. I don't say that. Ask anyone.",
+    },
 })

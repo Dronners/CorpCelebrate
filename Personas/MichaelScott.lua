@@ -71,4 +71,12 @@ ns.RegisterPersona({
         "I have burnt my foot on a grill. It is VERY serious and NOBODY is asking about it. Back in five.",
         "Wait for me! If you pull while I'm gone I will literally tell everyone you did.",
     },
+
+    thanks = {
+        "You gave me {buff}?! Are we best friends? I think we're best friends. Thank you!",
+        "{buff}! For ME?! I'm not crying. Thank you. Okay, I'm crying.",
+        "Thank you for {buff}! You're invited to my party! There isn't a party. There is NOW!",
+        "Thank you for {buff}! That's the nicest thing anyone's done for me since I bought myself that mug.",
+        "You're HIRED! Thank you for {buff}! I can't actually hire you. But in my heart, you have a desk.",
+    },
 })
