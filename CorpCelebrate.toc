@@ -33,7 +33,7 @@ Personas\Peon.lua
 Personas\DKPRaidLeader.lua
 Personas\StationAnnouncer.lua
 Personas\FootballPundit.lua
-Personas\NatureDocumentary.lua
+Personas\DavidAttenborough.lua
 Personas\AirlineCaptain.lua
 Automation.lua
 Options.lua

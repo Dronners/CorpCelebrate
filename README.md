@@ -51,7 +51,7 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines 
 |  | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 34 |
 | Announcers | **Train Station Announcer** | We apologise for the late running of this boss kill. | 38 |
 |  | **Football Pundit** | At the end of the day, the boss had health and we took it off him. | 38 |
-|  | **Nature Documentary** | Hushed narration. Observes the group, but must never interfere. | 38 |
+|  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 38 |
 |  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 38 |
 
 Only the LinkedIn Influencer is ticked to start with. If you untick everything, it's used anyway, so the commands always have something to say.

@@ -1,12 +1,12 @@
--- Persona: Nature Documentary
+-- Persona: David Attenborough
 -- hushed wildlife narration, with the group as the animals
 local _, ns = ...
 
 ns.RegisterPersona({
-    id = "nature",
-    name = "Nature Documentary",
+    id = "attenborough",
+    name = "David Attenborough",
     group = "announcers",
-    description = "Hushed narration. Observes the group, but must never interfere.",
+    description = "Nature documentary, in a hushed voice. Must never interfere.",
 
     celebrations = {
         "Victory. And here we see the rogue, approaching the loot. It does not need it. It rolls anyway.",
