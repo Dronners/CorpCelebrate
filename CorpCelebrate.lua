@@ -41,6 +41,19 @@ local function GetDB()
 end
 ns.GetDB = GetDB
 
+-- What automatic posting did lately, for /corp log. Saved, so it survives a /reload.
+local LOG_LINES = 60
+function ns.Log(...)
+    local db, parts = GetDB(), { ... }
+    for i = 1, select("#", ...) do
+        local v = parts[i]
+        parts[i] = (issecretvalue and issecretvalue(v)) and "<hidden>" or tostring(v)
+    end
+    if type(db.log) ~= "table" then db.log = {} end
+    db.log[#db.log + 1] = (date and date("%H:%M:%S ") or "") .. table.concat(parts, " ")
+    while #db.log > LOG_LINES do table.remove(db.log, 1) end
+end
+
 ---------------------------------------------------------------------------
 -- Persona registry
 ---------------------------------------------------------------------------
@@ -225,6 +238,7 @@ local function Post(key, auto, channel)
     end
     channel = channel or GetChatChannel()
     if auto and channel == "SAY" and not (IsInInstance and IsInInstance()) then
+        ns.Log(key, "not sent: solo outdoors")
         return false
     end
 
@@ -232,18 +246,23 @@ local function Post(key, auto, channel)
     if not msg then return false end
     if #msg > 255 then msg = msg:sub(1, 255) end
 
-    local ok = pcall(SendChat, msg, channel)
+    local ok, result = pcall(SendChat, msg, channel)
+    if auto then ns.Log(key, "sent to", channel, "ok:", ok, "result:", result, "locked:", ns.ChatLocked()) end
     if not ok and not auto then Print(msg) end
     return ok
 end
 ns.Post = Post
 
+-- True while the game won't let add-ons chat (boss fights and the like).
+function ns.ChatLocked()
+    if not (C_ChatInfo and C_ChatInfo.InChatMessagingLockdown) then return false end
+    local ok, locked = pcall(C_ChatInfo.InChatMessagingLockdown)
+    return (ok and locked) and true or false
+end
+
 -- Returns true if the whisper was handed to the game.
 function ns.Whisper(msg, name)
-    if C_ChatInfo and C_ChatInfo.InChatMessagingLockdown then
-        local ok, locked = pcall(C_ChatInfo.InChatMessagingLockdown)
-        if ok and locked then return false end -- add-ons can't chat just now (boss fights and the like)
-    end
+    if ns.ChatLocked() then return false end
     if #msg > 255 then msg = msg:sub(1, 255) end
     return (pcall(SendChat, msg, "WHISPER", nil, name))
 end
@@ -306,6 +325,7 @@ local function ShowHelp()
     Print("  /corp auto on, /corp auto off - post automatically on boss kills, wipes, loot and ready checks")
     Print("  /corp test on, /corp test off - automatic lines show only in your chat window")
     Print("  /corp thanks on, /corp thanks off - whisper a thank-you to strangers who buff you")
+    Print("  /corp log - show what automatic posting did lately")
     Print("  /corp who - list who in your group has CorpCelebrate")
 end
 
@@ -349,6 +369,10 @@ SlashCmdList["CORPCELEBRATE"] = function(input)
     elseif cmd == "reset" then
         ns.ResetPersonas()
         Print("back to the default persona only.")
+    elseif cmd == "log" then
+        local log = GetDB().log or {}
+        if #log == 0 then Print("nothing logged yet.") end
+        for i = math.max(1, #log - 14), #log do Print(log[i]) end
     elseif cmd == "who" and ns.Who then
         ns.Who()
     elseif cmd == "test" and ns.GetAuto then

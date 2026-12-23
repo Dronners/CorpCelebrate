@@ -24,6 +24,7 @@ local PREFIX = "CorpCeleb"
 local MIN_GAP = 30                       -- seconds between two lines of the same kind
 local DELAY_MIN, DELAY_SPREAD = 0.5, 2.0 -- random wait before answering an event
 local CONFIRM = 1.2                      -- seconds to listen for rival claims after claiming
+local LOCK_WAIT = 120                    -- seconds to wait for the game to let add-ons chat again
 local LOOT_MIN_QUALITY = 3               -- 3 = blue (rare), 4 = purple (epic)
 
 ns.AUTO_TRIGGERS = {
@@ -144,11 +145,19 @@ local function FullName(name)
     return realm and (name .. "-" .. realm) or name
 end
 
+-- The game can name us differently as a sender than UnitName does (WoW Forever has
+-- surnames), and it sends our own messages back to us. So before our first message we
+-- send "ME:<random token>": whoever that comes back from is us, spelled the way the
+-- other copies see it too.
+local senderName
+local myToken
+
 local function MyName()
-    return FullName(UnitName and UnitName("player"))
+    return senderName or FullName(UnitName and UnitName("player"))
 end
 
 local function IsMe(sender)
+    if senderName then return FullName(sender) == senderName end
     local me = UnitName and UnitName("player")
     if not me or not sender then return false end
     if MyRealm() then return FullName(sender) == FullName(me) end
@@ -247,12 +256,33 @@ local function TooSoon(id)
     return t ~= nil and (Now() - t) < MIN_GAP
 end
 
+local function Send(text, channel)
+    if not (C_ChatInfo and C_ChatInfo.SendAddonMessage) then return false end
+    if not senderName then
+        myToken = myToken or string.format("%d-%d", math.random(1000000), math.random(1000000))
+        pcall(C_ChatInfo.SendAddonMessage, PREFIX, "ME:" .. myToken, channel)
+    end
+    return pcall(C_ChatInfo.SendAddonMessage, PREFIX, text, channel) and true or false
+end
+
+-- Our ME message came back: remember the name on it, and move any claim we've
+-- already made to that name.
+local function LearnMyName(sender)
+    local old, new = MyName() or "", FullName(sender)
+    senderName = new
+    if old == new then return end
+    ns.Log("the game calls us", new, "- not", old)
+    for _, claims in pairs(windows) do
+        if claims[old] ~= nil then claims[new], claims[old] = claims[old], nil end
+    end
+end
+
 -- Returns true if the claim went out (false solo, where there's nobody to tell).
 local function Broadcast(id, posting)
     local channel = ns.GetChatChannel()
     if channel == "SAY" or not (C_ChatInfo and C_ChatInfo.SendAddonMessage) then return false end
     local text = "CLAIM:" .. id .. ":" .. (posting and "1" or "0")
-    return pcall(C_ChatInfo.SendAddonMessage, PREFIX, text, channel) and true or false
+    return Send(text, channel)
 end
 
 -- The window closes: the claim whose Name-Realm sorts first wins. Every copy,
@@ -266,6 +296,7 @@ local function CloseWindow(id)
         if not winner or name < winner then winner = name end
     end
     if claims[me] ~= nil then busy[id] = nil end
+    if winner ~= me then ns.Log(id, "answered by", winner) end
     Record(id, claims[winner])
     if winner == me and claims[me] then ns.Post(TRIGGER_BY_ID[id].key, true) end
 end
@@ -292,17 +323,41 @@ end
 -- Returns true if a post was scheduled (it may still lose to another copy or the dice).
 function ns.AutoTrigger(id)
     if not TRIGGER_BY_ID[id] or not ns.GetAuto("enabled") or not ns.GetAuto("triggers", id) then return false end
-    if not ns.GetAuto("places", ns.CurrentPlace()) then return false end
-    if busy[id] or TooSoon(id) then return false end
+    if not ns.GetAuto("places", ns.CurrentPlace()) then
+        ns.Log(id, "skipped: place unticked:", ns.CurrentPlace())
+        return false
+    end
+    if busy[id] or TooSoon(id) then
+        ns.Log(id, "skipped:", busy[id] and "already answering one" or "too soon after the last")
+        return false
+    end
 
     busy[id] = true
-    After(DELAY_MIN + math.random() * DELAY_SPREAD, function()
-        if TooSoon(id) then busy[id] = nil return end -- another copy answered while we waited
+    local giveUp = Now() + LOCK_WAIT
+    local function Answer()
+        if TooSoon(id) then -- another copy answered while we waited
+            busy[id] = nil
+            ns.Log(id, "skipped: another copy answered")
+            return
+        end
+        -- Chat can stay locked for a while after a boss dies. Wait before claiming, as claims
+        -- to the other copies are blocked too. The wait is random so they don't all wake at once.
+        if not ns.GetAuto("test") and ns.ChatLocked() then
+            if Now() < giveUp and C_Timer and C_Timer.After then
+                After(DELAY_MIN + math.random() * DELAY_SPREAD, Answer)
+            else
+                busy[id] = nil
+                ns.Log(id, "gave up: chat locked")
+                ns.Print("no line for " .. TRIGGER_BY_ID[id].label:lower() .. ": the game is blocking add-on chat.")
+            end
+            return
+        end
         lastFired[id] = Now()
         -- One roll for the whole group, so the odds don't grow with the
         -- number of people running the add-on.
         local odds = ns.AutoOdds(id)
         local posting = math.random(odds) == 1
+        ns.Log(id, "rolled 1 in", odds, posting and "- posting" or "- no line")
         if ns.GetAuto("test") then -- tell nobody, so the group's real posts carry on as normal
             busy[id] = nil
             Record(id, posting)
@@ -315,7 +370,8 @@ function ns.AutoTrigger(id)
             Record(id, posting)
             if posting then ns.Post(TRIGGER_BY_ID[id].key, true) end
         end
-    end)
+    end
+    After(DELAY_MIN + math.random() * DELAY_SPREAD, Answer)
     return true
 end
 
@@ -363,13 +419,6 @@ local whoReplies         -- { [Name-Realm] = "1.4.0, automatic on" } while askin
 local function Version()
     local get = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
     return get and get(ADDON_NAME, "Version") or "?"
-end
-
-local function Send(text, channel)
-    if C_ChatInfo and C_ChatInfo.SendAddonMessage then
-        return pcall(C_ChatInfo.SendAddonMessage, PREFIX, text, channel) and true or false
-    end
-    return false
 end
 
 local function ShortName(name)
@@ -425,10 +474,12 @@ function ns.HandleWho(text, channel, sender)
 end
 
 local handlers = {
-    ENCOUNTER_START = function()
+    ENCOUNTER_START = function(encounterID, name)
+        ns.Log("ENCOUNTER_START", encounterID, name)
         inEncounter = true
     end,
-    ENCOUNTER_END = function(_, _, _, _, success)
+    ENCOUNTER_END = function(encounterID, name, _, _, success)
+        ns.Log("ENCOUNTER_END", encounterID, name, "success:", success)
         inEncounter = false
         local won = success == 1 or success == true
         if not won then groupWiped = AllGroupDead() end
@@ -436,7 +487,16 @@ local handlers = {
     end,
     START_LOOT_ROLL = function(rollID)
         local quality = GetLootRollItemInfo and select(4, GetLootRollItemInfo(rollID))
+        ns.Log("START_LOOT_ROLL quality:", quality)
         if quality and quality >= LOOT_MIN_QUALITY then ns.AutoTrigger("loot") end
+    end,
+    -- Only logged: shows bosses that die without an ENCOUNTER_END, and sends the game refuses.
+    BOSS_KILL = function(encounterID, name) ns.Log("BOSS_KILL", encounterID, name) end,
+    ADDON_ACTION_BLOCKED = function(addon, action)
+        if addon == ADDON_NAME then ns.Log("BLOCKED by the game:", action) end
+    end,
+    ADDON_ACTION_FORBIDDEN = function(addon, action)
+        if addon == ADDON_NAME then ns.Log("FORBIDDEN by the game:", action) end
     end,
     READY_CHECK = function()
         ns.AutoTrigger("pull")
@@ -476,7 +536,12 @@ local handlers = {
         if IsGroupUnit(unit) then CheckGroupWipe(unit) end
     end,
     CHAT_MSG_ADDON = function(prefix, text, channel, sender)
-        if prefix ~= PREFIX or IsMe(sender) then return end
+        if prefix ~= PREFIX then return end
+        if myToken and text == "ME:" .. myToken then
+            if not senderName then LearnMyName(sender) end
+            return
+        end
+        if IsMe(sender) then return end
         if ns.HandleWho(text, channel, sender) then return end
         local id, flag = (text or ""):match("^CLAIM:(%a+):?([01]?)$")
         if not (id and TRIGGER_BY_ID[id]) then return end

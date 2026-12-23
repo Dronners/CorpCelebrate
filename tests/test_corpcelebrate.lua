@@ -109,6 +109,7 @@ local function Load(opts)
     C_ChatInfo = {
         RegisterAddonMessagePrefix = function() end,
         SendAddonMessage = function(prefix, text, chan)
+            if text:find("^ME:") then world.intro = text return end -- "which name is mine?"
             addonSent[#addonSent + 1] = { prefix = prefix, text = text, chan = chan }
         end,
     }
@@ -725,6 +726,68 @@ FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
 local printedBefore = #printed
 check(pcall(RunTimers), "auto post send failure doesn't error")
 check(#printed == printedBefore, "auto post send failure stays silent")
+
+-- Chat locked after a boss fight: wait, then claim and post once it's allowed.
+AutoParty()
+local chatLocked = true
+C_ChatInfo.InChatMessagingLockdown = function() return chatLocked end
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+for _ = 1, 5 do RunNextTimer() end
+check(#sent == 0 and #addonSent == 0 and #timers == 1, "chat locked: waits without claiming")
+check(ns.AutoOdds("win") == 1, "chat locked: the first kill isn't used up")
+chatLocked = false; RunTimers()
+check(#sent == 1 and #addonSent == 1, "chat locked: posts once it's allowed again")
+AutoParty()
+C_ChatInfo.InChatMessagingLockdown = function() return true end
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+check(#sent == 0 and printed[#printed]:find("blocking add-on chat", 1, true), "chat locked: gives up and says so")
+check(ns.AutoOdds("win") == 1, "chat locked: giving up doesn't use up the first kill")
+C_ChatInfo.InChatMessagingLockdown = function() return false end
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+check(#sent == 1, "chat locked: the next kill posts after giving up")
+
+-- The game sends our own messages back, under a name that doesn't match UnitName.
+for _, unitName in ipairs({ "Cantankerous", "Cantankerous Girth", "Aaa", "Zzz" }) do
+    AutoParty()
+    UnitName = function() return unitName end
+    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+    RunNextTimer() -- we claim
+    FireEvent("CHAT_MSG_ADDON", "CorpCeleb", world.intro, "PARTY", "Cantankerous Girth-Girth")
+    FireEvent("CHAT_MSG_ADDON", "CorpCeleb", addonSent[1].text, "PARTY", "Cantankerous Girth-Girth")
+    RunTimers()
+    check(#sent == 1, "own claim echoed under another name: still posts (" .. unitName .. ")")
+    world.intro = nil
+    now = now + 60
+    ns.SetAuto("odds", "win", 1)
+    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+    RunNextTimer()
+    FireEvent("CHAT_MSG_ADDON", "CorpCeleb", addonSent[2].text, "PARTY", "Cantankerous Girth-Girth")
+    RunTimers()
+    check(#sent == 2 and world.intro == nil, "name learned once, and the next kill posts too")
+    now = now + 60
+    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+    RunNextTimer()
+    FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Aaron")
+    RunTimers()
+    check(#sent == 2, "a real rival whose name sorts first still wins")
+end
+AutoParty()
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "ME:1-2", "PARTY", "Bob")
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+check(#sent == 1, "someone else's ME message isn't taken as our name")
+
+-- /corp log.
+AutoParty()
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+FireEvent("ADDON_ACTION_BLOCKED", "CorpCelebrate", "SendChatMessage()")
+FireEvent("ADDON_ACTION_BLOCKED", "OtherAddon", "Other()")
+local logged = table.concat(CorpCelebrateDB.log, "\n")
+check(logged:find("ENCOUNTER_END 1 Boss", 1, true) and logged:find("sent to PARTY ok: true", 1, true), "log: event and send recorded")
+check(logged:find("BLOCKED by the game: SendChatMessage()", 1, true) and not logged:find("Other()", 1, true), "log: our blocked sends only")
+Corp("log")
+check(printed[#printed]:find("BLOCKED", 1, true), "/corp log shows the latest entry")
+for _ = 1, 100 do ns.Log("x") end
+check(#CorpCelebrateDB.log == 60, "log: kept short")
 
 -- Without C_Timer, posts straight away.
 AutoParty()

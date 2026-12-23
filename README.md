@@ -75,6 +75,7 @@ You can do the same from chat:
 | `/corp reset` | Back to the default persona only |
 | `/corp preview lumbergh` | Show yourself a sample line |
 | `/corp auto on` / `/corp auto off` | Turn automatic posting on or off |
+| `/corp log` | Show what automatic posting did lately, and why it stayed quiet |
 | `/corp test on` / `/corp test off` | Test mode: automatic lines show only in your own chat window |
 | `/corp thanks on` / `/corp thanks off` | Whisper a thank-you to strangers who buff you |
 | `/corp who` | List who in your group has CorpCelebrate |
