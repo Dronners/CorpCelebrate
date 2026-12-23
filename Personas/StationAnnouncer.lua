@@ -83,6 +83,8 @@ ns.RegisterPersona({
         "Will {name} please come to the information desk, where a level {level} is waiting to be collected.",
         "{name} is now at level {level}. Please take the stairs to the next level. The lift is out of order, and always was.",
         "We are pleased to report that {name} reached level {level} on time. An inquiry has been opened.",
+        "{name} has arrived at level {level}. Mind the gap between this level and the next one.",
+        "The {level} o'clock... correction, {name} is now level {level}. We apologise for any confusion.",
     },
 
     mydings = {

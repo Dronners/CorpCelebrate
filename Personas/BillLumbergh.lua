@@ -89,6 +89,8 @@ ns.RegisterPersona({
         "Mmmkay, congratulations to {name} on level {level}. There's cake in the break room. There was cake. Great.",
         "Yeahhh, {name}, about level {level}. We're gonna go ahead and move your desk downstairs to celebrate.",
         "So {name} made level {level}. I'm gonna go ahead and tell the Bobs it was my idea. That'd be great.",
+        "Yeahhh, {name} hit level {level}, so I'm gonna need you to train your replacement. Great.",
+        "Ohh, {name}. Level {level}. I'm gonna have to ask you to stop glowing in the office. Yeahhh.",
     },
 
     mydings = {

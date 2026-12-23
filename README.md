@@ -33,30 +33,30 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines,
 
 | Group | Persona | What they're like | Lines |
 |---|---|---|---|
-| World of Warcraft | **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 95 |
-|  | **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 92 |
-|  | **Corporate Murloc** | Mrglglgl. Comes with a translation. | 56 |
-|  | **Overworked Peon** | Work, work. Would like a word about work-life balance. | 56 |
-|  | **DKP Raid Leader** | Performance management by spreadsheet. Everything costs you points. | 56 |
-| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 190 |
-|  | **Agile Scrum Master** | Not a boss, a 'servant leader'. Wants to put your corpse run in Jira. | 52 |
-|  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 52 |
-|  | **Big 4 Consultant** | Charges 500g/hr to recommend hitting the boss until it dies. | 52 |
-| Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 68 |
-|  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 63 |
-|  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 61 |
-|  | **Alan Partridge** | Smell my cheese. Fiercely defensive. Blames Lynn. | 52 |
-|  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 52 |
-| Ruthless bosses | **Gordon Gekko** | Wall Street raider. Greed is good, and loot is better. | 60 |
-|  | **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 60 |
-|  | **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 58 |
-|  | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 58 |
-|  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 59 |
-|  | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 50 |
-| Announcers | **Train Station Announcer** | We apologise for the late running of this boss kill. | 56 |
-|  | **Football Pundit** | At the end of the day, the boss had health and we took it off him. | 56 |
-|  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 64 |
-|  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 56 |
+| World of Warcraft | **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 97 |
+|  | **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 94 |
+|  | **Corporate Murloc** | Mrglglgl. Comes with a translation. | 58 |
+|  | **Overworked Peon** | Work, work. Would like a word about work-life balance. | 58 |
+|  | **DKP Raid Leader** | Performance management by spreadsheet. Everything costs you points. | 58 |
+| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 192 |
+|  | **Agile Scrum Master** | Not a boss, a 'servant leader'. Wants to put your corpse run in Jira. | 54 |
+|  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 54 |
+|  | **Big 4 Consultant** | Charges 500g/hr to recommend hitting the boss until it dies. | 54 |
+| Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 70 |
+|  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 65 |
+|  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 63 |
+|  | **Alan Partridge** | Smell my cheese. Fiercely defensive. Blames Lynn. | 54 |
+|  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 54 |
+| Ruthless bosses | **Gordon Gekko** | Wall Street raider. Greed is good, and loot is better. | 62 |
+|  | **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 62 |
+|  | **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 60 |
+|  | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 60 |
+|  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 61 |
+|  | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 52 |
+| Announcers | **Train Station Announcer** | We apologise for the late running of this boss kill. | 58 |
+|  | **Football Pundit** | At the end of the day, the boss had health and we took it off him. | 58 |
+|  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 79 |
+|  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 58 |
 
 Only the LinkedIn Influencer is ticked to start with. If you untick everything, it's used anyway, so the commands always have something to say.
 

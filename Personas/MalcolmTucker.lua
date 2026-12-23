@@ -87,6 +87,8 @@ ns.RegisterPersona({
         "Level {level}, {name}! Look at you, glowing like a radioactive [REDACTED] satsuma. I'm proud. Tell no one.",
         "Congratulations to {name} on level {level}. That's the first number to go up on my watch since the election.",
         "{name}, level {level}. Brilliant. That's one competent person. If I find another I can form a [REDACTED] government.",
+        "{name}'s level {level}. Get it on the front page before somebody [REDACTED] deletes it.",
+        "Level {level}, {name}. Fantastic. Now smile, wave, and don't [REDACTED] touch anything.",
     },
 
     mydings = {

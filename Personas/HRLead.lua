@@ -78,6 +78,8 @@ ns.RegisterPersona({
         "{name} is level {level}! Please sign the card. There's one pen, and I know who had it last.",
         "Celebrating {name} today! Level {level}! Pay is a separate conversation, and we won't be having it.",
         "Congratulations, {name}! Level {level} looks wonderful on you. I'm required to say that about every level.",
+        "Level {level} for {name}! Let's hold space for that. A small space. We're short on rooms.",
+        "Well done {name} on level {level}! I've added a gold star to your file, next to the other notes.",
     },
 
     mydings = {

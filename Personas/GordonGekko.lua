@@ -86,6 +86,8 @@ ns.RegisterPersona({
         "{name} is level {level}. That's what happens when you stop picking flowers and start picking winners.",
         "Congratulations, {name}. Level {level}. You're worth more today than yesterday. Don't tell anyone, I'm still buying.",
         "{name}, level {level}. In my business we call that growth. Then we borrow against it.",
+        "{name}, level {level}. Greed is good, but so is grinding. Don't tell the pig.",
+        "Level {level} for {name}. Liquidity, momentum, a new hat. That's a portfolio, pal.",
     },
 
     mydings = {

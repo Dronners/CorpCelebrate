@@ -78,6 +78,8 @@ ns.RegisterPersona({
         "Fact: {name} is level {level}. Fact: a bear is born stronger than that. But it is a good effort, for a person.",
         "I have recorded {name} as level {level} in my ledger, under 'threats'. That is a compliment.",
         "{name} has reached level {level}. You have earned one Schrute Buck. They are worth nothing. Guard it with your life.",
+        "False: {name} was always strong. Fact: {name} is now level {level}, which is less weak.",
+        "{name} is level {level}. I will adjust my plans for defeating them accordingly.",
     },
 
     mydings = {

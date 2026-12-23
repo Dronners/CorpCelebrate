@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- More level-up lines, especially for the nature documentary narrator.
+
 ## 1.11.0
 
 - Level-ups! When you or someone in your group dings, your personas have something to say about it. Turn it off or change the chance on the Automation page.

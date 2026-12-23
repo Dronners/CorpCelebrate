@@ -84,6 +84,8 @@ ns.RegisterPersona({
         "Level {level}. {name} is making the world a better place, one number at a time. I'll be taking the number on tour.",
         "I've always believed in {name}. As of level {level}. Before that, my lawyers advised me not to comment.",
         "Today {name} becomes level {level}. Consider the caterpillar. Then the butterfly. Then the net. I own the net.",
+        "{name} is level {level}. I'm announcing a foundation in {name}'s name. It will fund my next foundation.",
+        "Level {level}, {name}. Disruptive. I'd like it disrupted less while I'm talking.",
     },
 
     mydings = {

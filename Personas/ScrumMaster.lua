@@ -78,6 +78,8 @@ ns.RegisterPersona({
         "LEVEL-{level}, assigned to {name}, moved to Done! Let's all give it a thumbs up in the ticket. Not here. In the ticket.",
         "Amazing velocity, {name}! Level {level}! At this rate we'll hit the cap in three to nineteen sprints.",
         "Well done, {name}, on level {level}! Before you enjoy it, could you estimate the next one in story points?",
+        "{name} hit level {level}! Can we get that in the burndown chart? It's going up, which is wrong.",
+        "Level {level}, {name}! Great stand-up energy. Please now sit down, we're over time.",
     },
 
     mydings = {

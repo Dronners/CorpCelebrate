@@ -87,6 +87,8 @@ ns.RegisterPersona({
         "Level {level}, {name}! I've written you a song. It's called \"Level {level}\". I had it ready, I just change the number.",
         "{name} is level {level}. They grow up fast. I feel like a proud dad. A cool dad. More of a brother.",
         "Well done, {name}, level {level}. No pay rise, obviously. But you've got my respect, and you can't spend that.",
+        "{name}! Level {level}! I taught {name} everything. Not the fighting. The attitude.",
+        "Level {level} for {name}. I'm not crying. I've got something in my eye. It's pride. And a bit of sandwich.",
     },
 
     mydings = {

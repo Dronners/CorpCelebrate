@@ -224,6 +224,8 @@ ns.RegisterPersona({
         "I saw {name} reach level {level} and I cried. Then I wrote this post. Here's what it taught me about B2B sales.",
         "Proud to see {name} step up to level {level}. I once stood near them, so I consider myself a mentor.",
         "Congrats on your work anniversary, {name}! Sorry, level {level}. Congrats on level {level}. The button only does one thing.",
+        "{name} just hit level {level}. 99% of people will scroll past. Don't be 99%. #Leadership",
+        "What {name} reaching level {level} taught me about resilience. A thread. 1/47.",
     },
 
     mydings = {

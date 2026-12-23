@@ -78,6 +78,8 @@ ns.RegisterPersona({
         "Level {level} for {name}. That's growth of exactly one, quarter on quarter. We'll use a chart that starts at zero point nine.",
         "Three observations. 1. {name} is level {level}. 2. This is good. 3. There's a phase two, and it's billable.",
         "{name} has been benchmarked at level {level}. Best-in-class peers are at the level above. Happy to discuss, for a fee.",
+        "{name} has achieved level {level}. We're calling it a transformation journey, so we can bill for the journey.",
+        "Level {level} for {name}. We've added a traffic light. It's amber, because green ends the contract.",
     },
 
     mydings = {

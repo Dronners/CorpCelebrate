@@ -76,6 +76,8 @@ ns.RegisterPersona({
         "Oh my God. {name} is level {level}. It even has a sound effect.",
         "Level {level}, {name}? That's really super. I'm so happy. I have to go and stand in a cupboard now.",
         "Let's see {name}'s level. Level {level}. Off-gold shimmer, crisp numeral. Something wrong? No. Nothing's wrong.",
+        "{name} is level {level}. I have to return some video tapes, but first: congratulations.",
+        "Level {level}, {name}. New level. Raised lettering. Is that a watermark? My God.",
     },
 
     mydings = {

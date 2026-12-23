@@ -83,6 +83,8 @@ ns.RegisterPersona({
         "You've got to hand it to {name}. Nobody gave them a chance of level {level}, Gary. I certainly didn't.",
         "Level {level} for {name}. It's a big step up. The boars are quicker, they're stronger, they don't give you a second on the ball.",
         "{name} has made level {level}, and I'll tell you what, there'll be some big clubs looking at that. And some big swords.",
+        "{name}, level {level}! You couldn't write it! Somebody did, but you couldn't!",
+        "That's level {level} for {name}, and at the end of the day, a level's a level.",
     },
 
     mydings = {

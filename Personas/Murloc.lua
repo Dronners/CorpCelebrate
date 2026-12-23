@@ -83,6 +83,8 @@ ns.RegisterPersona({
         "Aaaaughibbrgubugbugrguburgle! (Translation: well done on level {level}, {name}. Please stop farming my department.)",
         "Grglmrgl! (Translation: {name} has reached level {level}. I knew them when they were spawn.)",
         "Mmmrrggl! (Translation: level {level}! {name}, you shine like a wet pebble. That's our top award.)",
+        "Mrgl! (Translation: {name}, level {level}. A banner has been made. It is seaweed.)",
+        "Glrrgl mrrg! (Translation: level {level}! {name} may now sit on the big rock.)",
     },
 
     mydings = {

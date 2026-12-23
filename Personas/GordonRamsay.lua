@@ -86,6 +86,8 @@ ns.RegisterPersona({
         "STOP! Everybody STOP! {name} is level {level}! Take a GOOD look! THAT'S what turning up looks like!",
         "Level {level}, {name}! FINALLY! I've had CHEESE that matured faster than that! Well DONE!",
         "Oh, {name}, you big golden DOUGHNUT! Level {level}! I'm so PROUD! Now get back to WORK!",
+        "{name}, level {level}! FINALLY something in this kitchen that's GONE UP and not CAUGHT FIRE!",
+        "Oh, WOW. Level {level}, {name}! I could KISS you! I won't. You smell of MURLOC!",
     },
 
     mydings = {

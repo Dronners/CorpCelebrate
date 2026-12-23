@@ -83,6 +83,8 @@ ns.RegisterPersona({
         "Level {level}, {name}! That's great. Now do it again until I can use you.",
         "Congratulations to {name} on level {level}. Your application for more DKP will be reviewed in March.",
         "{name} dinged level {level}! Everybody say grats. I'm counting. That's minus 2 DKP for the quiet ones.",
+        "{name} is level {level}. Great. That's one less excuse for standing in fire.",
+        "Grats {name}, level {level}! Plus 3 DKP. Minus 3 for doing it on raid time.",
     },
 
     mydings = {

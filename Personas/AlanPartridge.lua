@@ -78,6 +78,8 @@ ns.RegisterPersona({
         "Congratulations to {name} on level {level}. Lynn, send flowers. Not the good flowers. Garage flowers.",
         "{name} is level {level}. Marvellous. When I was at that level I had my own chat show. Just putting that out there.",
         "Level {level} for {name}! Jurassic Park! This next song goes out to you. It's about a lorry.",
+        "Stop the clock! {name}, level {level}! That's bigger news than the pedestrianisation of Norwich city centre.",
+        "Level {level}, {name}. Lovely stuff. I'd high five you, but I've just applied hand cream.",
     },
 
     mydings = {

@@ -122,6 +122,8 @@ ns.RegisterPersona({
         "{name} has been promoted to level {level}. The House of Nobles approved it unanimously, by accident.",
         "Congratulations to {name} on level {level}! The gnomes have built you a cake. Please stand well back from the cake.",
         "Level {level} for {name}! Magni Bronzebeard calls that 'nae bad'. Frame it. He's never said it twice.",
+        "Hear ye! {name} has attained level {level}. Stormwind has declared a half day, for one person, not you.",
+        "{name} is level {level}. SI:7 knew last week. They would not say how.",
     },
 
     mydings = {

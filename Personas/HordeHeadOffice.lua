@@ -119,6 +119,8 @@ ns.RegisterPersona({
         "{name} has been promoted to level {level}. In the Horde we mark this with a fight. The fight is in meeting room two.",
         "Strength and honour to {name}, now level {level}! The goblins in finance have sent a card, and a bill for the card.",
         "Level {level} for {name}! The tauren wept. The trolls danced. The Forsaken gave a slow, unsettling clap.",
+        "ZUG ZUG, {name}! Level {level}! The Warchief has approved you for one extra chair.",
+        "{name} is level {level}! Grom would have wept. Then filed it under 'morale'.",
     },
 
     mydings = {

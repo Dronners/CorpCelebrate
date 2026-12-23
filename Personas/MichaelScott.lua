@@ -94,6 +94,8 @@ ns.RegisterPersona({
         "Congratulations, {name}! Level {level}! I made you a Dundie! It says 'Whitest Sneakers'. It's an old one. I love you.",
         "Level {level}! {name}, I'm so happy for you! And not at all jealous! I am SO not jealous! Who said jealous?!",
         "{name} went up to level {level}. That's what she... no. No, that doesn't work. I'm so proud of you.",
+        "{name} is level {level}! I've booked a clown! The clown is me! I'm the clown!",
+        "Level {level}! {name}! You're my favourite. Don't tell the others. I told the others.",
     },
 
     mydings = {

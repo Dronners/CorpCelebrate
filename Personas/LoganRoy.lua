@@ -84,6 +84,8 @@ ns.RegisterPersona({
         "{name} is level {level}. I had children who took longer to do less.",
         "So {name} made level {level}. Watch that one. Not with pride. Just watch.",
         "{name}. Level {level}. Uh-huh. You think that makes you a serious person? It's a start.",
+        "Level {level}, {name}. Uh-huh. Come back when it's a number that frightens someone.",
+        "{name} is level {level}. Cancel nothing. Carry on.",
     },
 
     mydings = {
