@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.10.1
 
 - Boss loot no longer sets off a second line right after the boss kill.
 
