@@ -1024,7 +1024,7 @@ do
     Group(); FireEvent("PLAYER_LEVEL_UP", 31)
     FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:ding:Player-1-ME:31:1", "PARTY", "Zed"); RunTimers()
     check(#sent == 0, "a groupmate's copy congratulated us first: no second line")
-    for _, bad in ipairs({ "CLAIM:ding:1", "CLAIM:ding", "CLAIM:win:BOB:42:1", "CLAIM::1", "CLAIM:" }) do
+    for _, bad in ipairs({ "CLAIM:ding:1", "CLAIM:ding", "CLAIM:ding:BOB:41", "CLAIM:win:BOB:42:1", "CLAIM::1", "CLAIM:" }) do
         check(pcall(FireEvent, "CHAT_MSG_ADDON", "CorpCeleb", bad, "PARTY", "Zed") and #timers == 0, "malformed claim ignored: " .. bad)
     end
     Group(); world.levels.party1 = 42; FireEvent("GROUP_ROSTER_UPDATE"); FireEvent("UNIT_LEVEL", "party1"); RunTimers()

@@ -651,7 +651,8 @@ local handlers = {
         end
         if IsMe(sender) then return end
         if ns.HandleWho(text, channel, sender) then return end
-        local key, flag = (text or ""):match("^CLAIM:(.-):?([01]?)$")
+        local key, flag = (text or ""):match("^CLAIM:(.+):([01])$")
+        if not key then key = (text or ""):match("^CLAIM:(%a+)$") end -- old copies send no result
         if not (key and IsEventKey(key)) then return end
         if ns.GetAuto("test") then return end -- "Just me" lines don't compete with the group's
         AddClaim(key, FullName(sender), flag ~= "0") -- a claim without a result counts as posted
