@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.10.0
 
 - Works as soon as you install it. Lines start as **Just me**, so only you see them. Choose **My group** on the Automation page to share them.
 - A note tells you when someone else's CorpCelebrate posted instead of yours. You can turn it off in the options.
