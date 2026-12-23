@@ -217,4 +217,18 @@ ns.RegisterPersona({
         "Nobody at this fire asked for my job title. I told them anyway. Humbled. Thank you.",
         "Some people see a campfire. I see a warm lead. Thank you for having me, everyone!",
     },
+
+    dings = {
+        "Huge congratulations to {name} on being promoted to level {level}! No pay rise, but what a journey. Agree?",
+        "{name} is level {level} today. Yesterday, {name} wasn't. Let that sink in.",
+        "I saw {name} reach level {level} and I cried. Then I wrote this post. Here's what it taught me about B2B sales.",
+        "Proud to see {name} step up to level {level}. I once stood near them, so I consider myself a mentor.",
+        "Congrats on your work anniversary, {name}! Sorry, level {level}. Congrats on level {level}. The button only does one thing.",
+    },
+
+    mydings = {
+        "I'm humbled and honoured to announce that I've been promoted to level {level}. Agree?",
+        "Some personal news: I'm now level {level}. They said I couldn't do it. Nobody said that. But imagine if they had.",
+        "Level {level}. No shortcuts. No handouts. Just me, my morning routine, and four hundred boars. #Grindset",
+    },
 })

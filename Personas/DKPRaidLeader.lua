@@ -76,4 +76,18 @@ ns.RegisterPersona({
         "Thanks for the fire. This is the first time I've sat down with people who turned up on time.",
         "Full buffs, everyone seated, nobody pulling early. I don't want to leave. Thank you.",
     },
+
+    dings = {
+        "Grats to {name} on level {level}! Plus 5 DKP. Minus 5 DKP for glowing during my speech.",
+        "{name} is level {level}. I've updated the spreadsheet. You've moved from 'dead weight' to 'weight'.",
+        "Level {level}, {name}! That's great. Now do it again until I can use you.",
+        "Congratulations to {name} on level {level}. Your application for more DKP will be reviewed in March.",
+        "{name} dinged level {level}! Everybody say grats. I'm counting. That's minus 2 DKP for the quiet ones.",
+    },
+
+    mydings = {
+        "I'm level {level}. Everyone who says grats in the next ten seconds gets 1 DKP. I'm timing it.",
+        "Level {level}! I've awarded myself 100 DKP. The committee was unanimous. I am the committee.",
+        "Ding! Level {level}. I've added a column to the spreadsheet for how proud you all are.",
+    },
 })

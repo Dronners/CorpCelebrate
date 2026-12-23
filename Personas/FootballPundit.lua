@@ -76,4 +76,18 @@ ns.RegisterPersona({
         "It's half time, lads. Orange segments, warm legs, and nobody look at the scoreboard.",
         "They'll be singing about this campfire for years, Gary. Not well, but they'll be singing.",
     },
+
+    dings = {
+        "{name}, level {level}! What a talent, Clive! And still so much room to improve. So much room.",
+        "Get in! {name} has gone up to level {level}! Promotion! They'll be dancing on the tables tonight!",
+        "You've got to hand it to {name}. Nobody gave them a chance of level {level}, Gary. I certainly didn't.",
+        "Level {level} for {name}. It's a big step up. The boars are quicker, they're stronger, they don't give you a second on the ball.",
+        "{name} has made level {level}, and I'll tell you what, there'll be some big clubs looking at that. And some big swords.",
+    },
+
+    mydings = {
+        "Level {level}! I've worked hard on the training ground for that, Gary. It was mostly wolves.",
+        "I'm over the moon to be level {level}, Clive. But it's all about the three points. I've put them in stamina.",
+        "Promoted to level {level}! People said I'd peaked. I had. I've peaked again.",
+    },
 })

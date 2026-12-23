@@ -76,4 +76,18 @@ ns.RegisterPersona({
         "Please stand behind the yellow line. The yellow line is on fire. Thank you.",
         "Welcome aboard this campfire. A trolley service is not available, and never has been.",
     },
+
+    dings = {
+        "The {name} service has now arrived at level {level}. We apologise for the wait, and for the noise.",
+        "This is a passenger announcement. {name} has been upgraded to level {level}. Fares will rise accordingly.",
+        "Will {name} please come to the information desk, where a level {level} is waiting to be collected.",
+        "{name} is now at level {level}. Please take the stairs to the next level. The lift is out of order, and always was.",
+        "We are pleased to report that {name} reached level {level} on time. An inquiry has been opened.",
+    },
+
+    mydings = {
+        "This announcer has now reached level {level}. Please continue to ignore all announcements as normal.",
+        "The level {level} service has finally arrived. We apologise for the delay, which was due to boars on the line.",
+        "I am now a level {level} announcer. My voice will be just as hard to hear, but with more authority.",
+    },
 })

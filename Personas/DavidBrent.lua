@@ -80,4 +80,18 @@ ns.RegisterPersona({
         "Lovely, this. No bosses, no staff, just mates. I am technically the most senior, but forget that.",
         "This one's called \"Embers of Slough\". It's eleven minutes. Nobody needs to be anywhere, do they?",
     },
+
+    dings = {
+        "{name}, level {level}. Brilliant. Did I help? Not for me to say. But yeah. Massively.",
+        "Congratulations to {name} on level {level}. I don't see levels, I see people. But I do see it's lower than mine.",
+        "Level {level}, {name}! I've written you a song. It's called \"Level {level}\". I had it ready, I just change the number.",
+        "{name} is level {level}. They grow up fast. I feel like a proud dad. A cool dad. More of a brother.",
+        "Well done, {name}, level {level}. No pay rise, obviously. But you've got my respect, and you can't spend that.",
+    },
+
+    mydings = {
+        "Level {level}. Don't make a fuss. If you did want to make a fuss, I'm free from now.",
+        "I'm level {level}, but I'm still just Dave. Same guy. Slightly better guy.",
+        "Level {level}, and I've not let it change me. Has it changed me? Be honest. Don't be honest.",
+    },
 })

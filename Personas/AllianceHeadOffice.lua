@@ -115,4 +115,18 @@ ns.RegisterPersona({
         "Thank you all for the fire. I've brought cheese. Please don't ask which shop.",
         "Stormwind Head Office has approved this fire for morale purposes. Morale will be checked on the way out.",
     },
+
+    dings = {
+        "Stormwind Head Office congratulates {name} on reaching level {level}. A lanyard in the new colour is on its way.",
+        "By the Light! {name} is level {level}! The King has been informed. He said \"which one's that?\", but proudly.",
+        "{name} has been promoted to level {level}. The House of Nobles approved it unanimously, by accident.",
+        "Congratulations to {name} on level {level}! The gnomes have built you a cake. Please stand well back from the cake.",
+        "Level {level} for {name}! Magni Bronzebeard calls that 'nae bad'. Frame it. He's never said it twice.",
+    },
+
+    mydings = {
+        "I'm proud to announce I've been promoted to level {level}. I started as a farmhand in Elwynn. I still smell of it.",
+        "Level {level}! Stormwind has given me a bigger desk. It's in the Stockade, but it's bigger.",
+        "For the Alliance, I am now level {level}. My duties are the same, but I may now use the nice stairs.",
+    },
 })

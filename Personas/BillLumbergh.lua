@@ -82,4 +82,18 @@ ns.RegisterPersona({
         "Mmmkay, so thanks for the buffs. I'm gonna need you all to come back and do this on Sunday, too.",
         "Yeahhh, nobody's burning the building down here, so that's terrific. Thanks, everyone.",
     },
+
+    dings = {
+        "Yeahhh, so {name} is level {level} now. That's terrific. I'm gonna need the new level on all your cover sheets.",
+        "Hiii, {name}. What's happening. So, level {level}. Great. That does mean Saturdays now. Mmmkay?",
+        "Mmmkay, congratulations to {name} on level {level}. There's cake in the break room. There was cake. Great.",
+        "Yeahhh, {name}, about level {level}. We're gonna go ahead and move your desk downstairs to celebrate.",
+        "So {name} made level {level}. I'm gonna go ahead and tell the Bobs it was my idea. That'd be great.",
+    },
+
+    mydings = {
+        "Yeahhh, so I'm level {level} now. If everyone could go ahead and be impressed, that'd be great.",
+        "Mmmkay, I just hit level {level}. I'm gonna need you all to come in on Sunday to talk about it.",
+        "Hiii. So I've gone ahead and become level {level}. There's a memo. Did you get the memo?",
+    },
 })

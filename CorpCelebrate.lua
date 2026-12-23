@@ -1,7 +1,7 @@
 -- CorpCelebrate core
 -- Random corporate-jargon chat lines for boss kills, wipes, loot, pulls, AFK and campfires.
 -- Lines live in Personas\*.lua; tick personas in Esc > Options > AddOns.
--- Slash commands: /corpwin  /corpwipe  /corploot  /corppull  /corpafk  /corpfire  /corp
+-- Slash commands: /corpwin  /corpwipe  /corploot  /corppull  /corpafk  /corpfire  /corpding  /corp
 -- Automatic posting on game events lives in Automation.lua; thank-you whispers in Thanks.lua.
 
 local ADDON_NAME, ns = ...
@@ -19,11 +19,18 @@ local GROUPS = {
     { id = "others",   label = "Others" },
 }
 
-local CATEGORIES = { "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "campfire" }
+local CATEGORIES = { "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "campfire", "dings", "mydings" }
 
 ---------------------------------------------------------------------------
 -- Helpers
 ---------------------------------------------------------------------------
+
+-- In fights the game hides some values from add-ons ("secret" values); using one is an error.
+function ns.Readable(value)
+    if issecretvalue and issecretvalue(value) then return false end
+    if canaccessvalue and not canaccessvalue(value) then return false end
+    return true
+end
 
 local function Print(msg)
     if DEFAULT_CHAT_FRAME then
@@ -180,10 +187,12 @@ local function PickMessage(key)
 end
 ns.PickMessage = PickMessage
 
--- Thank-you lines have {buff} where the buff's name goes.
-function ns.FillBuff(line, buff)
-    return (line:gsub("{buff}", function() return buff end))
+-- Thank-you lines have {buff} where the buff's name goes; level-up lines have {name} and {level}.
+function ns.Fill(line, values)
+    return (line:gsub("{(%a+)}", function(key) return values[key] and tostring(values[key]) end))
 end
+
+local SAMPLE = { buff = "Arcane Intellect", name = "Bob", level = 42 } -- for Preview
 
 function ns.PreviewPersona(id)
     local persona = ns.personas[id]
@@ -191,7 +200,7 @@ function ns.PreviewPersona(id)
     local lines = persona[CATEGORIES[math.random(#CATEGORIES)]]
     if lines and #lines > 0 then
         local text = "|cffffd100" .. persona.name .. ":|r "
-            .. ns.FillBuff(lines[math.random(#lines)], "Arcane Intellect")
+            .. ns.Fill(lines[math.random(#lines)], SAMPLE)
         Print(text)
         return text -- the options page shows it too
     end
@@ -229,10 +238,14 @@ ns.GetChatChannel = GetChatChannel
 -- auto = true for posts the add-on makes itself (Automation.lua). The game only
 -- lets add-ons post to Say outside instances straight after a key press, so
 -- automatic posts skip Say there rather than trigger a "blocked action" error.
--- channel is only needed to override the usual choice.
-local function Post(key, auto, channel)
+-- channel is only needed to override the usual choice; values fill in the line's {name} and so on.
+local function Post(key, auto, channel, values)
+    local function Pick()
+        local line = PickMessage(key)
+        return line and values and ns.Fill(line, values) or line
+    end
     if auto and ns.GetAuto and ns.GetAuto("test") then -- test mode: only you see it
-        local msg = PickMessage(key)
+        local msg = Pick()
         if msg then Print("|cff999999(only you see this)|r " .. msg) end
         return msg ~= nil
     end
@@ -242,7 +255,7 @@ local function Post(key, auto, channel)
         return false
     end
 
-    local msg = PickMessage(key)
+    local msg = Pick()
     if not msg then return false end
     if #msg > 255 then msg = msg:sub(1, 255) end
 
@@ -252,6 +265,11 @@ local function Post(key, auto, channel)
     return ok
 end
 ns.Post = Post
+
+-- Someone levelled up. Without a name it's the player, who gets first-person lines.
+function ns.PostDing(name, level, auto, channel)
+    return Post(name and "dings" or "mydings", auto, channel, { name = name, level = level })
+end
 
 -- True while the game won't let add-ons chat (boss fights and the like).
 function ns.ChatLocked()
@@ -290,6 +308,21 @@ SlashCmdList["CORPCELEBRATE_AFK"] = function() Post("afk") end
 SLASH_CORPCELEBRATE_FIRE1 = "/corpfire"
 SlashCmdList["CORPCELEBRATE_FIRE"] = function() Post("campfire", false, "SAY") end
 
+-- Congratulates the player you're targeting, or yourself if you aren't targeting one.
+SLASH_CORPCELEBRATE_DING1 = "/corpding"
+SlashCmdList["CORPCELEBRATE_DING"] = function()
+    local other = UnitExists("target") and UnitIsPlayer("target") and not UnitIsUnit("target", "player")
+    local unit = other and "target" or "player"
+    local name, level = UnitName(unit), UnitLevel(unit)
+    if not (ns.Readable(name) and ns.Readable(level)) or not name or (level or 0) < 1 then
+        Print("the game won't say what level " .. (other and "your target is." or "you are."))
+        return
+    end
+    -- Someone outside your group wouldn't see it in group chat.
+    local inGroup = not other or UnitInParty("target") or UnitInRaid("target")
+    ns.PostDing(other and name or nil, level, false, not inGroup and "SAY" or nil)
+end
+
 local function Normalise(s)
     return (s or ""):lower():gsub("[^%w]", "")
 end
@@ -315,6 +348,7 @@ end
 local function ShowHelp()
     Print("commands:")
     Print("  /corpwin, /corpwipe, /corploot, /corppull, /corpafk - post a line")
+    Print("  /corpding - congratulate your target on levelling up, or yourself")
     Print("  /corpfire - say a line to everyone round the campfire")
     Print("  /corp - open the options panel")
     Print("  /corp list - show personas")
@@ -322,7 +356,7 @@ local function ShowHelp()
     Print("  /corp all, /corp none - tick or untick every persona")
     Print("  /corp reset - back to the default persona only")
     Print("  /corp preview <persona> - show a sample line (only you see it)")
-    Print("  /corp auto on, /corp auto off - post to your group automatically on boss kills, wipes, loot and ready checks")
+    Print("  /corp auto on, /corp auto off - post to your group automatically on boss kills, wipes, loot, level-ups and ready checks")
     Print("  /corp test on, /corp test off - automatic lines show only in your chat window, or go to your group")
     Print("  /corp thanks on, /corp thanks off - whisper a thank-you to strangers who buff you")
     Print("  /corp notes on, /corp notes off - tell you when someone else's CorpCelebrate posted instead of yours")

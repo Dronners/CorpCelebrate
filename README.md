@@ -1,6 +1,6 @@
 # CorpCelebrate
 
-A lightweight World of Warcraft add-on that posts random, cringey corporate-jargon lines to chat after boss kills, wipes, loot drops, pre-pull waits and AFK breaks.
+A lightweight World of Warcraft add-on that posts random, cringey corporate-jargon lines to chat after boss kills, wipes, loot drops, level-ups, pre-pull waits and AFK breaks.
 
 > **[Party]** You: I'm humbled and honoured to announce that we have successfully actioned the boss. Thank you to everyone who leaned in. Agree?
 
@@ -14,6 +14,7 @@ A lightweight World of Warcraft add-on that posts random, cringey corporate-jarg
 | `/corppull` | Before pulling a boss              | "Just waiting on stakeholder sign-off to engage." |
 | `/corpafk`  | Stepping away or bio breaks        | "Stepping away for a quick mindfulness break. Back in 5." |
 | `/corpfire` | Sitting round a campfire            | "I see a warm lead. Thank you for having me, everyone!" |
+| `/corpding` | Someone levels up: your target, or you if you haven't got one | "Huge congratulations to Bob on being promoted to level 42!" |
 
 The add-on picks the chat channel for you:
 
@@ -22,40 +23,40 @@ The add-on picks the chat channel for you:
 - **Say** when you're solo
 - **Instance chat** when you're only in an instance group, such as a battleground
 
-`/corpfire` is the exception. It always uses **Say**, because the people round a campfire are often strangers.
+`/corpfire` is the exception. It always uses **Say**, because the people round a campfire are often strangers. `/corpding` uses Say too if your target isn't in your group.
 
 It never posts the same line twice in a row, and it only posts when you type a command or press a macro, unless you turn on [automatic posting](#automatic-posting).
 
 ## Personas
 
-Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines, AFK excuses, thank-yous and campfire small talk. Tick as many as you like: the commands pick at random from every ticked persona, so you can have one small list or one big one.
+Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines, AFK excuses, thank-yous, campfire small talk and level-up congratulations. Tick as many as you like: the commands pick at random from every ticked persona, so you can have one small list or one big one.
 
 | Group | Persona | What they're like | Lines |
 |---|---|---|---|
-| World of Warcraft | **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 87 |
-|  | **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 84 |
-|  | **Corporate Murloc** | Mrglglgl. Comes with a translation. | 48 |
-|  | **Overworked Peon** | Work, work. Would like a word about work-life balance. | 48 |
-|  | **DKP Raid Leader** | Performance management by spreadsheet. Everything costs you points. | 48 |
-| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 182 |
-|  | **Agile Scrum Master** | Not a boss, a 'servant leader'. Wants to put your corpse run in Jira. | 44 |
-|  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 44 |
-|  | **Big 4 Consultant** | Charges 500g/hr to recommend hitting the boss until it dies. | 44 |
-| Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 60 |
-|  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 55 |
-|  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 53 |
-|  | **Alan Partridge** | Smell my cheese. Fiercely defensive. Blames Lynn. | 44 |
-|  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 44 |
-| Ruthless bosses | **Gordon Gekko** | Wall Street raider. Greed is good, and loot is better. | 52 |
-|  | **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 52 |
-|  | **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 50 |
-|  | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 50 |
-|  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 51 |
-|  | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 42 |
-| Announcers | **Train Station Announcer** | We apologise for the late running of this boss kill. | 48 |
-|  | **Football Pundit** | At the end of the day, the boss had health and we took it off him. | 48 |
-|  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 56 |
-|  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 48 |
+| World of Warcraft | **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 95 |
+|  | **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 92 |
+|  | **Corporate Murloc** | Mrglglgl. Comes with a translation. | 56 |
+|  | **Overworked Peon** | Work, work. Would like a word about work-life balance. | 56 |
+|  | **DKP Raid Leader** | Performance management by spreadsheet. Everything costs you points. | 56 |
+| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 190 |
+|  | **Agile Scrum Master** | Not a boss, a 'servant leader'. Wants to put your corpse run in Jira. | 52 |
+|  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 52 |
+|  | **Big 4 Consultant** | Charges 500g/hr to recommend hitting the boss until it dies. | 52 |
+| Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 68 |
+|  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 63 |
+|  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 61 |
+|  | **Alan Partridge** | Smell my cheese. Fiercely defensive. Blames Lynn. | 52 |
+|  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 52 |
+| Ruthless bosses | **Gordon Gekko** | Wall Street raider. Greed is good, and loot is better. | 60 |
+|  | **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 60 |
+|  | **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 58 |
+|  | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 58 |
+|  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 59 |
+|  | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 50 |
+| Announcers | **Train Station Announcer** | We apologise for the late running of this boss kill. | 56 |
+|  | **Football Pundit** | At the end of the day, the boss had health and we took it off him. | 56 |
+|  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 64 |
+|  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 56 |
 
 Only the LinkedIn Influencer is ticked to start with. If you untick everything, it's used anyway, so the commands always have something to say.
 
@@ -93,6 +94,7 @@ CorpCelebrate can post for you when something happens. It starts as **Just me**:
 | A boss wipes you, or the whole group is dead | `/corpwipe` | always | 25% |
 | A loot roll starts on a blue or better item (not from a boss, which already got its line) | `/corploot` | 20% | 20% |
 | Someone starts a ready check | `/corppull` | always | 20% |
+| You or someone in your group levels up | `/corpding` | always | 100% |
 
 20% works like **drawing from a bag of five** with one winner in it. Each time it doesn't post, one is taken out, so the next boss is 25% (1 in 4), then 33%, then 50%, then certain. Once it posts, the bag refills. You get one line somewhere in every five bosses, equally likely to be any of them, and never a long silence.
 
@@ -116,7 +118,7 @@ Good to know:
 - Lines go to party, raid or instance chat. The game doesn't let add-ons post in Say in the open world on their own, so when you're solo outdoors nothing is posted. Solo inside a dungeon, it posts in Say.
 - If someone else's CorpCelebrate posts instead of yours, a note in your own chat window says so. Untick **Tell me why my line was held back** on the Automation page to hide these notes.
 - If several people in your group run CorpCelebrate, only one of them posts, and they all share one chance and one count. Each copy waits a moment at random, then tells the others it's answering with a hidden add-on message. If two copies answer at the same moment, they hear each other and the one whose character name sorts first posts. So a boss kill gets one line whether one person or the whole raid runs it. `/corp who` shows who else has it; if they show up, the messages are getting through.
-- It posts at most one line of each kind every 30 seconds.
+- It posts at most one line of each kind every 30 seconds, so if two people level up together, one of them gets the line.
 - Lines arrive two to four seconds after the event, not on the same instant.
 
 ### Saying thanks
@@ -184,7 +186,7 @@ The `.toc` targets `## Interface: 16001, 16002` (WoW Forever 1.60.1 and 1.60.2).
 
 ## Adding your own lines
 
-Each persona is a file in `Personas/`. Open one and add strings to its `celebrations`, `wipes`, `loot`, `pulls`, `afk`, `thanks` or `campfire` tables. Keep each line under 255 characters, which is WoW's chat limit. In `thanks` lines, write `{buff}` where the buff's name should go, and keep them under 200 so long buff names fit.
+Each persona is a file in `Personas/`. Open one and add strings to its `celebrations`, `wipes`, `loot`, `pulls`, `afk`, `thanks`, `campfire`, `dings` (someone else levels up) or `mydings` (you do) tables. Keep each line under 255 characters, which is WoW's chat limit. In `thanks` lines, write `{buff}` where the buff's name should go, and keep them under 200 so long buff names fit. Level-up lines use `{name}` and `{level}` the same way; `mydings` lines only have `{level}`.
 
 ## Adding a persona
 

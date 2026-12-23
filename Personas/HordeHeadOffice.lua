@@ -112,4 +112,18 @@ ns.RegisterPersona({
         "Lok'tar, colleagues! Rest now. The blood and thunder resumes at nine sharp.",
         "Strong fire. Strong company. Weak coffee. Thank you all!",
     },
+
+    dings = {
+        "Lok'tar, {name}! Level {level}! Your new title is the same as your old title, but louder.",
+        "Blood and thunder! {name} is level {level}! The Warchief is proud, and has asked who you are.",
+        "{name} has been promoted to level {level}. In the Horde we mark this with a fight. The fight is in meeting room two.",
+        "Strength and honour to {name}, now level {level}! The goblins in finance have sent a card, and a bill for the card.",
+        "Level {level} for {name}! The tauren wept. The trolls danced. The Forsaken gave a slow, unsettling clap.",
+    },
+
+    mydings = {
+        "Lok'tar! I am level {level}! I was a peon once. Now I have a peon. He seems tired. I remember tired.",
+        "Level {level}! Orgrimmar has given me a bigger axe and a smaller office. I can no longer turn round.",
+        "I have reached level {level}, with honour. Also with a lot of boars. HR says to lead with the honour.",
+    },
 })

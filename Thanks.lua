@@ -24,11 +24,7 @@ local pending = {}     -- [guid] = names of their buffs, while a whisper to them
 local testThanked = {} -- test mode keeps its own record, so trying it out doesn't use up real thanks
 local nextFree = 0     -- when the next whisper may go
 
-local function Readable(value)
-    if issecretvalue and issecretvalue(value) then return false end
-    if canaccessvalue and not canaccessvalue(value) then return false end
-    return true
-end
+local Readable = ns.Readable
 
 -- Calls a game function and returns its results only if they can all be read.
 local function Ask(fn, ...)
@@ -108,10 +104,10 @@ local function SendThanks(guid, name, giveUp)
     local line = ns.PickMessage("thanks")
     if not line then return end
     local count = #buffs
-    local filled = ns.FillBuff(line, JoinNames(buffs, count))
+    local filled = ns.Fill(line, { buff = JoinNames(buffs, count) })
     while #filled > 255 and count > 1 do -- too long for one message: name fewer
         count = count - 1
-        filled = ns.FillBuff(line, JoinNames(buffs, count))
+        filled = ns.Fill(line, { buff = JoinNames(buffs, count) })
     end
     line = filled
     if ns.GetAuto("test") then

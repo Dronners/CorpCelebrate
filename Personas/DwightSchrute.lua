@@ -71,4 +71,18 @@ ns.RegisterPersona({
         "Thank you for the fire. I brought beets. They are not for sharing. I'm only telling you.",
         "A bear can smell this fire from miles away. Good. Let him come.",
     },
+
+    dings = {
+        "{name} is now level {level}. Acceptable. By Schrute custom, you must now wrestle a cousin.",
+        "Congratulations, {name}. At level {level}, you may carry the small axe. Not the large axe. Nobody has earned the large axe.",
+        "Fact: {name} is level {level}. Fact: a bear is born stronger than that. But it is a good effort, for a person.",
+        "I have recorded {name} as level {level} in my ledger, under 'threats'. That is a compliment.",
+        "{name} has reached level {level}. You have earned one Schrute Buck. They are worth nothing. Guard it with your life.",
+    },
+
+    mydings = {
+        "I am level {level}. All of you should be slightly more afraid. Go on. I'll wait.",
+        "Level {level}. My grandfather reached this level by the age of six. I have brought shame and also glory.",
+        "I have reached level {level}. I will now celebrate with one beet, eaten in silence, facing the door.",
+    },
 })

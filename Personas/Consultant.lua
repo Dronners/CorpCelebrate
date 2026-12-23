@@ -71,4 +71,18 @@ ns.RegisterPersona({
         "Three people, three buffs, one fire. We'd recommend losing one of the people.",
         "I normally charge 500 gold an hour to sit and stare at something. This one's on me. Thank you.",
     },
+
+    dings = {
+        "Congratulations to {name} on level {level}. Our model forecast this growth, in a version we wrote just now.",
+        "{name} has reached level {level}. We'd recommend a six-month review to find out how, and an invoice either way.",
+        "Level {level} for {name}. That's growth of exactly one, quarter on quarter. We'll use a chart that starts at zero point nine.",
+        "Three observations. 1. {name} is level {level}. 2. This is good. 3. There's a phase two, and it's billable.",
+        "{name} has been benchmarked at level {level}. Best-in-class peers are at the level above. Happy to discuss, for a fee.",
+    },
+
+    mydings = {
+        "I'm now level {level}, so my day rate has gone up. My advice hasn't changed.",
+        "Pleased to share that I've reached level {level}. I've put it on a slide. The slide has an arrow. The arrow goes up.",
+        "Level {level}. I did it by watching somebody else do it and writing it down.",
+    },
 })

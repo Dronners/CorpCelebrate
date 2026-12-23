@@ -77,4 +77,18 @@ ns.RegisterPersona({
         "I don't want to live in a world where somebody else makes a campfire better than we do. Thank you.",
         "What you've built here is beautiful. My lawyers will be in touch.",
     },
+
+    dings = {
+        "Congratulations to {name} on level {level}. When one of us grows, my valuation grows. That's community.",
+        "{name} just scaled to level {level}. I'd like to acquire that. Name your price. No. Lower.",
+        "Level {level}. {name} is making the world a better place, one number at a time. I'll be taking the number on tour.",
+        "I've always believed in {name}. As of level {level}. Before that, my lawyers advised me not to comment.",
+        "Today {name} becomes level {level}. Consider the caterpillar. Then the butterfly. Then the net. I own the net.",
+    },
+
+    mydings = {
+        "I've reached level {level}. It isn't about me. But I've hired a string quartet, and they only know my name.",
+        "I am now level {level}. I'd like to thank the team, all of whom have been reassigned.",
+        "Level {level}. I don't want to live in a world where somebody else levels up better than I do.",
+    },
 })

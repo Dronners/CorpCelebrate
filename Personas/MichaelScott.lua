@@ -87,4 +87,18 @@ ns.RegisterPersona({
         "I'm not saying we're a family. I'm saying I've already drawn us all as a family.",
         "I burned my foot once. On a grill. I'm being SO brave right now. Thank you, everyone!",
     },
+
+    dings = {
+        "{name} is level {level}! They grow up so fast! I raised you! I didn't. But in a very real way, I did!",
+        "EVERYBODY STOP WORKING! {name} is level {level}! We're having cake! I'll pick the flavour! It's MY cake!",
+        "Congratulations, {name}! Level {level}! I made you a Dundie! It says 'Whitest Sneakers'. It's an old one. I love you.",
+        "Level {level}! {name}, I'm so happy for you! And not at all jealous! I am SO not jealous! Who said jealous?!",
+        "{name} went up to level {level}. That's what she... no. No, that doesn't work. I'm so proud of you.",
+    },
+
+    mydings = {
+        "I'm level {level}! I DECLARE... LEVEL {level}! You can't just say it, they told me. Well, I DECLARED it!",
+        "Level {level}! I'd like to thank me. And I'd like me to say you're welcome. You're welcome, me!",
+        "I got level {level}! Did you see the light? That was me! I was the light! Tell me you saw the light!",
+    },
 })

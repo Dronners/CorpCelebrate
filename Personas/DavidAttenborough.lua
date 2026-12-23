@@ -84,4 +84,18 @@ ns.RegisterPersona({
         "Warmed and fed, the herd grows restless. Soon they will mount up and leave, without a single goodbye.",
         "And so the fire burns low. They came as strangers. They leave as strangers, but slightly stronger ones. Thank you.",
     },
+
+    dings = {
+        "A flash of golden light. And there stands {name}, now level {level}. Remarkable. The others pretend not to be jealous.",
+        "After weeks of patient foraging, {name} has reached level {level}. Few creatures work so hard for one more point of stamina.",
+        "And here, {name} sheds its old level and emerges at level {level}. The new one is still soft. It must be careful.",
+        "Observe {name}, fresh to level {level}. It will now travel many miles to a trainer, only to find it has no money.",
+        "{name} has reached level {level}. The herd gathers round. One by one, they make the traditional call: 'grats'.",
+    },
+
+    mydings = {
+        "And so, at last, the narrator reaches level {level}. It was not supposed to interfere. It could not resist.",
+        "Level {level}. In all my years, I have never seen this creature up close. It appears to be me.",
+        "A golden light surrounds me. I am level {level}. A nearby boar looks on, relieved to be left alone.",
+    },
 })

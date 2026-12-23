@@ -71,4 +71,18 @@ ns.RegisterPersona({
         "So nice to see everyone bonding naturally, with no help from my bonding pack. Thank you!",
         "Welcome, everyone! The fire exits are in every direction.",
     },
+
+    dings = {
+        "Huge congratulations to {name} on level {level}! You'll find it comes with more responsibility and a new mug.",
+        "So proud of {name} for reaching level {level}! We don't compare colleagues. But some of you might like to reflect.",
+        "{name} is level {level}! Please sign the card. There's one pen, and I know who had it last.",
+        "Celebrating {name} today! Level {level}! Pay is a separate conversation, and we won't be having it.",
+        "Congratulations, {name}! Level {level} looks wonderful on you. I'm required to say that about every level.",
+    },
+
+    mydings = {
+        "I'm thrilled to share that I'm now level {level}. My door is always open. It's a tent. It doesn't have a door.",
+        "Level {level}! I gave myself a glowing appraisal, and then I actually glowed.",
+        "I've grown to level {level}, and I'd like to thank everyone who completed the form saying I could.",
+    },
 })

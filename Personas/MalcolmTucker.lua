@@ -80,4 +80,18 @@ ns.RegisterPersona({
         "This is lovely. If any of you ever repeats that, I'll use your lute as kindling.",
         "Five minutes' peace and quiet. No ministers, no phones, no [REDACTED] idiots. Thank you, all of you.",
     },
+
+    dings = {
+        "{name} is level {level}. Well [REDACTED] done. Now nobody brief the press until I've worked out how it was my idea.",
+        "FOR IMMEDIATE RELEASE: {name} has reached level {level}. No questions. Especially not about the last level.",
+        "Level {level}, {name}! Look at you, glowing like a radioactive [REDACTED] satsuma. I'm proud. Tell no one.",
+        "Congratulations to {name} on level {level}. That's the first number to go up on my watch since the election.",
+        "{name}, level {level}. Brilliant. That's one competent person. If I find another I can form a [REDACTED] government.",
+    },
+
+    mydings = {
+        "I'm level {level}. The line is: \"humbled\". The truth is: I'm [REDACTED] magnificent.",
+        "Level {level}. I got here through hard work, integrity and knowing where every single body is [REDACTED] buried.",
+        "Right, I'm level {level}. If anybody asks, it was never in doubt. If anybody laughs, I've got a list.",
+    },
 })

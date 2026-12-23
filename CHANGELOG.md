@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Level-ups! When you or someone in your group dings, your personas have something to say about it. Turn it off or change the chance on the Automation page.
+- `/corpding` congratulates your target, or yourself.
+
 ## 1.10.1
 
 - Boss loot no longer sets off a second line right after the boss kill.

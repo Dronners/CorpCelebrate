@@ -76,4 +76,18 @@ ns.RegisterPersona({
         "Is this what break is? Peon like break. Thank you, everybody!",
         "Nice fire! Peon not on fire this time. Very good. Thank you.",
     },
+
+    dings = {
+        "{name} is level {level}! Peon clap! Peon only allowed to clap once. Peon make it a big one.",
+        "Ooh, {name} glowing! Level {level}! Peon glowed once. Was on fire.",
+        "Grats, {name}! Level {level}! You remember Peon when you important, yes? Peon write name down for you.",
+        "{name} level {level} now. Peon ask overseer how to get level. Overseer say: chop wood. Peon seeing pattern.",
+        "Level {level} for {name}! Peon get you gift. Is stick. Peon worked hard on stick.",
+    },
+
+    mydings = {
+        "Peon is level {level}! Peon tell overseer! Overseer say 'more work, then'. Peon should not have told overseer.",
+        "Ding! Peon level {level}! Peon now qualified for bigger tree.",
+        "Peon reach level {level}! Peon ask for pay rise. First, Peon must ask for pay.",
+    },
 })

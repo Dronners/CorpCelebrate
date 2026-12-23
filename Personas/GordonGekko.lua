@@ -79,4 +79,18 @@ ns.RegisterPersona({
         "You see a campfire. I see three people giving away assets. Thank you. Never change.",
         "I've made some of my best deals round a fire. Usually I started it.",
     },
+
+    dings = {
+        "{name} just hit level {level}. Up one and climbing. Buy now, sell at the top.",
+        "Level {level}, {name}. Nice. You had one good day, pal. Now have another one.",
+        "{name} is level {level}. That's what happens when you stop picking flowers and start picking winners.",
+        "Congratulations, {name}. Level {level}. You're worth more today than yesterday. Don't tell anyone, I'm still buying.",
+        "{name}, level {level}. In my business we call that growth. Then we borrow against it.",
+    },
+
+    mydings = {
+        "Level {level}. I'd say it's an honour, but I shorted everyone else's.",
+        "I'm level {level}. If you want a friend, get a hunter to lend you one. If you want a winner, stand here.",
+        "Up to level {level}. The most valuable commodity I know of is experience, and I've cornered it.",
+    },
 })

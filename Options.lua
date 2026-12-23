@@ -95,7 +95,7 @@ end
 
 local MODES = {
     { id = "off",   label = "Off",
-      status = "Nothing posts by itself. You can still type /corpwin, /corpwipe, /corploot, /corppull, /corpafk or /corpfire." },
+      status = "Nothing posts by itself. You can still type /corpwin, /corpwipe, /corploot, /corppull, /corpafk, /corpfire or /corpding." },
     { id = "test",  label = "Just me (try it out)",
       status = "Automatic lines show only in your own chat window. Nobody else sees anything. Choose My group to share them." },
     { id = "group", label = "My group",
@@ -164,7 +164,7 @@ local function BuildMainPage()
     local panel = CreateFrame("Frame")
     panel.name = PANEL_NAME
 
-    local _, above = AddTitle(panel, PANEL_NAME, "Corporate jargon for your boss kills, wipes, loot and ready checks.")
+    local _, above = AddTitle(panel, PANEL_NAME, "Corporate jargon for your boss kills, wipes, loot, level-ups and ready checks.")
 
     if ns.GetAuto then
         local automation = AddButton(panel, 120, "Automation...", function()

@@ -19,7 +19,7 @@ local KEY_FOR = {
     afk = "afk",
     fire = "campfire",
 }
-local MIN_LINES = { celebrations = 8, wipes = 8, loot = 8, pulls = 5, afk = 5, thanks = 5, campfire = 3 }
+local MIN_LINES = { celebrations = 8, wipes = 8, loot = 8, pulls = 5, afk = 5, thanks = 5, campfire = 3, dings = 5, mydings = 3 }
 
 local failures, checks = 0, 0
 local function check(cond, label)
@@ -121,7 +121,13 @@ local function Load(opts)
         if world.instance then return true, world.instance end
         return false, "none"
     end
-    UnitName = function() return "Me" end
+    world.unitNames, world.levels = {}, { player = 30 }
+    UnitName = function(unit) return world.unitNames[unit] or "Me" end
+    UnitLevel = function(unit) return world.levels[unit] or 0 end
+    UnitIsPlayer = function(unit) return unit ~= "target" or not world.npc end
+    UnitIsUnit = function(a, b) return world.guids[a] == world.guids[b] end
+    UnitInParty = function(unit) return world.targetInGroup or false end
+    UnitInRaid = function() return nil end
     GetNormalizedRealmName = nil
     if not opts.noRealm then GetNormalizedRealmName = function() return "RealmA" end end
     UnitFullName = nil
@@ -274,7 +280,7 @@ for _, id in ipairs(ns.personaOrder) do
     if p.enabledByDefault then defaults = defaults + 1 end
     check(type(p.name) == "string" and type(p.description) == "string", id .. ": has a name and description")
     local seenInPersona = {}
-    for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "campfire" }) do
+    for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "campfire", "dings", "mydings" }) do
         local minCount = MIN_LINES[key]
         check(type(p[key]) == "table" and #p[key] >= minCount, id .. ": at least " .. minCount .. " " .. key)
         for _, line in ipairs(p[key] or {}) do
@@ -286,6 +292,10 @@ for _, id in ipairs(ns.personaOrder) do
             if key == "thanks" then -- the stranger has to be able to tell what it's for
                 check(line:find("{buff}", 1, true) and #line <= 200, id .. ": names the buff, with room for a long one: " .. line)
                 check(line:lower():find("thank") or line:find("[Cc]heers"), id .. ": says thanks: " .. line)
+            elseif key == "dings" or key == "mydings" then
+                check(line:find("{level}", 1, true) and #line <= 200, id .. ": says the level, with room for a long name: " .. line)
+                check((line:find("{name}", 1, true) ~= nil) == (key == "dings"), id .. ": names other people, not yourself: " .. line)
+                check(not line:gsub("{name}", ""):gsub("{level}", ""):find("{", 1, true), id .. ": no stray placeholder: " .. line)
             else
                 check(not line:find("{", 1, true), id .. ": no stray {buff}: " .. line)
             end
@@ -868,15 +878,15 @@ local firsts = {}
 for _, f in ipairs(FramesOfKind("CheckButton")) do
     if f._template == "UICheckButtonTemplate" and not rawget(f, "label") then firsts[#firsts + 1] = f end
 end
-check(#firsts == 4 and firsts[1]._checked and not firsts[3]._checked, "always the first: kills ticked, loot unticked")
+check(#firsts == 5 and firsts[1]._checked and not firsts[3]._checked, "always the first: kills ticked, loot unticked")
 firsts[3]:Click()
 check(ns.GetAuto("first", "loot") == true, "always the first box ticks loot")
 
 -- Steppers: win, wipe, loot, pull.
 local minus, plus = WithText("Button", "^%-$"), WithText("Button", "^%+$")
 local values = WithText("FontString", "^%d+%%$")
-check(#minus == 4 and #plus == 4, "a - and + for each chance")
-check(#values == 4 and values[1]._text == "20%" and values[2]._text == "25%", "chances shown as percentages")
+check(#minus == 5 and #plus == 5, "a - and + for each chance")
+check(#values == 5 and values[5]._text == "100%" and values[1]._text == "20%" and values[2]._text == "25%", "chances shown as percentages")
 plus[1]:Click()
 check(ns.GetAuto("odds", "win") == 4 and values[1]._text == "25%", "+ makes a line more likely")
 minus[1]:Click(); minus[1]:Click()
@@ -960,6 +970,82 @@ do
     FireEvent("ENCOUNTER_START", 1, "Boss", 1, 5); FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 0); RunTimers()
     Roll(35)
     check(#sent == 2 and InPool(sent[2].msg, "loot"), "a wipe doesn't silence later loot")
+end
+
+-- Level-ups.
+do
+    -- Which template made this line? Fills every ticked persona's lines and compares.
+    local function IsDing(msg, key, name, level)
+        for _, id in ipairs(ns.personaOrder) do
+            for _, line in ipairs(ns.personas[id][key]) do
+                if ns.Fill(line, { name = name, level = level }) == msg then return true end
+            end
+        end
+        return false
+    end
+    local function Group()
+        AutoParty()
+        world.guids.party1, world.unitNames.party1, world.levels.party1 = "BOB", "Bob", 41
+        world.guids.party2, world.unitNames.party2, world.levels.party2 = "ANN", "Ann", 20
+        FireEvent("GROUP_ROSTER_UPDATE")
+    end
+    local function Level(unit, level) world.levels[unit] = level; FireEvent("UNIT_LEVEL", unit) end
+
+    Group(); Level("party1", 42); RunTimers()
+    check(#sent == 1 and sent[1].chan == "PARTY" and IsDing(sent[1].msg, "dings", "Bob", 42), "group member dings: named, with the level")
+    check(addonSent[1].text == "CLAIM:ding:1", "level-up: claimed like everything else")
+    FireEvent("UNIT_LEVEL", "party1"); now = now + 31; FireEvent("UNIT_LEVEL", "party1"); RunTimers()
+    check(#sent == 1, "the same level announced again: no line")
+
+    Group(); FireEvent("PLAYER_LEVEL_UP", 31); RunTimers()
+    check(#sent == 1 and IsDing(sent[1].msg, "mydings", nil, 31), "own ding: first-person line")
+    Group(); world.guids.raid3 = "Player-1-ME"; world.levels.raid3 = 30; FireEvent("UNIT_LEVEL", "raid3"); Level("raid3", 31); RunTimers()
+    check(#sent == 0, "ourselves under a raid unit: not mistaken for someone else")
+
+    Group(); Level("party1", 42); FireEvent("GROUP_ROSTER_UPDATE"); Level("party2", 21); RunTimers()
+    check(#sent == 1 and IsDing(sent[1].msg, "dings", "Bob", 42), "two at once: one line, for the first")
+    Group(); world.levels.party1 = 42; FireEvent("GROUP_ROSTER_UPDATE"); FireEvent("UNIT_LEVEL", "party1"); RunTimers()
+    check(#sent == 1, "roster update just before the level event: still noticed")
+
+    Group(); world.guids.party3, world.unitNames.party3 = "CAT", "Cat"
+    FireEvent("GROUP_ROSTER_UPDATE"); Level("party3", 35); RunTimers()
+    check(#sent == 0, "a newcomer's level loading in isn't a level-up")
+    Group(); world.guids.party1 = nil; FireEvent("GROUP_ROSTER_UPDATE")
+    world.guids.party1, world.levels.party1 = "BOB", 45; FireEvent("GROUP_ROSTER_UPDATE"); FireEvent("UNIT_LEVEL", "party1"); RunTimers()
+    check(#sent == 0, "levelled while out of the group: no line on rejoining")
+    Group(); FireEvent("UNIT_LEVEL", "nameplate1"); FireEvent("UNIT_LEVEL", "target"); RunTimers()
+    check(#sent == 0, "strangers' levels are ignored")
+    Group(); world.secret = 42; Level("party1", 42); RunTimers()
+    check(#sent == 0, "a level the game hides is skipped")
+
+    Group(); Level("party1", 42); FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:ding:1", "PARTY", "Zed"); RunTimers()
+    check(#sent == 0 and printed[#printed - 1]:find("(someone levels up): Zed's", 1, true), "level-up: another copy got there first")
+    Group(); ns.SetAuto("triggers", "ding", false); Level("party1", 42); RunTimers()
+    check(#sent == 0, "level-ups unticked: no line")
+    Load(); FireEvent("PLAYER_LEVEL_UP", 31); RunTimers()
+    check(#sent == 0 and printed[1]:find("only you see this", 1, true) and printed[1]:find("31", 1, true), "Just me, solo outdoors: own ding shows")
+
+    -- /corpding
+    Load({ home = true }); world.guids.target = "BOB"; world.unitNames.target, world.levels.target = "Bob", 42
+    Run("CORPCELEBRATE_DING")
+    check(sent[1].chan == "SAY" and IsDing(sent[1].msg, "dings", "Bob", 42), "/corpding: a stranger hears it in Say")
+    world.targetInGroup = true; Run("CORPCELEBRATE_DING")
+    check(sent[2].chan == "PARTY" and IsDing(sent[2].msg, "dings", "Bob", 42), "/corpding: a group member, in group chat")
+    world.levels.target = -1; Run("CORPCELEBRATE_DING")
+    check(#sent == 2 and LastPrinted():find("won't say what level"), "/corpding: level hidden, says so")
+    world.npc = true; Run("CORPCELEBRATE_DING")
+    check(#sent == 3 and IsDing(sent[3].msg, "mydings", nil, 30), "/corpding: with an NPC targeted, it's about you")
+    check(SLASH_CORPCELEBRATE_DING1 == "/corpding", "/corpding registered")
+
+    -- A long name still fits in one message.
+    Corp("all")
+    local longest = 0
+    for _, id in ipairs(ns.personaOrder) do
+        for _, line in ipairs(ns.personas[id].dings) do
+            longest = math.max(longest, #ns.Fill(line, { name = ("N"):rep(28), level = 60 }))
+        end
+    end
+    check(longest <= 255, "level-up lines fit with a 28-letter name (longest " .. longest .. ")")
 end
 
 -- Several loot rolls at once schedule one post.

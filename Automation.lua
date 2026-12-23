@@ -5,6 +5,7 @@
 --   Boss wipe / whole group dead   -> wipes         (ENCOUNTER_END, failed / group scan)
 --   Loot roll on blue or better    -> loot          (START_LOOT_ROLL, not boss loot)
 --   Ready check                    -> pulls         (READY_CHECK)
+--   You or a group member levels up -> mydings, dings (PLAYER_LEVEL_UP, UNIT_LEVEL)
 --
 -- If several people in the group run CorpCelebrate, each copy waits a random
 -- moment, then tells the others it's answering this event with a hidden add-on
@@ -34,6 +35,7 @@ ns.AUTO_TRIGGERS = {
     { id = "wipe", key = "wipes",        label = "Boss wipe or group wipe", },
     { id = "loot", key = "loot",         label = "Loot roll, blue or better (not bosses)", },
     { id = "pull", key = "pulls",        label = "Ready check", },
+    { id = "ding", key = "dings",        label = "Someone levels up", },
 }
 ns.AUTO_PLACES = {
     { id = "world",   label = "Open world (when you're in a group)" },
@@ -49,9 +51,9 @@ function ns.OddsPercent(n) return math.floor(100 / n + 0.5) end
 local DEFAULTS = {
     enabled  = true,
     test     = true,  -- "Just me": lines go to your own chat window only
-    triggers = { win = true, wipe = true, loot = true, pull = true },
-    first    = { win = true, wipe = true, loot = false, pull = true },
-    odds     = { win = 5, wipe = 4, loot = 5, pull = 5 },
+    triggers = { win = true, wipe = true, loot = true, pull = true, ding = true },
+    first    = { win = true, wipe = true, loot = false, pull = true, ding = true },
+    odds     = { win = 5, wipe = 4, loot = 5, pull = 5, ding = 1 }, -- level-ups are rare, so always
     places   = { world = true, dungeon = true, raid = false, pvp = false },
     notes    = true,  -- say so when another copy's line goes out instead of ours
     thanks   = false, -- whisper strangers who buff you (Thanks.lua)
@@ -222,6 +224,7 @@ end
 local lastFired = {}
 local busy = {}     -- [id] = true while our own post is waiting or confirming
 local wanted = {}   -- [id] = true while this copy means to answer an event nobody has settled yet
+local ding          -- { name =, level = }: the level-up being answered; no name when it's ours
 local windows = {}  -- [id] = { [Name-Realm] = posted? }: claims heard for the event being settled
 
 local function Clock() return time and time() or Now() end -- wall clock: survives /reload and logout
@@ -296,6 +299,11 @@ local function Broadcast(id, posting)
     return Send(text, channel)
 end
 
+local function PostLine(id)
+    if id == "ding" then return ns.PostDing(ding.name, ding.level, true) end
+    return ns.Post(TRIGGER_BY_ID[id].key, true)
+end
+
 -- Without this, losing to another copy looks like the add-on is broken.
 -- Only the first note ever says how to turn them off.
 local function NoteHeldBack(id, winner)
@@ -325,7 +333,7 @@ local function CloseWindow(id)
     -- Only when their line went out: if their dice said no, nobody posted and there's nothing to explain.
     if winner ~= me and wanted[id] and claims[winner] then NoteHeldBack(id, winner) end
     wanted[id] = nil
-    if winner == me and claims[me] then ns.Post(TRIGGER_BY_ID[id].key, true) end
+    if winner == me and claims[me] then PostLine(id) end
 end
 
 -- The first claim for an event, ours or another copy's, opens a short window;
@@ -391,13 +399,13 @@ function ns.AutoTrigger(id)
         if ns.GetAuto("test") then -- tell nobody, so the group's real posts carry on as normal
             busy[id], wanted[id] = nil, nil
             Record(id, posting)
-            if posting and ns.Post(TRIGGER_BY_ID[id].key, true) then ExplainJustMe() end
+            if posting and PostLine(id) then ExplainJustMe() end
         elseif Broadcast(id, posting) then
             AddClaim(id, MyName() or "", posting)
         else -- solo: nobody to agree with
             busy[id], wanted[id] = nil, nil
             Record(id, posting)
-            if posting then ns.Post(TRIGGER_BY_ID[id].key, true) end
+            if posting then PostLine(id) end
         end
     end
     After(DELAY_MIN + math.random() * DELAY_SPREAD, Answer)
@@ -436,6 +444,47 @@ local function CheckPlayer() CheckGroupWipe("player") end
 
 local function IsGroupUnit(unit)
     return unit == "player" or (unit and (unit:match("^party%d$") or unit:match("^raid%d+$"))) ~= nil
+end
+
+---------------------------------------------------------------------------
+-- Level-ups
+---------------------------------------------------------------------------
+
+local levels = {} -- [guid] = last known level of each group member
+
+local function OnDing(name, level)
+    ns.Log("level-up:", name or "me", level)
+    if busy.ding then return end -- two at once: the first one gets the line
+    ding = { name = name, level = level }
+    ns.AutoTrigger("ding")
+end
+
+local function LevelOf(unit)
+    local guid, level = UnitGUID(unit), UnitLevel(unit)
+    if not (ns.Readable(guid) and ns.Readable(level)) then return end
+    if guid and level and level > 0 then return guid, level end -- 0 or -1: not known yet
+end
+
+-- Learn newcomers' levels and forget people who've left. Levels we already have
+-- are left alone, so a level-up isn't missed if this runs just before UNIT_LEVEL.
+local function LearnLevels()
+    local list, first, last = GroupList()
+    local current = {}
+    for i = first, last do
+        local guid, level = LevelOf(list[i])
+        if guid then current[guid] = levels[guid] or level end
+    end
+    levels = current
+end
+
+local function CheckLevel(unit)
+    local guid, level = LevelOf(unit)
+    if not guid or guid == UnitGUID("player") then return end -- ours comes from PLAYER_LEVEL_UP
+    local old = levels[guid]
+    levels[guid] = level
+    if not old or level <= old then return end
+    local name = UnitName(unit)
+    if name and ns.Readable(name) then OnDing(name, level) end
 end
 
 ---------------------------------------------------------------------------
@@ -540,7 +589,13 @@ local handlers = {
     READY_CHECK = function()
         ns.AutoTrigger("pull")
     end,
+    PLAYER_LEVEL_UP = function(level) OnDing(nil, level) end,
+    UNIT_LEVEL = function(unit)
+        if unit ~= "player" and IsGroupUnit(unit) then CheckLevel(unit) end
+    end,
+    GROUP_ROSTER_UPDATE = LearnLevels,
     PLAYER_ENTERING_WORLD = function(isInitialLogin)
+        LearnLevels()
         inEncounter = false -- zoned or reloaded mid-fight: ENCOUNTER_END may never come
         local run = RunState(true)
         if isInitialLogin and run.loggedOutAt and (Clock() - run.loggedOutAt) > FRESH_AFTER then

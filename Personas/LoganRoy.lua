@@ -77,4 +77,18 @@ ns.RegisterPersona({
         "Who built this? You? Good. You're ahead of my kids.",
         "Nice fire. I'll be buying the hill.",
     },
+
+    dings = {
+        "{name}. Level {level}. Fine. Somebody get them a biscuit.",
+        "Level {level}, {name}? Good. Don't look at me like that. I said good.",
+        "{name} is level {level}. I had children who took longer to do less.",
+        "So {name} made level {level}. Watch that one. Not with pride. Just watch.",
+        "{name}. Level {level}. Uh-huh. You think that makes you a serious person? It's a start.",
+    },
+
+    mydings = {
+        "Level {level}. Nobody gave it to me. Nobody ever gave me anything. I took it off a pig.",
+        "I'm level {level}. No cake. No singing. Get out.",
+        "I've gone up to level {level}. The succession question is closed. It's me again.",
+    },
 })

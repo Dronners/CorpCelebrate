@@ -76,4 +76,18 @@ ns.RegisterPersona({
         "Thank you for the fire, folks. It's lovely to see flames and not have to fill in a form.",
         "Cabin crew will be round shortly with a hot towel and a stick. Thank you for choosing this campfire.",
     },
+
+    dings = {
+        "This is your captain speaking. {name} has now reached a cruising altitude of level {level}. Congratulations.",
+        "Ladies and gentlemen, if you look out to the right, you'll see {name} climbing to level {level}. Please do wave.",
+        "Captain here. {name} has been upgraded to level {level}. It's the same seat, but there's a small biscuit.",
+        "Folks, that golden light was not an engine. It was {name} reaching level {level}. The engine is a separate announcement.",
+        "Congratulations to {name}, who has landed safely at level {level}. Please stay seated until the glowing has stopped.",
+    },
+
+    mydings = {
+        "This is your captain speaking. I've just reached level {level}. I'd like to thank the autopilot.",
+        "Captain here. We've climbed to level {level}. The view is lovely. I still can't find the runway.",
+        "Folks, I'm now a level {level} captain. For those who asked: no, I wasn't fully qualified before.",
+    },
 })

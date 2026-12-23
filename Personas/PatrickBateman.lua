@@ -69,4 +69,18 @@ ns.RegisterPersona({
         "Impressive logs. Look at that grain. Is that birch? Oh my God. It is birch.",
         "Do you like Huey Lewis and the News? Nobody move. It's a long answer.",
     },
+
+    dings = {
+        "{name} is level {level}. Impressive. Very nice. Look at that glow. The tasteful goldness of it.",
+        "Congratulations, {name}. Level {level}. I'm not sweating. It's a very light mist. It's a skincare thing.",
+        "Oh my God. {name} is level {level}. It even has a sound effect.",
+        "Level {level}, {name}? That's really super. I'm so happy. I have to go and stand in a cupboard now.",
+        "Let's see {name}'s level. Level {level}. Off-gold shimmer, crisp numeral. Something wrong? No. Nothing's wrong.",
+    },
+
+    mydings = {
+        "I'm level {level}. The numeral is new. It's in a serif font. Go on. Hold it up to the light.",
+        "Level {level}. I celebrated with a deep pore cleanser and no human contact.",
+        "I have reached level {level}, and yet I feel nothing. Slightly more stamina. But otherwise nothing.",
+    },
 })

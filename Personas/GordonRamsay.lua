@@ -79,4 +79,18 @@ ns.RegisterPersona({
         "LOOK at that flame! Even! Hot! CONTROLLED! I could CRY! Thank you, all of you!",
         "SIT DOWN! WARM UP! WELL DONE! See?! I can be NICE!",
     },
+
+    dings = {
+        "LEVEL {level}! {name}, come HERE! Look at me! That's BEAUTIFUL! Now do it with your eyes OPEN!",
+        "{name}! Level {level}! You came in here RAW! And now look at you! Still a bit pink, but LOOK at you!",
+        "STOP! Everybody STOP! {name} is level {level}! Take a GOOD look! THAT'S what turning up looks like!",
+        "Level {level}, {name}! FINALLY! I've had CHEESE that matured faster than that! Well DONE!",
+        "Oh, {name}, you big golden DOUGHNUT! Level {level}! I'm so PROUD! Now get back to WORK!",
+    },
+
+    mydings = {
+        "LEVEL {level}! YES! That's not luck, that's GRAFT! And BUTTER! Mostly GRAFT!",
+        "I'm level {level}! Do you know what that took?! PASSION! And about nine hundred BOARS! All of them OVERDONE!",
+        "Level {level}! Done! Perfect! Golden on the outside! Absolutely FURIOUS in the middle!",
+    },
 })

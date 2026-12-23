@@ -71,4 +71,18 @@ ns.RegisterPersona({
         "Fantastic collaboration, everyone. The fire's done, the buffs are done. I have nothing to do. I'm frightened.",
         "Lovely fire. I'll put some sticky notes near it. Actually, no. I've seen the risk. Thank you, all.",
     },
+
+    dings = {
+        "Congrats to {name} on shipping level {level}! There are no breaking changes, but the old armour is deprecated.",
+        "{name} has been bumped to level {level}. Release notes: minor improvements, known issues remain.",
+        "LEVEL-{level}, assigned to {name}, moved to Done! Let's all give it a thumbs up in the ticket. Not here. In the ticket.",
+        "Amazing velocity, {name}! Level {level}! At this rate we'll hit the cap in three to nineteen sprints.",
+        "Well done, {name}, on level {level}! Before you enjoy it, could you estimate the next one in story points?",
+    },
+
+    mydings = {
+        "I'm now level {level}. I couldn't have done it without the team, who asked me several times to stop blocking them.",
+        "Level {level}, delivered! I'd estimated it as a 'small'. It took four months.",
+        "I've iterated to level {level}. I'll be holding a one-hour retro on it. Attendance is optional, but noted.",
+    },
 })

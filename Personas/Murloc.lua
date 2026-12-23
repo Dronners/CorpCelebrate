@@ -76,4 +76,18 @@ ns.RegisterPersona({
         "Mmmrrggl! (Translation: whoever is cooking fish, we need to talk. He was in Accounts.)",
         "Grglmrgl! (Translation: thank you, everyone. This is the warmest welcome I've had without a sword in it.)",
     },
+
+    dings = {
+        "Mrglglgl! (Translation: congratulations to {name} on level {level}. HR has approved one celebratory fish.)",
+        "Mrgl mrgl MRGL! (Translation: {name} is level {level}! We'd throw a party, but we only know how to swarm.)",
+        "Aaaaughibbrgubugbugrguburgle! (Translation: well done on level {level}, {name}. Please stop farming my department.)",
+        "Grglmrgl! (Translation: {name} has reached level {level}. I knew them when they were spawn.)",
+        "Mmmrrggl! (Translation: level {level}! {name}, you shine like a wet pebble. That's our top award.)",
+    },
+
+    mydings = {
+        "Mrgl! (Translation: I am now level {level}. I have more scales and more direct reports.)",
+        "MRGLGLGLGL! (Translation: level {level}! I'd like to thank the tide, which has always been there, twice a day.)",
+        "Rrrgl glub. (Translation: I've been promoted to level {level}. I'm moving to a slightly deeper puddle.)",
+    },
 })

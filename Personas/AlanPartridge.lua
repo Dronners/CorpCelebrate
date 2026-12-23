@@ -71,4 +71,18 @@ ns.RegisterPersona({
         "Aha! A roaring fire, good company, and a two-hour limit on the parking. Thank you all.",
         "This reminds me of a travel tavern, except the staff are warmer. Thank you, everybody.",
     },
+
+    dings = {
+        "Back of the net! {name} is level {level}! And that's the news. Coming up: more of this.",
+        "Aha! {name}, level {level}! I'd put you on the show, but we've got a man who's grown a very straight leek.",
+        "Congratulations to {name} on level {level}. Lynn, send flowers. Not the good flowers. Garage flowers.",
+        "{name} is level {level}. Marvellous. When I was at that level I had my own chat show. Just putting that out there.",
+        "Level {level} for {name}! Jurassic Park! This next song goes out to you. It's about a lorry.",
+    },
+
+    mydings = {
+        "Aha! Level {level}! Needless to say, I had the last laugh.",
+        "I'm level {level}. I'd like to thank nobody. Lynn did some admin.",
+        "Level {level}! Back of the net! I'll be celebrating with a full English and a brisk walk round the car park.",
+    },
 })
