@@ -556,11 +556,15 @@ check(#printed == 3 and printed[3]:find("only you see this", 1, true), "Just me:
 now = now + 31
 FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Bob"); RunTimers()
-check(#printed == 3, "Just me: no held-back note, as the line was never going to the group")
+check(#printed == 4 and printed[4]:find("only you see this", 1, true), "Just me: a teammate's claim doesn't silence our own line")
+now = now + 31
+local misses = CorpCelebrateDB.autoRun.misses.win
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:0", "PARTY", "Bob"); RunTimers()
+check(#printed == 4 and CorpCelebrateDB.autoRun.misses.win == misses, "Just me: a teammate's claim doesn't change our count")
 Corp("auto off")
 now = now + 31
 FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
-check(#sent == 0 and #printed == 4, "automation off: boss kill posts nothing")
+check(#sent == 0 and #printed == 5, "automation off: boss kill posts nothing")
 ns.ResetAuto()
 
 -- Defaults.
@@ -963,6 +967,8 @@ do
     check(#sent == 1 and InPool(sent[1].msg, "celebrations"), "boss kill then its blue: only the kill line")
     now = now + 180; Roll(33)
     check(#sent == 2 and InPool(sent[2].msg, "loot"), "a blue well after the boss: loot line")
+    AutoParty(); world.secret = 3; Roll(36)
+    check(#sent == 0, "a loot quality the game hides is skipped")
     AutoParty()
     FireEvent("BOSS_KILL", 1, "Boss"); Roll(34)
     check(#sent == 0, "BOSS_KILL alone also counts as a boss")
@@ -1036,6 +1042,17 @@ do
     world.npc = true; Run("CORPCELEBRATE_DING")
     check(#sent == 3 and IsDing(sent[3].msg, "mydings", nil, 30), "/corpding: with an NPC targeted, it's about you")
     check(SLASH_CORPCELEBRATE_DING1 == "/corpding", "/corpding registered")
+
+    -- Too long for one message: cut between letters, never through an accented one.
+    Load()
+    for pad = 0, 1 do
+        local long = ("x"):rep(pad) .. ("\195\169"):rep(200)
+        ns.Whisper(long, "Bob")
+        local got = sent[#sent].msg
+        check(#got == 254 + pad and long:sub(1, #got) == got and (#got - pad) % 2 == 0, "cut doesn't split a letter (" .. #got .. ")")
+    end
+    Load(); ns.Whisper(("x"):rep(300), "Bob")
+    check(#sent[1].msg == 255, "plain text still uses the full 255")
 
     -- A long name still fits in one message.
     Corp("all")
@@ -1162,8 +1179,6 @@ for _ = 1, 3 do FireEvent("ENCOUNTER_END", 2, "Boss2", 1, 5, 0); RunTimers(); no
 check(#sent == 3, "1 in 4: next three wipes miss")
 FireEvent("ENCOUNTER_END", 2, "Boss2", 1, 5, 0); RunTimers(); now = now + 31
 check(#sent == 4, "fourth wipe after the first: always posts")
-
--- Rising off: the chance stays put.
 
 -- Loot isn't "always the first" by default.
 world.lootQuality[31] = 4

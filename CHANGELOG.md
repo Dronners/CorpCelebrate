@@ -4,6 +4,7 @@
 
 - Level-ups! When you or someone in your group dings, your personas have something to say about it. Turn it off or change the chance on the Automation page.
 - `/corpding` congratulates your target, or yourself.
+- Fixed: on **Just me**, other people's lines could stop yours from showing.
 
 ## 1.10.1
 

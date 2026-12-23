@@ -307,7 +307,7 @@ end
 -- Without this, losing to another copy looks like the add-on is broken.
 -- Only the first note ever says how to turn them off.
 local function NoteHeldBack(id, winner)
-    if ns.GetAuto("test") or not ns.GetAuto("notes") then return end -- "Just me" lines never go to the group
+    if not ns.GetAuto("notes") then return end
     ns.Print(string.format("your line was held back (%s): %s's CorpCelebrate posted first, and only one of you "
         .. "posts each time.", TRIGGER_BY_ID[id].label:lower(), ShortName(winner)))
     local db = ns.GetDB()
@@ -479,7 +479,8 @@ end
 
 local function CheckLevel(unit)
     local guid, level = LevelOf(unit)
-    if not guid or guid == UnitGUID("player") then return end -- ours comes from PLAYER_LEVEL_UP
+    local me = UnitGUID("player")
+    if not guid or not ns.Readable(me) or guid == me then return end -- ours comes from PLAYER_LEVEL_UP
     local old = levels[guid]
     levels[guid] = level
     if not old or level <= old then return end
@@ -567,7 +568,7 @@ local handlers = {
     START_LOOT_ROLL = function(rollID)
         local quality = GetLootRollItemInfo and select(4, GetLootRollItemInfo(rollID))
         ns.Log("START_LOOT_ROLL quality:", quality)
-        if not quality or quality < LOOT_MIN_QUALITY then return end
+        if not ns.Readable(quality) or not quality or quality < LOOT_MIN_QUALITY then return end
         if IsBossLoot() then
             ns.Log("loot skipped: from a boss")
         else
@@ -639,6 +640,7 @@ local handlers = {
         if ns.HandleWho(text, channel, sender) then return end
         local id, flag = (text or ""):match("^CLAIM:(%a+):?([01]?)$")
         if not (id and TRIGGER_BY_ID[id]) then return end
+        if ns.GetAuto("test") then return end -- "Just me" lines don't compete with the group's
         AddClaim(id, FullName(sender), flag ~= "0") -- a claim without a result counts as posted
         lastFired[id] = Now()
     end,

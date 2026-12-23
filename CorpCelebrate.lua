@@ -235,6 +235,14 @@ end
 
 ns.GetChatChannel = GetChatChannel
 
+-- Cuts a message to WoW's 255-byte limit without splitting an accented letter in two.
+local function Fit(msg)
+    if #msg <= 255 then return msg end
+    local last = 255
+    while last > 0 and (msg:byte(last + 1) or 0) >= 0x80 and msg:byte(last + 1) < 0xC0 do last = last - 1 end
+    return msg:sub(1, last)
+end
+
 -- auto = true for posts the add-on makes itself (Automation.lua). The game only
 -- lets add-ons post to Say outside instances straight after a key press, so
 -- automatic posts skip Say there rather than trigger a "blocked action" error.
@@ -257,7 +265,7 @@ local function Post(key, auto, channel, values)
 
     local msg = Pick()
     if not msg then return false end
-    if #msg > 255 then msg = msg:sub(1, 255) end
+    msg = Fit(msg)
 
     local ok, result = pcall(SendChat, msg, channel)
     if auto then ns.Log(key, "sent to", channel, "ok:", ok, "result:", result, "locked:", ns.ChatLocked()) end
@@ -281,7 +289,7 @@ end
 -- Returns true if the whisper was handed to the game.
 function ns.Whisper(msg, name)
     if ns.ChatLocked() then return false end
-    if #msg > 255 then msg = msg:sub(1, 255) end
+    msg = Fit(msg)
     return (pcall(SendChat, msg, "WHISPER", nil, name))
 end
 
