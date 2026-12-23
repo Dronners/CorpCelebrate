@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Boss loot no longer sets off a second line right after the boss kill.
+
 ## 1.10.0
 
 - Works as soon as you install it. Lines start as **Just me**, so only you see them. Choose **My group** on the Automation page to share them.

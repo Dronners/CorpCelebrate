@@ -3,7 +3,7 @@
 --
 --   Boss killed                    -> celebrations  (ENCOUNTER_END, success)
 --   Boss wipe / whole group dead   -> wipes         (ENCOUNTER_END, failed / group scan)
---   Loot roll on blue or better    -> loot          (START_LOOT_ROLL)
+--   Loot roll on blue or better    -> loot          (START_LOOT_ROLL, not boss loot)
 --   Ready check                    -> pulls         (READY_CHECK)
 --
 -- If several people in the group run CorpCelebrate, each copy waits a random
@@ -26,12 +26,13 @@ local MIN_GAP = 30                       -- seconds between two lines of the sam
 local DELAY_MIN, DELAY_SPREAD = 0.5, 2.0 -- random wait before answering an event
 local CONFIRM = 1.2                      -- seconds to listen for rival claims after claiming
 local LOCK_WAIT = 120                    -- seconds to wait for the game to let add-ons chat again
+local BOSS_LOOT = 180                    -- loot rolls this soon after a boss kill are the boss's loot
 local LOOT_MIN_QUALITY = 3               -- 3 = blue (rare), 4 = purple (epic)
 
 ns.AUTO_TRIGGERS = {
     { id = "win",  key = "celebrations", label = "Boss killed", },
     { id = "wipe", key = "wipes",        label = "Boss wipe or group wipe", },
-    { id = "loot", key = "loot",         label = "Loot roll, blue or better", },
+    { id = "loot", key = "loot",         label = "Loot roll, blue or better (not bosses)", },
     { id = "pull", key = "pulls",        label = "Ready check", },
 }
 ns.AUTO_PLACES = {
@@ -408,6 +409,7 @@ end
 ---------------------------------------------------------------------------
 
 local inEncounter = false
+local bossKilledAt -- when the last boss died
 local FRESH_AFTER = 30 * 60 -- back in the same place after this long away counts as a new run
 local groupWiped = false -- so one group wipe gives one line, until someone's alive again
 
@@ -495,6 +497,12 @@ function ns.HandleWho(text, channel, sender)
     return false
 end
 
+-- The boss kill already gets a line, so its loot doesn't get another. The game doesn't
+-- say what dropped an item, so go by time. The roll can start just before ENCOUNTER_END.
+local function IsBossLoot()
+    return inEncounter or (bossKilledAt ~= nil and Now() - bossKilledAt < BOSS_LOOT)
+end
+
 local handlers = {
     ENCOUNTER_START = function(encounterID, name)
         ns.Log("ENCOUNTER_START", encounterID, name)
@@ -504,16 +512,25 @@ local handlers = {
         ns.Log("ENCOUNTER_END", encounterID, name, "success:", success)
         inEncounter = false
         local won = success == 1 or success == true
-        if not won then groupWiped = AllGroupDead() end
+        if won then bossKilledAt = Now() else groupWiped = AllGroupDead() end
         ns.AutoTrigger(won and "win" or "wipe")
     end,
     START_LOOT_ROLL = function(rollID)
         local quality = GetLootRollItemInfo and select(4, GetLootRollItemInfo(rollID))
         ns.Log("START_LOOT_ROLL quality:", quality)
-        if quality and quality >= LOOT_MIN_QUALITY then ns.AutoTrigger("loot") end
+        if not quality or quality < LOOT_MIN_QUALITY then return end
+        if IsBossLoot() then
+            ns.Log("loot skipped: from a boss")
+        else
+            ns.AutoTrigger("loot")
+        end
     end,
-    -- Only logged: shows bosses that die without an ENCOUNTER_END, and sends the game refuses.
-    BOSS_KILL = function(encounterID, name) ns.Log("BOSS_KILL", encounterID, name) end,
+    -- Some bosses may die without an ENCOUNTER_END; their loot is still boss loot.
+    BOSS_KILL = function(encounterID, name)
+        ns.Log("BOSS_KILL", encounterID, name)
+        bossKilledAt = Now()
+    end,
+    -- Only logged: sends the game refuses.
     ADDON_ACTION_BLOCKED = function(addon, action)
         if addon == ADDON_NAME then ns.Log("BLOCKED by the game:", action) end
     end,

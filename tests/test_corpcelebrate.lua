@@ -941,6 +941,27 @@ FireEvent("ENCOUNTER_END", 1, "Boss", 1, 1, 1)
 RunNextTimer()
 check(#sent == 1 and #timers == 0, "solo: no claim, so no confirmation wait")
 
+-- Boss loot doesn't get a line of its own.
+do
+    local function Roll(id) world.lootQuality[id] = 3; FireEvent("START_LOOT_ROLL", id, 60); RunTimers() end
+    AutoParty()
+    FireEvent("ENCOUNTER_START", 1, "Boss", 1, 5)
+    Roll(31)
+    check(#sent == 0, "loot roll just before the kill registers: no line")
+    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+    now = now + 60; Roll(32)
+    check(#sent == 1 and InPool(sent[1].msg, "celebrations"), "boss kill then its blue: only the kill line")
+    now = now + 180; Roll(33)
+    check(#sent == 2 and InPool(sent[2].msg, "loot"), "a blue well after the boss: loot line")
+    AutoParty()
+    FireEvent("BOSS_KILL", 1, "Boss"); Roll(34)
+    check(#sent == 0, "BOSS_KILL alone also counts as a boss")
+    AutoParty()
+    FireEvent("ENCOUNTER_START", 1, "Boss", 1, 5); FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 0); RunTimers()
+    Roll(35)
+    check(#sent == 2 and InPool(sent[2].msg, "loot"), "a wipe doesn't silence later loot")
+end
+
 -- Several loot rolls at once schedule one post.
 AutoParty()
 for roll = 21, 25 do world.lootQuality[roll] = 4; FireEvent("START_LOOT_ROLL", roll, 60) end

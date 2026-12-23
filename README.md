@@ -91,7 +91,7 @@ CorpCelebrate can post for you when something happens. It starts as **Just me**:
 |---|---|---|---|
 | A boss is killed | `/corpwin` | always | 20% |
 | A boss wipes you, or the whole group is dead | `/corpwipe` | always | 25% |
-| A loot roll starts on a blue or better item | `/corploot` | 20% | 20% |
+| A loot roll starts on a blue or better item (not from a boss, which already got its line) | `/corploot` | 20% | 20% |
 | Someone starts a ready check | `/corppull` | always | 20% |
 
 20% works like **drawing from a bag of five** with one winner in it. Each time it doesn't post, one is taken out, so the next boss is 25% (1 in 4), then 33%, then 50%, then certain. Once it posts, the bag refills. You get one line somewhere in every five bosses, equally likely to be any of them, and never a long silence.
