@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.11.1
 
 - More level-up lines, especially for the nature documentary narrator.
 
