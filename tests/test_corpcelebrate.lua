@@ -999,7 +999,7 @@ do
 
     Group(); Level("party1", 42); RunTimers()
     check(#sent == 1 and sent[1].chan == "PARTY" and IsDing(sent[1].msg, "dings", "Bob", 42), "group member dings: named, with the level")
-    check(addonSent[1].text == "CLAIM:ding:1", "level-up: claimed like everything else")
+    check(addonSent[1].text == "CLAIM:ding:BOB:42:1", "level-up: claimed like everything else")
     FireEvent("UNIT_LEVEL", "party1"); now = now + 31; FireEvent("UNIT_LEVEL", "party1"); RunTimers()
     check(#sent == 1, "the same level announced again: no line")
 
@@ -1008,8 +1008,25 @@ do
     Group(); world.guids.raid3 = "Player-1-ME"; world.levels.raid3 = 30; FireEvent("UNIT_LEVEL", "raid3"); Level("raid3", 31); RunTimers()
     check(#sent == 0, "ourselves under a raid unit: not mistaken for someone else")
 
-    Group(); Level("party1", 42); FireEvent("GROUP_ROSTER_UPDATE"); Level("party2", 21); RunTimers()
-    check(#sent == 1 and IsDing(sent[1].msg, "dings", "Bob", 42), "two at once: one line, for the first")
+    Group(); Level("party1", 42); FireEvent("GROUP_ROSTER_UPDATE"); Level("party2", 21); FireEvent("PLAYER_LEVEL_UP", 31); RunTimers()
+    local got = {}
+    for _, s in ipairs(sent) do
+        got.bob = got.bob or IsDing(s.msg, "dings", "Bob", 42)
+        got.ann = got.ann or IsDing(s.msg, "dings", "Ann", 21)
+        got.me = got.me or IsDing(s.msg, "mydings", nil, 31)
+    end
+    check(#sent == 3 and got.bob and got.ann and got.me, "three at once: a line each")
+    Level("party1", 43); RunTimers()
+    check(#sent == 4 and IsDing(sent[4].msg, "dings", "Bob", 43), "straight up another level: another line")
+    Group(); Level("party1", 42); Level("party2", 21)
+    FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:ding:ANN:21:1", "PARTY", "Zed"); RunTimers()
+    check(#sent == 1 and IsDing(sent[1].msg, "dings", "Bob", 42), "another copy answered one ding: we still answer the other")
+    Group(); FireEvent("PLAYER_LEVEL_UP", 31)
+    FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:ding:Player-1-ME:31:1", "PARTY", "Zed"); RunTimers()
+    check(#sent == 0, "a groupmate's copy congratulated us first: no second line")
+    for _, bad in ipairs({ "CLAIM:ding:1", "CLAIM:ding", "CLAIM:win:BOB:42:1", "CLAIM::1", "CLAIM:" }) do
+        check(pcall(FireEvent, "CHAT_MSG_ADDON", "CorpCeleb", bad, "PARTY", "Zed") and #timers == 0, "malformed claim ignored: " .. bad)
+    end
     Group(); world.levels.party1 = 42; FireEvent("GROUP_ROSTER_UPDATE"); FireEvent("UNIT_LEVEL", "party1"); RunTimers()
     check(#sent == 1, "roster update just before the level event: still noticed")
 
@@ -1024,7 +1041,7 @@ do
     Group(); world.secret = 42; Level("party1", 42); RunTimers()
     check(#sent == 0, "a level the game hides is skipped")
 
-    Group(); Level("party1", 42); FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:ding:1", "PARTY", "Zed"); RunTimers()
+    Group(); Level("party1", 42); FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:ding:BOB:42:1", "PARTY", "Zed"); RunTimers()
     check(#sent == 0 and printed[#printed - 1]:find("(someone levels up): Zed's", 1, true), "level-up: another copy got there first")
     Group(); ns.SetAuto("triggers", "ding", false); Level("party1", 42); RunTimers()
     check(#sent == 0, "level-ups unticked: no line")

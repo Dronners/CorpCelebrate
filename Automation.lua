@@ -23,7 +23,7 @@
 local ADDON_NAME, ns = ...
 
 local PREFIX = "CorpCeleb"
-local MIN_GAP = 30                       -- seconds between two lines of the same kind
+local MIN_GAP = 30                       -- seconds between two lines of the same kind (not level-ups)
 local DELAY_MIN, DELAY_SPREAD = 0.5, 2.0 -- random wait before answering an event
 local CONFIRM = 1.2                      -- seconds to listen for rival claims after claiming
 local LOCK_WAIT = 120                    -- seconds to wait for the game to let add-ons chat again
@@ -220,12 +220,21 @@ end
 -- Triggering
 ---------------------------------------------------------------------------
 
--- When each trigger last fired here, or was claimed by another copy.
+-- The tables below are kept per event. An event's key is its trigger's id, except that
+-- each level-up is an event of its own, "ding:<player's guid>:<level>", so several people
+-- can level at once and each gets a line. Every copy in the group makes the same key.
+local function TriggerId(key) return key:match("^%a+") end
+
+local function IsEventKey(key)
+    return (TRIGGER_BY_ID[key] and key ~= "ding") or key:find("^ding:[^:]+:%d+$") ~= nil
+end
+
+-- When each event last fired here, or was claimed by another copy.
 local lastFired = {}
-local busy = {}     -- [id] = true while our own post is waiting or confirming
-local wanted = {}   -- [id] = true while this copy means to answer an event nobody has settled yet
-local ding          -- { name =, level = }: the level-up being answered; no name when it's ours
-local windows = {}  -- [id] = { [Name-Realm] = posted? }: claims heard for the event being settled
+local busy = {}     -- [key] = true while our own post is waiting or confirming
+local wanted = {}   -- [key] = true while this copy means to answer an event nobody has settled yet
+local dings = {}    -- [key] = { name =, level = }: level-ups we've seen; no name when it's ours
+local windows = {}  -- [key] = { [Name-Realm] = posted? }: claims heard for the event being settled
 
 local function Clock() return time and time() or Now() end -- wall clock: survives /reload and logout
 
@@ -265,8 +274,8 @@ function ns.ResetAutoCounts()
     run.seen, run.misses = {}, {}
 end
 
-local function TooSoon(id)
-    local t = lastFired[id]
+local function TooSoon(key)
+    local t = lastFired[key]
     return t ~= nil and (Now() - t) < MIN_GAP
 end
 
@@ -292,16 +301,17 @@ local function LearnMyName(sender)
 end
 
 -- Returns true if the claim went out (false solo, where there's nobody to tell).
-local function Broadcast(id, posting)
+local function Broadcast(key, posting)
     local channel = ns.GetChatChannel()
     if channel == "SAY" or not (C_ChatInfo and C_ChatInfo.SendAddonMessage) then return false end
-    local text = "CLAIM:" .. id .. ":" .. (posting and "1" or "0")
+    local text = "CLAIM:" .. key .. ":" .. (posting and "1" or "0")
     return Send(text, channel)
 end
 
-local function PostLine(id)
-    if id == "ding" then return ns.PostDing(ding.name, ding.level, true) end
-    return ns.Post(TRIGGER_BY_ID[id].key, true)
+local function PostLine(key)
+    local ding = dings[key]
+    if ding then return ns.PostDing(ding.name, ding.level, true) end
+    return ns.Post(TRIGGER_BY_ID[key].key, true)
 end
 
 -- Without this, losing to another copy looks like the add-on is broken.
@@ -319,33 +329,34 @@ end
 
 -- The window closes: the claim whose Name-Realm sorts first wins. Every copy,
 -- claimer or bystander, records the winner's result, and only the winner posts.
-local function CloseWindow(id)
-    local claims = windows[id]
-    windows[id] = nil
+local function CloseWindow(key)
+    local id = TriggerId(key)
+    local claims = windows[key]
+    windows[key] = nil
     local me = MyName() or ""
     local winner
     for name in pairs(claims) do
         if not winner or name < winner then winner = name end
     end
-    if claims[me] ~= nil then busy[id] = nil end
+    if claims[me] ~= nil then busy[key] = nil end
     if winner ~= me then ns.Log(id, "answered by", winner) end
     Record(id, claims[winner])
     -- Only when their line went out: if their dice said no, nobody posted and there's nothing to explain.
-    if winner ~= me and wanted[id] and claims[winner] then NoteHeldBack(id, winner) end
-    wanted[id] = nil
-    if winner == me and claims[me] then PostLine(id) end
+    if winner ~= me and wanted[key] and claims[winner] then NoteHeldBack(id, winner) end
+    wanted[key] = nil
+    if winner == me and claims[me] then PostLine(key) end
 end
 
 -- The first claim for an event, ours or another copy's, opens a short window;
 -- claims made at almost the same moment land in it too. Settled when it closes,
 -- even if this copy posted too recently to answer, so every copy's count stays the same.
-local function AddClaim(id, name, posted)
-    if windows[id] then
-        windows[id][name] = posted
+local function AddClaim(key, name, posted)
+    if windows[key] then
+        windows[key][name] = posted
         return
     end
-    windows[id] = { [name] = posted }
-    After(CONFIRM, function() CloseWindow(id) end)
+    windows[key] = { [name] = posted }
+    After(CONFIRM, function() CloseWindow(key) end)
 end
 
 -- "Just me" is how the add-on starts, so the first line ever says how to share them.
@@ -357,24 +368,25 @@ local function ExplainJustMe()
         .. "Esc > Options > AddOns > CorpCelebrate > Automation.")
 end
 
--- Returns true if a post was scheduled (it may still lose to another copy or the dice).
-function ns.AutoTrigger(id)
+-- key is only needed for level-ups. Returns true if a post was scheduled (it may still lose to another copy or the dice).
+function ns.AutoTrigger(id, key)
+    key = key or id
     if not TRIGGER_BY_ID[id] or not ns.GetAuto("enabled") or not ns.GetAuto("triggers", id) then return false end
     if not ns.GetAuto("places", ns.CurrentPlace()) then
         ns.Log(id, "skipped: place unticked:", ns.CurrentPlace())
         return false
     end
-    if windows[id] then wanted[id] = true end -- another copy claimed before our game told us of the event
-    if busy[id] or TooSoon(id) then
-        ns.Log(id, "skipped:", busy[id] and "already answering one" or "too soon after the last")
+    if windows[key] then wanted[key] = true end -- another copy claimed before our game told us of the event
+    if busy[key] or TooSoon(key) then
+        ns.Log(id, "skipped:", busy[key] and "already answering one" or "too soon after the last")
         return false
     end
 
-    busy[id], wanted[id] = true, true
+    busy[key], wanted[key] = true, true
     local giveUp = Now() + LOCK_WAIT
     local function Answer()
-        if TooSoon(id) then -- another copy answered while we waited
-            busy[id] = nil
+        if TooSoon(key) then -- another copy answered while we waited
+            busy[key] = nil
             ns.Log(id, "skipped: another copy answered")
             return
         end
@@ -384,28 +396,28 @@ function ns.AutoTrigger(id)
             if Now() < giveUp and C_Timer and C_Timer.After then
                 After(DELAY_MIN + math.random() * DELAY_SPREAD, Answer)
             else
-                busy[id], wanted[id] = nil, nil
+                busy[key], wanted[key] = nil, nil
                 ns.Log(id, "gave up: chat locked")
                 ns.Print("no line for " .. TRIGGER_BY_ID[id].label:lower() .. ": the game is blocking add-on chat.")
             end
             return
         end
-        lastFired[id] = Now()
+        lastFired[key] = Now()
         -- One roll for the whole group, so the odds don't grow with the
         -- number of people running the add-on.
         local odds = ns.AutoOdds(id)
         local posting = math.random(odds) == 1
         ns.Log(id, "rolled 1 in", odds, posting and "- posting" or "- no line")
         if ns.GetAuto("test") then -- tell nobody, so the group's real posts carry on as normal
-            busy[id], wanted[id] = nil, nil
+            busy[key], wanted[key] = nil, nil
             Record(id, posting)
-            if posting and PostLine(id) then ExplainJustMe() end
-        elseif Broadcast(id, posting) then
-            AddClaim(id, MyName() or "", posting)
+            if posting and PostLine(key) then ExplainJustMe() end
+        elseif Broadcast(key, posting) then
+            AddClaim(key, MyName() or "", posting)
         else -- solo: nobody to agree with
-            busy[id], wanted[id] = nil, nil
+            busy[key], wanted[key] = nil, nil
             Record(id, posting)
-            if posting then PostLine(id) end
+            if posting then PostLine(key) end
         end
     end
     After(DELAY_MIN + math.random() * DELAY_SPREAD, Answer)
@@ -452,11 +464,12 @@ end
 
 local levels = {} -- [guid] = last known level of each group member
 
-local function OnDing(name, level)
+local function OnDing(guid, name, level)
     ns.Log("level-up:", name or "me", level)
-    if busy.ding then return end -- two at once: the first one gets the line
-    ding = { name = name, level = level }
-    ns.AutoTrigger("ding")
+    if not guid or not ns.Readable(guid) then return end
+    local key = "ding:" .. guid .. ":" .. level
+    dings[key] = { name = name, level = level }
+    ns.AutoTrigger("ding", key)
 end
 
 local function LevelOf(unit)
@@ -485,7 +498,7 @@ local function CheckLevel(unit)
     levels[guid] = level
     if not old or level <= old then return end
     local name = UnitName(unit)
-    if name and ns.Readable(name) then OnDing(name, level) end
+    if name and ns.Readable(name) then OnDing(guid, name, level) end
 end
 
 ---------------------------------------------------------------------------
@@ -590,7 +603,7 @@ local handlers = {
     READY_CHECK = function()
         ns.AutoTrigger("pull")
     end,
-    PLAYER_LEVEL_UP = function(level) OnDing(nil, level) end,
+    PLAYER_LEVEL_UP = function(level) OnDing(UnitGUID("player"), nil, level) end,
     UNIT_LEVEL = function(unit)
         if unit ~= "player" and IsGroupUnit(unit) then CheckLevel(unit) end
     end,
@@ -638,11 +651,11 @@ local handlers = {
         end
         if IsMe(sender) then return end
         if ns.HandleWho(text, channel, sender) then return end
-        local id, flag = (text or ""):match("^CLAIM:(%a+):?([01]?)$")
-        if not (id and TRIGGER_BY_ID[id]) then return end
+        local key, flag = (text or ""):match("^CLAIM:(.-):?([01]?)$")
+        if not (key and IsEventKey(key)) then return end
         if ns.GetAuto("test") then return end -- "Just me" lines don't compete with the group's
-        AddClaim(id, FullName(sender), flag ~= "0") -- a claim without a result counts as posted
-        lastFired[id] = Now()
+        AddClaim(key, FullName(sender), flag ~= "0") -- a claim without a result counts as posted
+        lastFired[key] = Now()
     end,
 }
 
