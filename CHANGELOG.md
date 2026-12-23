@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Works as soon as you install it. Lines start as **Just me**, so only you see them. Choose **My group** on the Automation page to share them.
+- A note tells you when someone else's CorpCelebrate posted instead of yours. You can turn it off in the options.
+- Simpler Automation page.
+
 ## 1.9.0
 
 - **Campfire small talk.** Type `/corpfire` while you're sitting at a campfire and your personas have something to say to everyone round it. It always uses Say, even when you're in a group. David Attenborough has the most to say.

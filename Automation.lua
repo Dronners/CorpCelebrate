@@ -1,4 +1,5 @@
--- CorpCelebrate automation: post a line on game events. Off until the player turns it on.
+-- CorpCelebrate automation: post a line on game events. Starts as
+-- "Just me": only the player sees the lines until they choose "My group".
 --
 --   Boss killed                    -> celebrations  (ENCOUNTER_END, success)
 --   Boss wipe / whole group dead   -> wipes         (ENCOUNTER_END, failed / group scan)
@@ -45,12 +46,13 @@ ns.AUTO_ODDS = { 1, 2, 3, 4, 5, 10 } -- bag sizes: shown as 100%, 50%, 33%, 25%,
 function ns.OddsPercent(n) return math.floor(100 / n + 0.5) end
 
 local DEFAULTS = {
-    enabled  = false,
-    test     = false, -- lines go to your own chat window only
+    enabled  = true,
+    test     = true,  -- "Just me": lines go to your own chat window only
     triggers = { win = true, wipe = true, loot = true, pull = true },
     first    = { win = true, wipe = true, loot = false, pull = true },
     odds     = { win = 5, wipe = 4, loot = 5, pull = 5 },
     places   = { world = true, dungeon = true, raid = false, pvp = false },
+    notes    = true,  -- say so when another copy's line goes out instead of ours
     thanks   = false, -- whisper strangers who buff you (Thanks.lua)
 }
 
@@ -145,6 +147,13 @@ local function FullName(name)
     return realm and (name .. "-" .. realm) or name
 end
 
+-- For showing to the player: the realm only when it isn't ours.
+local function ShortName(name)
+    local short, realm = name:match("^([^%-]+)%-(.+)$")
+    if short and realm == MyRealm() then return short end
+    return name
+end
+
 -- The game can name us differently as a sender than UnitName does (WoW Forever has
 -- surnames), and it sends our own messages back to us. So before our first message we
 -- send "ME:<random token>": whoever that comes back from is us, spelled the way the
@@ -211,6 +220,7 @@ end
 -- When each trigger last fired here, or was claimed by another copy.
 local lastFired = {}
 local busy = {}     -- [id] = true while our own post is waiting or confirming
+local wanted = {}   -- [id] = true while this copy means to answer an event nobody has settled yet
 local windows = {}  -- [id] = { [Name-Realm] = posted? }: claims heard for the event being settled
 
 local function Clock() return time and time() or Now() end -- wall clock: survives /reload and logout
@@ -285,6 +295,19 @@ local function Broadcast(id, posting)
     return Send(text, channel)
 end
 
+-- Without this, losing to another copy looks like the add-on is broken.
+-- Only the first note ever says how to turn them off.
+local function NoteHeldBack(id, winner)
+    if ns.GetAuto("test") or not ns.GetAuto("notes") then return end -- "Just me" lines never go to the group
+    ns.Print(string.format("your line was held back (%s): %s's CorpCelebrate posted first, and only one of you "
+        .. "posts each time.", TRIGGER_BY_ID[id].label:lower(), ShortName(winner)))
+    local db = ns.GetDB()
+    if not db.notesExplained then
+        db.notesExplained = true
+        ns.Print("you can turn these notes off in Esc > Options > AddOns > CorpCelebrate > Automation.")
+    end
+end
+
 -- The window closes: the claim whose Name-Realm sorts first wins. Every copy,
 -- claimer or bystander, records the winner's result, and only the winner posts.
 local function CloseWindow(id)
@@ -298,6 +321,9 @@ local function CloseWindow(id)
     if claims[me] ~= nil then busy[id] = nil end
     if winner ~= me then ns.Log(id, "answered by", winner) end
     Record(id, claims[winner])
+    -- Only when their line went out: if their dice said no, nobody posted and there's nothing to explain.
+    if winner ~= me and wanted[id] and claims[winner] then NoteHeldBack(id, winner) end
+    wanted[id] = nil
     if winner == me and claims[me] then ns.Post(TRIGGER_BY_ID[id].key, true) end
 end
 
@@ -313,11 +339,13 @@ local function AddClaim(id, name, posted)
     After(CONFIRM, function() CloseWindow(id) end)
 end
 
--- Test mode: say what the dice did, so the chance can be watched working.
-local function TestReport(id, posting, odds)
-    if posting then return end
-    ns.Print(string.format("test mode: %s, no line this time (%d%%). Next time: %d%%.",
-        TRIGGER_BY_ID[id].label:lower(), ns.OddsPercent(odds), ns.OddsPercent(ns.AutoOdds(id))))
+-- "Just me" is how the add-on starts, so the first line ever says how to share them.
+local function ExplainJustMe()
+    local db = ns.GetDB()
+    if db.justMeExplained then return end
+    db.justMeExplained = true
+    ns.Print("only you can see these lines. To share them with your group, choose My group in "
+        .. "Esc > Options > AddOns > CorpCelebrate > Automation.")
 end
 
 -- Returns true if a post was scheduled (it may still lose to another copy or the dice).
@@ -327,12 +355,13 @@ function ns.AutoTrigger(id)
         ns.Log(id, "skipped: place unticked:", ns.CurrentPlace())
         return false
     end
+    if windows[id] then wanted[id] = true end -- another copy claimed before our game told us of the event
     if busy[id] or TooSoon(id) then
         ns.Log(id, "skipped:", busy[id] and "already answering one" or "too soon after the last")
         return false
     end
 
-    busy[id] = true
+    busy[id], wanted[id] = true, true
     local giveUp = Now() + LOCK_WAIT
     local function Answer()
         if TooSoon(id) then -- another copy answered while we waited
@@ -346,7 +375,7 @@ function ns.AutoTrigger(id)
             if Now() < giveUp and C_Timer and C_Timer.After then
                 After(DELAY_MIN + math.random() * DELAY_SPREAD, Answer)
             else
-                busy[id] = nil
+                busy[id], wanted[id] = nil, nil
                 ns.Log(id, "gave up: chat locked")
                 ns.Print("no line for " .. TRIGGER_BY_ID[id].label:lower() .. ": the game is blocking add-on chat.")
             end
@@ -359,14 +388,13 @@ function ns.AutoTrigger(id)
         local posting = math.random(odds) == 1
         ns.Log(id, "rolled 1 in", odds, posting and "- posting" or "- no line")
         if ns.GetAuto("test") then -- tell nobody, so the group's real posts carry on as normal
-            busy[id] = nil
+            busy[id], wanted[id] = nil, nil
             Record(id, posting)
-            if posting then ns.Post(TRIGGER_BY_ID[id].key, true) end
-            TestReport(id, posting, odds)
+            if posting and ns.Post(TRIGGER_BY_ID[id].key, true) then ExplainJustMe() end
         elseif Broadcast(id, posting) then
             AddClaim(id, MyName() or "", posting)
         else -- solo: nobody to agree with
-            busy[id] = nil
+            busy[id], wanted[id] = nil, nil
             Record(id, posting)
             if posting then ns.Post(TRIGGER_BY_ID[id].key, true) end
         end
@@ -419,12 +447,6 @@ local whoReplies         -- { [Name-Realm] = "1.4.0, automatic on" } while askin
 local function Version()
     local get = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
     return get and get(ADDON_NAME, "Version") or "?"
-end
-
-local function ShortName(name)
-    local short, realm = name:match("^([^%-]+)%-(.+)$")
-    if short and realm == MyRealm() then return short end
-    return name
 end
 
 function ns.Who()

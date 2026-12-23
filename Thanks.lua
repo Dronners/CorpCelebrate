@@ -115,7 +115,7 @@ local function SendThanks(guid, name, giveUp)
     end
     line = filled
     if ns.GetAuto("test") then
-        ns.Print("|cff999999(test, only you see this)|r To " .. name .. ": " .. line)
+        ns.Print("|cff999999(only you see this)|r To " .. name .. ": " .. line)
     elseif not ns.Whisper(line, name) then
         return
     end

@@ -74,17 +74,18 @@ You can do the same from chat:
 | `/corp all` / `/corp none` | Tick or untick every persona |
 | `/corp reset` | Back to the default persona only |
 | `/corp preview lumbergh` | Show yourself a sample line |
-| `/corp auto on` / `/corp auto off` | Turn automatic posting on or off |
+| `/corp auto on` / `/corp auto off` | Post to your group automatically, or turn automatic posting off |
 | `/corp log` | Show what automatic posting did lately, and why it stayed quiet |
-| `/corp test on` / `/corp test off` | Test mode: automatic lines show only in your own chat window |
+| `/corp test on` / `/corp test off` | Automatic lines show only in your own chat window, or go to your group |
 | `/corp thanks on` / `/corp thanks off` | Whisper a thank-you to strangers who buff you |
+| `/corp notes on` / `/corp notes off` | Tell you when someone else's CorpCelebrate posted instead of yours |
 | `/corp who` | List who in your group has CorpCelebrate |
 
 Your choices are saved between sessions.
 
 ## Automatic posting
 
-CorpCelebrate can post for you when something happens. It's **off until you turn it on**: type `/corp`, click **Automation...** and choose **My group**, or type `/corp auto on`.
+CorpCelebrate can post for you when something happens. It starts as **Just me**: the lines show in your own chat window and nobody else sees them. When you're ready to share them, type `/corp`, click **Automation...** and choose **My group**, or type `/corp auto on`. To stop them altogether, choose **Off**.
 
 | When | Posts a line like | First in each dungeon or raid | After that |
 |---|---|---|---|
@@ -99,9 +100,9 @@ CorpCelebrate can post for you when something happens. It's **off until you turn
 
 `/corpafk` stays manual, because the game can't tell you're about to step away. So does `/corpfire`, because the game only lets add-ons use Say outdoors when you've just pressed something.
 
-### Test mode
+### Just me
 
-Want to see how it behaves before your group does? Type `/corp`, click **Automation...** and choose **Just me (try it out)**, or type `/corp auto on` and `/corp test on`. Automatic lines then show only in your own chat window, even solo in the open world, and when the chance says no you're told so, with the chance for next time. Your group sees nothing, and anyone else running CorpCelebrate posts as normal. When you're happy, choose **My group**, or type `/corp test off`.
+This is how CorpCelebrate starts, so you can see how it behaves before your group does. Automatic lines show only in your own chat window, even solo in the open world. Your group sees nothing, and anyone else running CorpCelebrate posts as normal. The first line tells you how to go live, and `/corp log` shows when the chance said no. To come back to it later, choose **Just me (try it out)** on the Automation page, or type `/corp test on`.
 
 ### Fine-tuning
 
@@ -113,6 +114,7 @@ Also on the Automation page, you can:
 Good to know:
 
 - Lines go to party, raid or instance chat. The game doesn't let add-ons post in Say in the open world on their own, so when you're solo outdoors nothing is posted. Solo inside a dungeon, it posts in Say.
+- If someone else's CorpCelebrate posts instead of yours, a note in your own chat window says so. Untick **Tell me why my line was held back** on the Automation page to hide these notes.
 - If several people in your group run CorpCelebrate, only one of them posts, and they all share one chance and one count. Each copy waits a moment at random, then tells the others it's answering with a hidden add-on message. If two copies answer at the same moment, they hear each other and the one whose character name sorts first posts. So a boss kill gets one line whether one person or the whole raid runs it. `/corp who` shows who else has it; if they show up, the messages are getting through.
 - It posts at most one line of each kind every 30 seconds.
 - Lines arrive two to four seconds after the event, not on the same instant.

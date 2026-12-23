@@ -97,9 +97,10 @@ local MODES = {
     { id = "off",   label = "Off",
       status = "Nothing posts by itself. You can still type /corpwin, /corpwipe, /corploot, /corppull, /corpafk or /corpfire." },
     { id = "test",  label = "Just me (try it out)",
-      status = "Automatic lines show only in your own chat window. Nobody else sees anything." },
+      status = "Automatic lines show only in your own chat window. Nobody else sees anything. Choose My group to share them." },
     { id = "group", label = "My group",
-      status = "Automatic lines go to your group's chat. If others have CorpCelebrate, only one of you posts." },
+      status = "Automatic lines go to your group's chat. If others have CorpCelebrate, "
+        .. "|r|cffffd100only one of you posts|r|cff999999." }, -- gold, then back to the grey the rest is shown in
 }
 
 -- Returns its lowest piece of text (to anchor the rest of the page to) and a refresh function.
@@ -345,13 +346,7 @@ local function BuildAutomationPage()
         y = y - 30
     end
 
-    local note = area:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-    note:SetPoint("TOPLEFT", 4, y - 4)
-    note:SetPoint("RIGHT", area, "RIGHT", -4, 0)
-    note:SetJustifyH("LEFT")
-    note:SetText("|cff999999\"The first\" means the first in each dungeon or raid. The chance goes up each time "
-        .. "nothing posts, and starts again once something does.|r")
-    y = y - 44
+    y = y - 14
 
     AddHeading(area, y, "Post in")
     y = y - 20
@@ -362,6 +357,16 @@ local function BuildAutomationPage()
         y = y - 30
     end
     y = y - 14
+
+    AddHeading(area, y, "When someone else posts first")
+    y = y - 20
+    local notes = AddCheckbox(area, 0, y, "Tell me why my line was held back",
+        function(on) ns.SetAuto("notes", on) end)
+    refreshParts[#refreshParts + 1] = function() notes:SetChecked(ns.GetAuto("notes")) end
+    local notesNote = area:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    notesNote:SetPoint("LEFT", notes.label, "RIGHT", 10, 0)
+    notesNote:SetText("|cff999999Only you see it|r")
+    y = y - 44
 
     -- Whispers, not group posts, and with no chance to set: one per person every half hour (Thanks.lua).
     AddHeading(area, y, "Say thanks")

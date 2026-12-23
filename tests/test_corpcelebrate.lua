@@ -531,12 +531,27 @@ local function AutoParty(extra)
     ns.SetAuto("places", "raid", true) -- raids are off by default; these tests cover them
 end
 
--- Off by default.
+-- "Just me" by default: works out of the box, but only the player sees it.
 Load({ home = true, instance = "party" })
-check(ns.GetAuto("enabled") == false, "automation is off by default")
+check(ns.GetMode() == "test", "automation starts as Just me")
 FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
 RunTimers()
-check(#sent == 0, "automation off: boss kill posts nothing")
+check(#sent == 0 and #addonSent == 0, "Just me: boss kill sends nothing to anyone")
+check(#printed == 2 and printed[1]:find("only you see this", 1, true) and printed[2]:find("choose My group", 1, true),
+    "Just me: the first line says how to share them")
+ns.SetAuto("odds", "win", 1)
+now = now + 31
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+check(#printed == 3 and printed[3]:find("only you see this", 1, true), "Just me: later lines don't repeat it")
+now = now + 31
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Bob"); RunTimers()
+check(#printed == 3, "Just me: no held-back note, as the line was never going to the group")
+Corp("auto off")
+now = now + 31
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
+check(#sent == 0 and #printed == 4, "automation off: boss kill posts nothing")
+ns.ResetAuto()
 
 -- Defaults.
 check(ns.GetAuto("places", "raid") == false and ns.GetAuto("places", "pvp") == false, "defaults: raids and battlegrounds off")
@@ -546,7 +561,7 @@ check(ns.GetAuto("first", "win") and ns.GetAuto("first", "wipe") and not ns.GetA
 
 -- /corp auto on|off.
 Corp("auto on")
-check(ns.GetAuto("enabled") == true and LastPrinted():find("is on"), "/corp auto on turns it on")
+check(ns.GetMode() == "group" and LastPrinted():find("is on, for your group"), "/corp auto on goes live")
 Corp("auto off")
 check(ns.GetAuto("enabled") == false and LastPrinted():find("is off"), "/corp auto off turns it off")
 Corp("auto")
@@ -802,7 +817,7 @@ ns.SetAuto("places", "raid", false)
 check(CorpCelebrateDB.auto.enabled == true and CorpCelebrateDB.auto.places.raid == false, "settings saved")
 check(CorpCelebrateDB.auto.places.dungeon == nil, "unchanged settings aren't stored")
 ns.ResetAuto()
-check(CorpCelebrateDB.auto == nil and ns.GetAuto("enabled") == false, "Defaults clears automation settings")
+check(CorpCelebrateDB.auto == nil and ns.GetMode() == "test", "Defaults clears automation settings")
 Load({ db = { enabled = {}, auto = { enabled = true, odds = { loot = 3 } } } })
 check(ns.GetAuto("enabled") and ns.GetAuto("odds", "loot") == 3, "automation settings survive a reload")
 Load({ db = { enabled = {}, auto = { enabled = true, chance = { win = 100 }, rising = false } } })
@@ -825,7 +840,7 @@ local function Chosen()
     for _, r in ipairs(radios) do s = s .. (r._checked and "x" or "-") end
     return s
 end
-check(Chosen() == "x--", "automatic posting starts Off")
+check(Chosen() == "-x-", "automatic posting starts as Just me")
 radios[2]:Click()
 check(ns.GetAuto("enabled") and ns.GetAuto("test") and Chosen() == "-x-", "Just me: on, in test mode")
 radios[3]:Click()
@@ -878,7 +893,7 @@ check(not firsts[1]._enabled and not minus[1]._enabled and not plus[1]._enabled 
 
 ns.SetMode("group")
 WithText("Button", "^Defaults$")[1]:Click()
-check(Chosen() == "x--" and firsts[1]._enabled and values[1]._text == "20%",
+check(Chosen() == "-x-" and firsts[1]._enabled and values[1]._text == "20%",
     "Defaults button resets the page")
 
 -- Older settings code without sub-pages: Automation gets its own entry.
@@ -942,7 +957,8 @@ world.dead.raid7 = true
 world.deathChecks = 0
 FireEvent("UNIT_HEALTH", "raid7")
 check(world.deathChecks > 1 and world.deathChecks <= 10, "a death scans the group, stopping at the first living member")
-Load({ home = true, raid = true, instance = "raid" }) -- automation off
+Load({ home = true, raid = true, instance = "raid" })
+Corp("auto off")
 world.deathChecks = 0
 for _ = 1, 100 do FireEvent("UNIT_HEALTH", "raid7") end
 check(world.deathChecks == 0, "automation off: health updates do nothing")
@@ -1001,7 +1017,7 @@ check(CorpCelebrateDB.auto == nil, "showing the Automation page stores nothing")
 -- /corp auto with a typo says how to use it, and changes nothing.
 Load()
 Corp("auto onn")
-check(LastPrinted():find("/corp auto on or /corp auto off") and ns.GetAuto("enabled") == false, "/corp auto typo: usage hint")
+check(LastPrinted():find("/corp auto on or /corp auto off") and ns.GetMode() == "test", "/corp auto typo: usage hint")
 
 
 -- How often: always the first, then a chance that rises ---------------------
@@ -1135,6 +1151,45 @@ Corp("auto on")
 FireEvent("ENCOUNTER_END", 1, "Boss", 1, 10, 1); RunTimers()
 check(#sent == 0 and #addonSent == 0, "raids are off by default")
 
+-- Losing to another copy is explained, once, to this player only.
+do
+    local function Notes()
+        local n = 0
+        for _, line in ipairs(printed) do if line:find("your line was held back", 1, true) then n = n + 1 end end
+        return n
+    end
+    local function Kill() FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1) end
+    local function Claim(text, from) FireEvent("CHAT_MSG_ADDON", "CorpCeleb", text, "PARTY", from) end
+
+    AutoParty(); Kill(); Claim("CLAIM:win:1", "Bob"); RunTimers()
+    check(#sent == 0 and Notes() == 1, "held back while waiting: one note")
+    check(printed[#printed - 1]:find("(boss killed): Bob's CorpCelebrate", 1, true), "the note says what for and who posted")
+    check(LastPrinted():find("Options > AddOns > CorpCelebrate > Automation", 1, true), "the first note says where to turn them off")
+    now = now + 31; Kill(); Claim("CLAIM:win:1", "Bob"); RunTimers()
+    check(Notes() == 2 and LastPrinted():find("your line was held back", 1, true), "later notes don't repeat where to turn them off")
+    AutoParty(); Kill(); RunNextTimer(); Claim("CLAIM:win:1", "Aaron"); RunTimers()
+    check(#sent == 0 and Notes() == 1, "lost a same-moment claim: one note")
+    AutoParty(); Claim("CLAIM:win:1", "Bob"); Kill(); RunTimers()
+    check(#sent == 0 and Notes() == 1, "claim heard before our own event: one note")
+    AutoParty(); Kill(); RunNextTimer(); Claim("CLAIM:win:1", "Zed"); RunTimers()
+    check(#sent == 1 and Notes() == 0, "we won: no note")
+    AutoParty(); Kill(); Claim("CLAIM:win:0", "Bob"); RunTimers()
+    check(#sent == 0 and Notes() == 0, "their dice said no line: no note")
+    AutoParty(); ns.SetAuto("triggers", "win", false); Kill(); Claim("CLAIM:win:1", "Bob"); RunTimers()
+    check(Notes() == 0, "event unticked here: no note")
+    AutoParty(); Kill(); RunTimers(); now = now + 31; Claim("CLAIM:win:1", "Bob"); RunTimers()
+    check(#sent == 1 and Notes() == 0, "a later claim we weren't after: no note")
+
+    AutoParty(); Corp("notes off")
+    check(ns.GetAuto("notes") == false and LastPrinted():find("notes are off"), "/corp notes off turns them off")
+    Kill(); Claim("CLAIM:win:1", "Bob"); RunTimers()
+    check(#sent == 0 and Notes() == 0, "notes off: held back silently")
+    Corp("notes on")
+    check(ns.GetAuto("notes") == true and LastPrinted():find("notes are on"), "/corp notes on turns them on")
+    Corp("notes maybe")
+    check(ns.GetAuto("notes") == true and LastPrinted():find("use /corp notes on"), "/corp notes typo: usage hint")
+end
+
 -- A five-player group where everyone runs it: one line per boss.
 -- Simulate five copies by loading the add-on five times and passing claims between them.
 do
@@ -1210,7 +1265,7 @@ Load({ home = true, instance = "party" })
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "WHO", "PARTY", "Bob")
 check(#addonSent == 0 and #timers == 1, "answers WHO after a short random wait")
 RunTimers()
-check(addonSent[1] and addonSent[1].text:find("^HERE:.+:off$") and addonSent[1].chan == "PARTY", "answers WHO with version and automatic status")
+check(addonSent[1] and addonSent[1].text:find("^HERE:.+:test$") and addonSent[1].chan == "PARTY", "answers WHO with version and automatic status")
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "HERE:1.4.0:on", "PARTY", "Bob")
 check(#printed == 0 or not LastPrinted():find("Bob"), "stray HERE replies are ignored")
 
@@ -1247,7 +1302,7 @@ check(ns.GetAuto("test") == true and LastPrinted():find("test mode is on"), "/co
 FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
 check(#sent == 0, "test mode: nothing goes to the group")
 check(#addonSent == 0, "test mode: no claim sent, so other copies post as normal")
-check(LastPrinted():find("only you see this", 1, true) and InPool((LastPrinted():gsub("^.-only you see this%)|r ", "")), "celebrations"),
+check(InPool((printed[#printed - 1]:gsub("^.-only you see this%)|r ", "")), "celebrations"),
     "test mode: the line shows in your own chat window")
 Corp("test off")
 check(ns.GetAuto("test") == false and LastPrinted():find("test mode is off"), "/corp test off turns it off")
@@ -1258,24 +1313,27 @@ Corp("test maybe")
 check(LastPrinted():find("use /corp test on"), "/corp test with another word explains itself")
 
 Load({ home = true, instance = "party" })
+Corp("auto off"); Corp("test off")
+check(ns.GetMode() == "off" and LastPrinted():find("nothing to test"), "/corp test off never goes live from Off")
 Corp("test on")
-check(LastPrinted():find("/corp auto on", 1, true), "/corp test on with automation off says how to turn it on")
-FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); RunTimers()
-check(#printed == 1, "test mode alone doesn't post: automation is still off")
+check(ns.GetMode() == "test", "/corp test on works from Off")
 
 Load({ home = false })
 Corp("auto on"); Corp("test on")
 FireEvent("READY_CHECK"); RunTimers()
-check(#sent == 0 and LastPrinted():find("only you see this", 1, true), "test mode works solo in the open world")
+check(#sent == 0 and printed[#printed - 1]:find("only you see this", 1, true), "test mode works solo in the open world")
 
--- Test mode says when the dice said no, and what the chance is next time.
+-- A miss is quiet: this is what new players start with. /corp log has it.
 Load({ home = true, instance = "party" })
 Corp("auto on"); Corp("test on")
 AlwaysMiss()
 Kills(1)
-check(LastPrinted():find("only you see this", 1, true), "test mode: the first boss posts")
+check(printed[#printed - 1]:find("only you see this", 1, true), "test mode: the first boss posts")
+local before = #printed
 Kills(1)
-check(LastPrinted():find("boss killed, no line this time (20%). Next time: 25%.", 1, true), "test mode reports a miss and the next chance")
+check(#printed == before and ns.AutoOdds("win") == 4, "test mode: a miss is quiet but still counts")
+local log = CorpCelebrateDB.log
+check(log[#log]:find("no line", 1, true), "test mode: a miss is in the log")
 check(#sent == 0, "test mode: misses send nothing")
 RealDice()
 
@@ -1483,7 +1541,9 @@ check(#sent == 1 and sent[1].target == "Bob", "thanks: falls back to the caster'
 -- /corp thanks, preview and the options page.
 Load()
 Corp("thanks on")
-check(ns.GetAuto("thanks") and LastPrinted():find("/corp auto on", 1, true), "/corp thanks on says automatic posting is off")
+check(ns.GetAuto("thanks") and LastPrinted():find("only you see them", 1, true), "/corp thanks on says Just me whispers nobody")
+Corp("auto off"); Corp("thanks on")
+check(LastPrinted():find("/corp auto on", 1, true), "/corp thanks on says automatic posting is off")
 Corp("thanks off")
 check(not ns.GetAuto("thanks") and LastPrinted():find("are off"), "/corp thanks off")
 Corp("thanks maybe")
@@ -1499,6 +1559,10 @@ thanksBox:Click()
 check(ns.GetAuto("thanks") == true, "options: ticking it turns thanks on")
 WithText("Button", "^Defaults$")[1]:Click()
 check(not ns.GetAuto("thanks") and not thanksBox._checked, "options: Defaults turns thanks off again")
+local notesBox = Box("^Tell me why")
+check(notesBox and notesBox._checked, "options: held-back notes start ticked")
+notesBox:Click()
+check(ns.GetAuto("notes") == false and not notesBox._checked, "options: unticking hides held-back notes")
 
 print(string.format("%d/%d checks passed", checks - failures, checks))
 os.exit(failures == 0 and 0 or 1)

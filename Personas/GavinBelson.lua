@@ -66,7 +66,7 @@ ns.RegisterPersona({
 
     thanks = {
         "Thank you for {buff}. You've made the world a better place. Specifically, the bit I'm standing on.",
-        "Thank you for {buff}. My spiritual advisor said a stranger would come. He also said you'd be a heron.",
+        "Thank you for {buff}. My spiritual advisor said a stranger would bring me power. He also said it would be a heron, so he's on a warning.",
         "{buff}! I'd like to acquire you. Not the spell. You. Thank you.",
         "Thank you for {buff}. I'll be unveiling it on stage next week as something we invented.",
         "I've never felt so empowered by somebody I don't pay. Thank you for {buff}.",

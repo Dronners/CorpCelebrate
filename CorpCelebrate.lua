@@ -233,7 +233,7 @@ ns.GetChatChannel = GetChatChannel
 local function Post(key, auto, channel)
     if auto and ns.GetAuto and ns.GetAuto("test") then -- test mode: only you see it
         local msg = PickMessage(key)
-        if msg then Print("|cff999999(test, only you see this)|r " .. msg) end
+        if msg then Print("|cff999999(only you see this)|r " .. msg) end
         return msg ~= nil
     end
     channel = channel or GetChatChannel()
@@ -322,9 +322,10 @@ local function ShowHelp()
     Print("  /corp all, /corp none - tick or untick every persona")
     Print("  /corp reset - back to the default persona only")
     Print("  /corp preview <persona> - show a sample line (only you see it)")
-    Print("  /corp auto on, /corp auto off - post automatically on boss kills, wipes, loot and ready checks")
-    Print("  /corp test on, /corp test off - automatic lines show only in your chat window")
+    Print("  /corp auto on, /corp auto off - post to your group automatically on boss kills, wipes, loot and ready checks")
+    Print("  /corp test on, /corp test off - automatic lines show only in your chat window, or go to your group")
     Print("  /corp thanks on, /corp thanks off - whisper a thank-you to strangers who buff you")
+    Print("  /corp notes on, /corp notes off - tell you when someone else's CorpCelebrate posted instead of yours")
     Print("  /corp log - show what automatic posting did lately")
     Print("  /corp who - list who in your group has CorpCelebrate")
 end
@@ -378,16 +379,19 @@ SlashCmdList["CORPCELEBRATE"] = function(input)
     elseif cmd == "test" and ns.GetAuto then
         rest = rest:lower()
         if rest == "on" or rest == "off" then
-            ns.SetAuto("test", rest == "on")
+            -- Turning test mode off goes live, unless automatic posting is off altogether.
+            if rest == "on" then ns.SetMode("test") elseif ns.GetAuto("enabled") then ns.SetMode("group") end
         elseif rest ~= "" then
             Print("use /corp test on or /corp test off.")
             return
         end
-        if ns.GetAuto("test") then
-            Print("test mode is on: automatic lines show only in your chat window"
-                .. (ns.GetAuto("enabled") and "." or ". Automatic posting is off, so turn it on with /corp auto on."))
-        else
+        local mode = ns.GetMode()
+        if mode == "test" then
+            Print("test mode is on: automatic lines show only in your chat window.")
+        elseif mode == "group" then
             Print("test mode is off: automatic lines go to your group.")
+        else
+            Print("automatic posting is off, so there's nothing to test. Turn it on with /corp test on (just you) or /corp auto on (your group).")
         end
     elseif cmd == "thanks" and ns.GetAuto then
         rest = rest:lower()
@@ -398,20 +402,33 @@ SlashCmdList["CORPCELEBRATE"] = function(input)
             return
         end
         if ns.GetAuto("thanks") then
-            Print("thank-you whispers are on" .. (ns.GetAuto("enabled") and "."
+            local mode = ns.GetMode()
+            Print("thank-you whispers are on" .. (mode == "group" and "."
+                or mode == "test" and ", but only you see them until you choose My group on the Automation page."
                 or ", but automatic posting is off, so turn that on with /corp auto on."))
         else
             Print("thank-you whispers are off.")
         end
+    elseif cmd == "notes" and ns.GetAuto then
+        rest = rest:lower()
+        if rest == "on" or rest == "off" then
+            ns.SetAuto("notes", rest == "on")
+        elseif rest ~= "" then
+            Print("use /corp notes on or /corp notes off.")
+            return
+        end
+        Print(ns.GetAuto("notes") and "notes are on: you're told when someone else's CorpCelebrate posts instead of yours."
+            or "notes are off: your lines are held back without a note.")
     elseif cmd == "auto" and ns.GetAuto then
         rest = rest:lower()
         if rest == "on" or rest == "off" then
-            ns.SetAuto("enabled", rest == "on")
+            ns.SetMode(rest == "on" and "group" or "off")
         elseif rest ~= "" then
             Print("use /corp auto on or /corp auto off.")
             return
         end
-        Print("automatic posting is " .. (ns.GetAuto("enabled") and "on" or "off")
+        local mode = ns.GetMode()
+        Print("automatic posting is " .. (mode == "group" and "on, for your group" or mode == "test" and "on, for just you" or "off")
             .. ". Fine-tune it in Esc > Options > AddOns > CorpCelebrate > Automation.")
     else
         ShowHelp()
