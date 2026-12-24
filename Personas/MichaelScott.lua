@@ -88,6 +88,13 @@ ns.RegisterPersona({
         "I burned my foot once. On a grill. I'm being SO brave right now. Thank you, everyone!",
     },
 
+    gifts = {
+        "Thank you for the {item}! You're a hero! Not a real one. A work one!",
+        "Thanks for the {item}! I'm making you employee of the month! It's a promotion!",
+        "Thank you so much for the {item}! I love you! Not romantically! Okay, a little!",
+        "Cheers for the {item}! That's what she... no. Thank you. Genuinely.",
+    },
+
     dings = {
         "{name} is level {level}! They grow up so fast! I raised you! I didn't. But in a very real way, I did!",
         "EVERYBODY STOP WORKING! {name} is level {level}! We're having cake! I'll pick the flavour! It's MY cake!",

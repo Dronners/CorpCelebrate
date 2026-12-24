@@ -113,6 +113,13 @@ ns.RegisterPersona({
         "Strong fire. Strong company. Weak coffee. Thank you all!",
     },
 
+    gifts = {
+        "Lok'tar! Thank you for the {item}. The Warchief has been informed. He did not ask.",
+        "Thanks for the {item}, friend. Blood and thunder, and also courtesy.",
+        "Many thanks for the {item}. Orgrimmar has noted your honour and filed it under 'miscellaneous'.",
+        "Thank you for the {item}. Strength and honour. And hydration.",
+    },
+
     dings = {
         "Lok'tar, {name}! Level {level}! Your new title is the same as your old title, but louder.",
         "Blood and thunder! {name} is level {level}! The Warchief is proud, and has asked who you are.",

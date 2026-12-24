@@ -72,6 +72,13 @@ ns.RegisterPersona({
         "A bear can smell this fire from miles away. Good. Let him come.",
     },
 
+    gifts = {
+        "Thank you for the {item}. I will pay you back in beets. Or in a favour. Or in fear.",
+        "Fact: the {item} was appreciated. Thank you. You may now be known as a friend.",
+        "Thanks for the {item}. It was acceptable. That is the highest praise I give.",
+        "Thank you for the {item}. This is noted in my ledger, under 'allies'.",
+    },
+
     dings = {
         "{name} is now level {level}. Acceptable. By Schrute custom, you must now wrestle a cousin.",
         "Congratulations, {name}. At level {level}, you may carry the small axe. Not the large axe. Nobody has earned the large axe.",

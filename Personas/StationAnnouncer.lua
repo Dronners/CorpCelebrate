@@ -77,6 +77,13 @@ ns.RegisterPersona({
         "Welcome aboard this campfire. A trolley service is not available, and never has been.",
     },
 
+    gifts = {
+        "Thank you for the {item}. We apologise for any inconvenience caused by your generosity.",
+        "Many thanks for the {item}. This kindness will be noted on the departures board.",
+        "Thank you for the {item}. We'd like to remind you that your generosity is appreciated.",
+        "Thanks for the {item}. Please stand clear of the generosity as it departs.",
+    },
+
     dings = {
         "The {name} service has now arrived at level {level}. We apologise for the wait, and for the noise.",
         "This is a passenger announcement. {name} has been upgraded to level {level}. Fares will rise accordingly.",

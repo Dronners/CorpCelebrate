@@ -72,6 +72,13 @@ ns.RegisterPersona({
         "This reminds me of a travel tavern, except the staff are warmer. Thank you, everybody.",
     },
 
+    gifts = {
+        "Aha! Thanks for the {item}! Back of the net! I'll mention you on the radio. Possibly.",
+        "Thank you for the {item}. Lynn, we've got a good one here. Put it in the diary.",
+        "Lovely stuff, thanks for the {item}. I'd offer you a Toblerone but I've sat on it.",
+        "Cheers for the {item}! That's like Christmas, but in Norfolk, and with fewer people.",
+    },
+
     dings = {
         "Back of the net! {name} is level {level}! And that's the news. Coming up: more of this.",
         "Aha! {name}, level {level}! I'd put you on the show, but we've got a man who's grown a very straight leek.",

@@ -8,6 +8,11 @@
 -- per person every half hour, naming every buff they'd given you by the time it goes
 -- out. Nothing goes out while you're fighting; it waits a minute for the fight to end.
 --
+-- A second, separate tickbox thanks anyone who trades you food or water, and
+-- gives nothing back. Same rules: strangers only, once per person every half hour
+-- (shared with the buff thank-yous), never mid-fight. Trades only: a conjured
+-- table doesn't say who made it.
+--
 -- In fights the game hides buff details from add-ons ("secret" values). Anything
 -- we can't read is skipped, so those buffs go unthanked.
 
@@ -51,8 +56,8 @@ local function ThankedRecently(guid)
     return thanked[guid] ~= nil
 end
 
-local function Active()
-    if not (ns.GetAuto("enabled") and ns.GetAuto("thanks")) then return false end
+local function Active(setting)
+    if not (ns.GetAuto("enabled") and ns.GetAuto(setting or "thanks")) then return false end
     local place = ns.CurrentPlace()
     return place == "world" or ns.GetAuto("places", place) -- strangers are mostly met outdoors
 end
@@ -100,14 +105,16 @@ local function SendThanks(guid, name, giveUp)
     local buffs = pending[guid]
     pending[guid] = nil
     if InCombatLockdown and InCombatLockdown() then return end
-    if not Active() then return end -- switched off, or moved somewhere it's unticked, while waiting
-    local line = ns.PickMessage("thanks")
+    local kind = buffs.kind or "thanks"
+    if not Active(kind) then return end -- switched off, or moved somewhere it's unticked, while waiting
+    local line = ns.PickMessage(kind)
     if not line then return end
     local count = #buffs
-    local filled = ns.Fill(line, { buff = JoinNames(buffs, count) })
+    local function Filled() local text = JoinNames(buffs, count); return ns.Fill(line, { buff = text, item = text }) end
+    local filled = Filled()
     while #filled > 255 and count > 1 do -- too long for one message: name fewer
         count = count - 1
-        filled = ns.Fill(line, { buff = JoinNames(buffs, count) })
+        filled = Filled()
     end
     line = filled
     if ns.GetAuto("test") then
@@ -149,7 +156,70 @@ local function Consider(aura)
     C_Timer.After(at - GetTime(), function() SendThanks(guid, name, at + FIGHT_WAIT) end)
 end
 
+---------------------------------------------------------------------------
+-- Food and water from a trade
+---------------------------------------------------------------------------
+
+local MAX_TRADE_SLOTS = 6
+local FOOD_AND_DRINK = 5 -- item subclass of consumables you eat or drink
+local trade             -- what the last trade window looked like: { guid, name, foods, gave }
+
+local function IsFood(link)
+    local info = C_Item and C_Item.GetItemInfoInstant or GetItemInfoInstant
+    if not (info and link) then return false end
+    local ok, _, _, _, _, _, class, subclass = pcall(info, link)
+    return ok and Readable(class) and Readable(subclass) and class == 0 and subclass == FOOD_AND_DRINK
+end
+
+-- The trade window is gone by the time "Trade complete" arrives, so keep a copy.
+local function LookAtTrade()
+    local guid = Ask(UnitGUID, "NPC")
+    local snap = { guid = guid, foods = {}, gave = false }
+    snap.name = guid and NameFor(guid) or (Ask(UnitName, "NPC"))
+    for slot = 1, MAX_TRADE_SLOTS do
+        local theirs = Ask(GetTradeTargetItemInfo, slot)
+        if theirs and IsFood(Ask(GetTradeTargetItemLink, slot)) then AddName(snap.foods, theirs) end
+        if Ask(GetTradePlayerItemInfo, slot) then snap.gave = true end
+    end
+    local money = Ask(GetPlayerTradeMoney)
+    if money and money > 0 then snap.gave = true end
+    trade = snap
+end
+
+local function TradeDone()
+    local snap = trade
+    trade = nil
+    if not snap or not Active("gifts") then return end
+    local guid = snap.guid
+    if snap.gave or #snap.foods == 0 or type(guid) ~= "string" or not guid:find("^Player%-") then return end
+    if guid == Ask(UnitGUID, "player") or pending[guid] or ThankedRecently(guid) or InMyGroup(guid) then return end
+    local name = snap.name
+    if type(name) ~= "string" or name == "" then return end
+
+    pending[guid] = snap.foods
+    pending[guid].kind = "gifts"
+    local at = math.max(GetTime() + DELAY_MIN + math.random() * DELAY_SPREAD, nextFree)
+    nextFree = at + SPACING
+    C_Timer.After(at - GetTime(), function() SendThanks(guid, name, at + FIGHT_WAIT) end)
+end
+
 if CreateFrame and C_Timer and C_Timer.After then
+    local trades = CreateFrame("Frame")
+    for _, event in ipairs({ "TRADE_SHOW", "TRADE_ACCEPT_UPDATE", "TRADE_TARGET_ITEM_CHANGED",
+        "TRADE_PLAYER_ITEM_CHANGED", "TRADE_MONEY_CHANGED", "UI_INFO_MESSAGE" }) do
+        pcall(trades.RegisterEvent, trades, event)
+    end
+    trades:SetScript("OnEvent", function(_, event, _, message)
+        if event == "UI_INFO_MESSAGE" then
+            if Readable(message) and ERR_TRADE_COMPLETE and message == ERR_TRADE_COMPLETE then TradeDone() end
+        elseif event == "TRADE_SHOW" then
+            trade = nil
+            LookAtTrade()
+        else
+            LookAtTrade()
+        end
+    end)
+
     local frame = CreateFrame("Frame")
     pcall(frame.RegisterUnitEvent, frame, "UNIT_AURA", "player")
     frame:SetScript("OnEvent", function(_, _, unit, info)

@@ -72,6 +72,13 @@ ns.RegisterPersona({
         "I normally charge 500 gold an hour to sit and stare at something. This one's on me. Thank you.",
     },
 
+    gifts = {
+        "Thank you for the {item}. We'll be adding it to our deliverables, at a small premium.",
+        "Many thanks for the {item}. I've recorded it as a quick win on slide fourteen.",
+        "Thanks for the {item}. We estimate a 12% uplift in thirst resilience. Invoice to follow.",
+        "Thank you for the {item}. A strategic hydration engagement, delivered ahead of schedule.",
+    },
+
     dings = {
         "Congratulations to {name} on level {level}. Our model forecast this growth, in a version we wrote just now.",
         "{name} has reached level {level}. We'd recommend a six-month review to find out how, and an invoice either way.",

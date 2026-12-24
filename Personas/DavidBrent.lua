@@ -81,6 +81,13 @@ ns.RegisterPersona({
         "This one's called \"Embers of Slough\". It's eleven minutes. Nobody needs to be anywhere, do they?",
     },
 
+    gifts = {
+        "Thanks for the {item}! I'd have done the same. Not that I'd have had any. But in spirit.",
+        "Thank you for the {item}. That means a lot. I'll write you a song. It's already written.",
+        "Cheers for the {item}, mate! You're a top bloke. Don't tell the others I said that.",
+        "Thank you for the {item}. Now, do I owe you? I'd rather not talk about it.",
+    },
+
     dings = {
         "{name}, level {level}. Brilliant. Did I help? Not for me to say. But yeah. Massively.",
         "Congratulations to {name} on level {level}. I don't see levels, I see people. But I do see it's lower than mine.",

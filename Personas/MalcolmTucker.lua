@@ -81,6 +81,13 @@ ns.RegisterPersona({
         "Five minutes' peace and quiet. No ministers, no phones, no [REDACTED] idiots. Thank you, all of you.",
     },
 
+    gifts = {
+        "Thanks for the {item}. That's the one decent [REDACTED] thing that's happened all day.",
+        "Thank you for the {item}. Don't tell anyone I said that. I'll deny it.",
+        "Cheers for the {item}. You're a [REDACTED] saint. Don't let it go to your head.",
+        "Thank you for the {item}. If anyone asks, it was my idea.",
+    },
+
     dings = {
         "{name} is level {level}. Well [REDACTED] done. Now nobody brief the press until I've worked out how it was my idea.",
         "FOR IMMEDIATE RELEASE: {name} has reached level {level}. No questions. Especially not about the last level.",

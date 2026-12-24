@@ -80,6 +80,13 @@ ns.RegisterPersona({
         "I've made some of my best deals round a fire. Usually I started it.",
     },
 
+    gifts = {
+        "Thanks for the {item}, pal. I'll remember it. I remember everything that makes me money.",
+        "Thank you for the {item}. That's what I call a smart investment. You'll see a return.",
+        "Cheers for the {item}. Lunch is for wimps, but this is nice.",
+        "Thanks for the {item}. Greed is good, but so is generosity when it's mine.",
+    },
+
     dings = {
         "{name} just hit level {level}. Up one and climbing. Buy now, sell at the top.",
         "Level {level}, {name}. Nice. You had one good day, pal. Now have another one.",

@@ -77,6 +77,13 @@ ns.RegisterPersona({
         "Cabin crew will be round shortly with a hot towel and a stick. Thank you for choosing this campfire.",
     },
 
+    gifts = {
+        "This is your captain speaking. Thank you for the {item}. It's the best in-flight service I've had all journey.",
+        "Folks, I'd like to thank you for the {item}. We'll be serving it to nobody else.",
+        "Captain here. Many thanks for the {item}. I'm told there'll be no turbulence on my next shift.",
+        "Thank you for the {item}. A smooth landing, a full cup, a very happy crew.",
+    },
+
     dings = {
         "This is your captain speaking. {name} has now reached a cruising altitude of level {level}. Congratulations.",
         "Ladies and gentlemen, if you look out to the right, you'll see {name} climbing to level {level}. Please do wave.",

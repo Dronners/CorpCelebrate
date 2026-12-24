@@ -19,7 +19,7 @@ local KEY_FOR = {
     afk = "afk",
     fire = "campfire",
 }
-local MIN_LINES = { celebrations = 8, wipes = 8, loot = 8, pulls = 5, afk = 5, thanks = 5, campfire = 3, dings = 5, mydings = 3 }
+local MIN_LINES = { celebrations = 8, wipes = 8, loot = 8, pulls = 5, afk = 5, thanks = 5, gifts = 4, campfire = 3, dings = 5, mydings = 3 }
 
 local failures, checks = 0, 0
 local function check(cond, label)
@@ -280,7 +280,7 @@ for _, id in ipairs(ns.personaOrder) do
     if p.enabledByDefault then defaults = defaults + 1 end
     check(type(p.name) == "string" and type(p.description) == "string", id .. ": has a name and description")
     local seenInPersona = {}
-    for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "campfire", "dings", "mydings" }) do
+    for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "gifts", "campfire", "dings", "mydings" }) do
         local minCount = MIN_LINES[key]
         check(type(p[key]) == "table" and #p[key] >= minCount, id .. ": at least " .. minCount .. " " .. key)
         for _, line in ipairs(p[key] or {}) do
@@ -292,6 +292,10 @@ for _, id in ipairs(ns.personaOrder) do
             if key == "thanks" then -- the stranger has to be able to tell what it's for
                 check(line:find("{buff}", 1, true) and #line <= 200, id .. ": names the buff, with room for a long one: " .. line)
                 check(line:lower():find("thank") or line:find("[Cc]heers"), id .. ": says thanks: " .. line)
+            elseif key == "gifts" then
+                check(line:find("{item}", 1, true) and #line <= 200, id .. ": names the item, with room for two: " .. line)
+                check(line:lower():find("thank") or line:find("[Cc]heers"), id .. ": says thanks: " .. line)
+                check(not line:gsub("{item}", ""):find("{", 1, true), id .. ": no stray placeholder: " .. line)
             elseif key == "dings" or key == "mydings" then
                 check(line:find("{level}", 1, true) and #line <= 200, id .. ": says the level, with room for a long name: " .. line)
                 check((line:find("{name}", 1, true) ~= nil) == (key == "dings"), id .. ": names other people, not yourself: " .. line)
@@ -1677,6 +1681,102 @@ world.guids.target = BOB
 Buff(BOB, { sourceUnit = "target" }); RunTimers()
 check(#sent == 1 and sent[1].target == "Bob", "thanks: falls back to the caster's unit")
 
+-- Food and water from a trade.
+do
+    ERR_TRADE_COMPLETE = "Trade complete."
+    local theirs, mine, gold
+    local function Trade(guid, their, my, money)
+        world.guids.NPC = guid
+        world.unitNames.NPC = world.names[guid] and world.names[guid][1]
+        theirs, mine, gold = their or {}, my or {}, money or 0
+        GetTradeTargetItemInfo = function(i) return theirs[i] and theirs[i].name end
+        GetTradeTargetItemLink = function(i) return theirs[i] and theirs[i].link end
+        GetTradePlayerItemInfo = function(i) return mine[i] and mine[i].name end
+        GetPlayerTradeMoney = function() return gold end
+        C_Item = C_Item or {}
+        C_Item.GetItemInfoInstant = function(link)
+            local sub = world.itemClass[link]
+            return 1, "t", "s", "", 0, sub and sub[1], sub and sub[2]
+        end
+        FireEvent("TRADE_SHOW")
+        FireEvent("TRADE_ACCEPT_UPDATE", 1, 1)
+    end
+    local WATER = { name = "Conjured Water", link = "item:WATER" }
+    local MUFFIN = { name = "Conjured Muffin", link = "item:MUFFIN" }
+    local GEM = { name = "Mana Ruby", link = "item:GEM" }
+    local function Done() FireEvent("UI_INFO_MESSAGE", 1, ERR_TRADE_COMPLETE) end
+    local function Gifts(extra)
+        Outdoors(extra)
+        ns.SetAuto("gifts", true)
+        world.itemClass = { ["item:WATER"] = { 0, 5 }, ["item:MUFFIN"] = { 0, 5 }, ["item:GEM"] = { 0, 1 } }
+    end
+
+    Load()
+    check(ns.GetAuto("gifts") == false, "gifts: off by default")
+    Outdoors(); world.itemClass = { ["item:WATER"] = { 0, 5 } }
+    Trade(BOB, { WATER }); Done(); RunTimers()
+    check(#sent == 0, "gifts unticked: water gets no whisper")
+
+    Gifts(); Trade(BOB, { WATER }); RunTimers()
+    check(#sent == 0, "gifts: nothing until the trade completes")
+    Done(); RunTimers()
+    check(#sent == 1 and sent[1].chan == "WHISPER" and sent[1].target == "Bob", "gifts: whispers the mage")
+    check(sent[1].msg:find("Conjured Water", 1, true) and not sent[1].msg:find("{", 1, true), "gifts: names what they gave")
+    Trade(BOB, { MUFFIN }); Done(); RunTimers()
+    check(#sent == 1, "gifts: food after water, no second whisper")
+    now = now + 31 * 60; Trade(BOB, { WATER }); Done(); RunTimers()
+    check(#sent == 2, "gifts: again after half an hour")
+
+    Gifts(); Trade(BOB, { WATER, MUFFIN }); Done(); RunTimers()
+    check(#sent == 1 and sent[1].msg:find("Conjured Water and Conjured Muffin", 1, true), "gifts: names both")
+    Buff(BOB); RunTimers()
+    check(#sent == 1, "gifts: a buff from the same person right after isn't a second whisper")
+    Gifts(); ns.SetAuto("thanks", true); Buff(BOB); Trade(BOB, { WATER }); Done(); RunTimers()
+    check(#sent == 1, "gifts: water while a buff thank-you is on its way, still one whisper")
+
+    Gifts(); Trade(BOB, { GEM }); Done(); RunTimers()
+    check(#sent == 0, "gifts: other items don't count")
+    Gifts(); Trade(BOB, { WATER }, { { name = "Linen Cloth" } }); Done(); RunTimers()
+    check(#sent == 0, "gifts: a swap isn't a gift")
+    Gifts(); Trade(BOB, { WATER }, {}, 5000); Done(); RunTimers()
+    check(#sent == 0, "gifts: a purchase isn't a gift")
+    Gifts(); Trade(BOB, { WATER }); RunTimers()
+    FireEvent("TRADE_CLOSED"); RunTimers()
+    check(#sent == 0, "gifts: a cancelled trade gets no whisper")
+    Trade(ANN, {}); Done(); RunTimers()
+    check(#sent == 0, "gifts: a trade with nothing in it, and no stale water from the last one")
+    Gifts(); Trade("Creature-0-1", { WATER }); Done(); RunTimers()
+    check(#sent == 0, "gifts: only players")
+
+    Gifts({ home = true }); world.guids.party1 = BOB
+    Trade(BOB, { WATER }); Done(); RunTimers()
+    check(#sent == 0, "gifts: group members aren't whispered")
+    Trade(ANN, { WATER }); Done(); RunTimers()
+    check(#sent == 1 and sent[1].target == "Ann-RealmB", "gifts: strangers are, even in a group")
+
+    Gifts(); Corp("auto off"); Trade(BOB, { WATER }); Done(); RunTimers()
+    check(#sent == 0, "gifts: nothing while automatic posting is off")
+    Gifts(); Trade(BOB, { WATER }); Done(); ns.SetAuto("gifts", false); RunTimers()
+    check(#sent == 0, "gifts: switched off while waiting")
+    Gifts({ instance = "pvp" }); Trade(BOB, { WATER }); Done(); RunTimers()
+    check(#sent == 0, "gifts: not in battlegrounds unless they're ticked")
+
+    Gifts(); ns.SetAuto("test", true); Trade(BOB, { WATER }); Done(); RunTimers()
+    check(#sent == 0 and LastPrinted():find("only you see this)|r To Bob: ", 1, true), "gifts: test mode shows it to you only")
+
+    Gifts(); fighting = true; InCombatLockdown = function() return fighting end
+    Trade(BOB, { WATER }); Done(); RunNextTimer(); RunNextTimer()
+    check(#sent == 0 and #timers == 1, "gifts: waits while you're fighting")
+    fighting = false; RunNextTimer()
+    check(#sent == 1 and #timers == 0, "gifts: goes out once the fight ends")
+    InCombatLockdown = nil
+
+    Gifts()
+    check(pcall(FireEvent, "UI_INFO_MESSAGE", 1, "SECRET") and pcall(FireEvent, "UI_INFO_MESSAGE") and #timers == 0, "gifts: hidden or missing messages are skipped")
+    GetTradeTargetItemInfo, GetTradePlayerItemInfo = nil, nil
+    check(pcall(FireEvent, "TRADE_SHOW") and pcall(Done) and #timers == 0, "gifts: a client without trade functions causes no error")
+end
+
 -- /corp thanks, preview and the options page.
 Load()
 Corp("thanks on")
@@ -1692,12 +1792,18 @@ for _ = 1, 300 do if (ns.PreviewPersona("logan") or ""):find("{", 1, true) then 
 check(not strayBuff, "Preview fills in a buff name")
 
 Load({ settings = true })
-local thanksBox = WithText("CheckButton", "^Whisper a thank%-you")[1]
+local thanksBox = WithText("CheckButton", "^Whisper a thank%-you to strangers")[1]
 check(thanksBox and not thanksBox._checked, "options: thanks starts unticked")
 thanksBox:Click()
 check(ns.GetAuto("thanks") == true, "options: ticking it turns thanks on")
 WithText("Button", "^Defaults$")[1]:Click()
 check(not ns.GetAuto("thanks") and not thanksBox._checked, "options: Defaults turns thanks off again")
+local giftsBox = WithText("CheckButton", "^Whisper a thank%-you to anyone who trades")[1]
+check(giftsBox and not giftsBox._checked, "options: gifts starts unticked")
+giftsBox:Click()
+check(ns.GetAuto("gifts") == true and ns.GetAuto("thanks") == false, "options: ticking it turns gifts on, not buff thanks")
+ns.ResetAuto()
+check(not ns.GetAuto("gifts"), "options: Defaults turns gifts off again")
 local notesBox = Box("^Tell me why")
 check(notesBox and notesBox._checked, "options: held-back notes start ticked")
 notesBox:Click()

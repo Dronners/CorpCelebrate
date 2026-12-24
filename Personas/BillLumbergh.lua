@@ -83,6 +83,13 @@ ns.RegisterPersona({
         "Yeahhh, nobody's burning the building down here, so that's terrific. Thanks, everyone.",
     },
 
+    gifts = {
+        "Yeahhh, thanks for the {item}. That's gonna be great for the, uh, morale. Mmmkay.",
+        "Hiii. Thank you for the {item}. I'm gonna go ahead and put that on a TPS report. Great.",
+        "Mmmkay, thanks for the {item}. If you could do that again on Saturday, that'd be terrific.",
+        "Thank you for the {item}. I'll tell the Bobs. They'll be thrilled. Probably.",
+    },
+
     dings = {
         "Yeahhh, so {name} is level {level} now. That's terrific. I'm gonna need the new level on all your cover sheets.",
         "Hiii, {name}. What's happening. So, level {level}. Great. That does mean Saturdays now. Mmmkay?",

@@ -116,6 +116,13 @@ ns.RegisterPersona({
         "Stormwind Head Office has approved this fire for morale purposes. Morale will be checked on the way out.",
     },
 
+    gifts = {
+        "Stormwind Head Office thanks you for the {item}. A formal acknowledgement is in the post, to the wrong address.",
+        "Thank you for the {item}, citizen. The King has been told. He asked which king.",
+        "Many thanks for the {item}. It's been logged under 'morale', in triplicate.",
+        "For the Alliance, thanks for the {item}. The cheese shop will be hearing of this.",
+    },
+
     dings = {
         "Stormwind Head Office congratulates {name} on reaching level {level}. A lanyard in the new colour is on its way.",
         "By the Light! {name} is level {level}! The King has been informed. He said \"which one's that?\", but proudly.",

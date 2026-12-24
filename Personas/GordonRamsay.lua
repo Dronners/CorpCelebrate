@@ -80,6 +80,13 @@ ns.RegisterPersona({
         "SIT DOWN! WARM UP! WELL DONE! See?! I can be NICE!",
     },
 
+    gifts = {
+        "THANK YOU for the {item}! Finally, someone in this kitchen who knows what they're DOING!",
+        "Thanks for the {item}! That's BEAUTIFUL! Don't let it go to your head, donkey!",
+        "Thank you for the {item}, chef! You're the first person today who's not been RAW!",
+        "Cheers for the {item}! I could KISS you! I won't, but I could!",
+    },
+
     dings = {
         "LEVEL {level}! {name}, come HERE! Look at me! That's BEAUTIFUL! Now do it with your eyes OPEN!",
         "{name}! Level {level}! You came in here RAW! And now look at you! Still a bit pink, but LOOK at you!",

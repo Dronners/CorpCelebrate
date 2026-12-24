@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New option: thank a mage who trades you water or food. Tick it on the Automation page.
+
 ## 1.11.1
 
 - More level-up lines, especially for the nature documentary narrator.

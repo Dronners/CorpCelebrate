@@ -77,6 +77,13 @@ ns.RegisterPersona({
         "Full buffs, everyone seated, nobody pulling early. I don't want to leave. Thank you.",
     },
 
+    gifts = {
+        "Thanks for the {item}! Plus 5 DKP. I'll update the spreadsheet in the next ten minutes.",
+        "Thank you for the {item}. That's a generous contribution. I'll make a note on your tab.",
+        "Cheers for the {item}! Plus 2 DKP. Minus 2 for not asking first.",
+        "Thanks for the {item}. You're now officially a good egg. The spreadsheet has been updated.",
+    },
+
     dings = {
         "Grats to {name} on level {level}! Plus 5 DKP. Minus 5 DKP for glowing during my speech.",
         "{name} is level {level}. I've updated the spreadsheet. You've moved from 'dead weight' to 'weight'.",

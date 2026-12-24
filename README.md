@@ -33,30 +33,30 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines,
 
 | Group | Persona | What they're like | Lines |
 |---|---|---|---|
-| World of Warcraft | **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 97 |
-|  | **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 94 |
-|  | **Corporate Murloc** | Mrglglgl. Comes with a translation. | 58 |
-|  | **Overworked Peon** | Work, work. Would like a word about work-life balance. | 58 |
-|  | **DKP Raid Leader** | Performance management by spreadsheet. Everything costs you points. | 58 |
-| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 192 |
-|  | **Agile Scrum Master** | Not a boss, a 'servant leader'. Wants to put your corpse run in Jira. | 54 |
-|  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 54 |
-|  | **Big 4 Consultant** | Charges 500g/hr to recommend hitting the boss until it dies. | 54 |
-| Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 70 |
-|  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 65 |
-|  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 63 |
-|  | **Alan Partridge** | Smell my cheese. Fiercely defensive. Blames Lynn. | 54 |
-|  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 54 |
-| Ruthless bosses | **Gordon Gekko** | Wall Street raider. Greed is good, and loot is better. | 62 |
-|  | **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 62 |
-|  | **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 60 |
-|  | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 60 |
-|  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 61 |
-|  | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 52 |
-| Announcers | **Train Station Announcer** | We apologise for the late running of this boss kill. | 58 |
-|  | **Football Pundit** | At the end of the day, the boss had health and we took it off him. | 58 |
-|  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 79 |
-|  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 58 |
+| World of Warcraft | **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 101 |
+|  | **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 98 |
+|  | **Corporate Murloc** | Mrglglgl. Comes with a translation. | 62 |
+|  | **Overworked Peon** | Work, work. Would like a word about work-life balance. | 62 |
+|  | **DKP Raid Leader** | Performance management by spreadsheet. Everything costs you points. | 62 |
+| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 196 |
+|  | **Agile Scrum Master** | Not a boss, a 'servant leader'. Wants to put your corpse run in Jira. | 58 |
+|  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 58 |
+|  | **Big 4 Consultant** | Charges 500g/hr to recommend hitting the boss until it dies. | 58 |
+| Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 74 |
+|  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 69 |
+|  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 67 |
+|  | **Alan Partridge** | Smell my cheese. Fiercely defensive. Blames Lynn. | 58 |
+|  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 58 |
+| Ruthless bosses | **Gordon Gekko** | Wall Street raider. Greed is good, and loot is better. | 66 |
+|  | **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 66 |
+|  | **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 64 |
+|  | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 64 |
+|  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 65 |
+|  | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 56 |
+| Announcers | **Train Station Announcer** | We apologise for the late running of this boss kill. | 62 |
+|  | **Football Pundit** | At the end of the day, the boss had health and we took it off him. | 62 |
+|  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 83 |
+|  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 62 |
 
 Only the LinkedIn Influencer is ticked to start with. If you untick everything, it's used anyway, so the commands always have something to say.
 
@@ -128,6 +128,7 @@ CorpCelebrate can whisper a thank-you to strangers who buff you. For example, fr
 It's off until you turn it on. Tick **Whisper a thank-you to strangers who buff you** on the Automation page, or type `/corp thanks on`. It's part of automatic posting, so that has to be on too. With **Just me (try it out)** you see the whispers but nobody gets them.
 
 - Each person gets one whisper every half hour at most. If they cast several buffs in a row, the whisper names them all.
+- A second tickbox, **Whisper a thank-you to anyone who trades you food or water**, thanks a mage who trades you conjured water or food, as long as you give nothing back. It shares the half-hour limit, so a mage who hands you water then food gets one whisper. Tables don't count, because the game doesn't say who made them.
 - Topping up a buff you already have counts too.
 - Only buffs that last two minutes or more count, so heals and shields don't set it off.
 - Whispers go out a few seconds after the buff, and never while you're fighting. If a fight lasts more than a minute, that thank-you is skipped.
@@ -186,7 +187,7 @@ The `.toc` targets `## Interface: 16001, 16002` (WoW Forever 1.60.1 and 1.60.2).
 
 ## Adding your own lines
 
-Each persona is a file in `Personas/`. Open one and add strings to its `celebrations`, `wipes`, `loot`, `pulls`, `afk`, `thanks`, `campfire`, `dings` (someone else levels up) or `mydings` (you do) tables. Keep each line under 255 characters, which is WoW's chat limit. In `thanks` lines, write `{buff}` where the buff's name should go, and keep them under 200 so long buff names fit. Level-up lines use `{name}` and `{level}` the same way; `mydings` lines only have `{level}`.
+Each persona is a file in `Personas/`. Open one and add strings to its `celebrations`, `wipes`, `loot`, `pulls`, `afk`, `thanks`, `gifts`, `campfire`, `dings` (someone else levels up) or `mydings` (you do) tables. Keep each line under 255 characters, which is WoW's chat limit. In `thanks` lines, write `{buff}` where the buff's name should go (`{item}` in `gifts` lines), and keep them under 200 so long buff names fit. Level-up lines use `{name}` and `{level}` the same way; `mydings` lines only have `{level}`.
 
 ## Adding a persona
 

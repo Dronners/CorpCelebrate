@@ -72,6 +72,13 @@ ns.RegisterPersona({
         "Welcome, everyone! The fire exits are in every direction.",
     },
 
+    gifts = {
+        "Thank you so much for the {item}! I just want to hold space for how generous that was.",
+        "Thanks for the {item}! I'm adding a gold star to your file. Please don't ask what else is in it.",
+        "Many thanks for the {item}. Your kindness has been logged in the engagement survey.",
+        "Thank you for the {item}! That's the kind of culture we're trying to build.",
+    },
+
     dings = {
         "Huge congratulations to {name} on level {level}! You'll find it comes with more responsibility and a new mug.",
         "So proud of {name} for reaching level {level}! We don't compare colleagues. But some of you might like to reflect.",

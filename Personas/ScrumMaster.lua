@@ -72,6 +72,13 @@ ns.RegisterPersona({
         "Lovely fire. I'll put some sticky notes near it. Actually, no. I've seen the risk. Thank you, all.",
     },
 
+    gifts = {
+        "Thanks for the {item}! Great collaboration. I'll add it to the board.",
+        "Thank you for the {item}! Amazing velocity on that gift. Let's retro it.",
+        "Thanks for the {item}! That unblocks me completely. Moving this to Done.",
+        "Thank you for the {item}! Love the proactive ownership. Let's sync later.",
+    },
+
     dings = {
         "Congrats to {name} on shipping level {level}! There are no breaking changes, but the old armour is deprecated.",
         "{name} has been bumped to level {level}. Release notes: minor improvements, known issues remain.",

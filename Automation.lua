@@ -57,6 +57,7 @@ local DEFAULTS = {
     places   = { world = true, dungeon = true, raid = false, pvp = false },
     notes    = true,  -- say so when another copy's line goes out instead of ours
     thanks   = false, -- whisper strangers who buff you (Thanks.lua)
+    gifts    = false, -- whisper anyone who trades you food or water (Thanks.lua)
 }
 
 local TRIGGER_BY_ID = {}
