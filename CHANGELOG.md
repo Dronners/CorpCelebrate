@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.12.0
 
 - New options: thank a mage who trades you water or food, and whoever resurrects or summons you. Tick them on the Automation page.
 
