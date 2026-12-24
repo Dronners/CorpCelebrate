@@ -88,6 +88,13 @@ ns.RegisterPersona({
         "Thank you for the {item}. Now, do I owe you? I'd rather not talk about it.",
     },
 
+    favours = {
+        "Thanks for {favour}! I'd have done the same. Probably. Not that I could. But in spirit.",
+        "Thank you for {favour}. That means a lot. I'll write you a song. It's already written.",
+        "Cheers for {favour}, mate! You're a top bloke. Don't tell the others I said that.",
+        "Thank you for {favour}. Now, do I owe you? I'd rather not talk about it.",
+    },
+
     dings = {
         "{name}, level {level}. Brilliant. Did I help? Not for me to say. But yeah. Massively.",
         "Congratulations to {name} on level {level}. I don't see levels, I see people. But I do see it's lower than mine.",

@@ -77,6 +77,13 @@ ns.RegisterPersona({
         "Cheers for the {item}. I'll have my people send you a business card.",
     },
 
+    favours = {
+        "Thank you for {favour}. Very nice. The presentation is thoughtful.",
+        "Thanks for {favour}. I'll remember you. I'll remember everything about you.",
+        "Thank you for {favour}. That's a very generous gesture. Really tasteful.",
+        "Cheers for {favour}. I'll have my people send you a business card.",
+    },
+
     dings = {
         "{name} is level {level}. Impressive. Very nice. Look at that glow. The tasteful goldness of it.",
         "Congratulations, {name}. Level {level}. I'm not sweating. It's a very light mist. It's a skincare thing.",

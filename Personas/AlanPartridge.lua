@@ -79,6 +79,13 @@ ns.RegisterPersona({
         "Cheers for the {item}! That's like Christmas, but in Norfolk, and with fewer people.",
     },
 
+    favours = {
+        "Aha! Thanks for {favour}! Back of the net! I'll mention you on the radio. Possibly.",
+        "Thank you for {favour}. Lynn, make a note. Wait, no, don't, it's a bit embarrassing.",
+        "Cheers for {favour}! That's like a second series. Nobody expected it.",
+        "Thanks for {favour}, mate. I'd offer you a Toblerone, but I've sat on it.",
+    },
+
     dings = {
         "Back of the net! {name} is level {level}! And that's the news. Coming up: more of this.",
         "Aha! {name}, level {level}! I'd put you on the show, but we've got a man who's grown a very straight leek.",

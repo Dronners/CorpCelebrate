@@ -120,6 +120,13 @@ ns.RegisterPersona({
         "Thank you for the {item}. Strength and honour. And hydration.",
     },
 
+    favours = {
+        "Lok'tar! Thank you for {favour}. The Warchief has been informed. He did not ask.",
+        "Thanks for {favour}, friend. Blood and thunder, and also courtesy.",
+        "Many thanks for {favour}. Orgrimmar has noted your honour and filed it under 'miscellaneous'.",
+        "Thank you for {favour}. Strength and honour. And a reasonable turnaround time.",
+    },
+
     dings = {
         "Lok'tar, {name}! Level {level}! Your new title is the same as your old title, but louder.",
         "Blood and thunder! {name} is level {level}! The Warchief is proud, and has asked who you are.",

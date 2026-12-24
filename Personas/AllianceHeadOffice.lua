@@ -123,6 +123,13 @@ ns.RegisterPersona({
         "For the Alliance, thanks for the {item}. The cheese shop will be hearing of this.",
     },
 
+    favours = {
+        "Stormwind Head Office thanks you for {favour}. The King has been informed, and asked who I was.",
+        "Thank you for {favour}, citizen. A commemorative lanyard is on its way, in triplicate.",
+        "Many thanks for {favour}. It's been logged under 'miracles', and then under 'expenses'.",
+        "For the Alliance, thanks for {favour}. The cheese shop will hear of this.",
+    },
+
     dings = {
         "Stormwind Head Office congratulates {name} on reaching level {level}. A lanyard in the new colour is on its way.",
         "By the Light! {name} is level {level}! The King has been informed. He said \"which one's that?\", but proudly.",

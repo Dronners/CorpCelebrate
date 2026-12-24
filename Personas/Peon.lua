@@ -84,6 +84,13 @@ ns.RegisterPersona({
         "Peon thank you for {item}! Peon give you a stick. It is a good stick.",
     },
 
+    favours = {
+        "Peon say thank you for {favour}! Peon never get help. Peon cry a little.",
+        "Thank you for {favour}, friend! Peon work work for you if you want.",
+        "Many thanks for {favour}! Peon tell overseer you very nice. Overseer not listen.",
+        "Peon thank you for {favour}! Peon give you a stick. It is a good stick.",
+    },
+
     dings = {
         "{name} is level {level}! Peon clap! Peon only allowed to clap once. Peon make it a big one.",
         "Ooh, {name} glowing! Level {level}! Peon glowed once. Was on fire.",

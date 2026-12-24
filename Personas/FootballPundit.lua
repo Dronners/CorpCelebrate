@@ -84,6 +84,13 @@ ns.RegisterPersona({
         "Thanks for the {item}, and I'll tell you what, that's what a good football club is built on.",
     },
 
+    favours = {
+        "Thanks for {favour}! Absolute quality. That's what it's all about, Clive.",
+        "Thank you for {favour}. Not many would do that. It's a real captain's gesture.",
+        "Cheers for {favour}! Gary, did you see that? That's a top, top team player.",
+        "Thanks for {favour}, and I'll tell you what, that's what a good football club is built on.",
+    },
+
     dings = {
         "{name}, level {level}! What a talent, Clive! And still so much room to improve. So much room.",
         "Get in! {name} has gone up to level {level}! Promotion! They'll be dancing on the tables tonight!",

@@ -88,6 +88,13 @@ ns.RegisterPersona({
         "Thank you for the {item}. If anyone asks, it was my idea.",
     },
 
+    favours = {
+        "Thanks for {favour}. That's the one decent [REDACTED] thing that's happened all day.",
+        "Thank you for {favour}. Don't tell anyone I said that. I'll deny it.",
+        "Cheers for {favour}. You're a [REDACTED] saint. Don't let it go to your head.",
+        "Thank you for {favour}. If anyone asks, it was my idea.",
+    },
+
     dings = {
         "{name} is level {level}. Well [REDACTED] done. Now nobody brief the press until I've worked out how it was my idea.",
         "FOR IMMEDIATE RELEASE: {name} has reached level {level}. No questions. Especially not about the last level.",

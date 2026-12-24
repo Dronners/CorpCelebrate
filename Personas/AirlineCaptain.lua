@@ -84,6 +84,13 @@ ns.RegisterPersona({
         "Thank you for the {item}. A smooth landing, a full cup, a very happy crew.",
     },
 
+    favours = {
+        "This is your captain speaking. Thank you for {favour}. I'd like to say I was never in danger.",
+        "Folks, many thanks for {favour}. The cabin crew would like to remind you that this was not a scheduled stop.",
+        "Captain here. Thank you for {favour}. Please keep your seatbelt fastened for the rest of the journey.",
+        "Thank you for {favour}. A flawless landing, and a slightly less flawless take-off.",
+    },
+
     dings = {
         "This is your captain speaking. {name} has now reached a cruising altitude of level {level}. Congratulations.",
         "Ladies and gentlemen, if you look out to the right, you'll see {name} climbing to level {level}. Please do wave.",

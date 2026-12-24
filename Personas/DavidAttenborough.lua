@@ -92,6 +92,13 @@ ns.RegisterPersona({
         "Thank you for the {item}. I shall remember this at the watering hole.",
     },
 
+    favours = {
+        "Thank you for {favour}. In all my years, I have rarely seen such kindness between creatures.",
+        "Remarkable. A stranger offers {favour}, expecting nothing. Thank you. The herd takes note.",
+        "Many thanks for {favour}. In the wild, such generosity is unheard of. Here, it is simply a Tuesday.",
+        "Thank you for {favour}. I shall remember this at the watering hole.",
+    },
+
     dings = {
         "A flash of golden light. And there stands {name}, now level {level}. Remarkable. The others pretend not to be jealous.",
         "After weeks of patient foraging, {name} has reached level {level}. Few creatures work so hard for one more point of stamina.",

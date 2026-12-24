@@ -85,6 +85,13 @@ ns.RegisterPersona({
         "Thank you for the {item}. A small gesture, a giant leap for hydration. Let's talk.",
     },
 
+    favours = {
+        "Thank you for {favour}. I'll tell everybody it was my idea. I really believe that.",
+        "Thanks for {favour}. You're making the world a better place. I'd like to acquire that.",
+        "Many thanks for {favour}. I'm moved. Genuinely. The keynote will mention you.",
+        "Thank you for {favour}. A small gesture, a giant leap for humanity. Let's talk.",
+    },
+
     dings = {
         "Congratulations to {name} on level {level}. When one of us grows, my valuation grows. That's community.",
         "{name} just scaled to level {level}. I'd like to acquire that. Name your price. No. Lower.",

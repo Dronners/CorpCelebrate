@@ -225,6 +225,13 @@ ns.RegisterPersona({
         "Thank you for the {item}. What this taught me about generosity: a thread. 1/12.",
     },
 
+    favours = {
+        "Huge thanks for {favour}! Companies don't rescue people. People rescue people. Let's connect.",
+        "Thank you for {favour}. I'm humbled and honoured. Agree?",
+        "Thanks for {favour}! Genuine leadership isn't a title. It's showing up. #Grateful",
+        "Thank you for {favour}. What this taught me about generosity: a thread. 1/12.",
+    },
+
     dings = {
         "Huge congratulations to {name} on being promoted to level {level}! No pay rise, but what a journey. Agree?",
         "{name} is level {level} today. Yesterday, {name} wasn't. Let that sink in.",

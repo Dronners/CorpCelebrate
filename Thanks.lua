@@ -13,6 +13,9 @@
 -- (shared with the buff thank-yous), never mid-fight. Trades only: a conjured
 -- table doesn't say who made it.
 --
+-- A third tickbox thanks whoever resurrects or summons you, once you accept. Unlike
+-- buffs these are rare, so group members count too. The same half-hour limit applies.
+--
 -- In fights the game hides buff details from add-ons ("secret" values). Anything
 -- we can't read is skipped, so those buffs go unthanked.
 
@@ -110,7 +113,7 @@ local function SendThanks(guid, name, giveUp)
     local line = ns.PickMessage(kind)
     if not line then return end
     local count = #buffs
-    local function Filled() local text = JoinNames(buffs, count); return ns.Fill(line, { buff = text, item = text }) end
+    local function Filled() local text = JoinNames(buffs, count); return ns.Fill(line, { buff = text, item = text, favour = text }) end
     local filled = Filled()
     while #filled > 255 and count > 1 do -- too long for one message: name fewer
         count = count - 1
@@ -201,6 +204,65 @@ local function TradeDone()
     local at = math.max(GetTime() + DELAY_MIN + math.random() * DELAY_SPREAD, nextFree)
     nextFree = at + SPACING
     C_Timer.After(at - GetTime(), function() SendThanks(guid, name, at + FIGHT_WAIT) end)
+end
+
+---------------------------------------------------------------------------
+-- Resurrections and summons
+---------------------------------------------------------------------------
+
+local OFFER_LIFE = 120   -- seconds an offer stays valid; the game withdraws them sooner
+local offers = {}        -- [kind] = { name =, at = }: what we've been offered and not yet accepted
+
+local function Favour(kind, label)
+    local offer = offers[kind]
+    offers[kind] = nil
+    if not offer or GetTime() - offer.at > OFFER_LIFE or not Active("favours") then return end
+    local name = offer.name
+    if name == Ask(UnitName, "player") then return end
+    local guid = Ask(UnitGUID, name)
+    local key = type(guid) == "string" and guid or "name:" .. name
+    if pending[key] then AddName(pending[key], label) return end
+    if ThankedRecently(key) then return end
+    pending[key] = { kind = "favours" }
+    AddName(pending[key], label)
+    local at = math.max(GetTime() + DELAY_MIN + math.random() * DELAY_SPREAD, nextFree)
+    nextFree = at + SPACING
+    C_Timer.After(at - GetTime(), function() SendThanks(key, name, at + FIGHT_WAIT) end)
+end
+
+local function Offer(kind, name)
+    if type(name) == "string" and name ~= "" and Readable(name) then
+        offers[kind] = { name = name, at = GetTime() }
+    else
+        offers[kind] = nil
+    end
+end
+
+local summonHooked = false
+
+if CreateFrame and C_Timer and C_Timer.After then
+    local favours = CreateFrame("Frame")
+    for _, event in ipairs({ "RESURRECT_REQUEST", "PLAYER_ALIVE", "PLAYER_UNGHOST", "CONFIRM_SUMMON",
+        "CANCEL_SUMMON", "PLAYER_ENTERING_WORLD" }) do
+        pcall(favours.RegisterEvent, favours, event)
+    end
+    -- Accepting a summon has no event of its own, so listen for the button press.
+    if hooksecurefunc and C_SummonInfo and C_SummonInfo.ConfirmSummon then
+        summonHooked = pcall(hooksecurefunc, C_SummonInfo, "ConfirmSummon", function() Favour("summon", "the summon") end)
+    end
+    favours:SetScript("OnEvent", function(_, event, arg)
+        if event == "RESURRECT_REQUEST" then
+            Offer("rez", arg)
+        elseif event == "PLAYER_ALIVE" or event == "PLAYER_UNGHOST" then
+            if UnitIsDeadOrGhost and not Ask(UnitIsDeadOrGhost, "player") then Favour("rez", "the resurrection") end
+        elseif event == "CONFIRM_SUMMON" then
+            Offer("summon", C_SummonInfo and C_SummonInfo.GetSummonConfirmSummoner and (Ask(C_SummonInfo.GetSummonConfirmSummoner)))
+        elseif event == "CANCEL_SUMMON" then
+            offers.summon = nil
+        elseif event == "PLAYER_ENTERING_WORLD" and not summonHooked then
+            Favour("summon", "the summon") -- no button to listen to: arriving after an offer is the next best sign
+        end
+    end)
 end
 
 if CreateFrame and C_Timer and C_Timer.After then

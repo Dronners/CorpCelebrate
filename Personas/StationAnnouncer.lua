@@ -84,6 +84,13 @@ ns.RegisterPersona({
         "Thanks for the {item}. Please stand clear of the generosity as it departs.",
     },
 
+    favours = {
+        "Thank you for {favour}. We apologise for any inconvenience caused by your generosity.",
+        "Many thanks for {favour}. This kindness will be noted on the departures board.",
+        "Thank you for {favour}. We'd like to remind you that your help is appreciated.",
+        "Thanks for {favour}. Please stand clear of the generosity as it departs.",
+    },
+
     dings = {
         "The {name} service has now arrived at level {level}. We apologise for the wait, and for the noise.",
         "This is a passenger announcement. {name} has been upgraded to level {level}. Fares will rise accordingly.",

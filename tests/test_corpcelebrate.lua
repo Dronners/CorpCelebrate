@@ -19,7 +19,7 @@ local KEY_FOR = {
     afk = "afk",
     fire = "campfire",
 }
-local MIN_LINES = { celebrations = 8, wipes = 8, loot = 8, pulls = 5, afk = 5, thanks = 5, gifts = 4, campfire = 3, dings = 5, mydings = 3 }
+local MIN_LINES = { celebrations = 8, wipes = 8, loot = 8, pulls = 5, afk = 5, thanks = 5, gifts = 4, favours = 4, campfire = 3, dings = 5, mydings = 3 }
 
 local failures, checks = 0, 0
 local function check(cond, label)
@@ -148,6 +148,16 @@ local function Load(opts)
         GetAuraCasterGUID = function(_, id) return world.casters[id] end,
         GetAuraDataByAuraInstanceID = function(_, id) return world.auras[id] end,
     }
+    -- Summons: world.summoner is who the confirm box names.
+    world.summoner = nil
+    C_SummonInfo = { ConfirmSummon = function() end, GetSummonConfirmSummoner = function() return world.summoner end }
+    hooksecurefunc = nil
+    if not opts.noHook then
+        hooksecurefunc = function(tbl, name, fn)
+            local orig = tbl[name]
+            tbl[name] = function(...) local r = orig(...); fn(...); return r end
+        end
+    end
     issecretvalue = function(v) return world.secret ~= nil and v == world.secret end
     canaccessvalue = nil
     GetLootRollItemInfo = function(rollID) return "icon", "Item", 1, world.lootQuality[rollID] end
@@ -280,7 +290,7 @@ for _, id in ipairs(ns.personaOrder) do
     if p.enabledByDefault then defaults = defaults + 1 end
     check(type(p.name) == "string" and type(p.description) == "string", id .. ": has a name and description")
     local seenInPersona = {}
-    for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "gifts", "campfire", "dings", "mydings" }) do
+    for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "gifts", "favours", "campfire", "dings", "mydings" }) do
         local minCount = MIN_LINES[key]
         check(type(p[key]) == "table" and #p[key] >= minCount, id .. ": at least " .. minCount .. " " .. key)
         for _, line in ipairs(p[key] or {}) do
@@ -296,6 +306,10 @@ for _, id in ipairs(ns.personaOrder) do
                 check(line:find("{item}", 1, true) and #line <= 200, id .. ": names the item, with room for two: " .. line)
                 check(line:lower():find("thank") or line:find("[Cc]heers"), id .. ": says thanks: " .. line)
                 check(not line:gsub("{item}", ""):find("{", 1, true), id .. ": no stray placeholder: " .. line)
+            elseif key == "favours" then
+                check(line:find("{favour}", 1, true) and #line <= 200, id .. ": names the favour, with room for two: " .. line)
+                check(line:lower():find("thank") or line:find("[Cc]heers"), id .. ": says thanks: " .. line)
+                check(not line:gsub("{favour}", ""):find("{", 1, true), id .. ": no stray placeholder: " .. line)
             elseif key == "dings" or key == "mydings" then
                 check(line:find("{level}", 1, true) and #line <= 200, id .. ": says the level, with room for a long name: " .. line)
                 check((line:find("{name}", 1, true) ~= nil) == (key == "dings"), id .. ": names other people, not yourself: " .. line)
@@ -1777,6 +1791,82 @@ do
     check(pcall(FireEvent, "TRADE_SHOW") and pcall(Done) and #timers == 0, "gifts: a client without trade functions causes no error")
 end
 
+-- Resurrections and summons.
+do
+    local function Favours(extra)
+        Outdoors(extra)
+        ns.SetAuto("favours", true)
+    end
+    local function Rez(name)
+        world.dead.player = true
+        FireEvent("RESURRECT_REQUEST", name)
+    end
+    local function AcceptRez() world.dead.player = nil; FireEvent("PLAYER_ALIVE") end
+    local function Summon(name) world.summoner = name; FireEvent("CONFIRM_SUMMON") end
+    local function AcceptSummon() C_SummonInfo.ConfirmSummon() end
+
+    Load()
+    check(ns.GetAuto("favours") == false, "favours: off by default")
+    Outdoors(); Rez("Bob"); AcceptRez(); RunTimers()
+    check(#sent == 0, "favours unticked: a rez gets no whisper")
+
+    Favours(); Rez("Bob"); RunTimers()
+    check(#sent == 0, "favours: nothing until you accept")
+    AcceptRez(); RunTimers()
+    check(#sent == 1 and sent[1].chan == "WHISPER" and sent[1].target == "Bob", "favours: whispers the rezzer")
+    check(sent[1].msg:find("the resurrection", 1, true) and not sent[1].msg:find("{", 1, true), "favours: names the rez")
+    Rez("Bob"); AcceptRez(); RunTimers()
+    check(#sent == 1, "favours: once per person")
+    now = now + 31 * 60; Rez("Bob"); AcceptRez(); RunTimers()
+    check(#sent == 2, "favours: again after half an hour")
+
+    Favours(); world.guids.Bob = BOB; Rez("Bob"); AcceptRez(); Summon("Bob"); AcceptSummon(); RunTimers()
+    check(#sent == 1 and sent[1].msg:find("the resurrection and the summon", 1, true), "favours: a rez then a summon, one whisper naming both")
+    Buff(BOB); RunTimers()
+    check(#sent == 1, "favours: a buff from the same person afterwards isn't a second whisper")
+
+    Favours(); Rez("Bob"); AcceptRez(); FireEvent("PLAYER_ALIVE"); RunTimers()
+    check(#sent == 1, "favours: coming back to life twice thanks once")
+    Favours(); Rez("Bob"); FireEvent("PLAYER_ALIVE"); world.dead.player = nil; RunTimers()
+    check(#sent == 0, "favours: still dead when it fires (released to a graveyard): no thanks")
+    Favours(); Rez("Bob"); now = now + 200; AcceptRez(); RunTimers()
+    check(#sent == 0, "favours: an old offer isn't thanked")
+    Favours(); Rez("Me"); AcceptRez(); RunTimers()
+    check(#sent == 0, "favours: resurrecting yourself isn't thanked")
+    Favours(); world.secret = "SECRET"; Rez("SECRET"); AcceptRez(); RunTimers()
+    check(#sent == 0, "favours: a hidden name is skipped"); world.secret = nil
+
+    -- Summons.
+    Favours(); Summon("Ann-RealmB"); RunTimers()
+    check(#sent == 0, "favours: a summon offer on its own isn't thanked")
+    AcceptSummon(); RunTimers()
+    check(#sent == 1 and sent[1].target == "Ann-RealmB" and sent[1].msg:find("the summon", 1, true), "favours: whispers the summoner once you accept")
+    Favours(); Summon("Bob"); FireEvent("CANCEL_SUMMON"); AcceptSummon(); RunTimers()
+    check(#sent == 0, "favours: a withdrawn summon isn't thanked")
+    Favours(); Summon("Bob"); FireEvent("PLAYER_ENTERING_WORLD"); RunTimers()
+    check(#sent == 0, "favours: arriving without pressing accept isn't a thanks while the button can be listened to")
+    Favours({ noHook = true }); Summon("Bob"); FireEvent("PLAYER_ENTERING_WORLD"); RunTimers()
+    check(#sent == 1, "favours: with no button to listen to, arriving after an offer is thanked")
+    Favours(); AcceptSummon(); RunTimers()
+    check(#sent == 0, "favours: pressing accept with no offer does nothing")
+
+    Favours({ home = true }); world.guids.party1 = BOB; world.guids.Bob = BOB
+    Rez("Bob"); AcceptRez(); RunTimers()
+    check(#sent == 1 and sent[1].target == "Bob", "favours: group members are thanked")
+
+    Favours(); Corp("auto off"); Rez("Bob"); AcceptRez(); RunTimers()
+    check(#sent == 0, "favours: nothing while automatic posting is off")
+    Favours(); Rez("Bob"); AcceptRez(); ns.SetAuto("favours", false); RunTimers()
+    check(#sent == 0, "favours: switched off while waiting")
+    Favours({ instance = "raid" }); Rez("Bob"); AcceptRez(); RunTimers()
+    check(#sent == 0, "favours: not in raids unless they're ticked")
+    Favours(); ns.SetAuto("test", true); Rez("Bob"); AcceptRez(); RunTimers()
+    check(#sent == 0 and LastPrinted():find("only you see this)|r To Bob: ", 1, true), "favours: test mode shows it to you only")
+
+    Favours(); C_SummonInfo = nil
+    check(pcall(FireEvent, "CONFIRM_SUMMON") and pcall(FireEvent, "CANCEL_SUMMON") and #timers == 0, "favours: a client with no summon API causes no error")
+end
+
 -- /corp thanks, preview and the options page.
 Load()
 Corp("thanks on")
@@ -1802,8 +1892,12 @@ local giftsBox = WithText("CheckButton", "^Whisper a thank%-you to anyone who tr
 check(giftsBox and not giftsBox._checked, "options: gifts starts unticked")
 giftsBox:Click()
 check(ns.GetAuto("gifts") == true and ns.GetAuto("thanks") == false, "options: ticking it turns gifts on, not buff thanks")
+local favoursBox = WithText("CheckButton", "^Whisper a thank%-you to whoever resurrects")[1]
+check(favoursBox and not favoursBox._checked, "options: favours starts unticked")
+favoursBox:Click()
+check(ns.GetAuto("favours") == true and ns.GetAuto("gifts") == true, "options: ticking it turns favours on")
 ns.ResetAuto()
-check(not ns.GetAuto("gifts"), "options: Defaults turns gifts off again")
+check(not ns.GetAuto("gifts") and not ns.GetAuto("favours"), "options: Defaults turns both off again")
 local notesBox = Box("^Tell me why")
 check(notesBox and notesBox._checked, "options: held-back notes start ticked")
 notesBox:Click()

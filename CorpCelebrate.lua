@@ -19,7 +19,7 @@ local GROUPS = {
     { id = "others",   label = "Others" },
 }
 
-local CATEGORIES = { "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "gifts", "campfire", "dings", "mydings" }
+local CATEGORIES = { "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "gifts", "favours", "campfire", "dings", "mydings" }
 
 ---------------------------------------------------------------------------
 -- Helpers
@@ -192,7 +192,7 @@ function ns.Fill(line, values)
     return (line:gsub("{(%a+)}", function(key) return values[key] and tostring(values[key]) end))
 end
 
-local SAMPLE = { buff = "Arcane Intellect", item = "Conjured Water", name = "Bob", level = 42 } -- for Preview
+local SAMPLE = { buff = "Arcane Intellect", item = "Conjured Water", favour = "the resurrection", name = "Bob", level = 42 } -- for Preview
 
 function ns.PreviewPersona(id)
     local persona = ns.personas[id]

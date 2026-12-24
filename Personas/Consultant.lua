@@ -79,6 +79,13 @@ ns.RegisterPersona({
         "Thank you for the {item}. A strategic hydration engagement, delivered ahead of schedule.",
     },
 
+    favours = {
+        "Thank you for {favour}. We'll add it to our deliverables, at a small premium.",
+        "Many thanks for {favour}. I've recorded it as a quick win on slide fourteen.",
+        "Thanks for {favour}. We estimate a 12% uplift in resurrection resilience. Invoice to follow.",
+        "Thank you for {favour}. A strategic engagement, delivered ahead of schedule.",
+    },
+
     dings = {
         "Congratulations to {name} on level {level}. Our model forecast this growth, in a version we wrote just now.",
         "{name} has reached level {level}. We'd recommend a six-month review to find out how, and an invoice either way.",

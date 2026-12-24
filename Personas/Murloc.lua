@@ -84,6 +84,13 @@ ns.RegisterPersona({
         "Mrrrggl! (Translation: thank you for the {item}. A fish has been set aside for you.)",
     },
 
+    favours = {
+        "Mrglglgl! (Translation: thank you for {favour}. The sea is grateful.)",
+        "Mrgl mrgl! (Translation: many thanks for {favour}. We will remember you at the next tide.)",
+        "Glrrgl! (Translation: cheers for {favour}. You may keep your dignity.)",
+        "Mrrrggl! (Translation: thank you for {favour}. A fish has been set aside for you.)",
+    },
+
     dings = {
         "Mrglglgl! (Translation: congratulations to {name} on level {level}. HR has approved one celebratory fish.)",
         "Mrgl mrgl MRGL! (Translation: {name} is level {level}! We'd throw a party, but we only know how to swarm.)",

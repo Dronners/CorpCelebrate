@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- New option: thank a mage who trades you water or food. Tick it on the Automation page.
+- New options: thank a mage who trades you water or food, and whoever resurrects or summons you. Tick them on the Automation page.
 
 ## 1.11.1
 

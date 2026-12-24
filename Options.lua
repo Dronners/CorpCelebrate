@@ -382,6 +382,10 @@ local function BuildAutomationPage()
         function(on) ns.SetAuto("gifts", on) end)
     refreshParts[#refreshParts + 1] = function() gifts:SetChecked(ns.GetAuto("gifts")) end
     y = y - 30
+    local favours = AddCheckbox(area, 0, y, "Whisper a thank-you to whoever resurrects or summons you",
+        function(on) ns.SetAuto("favours", on) end)
+    refreshParts[#refreshParts + 1] = function() favours:SetChecked(ns.GetAuto("favours")) end
+    y = y - 30
     area:SetHeight(-y)
 
     local defaults = AddButton(panel, 120, "Defaults", function() ns.ResetAuto() end)

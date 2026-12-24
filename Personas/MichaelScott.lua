@@ -95,6 +95,13 @@ ns.RegisterPersona({
         "Cheers for the {item}! That's what she... no. Thank you. Genuinely.",
     },
 
+    favours = {
+        "Thank you for {favour}! You're a hero! Not a real one. A work one!",
+        "Thanks for {favour}! I'm making you employee of the month! It's a promotion!",
+        "Thank you so much for {favour}! I love you! Not romantically! Okay, a little!",
+        "Cheers for {favour}! That's what she... no. Thank you. Genuinely.",
+    },
+
     dings = {
         "{name} is level {level}! They grow up so fast! I raised you! I didn't. But in a very real way, I did!",
         "EVERYBODY STOP WORKING! {name} is level {level}! We're having cake! I'll pick the flavour! It's MY cake!",

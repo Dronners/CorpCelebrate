@@ -85,6 +85,13 @@ ns.RegisterPersona({
         "Thank you for the {item}. It's the first useful thing anyone has done today.",
     },
 
+    favours = {
+        "Thank you for {favour}. Don't make it a thing.",
+        "Thanks for {favour}. You'll be remembered. Not fondly, but remembered.",
+        "Fine. Thanks for {favour}. I don't say that. You heard it once.",
+        "Thank you for {favour}. It's the first useful thing anyone has done today.",
+    },
+
     dings = {
         "{name}. Level {level}. Fine. Somebody get them a biscuit.",
         "Level {level}, {name}? Good. Don't look at me like that. I said good.",

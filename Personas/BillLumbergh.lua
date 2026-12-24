@@ -90,6 +90,13 @@ ns.RegisterPersona({
         "Thank you for the {item}. I'll tell the Bobs. They'll be thrilled. Probably.",
     },
 
+    favours = {
+        "Yeahhh, thanks for {favour}. That's gonna be great. I'll make sure the Bobs hear about it. Mmmkay.",
+        "Hiii. Thank you for {favour}. If you could do that again on Saturday, that'd be terrific.",
+        "Mmmkay, thanks for {favour}. I'm gonna go ahead and file that under 'synergy'.",
+        "Thank you for {favour}. I'll put it on a TPS report. Great.",
+    },
+
     dings = {
         "Yeahhh, so {name} is level {level} now. That's terrific. I'm gonna need the new level on all your cover sheets.",
         "Hiii, {name}. What's happening. So, level {level}. Great. That does mean Saturdays now. Mmmkay?",
