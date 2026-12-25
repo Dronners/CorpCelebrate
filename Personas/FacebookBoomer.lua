@@ -21,6 +21,7 @@ ns.RegisterPersona({
         "Marvellous... is that the end or is there more... nobody tells me anything",
         "Boss defeated... and not one of you had to take a day off for it... impressive",
         "Smashing... I'll be telling them all about this down the garden centre",
+        "Great kill... does anyone know why there's a gryphon hovering over Stormwind... Keith",
     },
 
     wipes = {
@@ -85,10 +86,10 @@ ns.RegisterPersona({
     },
 
     favours = {
-        "Thank you for {favour}... very kind of you... Regards, Keith",
+        "Thank you for {favour}... my knees aren't what they were and walking back was out of the question... Keith",
         "Thank you for {favour}... and they say there's no community spirit left",
         "Thank you for {favour}... I'd give you petrol money but I haven't any",
-        "Cheers for {favour}... you've saved my poor knees",
+        "Cheers for {favour}... very kind of you... Regards, Keith",
     },
 
     dings = {
@@ -105,5 +106,52 @@ ns.RegisterPersona({
         "I am now level {level}... please like and share",
         "Level {level}... not bad for a man who can't find the volume... Regards, Keith",
         "How do I tell everyone I'm level {level}... oh... I just have",
+    },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "Lovely... {boss} is down in {zone}... Barbara will never believe where I've been... Keith",
+            },
+            wipes = {
+                "Well {boss} has done us in {zone}... I'd like to speak to the manager of {zone}... Keith",
+            },
+        },
+        raid = {
+            celebrations = {
+                "Marvellous... a whole coach-load of us in {zone} and {boss} is gone... reminds me of the works outing",
+            },
+            wipes = {
+                "The whole raid dead to {boss} in {zone}... nobody wants to stay alive any more... Keith",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "Smashing win over {enemy} in {zone}... I don't know who they were but they had no manners",
+            },
+            wipes = {
+                "Shockingly rude from {enemy} in {zone}... I'm putting this on Facebook... Keith",
+            },
+        },
+        world = {
+            celebrations = {
+                "Lovely bit of fresh air in {zone}... nice win everyone... Regards, Keith",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "Ooh, {item}... how do I press Need on {item}... my grandson usually does it... Keith",
+        },
+        dings = {
+            "Well done {name} on level {level}... a lovely young {class}... Barbara sends her best... Keith",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "Past midnight and we're all dead... Barbara thinks I'm asleep... I'll put the kettle on... Keith",
+        },
     },
 })

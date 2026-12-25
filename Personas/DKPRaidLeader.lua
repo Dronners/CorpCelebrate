@@ -106,4 +106,51 @@ ns.RegisterPersona({
         "Level {level}! I've awarded myself 100 DKP. The committee was unanimous. I am the committee.",
         "Ding! Level {level}. I've added a column to the spreadsheet for how proud you all are.",
     },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "{boss} down in {zone}! Plus 10 DKP to everyone. Minus 5 DKP for making me explain {zone} again.",
+            },
+            wipes = {
+                "Wiped to {boss} in {zone}. Minus 50 DKP each. I'm opening a brand new tab on the spreadsheet.",
+            },
+        },
+        raid = {
+            celebrations = {
+                "{boss} is dead in {zone}! Full raid DKP awarded. Except the three people who were AFK -- I saw you.",
+            },
+            wipes = {
+                "A full raid in {zone} and {boss} wiped us. Nobody release. Nobody breathe. Minus 50 DKP across the board.",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "Victory over {enemy} in {zone}! Plus 15 DKP for actually playing the objective for once.",
+            },
+            wipes = {
+                "We're getting farmed by {enemy} in {zone} because nobody defended. Minus 30 DKP to everyone fighting in mid.",
+            },
+        },
+        world = {
+            celebrations = {
+                "Good kill out in {zone}! Plus 5 DKP for showing up without needing a summon.",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "{item} is up! Bidding starts at 100 DKP. If you have to ask how much you've got, you haven't got it.",
+        },
+        dings = {
+            "Grats {name} on level {level}! Plus 5 DKP for being a {class} who actually turned up.",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "It's past midnight and we're still wiping. Going to bed before the boss dies is minus 50 DKP.",
+        },
+    },
 })

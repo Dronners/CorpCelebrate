@@ -81,17 +81,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "THANK YOU for the {item}! Finally, someone in this kitchen who knows what they're DOING!",
-        "Thanks for the {item}! That's BEAUTIFUL! You're a LEGEND!",
+        "THANK YOU for the {item}! Finally, someone in this kitchen who knows how to FEED people!",
+        "Thanks for the {item}! Fresh! Delicious! Done to PERFECTION!",
         "Thank you for the {item}, chef! You're the first person today who's not been RAW!",
-        "Cheers for the {item}! I could KISS you! I won't, but I could!",
+        "Cheers for the {item}! Five stars! I could KISS you! I won't, but I could!",
     },
 
     favours = {
-        "THANK YOU for {favour}! Finally, someone in this kitchen who knows what they're DOING!",
-        "Thanks for {favour}! That's BEAUTIFUL! You're a LEGEND!",
-        "Thank you for {favour}, chef! You're the first person today who's not been RAW!",
-        "Cheers for {favour}! I could KISS you! I won't, but I could!",
+        "THANK YOU for {favour}! Finally, someone round here who knows how to save a DISASTER!",
+        "Thanks for {favour}! STUNNING service! You're an absolute LEGEND!",
+        "Thank you for {favour}, chef! Saved me from a total meltdown! Brilliant!",
+        "Cheers for {favour}! That's how you rescue a service! Take a bow!",
     },
 
     dings = {
@@ -108,5 +108,52 @@ ns.RegisterPersona({
         "LEVEL {level}! YES! That's not luck, that's GRAFT! And BUTTER! Mostly GRAFT!",
         "I'm level {level}! Do you know what that took?! PASSION! And about nine hundred BOARS! All of them OVERDONE!",
         "Level {level}! Done! Perfect! Golden on the outside! Absolutely FURIOUS in the middle!",
+    },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "YES! {boss} is DONE! Finally something in {zone} that's actually COOKED to perfection!",
+            },
+            wipes = {
+                "SHUT {zone} DOWN! {boss} just served us RAW! Everyone OUT of the kitchen!",
+            },
+        },
+        raid = {
+            celebrations = {
+                "A FULL BRIGADE in {zone} and NOT ONE OF YOU burnt {boss}! Stunning! Honestly, stunning!",
+            },
+            wipes = {
+                "A WHOLE RAID OF DONKEYS in {zone} and NOBODY can handle {boss}?! Where is the LAMB SAUCE?!",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "BOOM! We just cooked {enemy} in {zone}! Send them BACK to the pass!",
+            },
+            wipes = {
+                "They've made an IDIOT SANDWICH out of us in {zone}! Look at {enemy} LAUGHING at us! Wake UP!",
+            },
+        },
+        world = {
+            celebrations = {
+                "Proper al fresco cooking out here in {zone}! Crisp, clean, BEAUTIFUL!",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "Smell that {item}! Fresh! Untouched! Do NOT let the rogue ruin {item} by rolling Need!",
+        },
+        dings = {
+            "WELL DONE, {name}! Level {level}! Finally a {class} in this kitchen who's actually COOKING!",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "IT'S PAST MIDNIGHT AND WE'RE STILL WIPING! SHUT IT DOWN AND GO TO BED, YOU DONKEYS!",
+        },
     },
 })

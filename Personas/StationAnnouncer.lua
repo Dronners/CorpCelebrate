@@ -78,17 +78,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Thank you for the {item}. This is a special announcement: you are very kind.",
-        "Many thanks for the {item}. This kindness will be noted on the departures board.",
-        "Thank you for the {item}. We'd like to remind you that your generosity is appreciated.",
-        "Thanks for the {item}. Would all passengers please give this person a wave.",
+        "Thank you for the {item}. The trolley service has never been this generous.",
+        "Many thanks for the {item}. Complimentary refreshments -- we're as surprised as you are.",
+        "Thank you for the {item}. This is a special announcement: first-class catering.",
+        "Thanks for the {item}. Far better than a lukewarm station sandwich.",
     },
 
     favours = {
-        "Thank you for {favour}. This is a special announcement: you are very kind.",
-        "Many thanks for {favour}. This kindness will be noted on the departures board.",
-        "Thank you for {favour}. We'd like to remind you that your help is appreciated.",
-        "Thanks for {favour}. Would all passengers please give this person a wave.",
+        "Thank you for {favour}. Normal service has now been resumed.",
+        "Many thanks for {favour}. Beats waiting for the replacement bus service.",
+        "Thank you for {favour}. This rescue arrived on time, which is a first.",
+        "Thanks for {favour}. Would all passengers please give this hero a wave.",
     },
 
     dings = {
@@ -105,5 +105,53 @@ ns.RegisterPersona({
         "This announcer has now reached level {level}. Please continue to ignore all announcements as normal.",
         "The level {level} service has finally arrived. We apologise for the delay, which was due to boars on the line.",
         "I am now a level {level} announcer. My voice will be just as hard to hear, but with more authority.",
+    },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "We apologise for the late running of {zone}, which was due to {boss} on the line. Normal service has resumed.",
+                "This service to {zone} has now terminated {boss}. Please take all loot and belongings with you.",
+            },
+            wipes = {
+                "We regret to announce that our attempt on {boss} in {zone} has been cancelled due to a shortage of living passengers.",
+            },
+        },
+        raid = {
+            celebrations = {
+                "This twelve-carriage raid service to {zone} has successfully flattened {boss}. Stand clear of the closing doors.",
+            },
+            wipes = {
+                "A rail replacement bus is now running for all ghosts returning to {zone}. Please allow extra time.",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "Passengers in {zone} are advised that {enemy} have been removed from the platform. Thank you.",
+            },
+            wipes = {
+                "Severe delays in {zone} due to an unscheduled incident involving {enemy}.",
+            },
+        },
+        world = {
+            celebrations = {
+                "This is a special outdoor announcement from {zone}: well done, everyone. Still no trolley service.",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "Passengers are advised that {item} is now boarding at platform two. Please have your Need rolls ready.",
+        },
+        dings = {
+            "Congratulations to {name}, our finest {class}, who has now arrived at level {level}.",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "We regret to announce this late-night attempt has been cancelled. The last train to bed has already departed.",
+        },
     },
 })

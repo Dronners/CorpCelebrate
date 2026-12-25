@@ -21,6 +21,8 @@ local GROUPS = {
 }
 
 local CATEGORIES = { "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "gifts", "favours", "campfire", "dings", "mydings" }
+local PLACES = { "dungeon", "raid", "pvp", "world" }
+local CONTEXT_TAGS = { boss = true, zone = true, enemy = true, class = true }
 
 ---------------------------------------------------------------------------
 -- Helpers
@@ -40,14 +42,70 @@ local function Print(msg)
 end
 ns.Print = Print
 
--- Saved settings. enabled[id] holds only choices the player has made;
--- nil means "use the persona's default", so new personas get their default.
+-- Saved settings. enabled[id] holds account-wide choices; characters[Name-Realm] holds
+-- optional per-character overrides. nil means "use the persona's default", so new personas get their default.
 local function GetDB()
     if type(CorpCelebrateDB) ~= "table" then CorpCelebrateDB = {} end
     if type(CorpCelebrateDB.enabled) ~= "table" then CorpCelebrateDB.enabled = {} end
     return CorpCelebrateDB
 end
 ns.GetDB = GetDB
+
+local function CharacterKey()
+    local name = UnitName and UnitName("player")
+    if not (name and name ~= "" and ns.Readable(name)) then return nil end
+    local realm = GetNormalizedRealmName and GetNormalizedRealmName()
+    if (not realm or realm == "") and UnitFullName then
+        local _, r = UnitFullName("player")
+        realm = r
+    end
+    if realm and realm ~= "" and ns.Readable(realm) then
+        return name .. "-" .. realm
+    end
+    return name
+end
+
+local function EnabledChoices()
+    local db = GetDB()
+    local key = CharacterKey()
+    if key and type(db.perCharacter) == "table" and db.perCharacter[key]
+       and type(db.characters) == "table" and type(db.characters[key]) == "table" then
+        return db.characters[key]
+    end
+    return db.enabled
+end
+
+function ns.IsPerCharacterPersonas()
+    local db = CorpCelebrateDB
+    local key = CharacterKey()
+    return key ~= nil and type(db) == "table"
+        and type(db.perCharacter) == "table" and db.perCharacter[key] == true
+        and type(db.characters) == "table" and type(db.characters[key]) == "table"
+end
+
+function ns.SetPerCharacterPersonas(on)
+    local key = CharacterKey()
+    if not key then return false end
+    local db = GetDB()
+    if on then
+        if type(db.perCharacter) ~= "table" then db.perCharacter = {} end
+        if type(db.characters) ~= "table" then db.characters = {} end
+        -- Snapshot account-wide choices only the first time; re-enabling restores this character's saved picks.
+        if type(db.characters[key]) ~= "table" then
+            local copy = {}
+            for id, v in pairs(db.enabled) do copy[id] = v end
+            db.characters[key] = copy
+        end
+        db.perCharacter[key] = true
+    else
+        if type(db.perCharacter) == "table" then
+            db.perCharacter[key] = nil
+            if next(db.perCharacter) == nil then db.perCharacter = nil end
+        end
+    end
+    ns.InvalidatePools()
+    return true
+end
 
 -- What automatic posting did lately, for /corp log. Saved, so it survives a /reload.
 local LOG_LINES = 60
@@ -89,14 +147,14 @@ end
 function ns.IsPersonaEnabled(id)
     local persona = ns.personas[id]
     if not persona then return false end
-    local choice = GetDB().enabled[id]
+    local choice = EnabledChoices()[id]
     if choice ~= nil then return choice end
     return persona.enabledByDefault == true
 end
 
 function ns.SetPersonaEnabled(id, on)
     if not ns.personas[id] then return false end
-    GetDB().enabled[id] = on and true or false
+    EnabledChoices()[id] = on and true or false
     ns.InvalidatePools()
     return true
 end
@@ -123,22 +181,39 @@ function ns.PersonaGroups()
 end
 
 function ns.SetPersonas(ids, on)
+    local choices = EnabledChoices()
     for _, id in ipairs(ids) do
-        GetDB().enabled[id] = on and true or false
+        choices[id] = on and true or false
     end
     ns.InvalidatePools()
 end
 
 function ns.ResetPersonas()
-    GetDB().enabled = {}
+    local db = GetDB()
+    local key = CharacterKey()
+    if ns.IsPerCharacterPersonas() and key then
+        db.characters[key] = {}
+    else
+        db.enabled = {}
+    end
     ns.InvalidatePools()
 end
 
 function ns.CountLines(id)
     local persona, total = ns.personas[id], 0
-    for _, key in ipairs(CATEGORIES) do
-        total = total + (persona and persona[key] and #persona[key] or 0)
+    if not persona then return 0 end
+    local function CountMap(map)
+        if not map then return end
+        for _, key in ipairs(CATEGORIES) do
+            total = total + (map[key] and #map[key] or 0)
+        end
     end
+    CountMap(persona)
+    if persona.places then
+        for _, place in ipairs(PLACES) do CountMap(persona.places[place]) end
+    end
+    CountMap(persona.context)
+    CountMap(persona.lateNight)
     return total
 end
 
@@ -156,41 +231,94 @@ local function ActivePersonaIds()
     return ids
 end
 
-local function GetPool(key)
-    if pools[key] then return pools[key] end
-    local pool = { list = {}, indexOf = {} }
+local SPECIAL_CHANCE = 0.30 -- minimum chance to pick a fresh place/context/late-night line when available
+
+local function GetPool(key, place, isLate)
+    local cacheKey = key .. ":" .. (place or "") .. ":" .. (isLate and "1" or "0")
+    if pools[cacheKey] then return pools[cacheKey] end
+    local pool = { list = {}, indexOf = {}, special = {} }
     local ids = ActivePersonaIds()
     local voice = WHISPERS[key] and ns.GetAuto and ns.GetAuto("whisperAs")
     if voice and ns.personas[voice] then ids = { voice } end
-    for _, id in ipairs(ids) do
-        for _, line in ipairs(ns.personas[id][key] or {}) do
+    local function AddLines(lines, isSpecial)
+        for _, line in ipairs(lines or {}) do
             if not pool.indexOf[line] then
                 pool.list[#pool.list + 1] = line
                 pool.indexOf[line] = #pool.list
             end
+            if isSpecial then pool.special[line] = true end
         end
     end
-    pools[key] = pool
+    for _, id in ipairs(ids) do
+        local persona = ns.personas[id]
+        AddLines(persona[key], false)
+        if place and persona.places and persona.places[place] then
+            AddLines(persona.places[place][key], true)
+        end
+        if persona.context then AddLines(persona.context[key], true) end
+        if isLate and persona.lateNight then AddLines(persona.lateNight[key], true) end
+    end
+    pools[cacheKey] = pool
     return pool
 end
 
+-- Lines with optional context placeholders ({boss}, {zone}, {enemy}, {class}, or {item} on loot)
+-- are only offered when we actually have that value to fill in.
+local function CanUse(line, values, key)
+    for tag in line:gmatch("{(%a+)}") do
+        if CONTEXT_TAGS[tag] or (key == "loot" and tag == "item") then
+            if not (values and values[tag] ~= nil and values[tag] ~= "") then
+                return false
+            end
+        end
+    end
+    return true
+end
+
 -- Pick at random, giving every line a turn before any comes round again.
-local function PickMessage(key)
-    local pool = GetPool(key)
+-- When fresh location/context/late-night lines are available alongside base lines,
+-- favour them at least SPECIAL_CHANCE of the time so large personas still surface them.
+local function PickMessage(key, place, values, isLate)
+    local pool = GetPool(key, place, isLate)
     if #pool.list == 0 then return nil end
 
-    local seen, fresh = used[key] or {}, {}
+    local eligible = {}
     for _, line in ipairs(pool.list) do
+        if CanUse(line, values, key) then eligible[#eligible + 1] = line end
+    end
+    if #eligible == 0 then return nil end
+
+    local seen, fresh = used[key] or {}, {}
+    for _, line in ipairs(eligible) do
         if not seen[line] then fresh[#fresh + 1] = line end
     end
     if #fresh == 0 then -- all used: start again, but not with the one just sent
         seen = {}
-        for _, line in ipairs(pool.list) do
-            if line ~= lastMessage[key] or #pool.list == 1 then fresh[#fresh + 1] = line end
+        for _, line in ipairs(eligible) do
+            if line ~= lastMessage[key] or #eligible == 1 then fresh[#fresh + 1] = line end
         end
     end
 
-    local line = fresh[math.random(#fresh)]
+    local line
+    local freshSpecial, freshBase = {}, {}
+    for _, candidate in ipairs(fresh) do
+        if pool.special[candidate] then
+            freshSpecial[#freshSpecial + 1] = candidate
+        else
+            freshBase[#freshBase + 1] = candidate
+        end
+    end
+    if #freshSpecial > 0 and #freshBase > 0 then
+        local chance = math.max(SPECIAL_CHANCE, #freshSpecial / #fresh)
+        if math.random() < chance then
+            line = freshSpecial[math.random(#freshSpecial)]
+        else
+            line = freshBase[math.random(#freshBase)]
+        end
+    else
+        line = fresh[math.random(#fresh)]
+    end
+
     seen[line] = true
     used[key], lastMessage[key] = seen, line
     return line
@@ -198,22 +326,43 @@ end
 ns.PickMessage = PickMessage
 
 -- Thank-you lines have {buff} where the buff's name goes; level-up lines have {name} and {level}.
+-- Context-aware lines may also use {boss}, {zone}, {enemy}, {class}, or {item}.
 function ns.Fill(line, values)
     return (line:gsub("{(%a+)}", function(key) return values[key] and tostring(values[key]) end))
 end
 
-local SAMPLE = { buff = "Arcane Intellect", item = "Conjured Water", favour = "the resurrection", name = "Bob", level = 42 } -- for Preview
+local SAMPLE = { buff = "Arcane Intellect", item = "Conjured Water", favour = "the resurrection", name = "Bob", level = 42, boss = "Hogger", zone = "The Deadmines", enemy = "the Horde", class = "Paladin" } -- for Preview
+local SAMPLE_LOOT = { item = "Cruel Barb", boss = "Hogger", zone = "The Deadmines", enemy = "the Horde" }
 
 function ns.PreviewPersona(id)
     local persona = ns.personas[id]
     if not persona then return end
-    local lines = persona[CATEGORIES[math.random(#CATEGORIES)]]
-    if lines and #lines > 0 then
+    local key = CATEGORIES[math.random(#CATEGORIES)]
+    local lines = {}
+    local function Add(list)
+        for _, line in ipairs(list or {}) do lines[#lines + 1] = line end
+    end
+    Add(persona[key])
+    if persona.places then
+        for _, place in ipairs(PLACES) do
+            if persona.places[place] then Add(persona.places[place][key]) end
+        end
+    end
+    if persona.context then Add(persona.context[key]) end
+    if persona.lateNight then Add(persona.lateNight[key]) end
+    if #lines > 0 then
+        local sample = key == "loot" and SAMPLE_LOOT or SAMPLE
         local text = "|cffffd100" .. persona.name .. ":|r "
-            .. ns.Fill(lines[math.random(#lines)], SAMPLE)
+            .. ns.Fill(lines[math.random(#lines)], sample)
         Print(text)
         return text -- the options page shows it too
     end
+end
+
+function ns.PreviewActivePersona()
+    local ids = ActivePersonaIds()
+    if #ids == 0 then return nil end
+    return ns.PreviewPersona(ids[math.random(#ids)])
 end
 
 ---------------------------------------------------------------------------
@@ -253,14 +402,55 @@ local function Fit(msg)
     return msg:sub(1, last)
 end
 
+local function CurrentZone()
+    local zone = GetRealZoneText and GetRealZoneText()
+    if not zone or zone == "" then zone = GetZoneText and GetZoneText() end
+    if type(zone) == "string" and zone ~= "" and ns.Readable(zone) then return zone end
+end
+
+local function EnemyFaction()
+    -- Arenas can pit you against your own faction, so leave the opposing faction out there.
+    if IsInInstance then
+        local inInstance, instanceType = IsInInstance()
+        if inInstance and instanceType == "arena" then return nil end
+    end
+    if not UnitFactionGroup then return nil end
+    local ok, faction = pcall(UnitFactionGroup, "player")
+    if not (ok and ns.Readable(faction)) then return nil end
+    if faction == "Alliance" then return "the Horde" end
+    if faction == "Horde" then return "the Alliance" end
+end
+
+local function IsLateNight()
+    local hour
+    if GetGameTime then
+        local ok, h = pcall(GetGameTime)
+        if ok and type(h) == "number" then hour = h end
+    elseif date then
+        local ok, t = pcall(date, "*t")
+        if ok and type(t) == "table" and type(t.hour) == "number" then hour = t.hour end
+    end
+    return type(hour) == "number" and hour >= 0 and hour < 5
+end
+
 -- auto = true for posts the add-on makes itself (Automation.lua). The game only
 -- lets add-ons post to Say outside instances straight after a key press, so
 -- automatic posts skip Say there rather than trigger a "blocked action" error.
 -- channel is only needed to override the usual choice; values fill in the line's {name} and so on.
 local function Post(key, auto, channel, values)
+    local place = ns.CurrentPlace and ns.CurrentPlace() or nil
+    local isLate = IsLateNight()
+    local ctx
+    local zone, enemy = CurrentZone(), EnemyFaction()
+    if values or zone or enemy then
+        ctx = {}
+        if values then for k, v in pairs(values) do ctx[k] = v end end
+        if ctx.zone == nil and zone then ctx.zone = zone end
+        if ctx.enemy == nil and enemy then ctx.enemy = enemy end
+    end
     local function Pick()
-        local line = PickMessage(key)
-        return line and values and ns.Fill(line, values) or line
+        local line = PickMessage(key, place, ctx, isLate)
+        return line and ctx and ns.Fill(line, ctx) or line
     end
     if auto and ns.GetAuto and ns.GetAuto("test") then -- test mode: only you see it
         local msg = Pick()
@@ -280,13 +470,13 @@ local function Post(key, auto, channel, values)
     local ok, result = pcall(SendChat, msg, channel)
     if auto then ns.Log(key, "sent to", channel, "ok:", ok, "result:", result, "locked:", ns.ChatLocked()) end
     if not ok and not auto then Print(msg) end
-    return ok
+    return ok, msg
 end
 ns.Post = Post
 
 -- Someone levelled up. Without a name it's the player, who gets first-person lines.
-function ns.PostDing(name, level, auto, channel)
-    return Post(name and "dings" or "mydings", auto, channel, { name = name, level = level })
+function ns.PostDing(name, level, auto, channel, className)
+    return Post(name and "dings" or "mydings", auto, channel, { name = name, level = level, class = className })
 end
 
 -- True while the game won't let add-ons chat (boss fights and the like).
@@ -307,6 +497,17 @@ end
 -- Slash commands
 ---------------------------------------------------------------------------
 
+-- Keybinding labels (Bindings.xml). Prefixed with the add-on name so entries stay clear
+-- even when the client displays the binding header as a blank gap.
+BINDING_HEADER_CORPCELEBRATE = "CorpCelebrate"
+BINDING_NAME_CORPCELEBRATE_WIN = "CorpCelebrate: Celebrate a boss kill (/corpwin)"
+BINDING_NAME_CORPCELEBRATE_WIPE = "CorpCelebrate: React to a wipe (/corpwipe)"
+BINDING_NAME_CORPCELEBRATE_LOOT = "CorpCelebrate: Comment on loot (/corploot)"
+BINDING_NAME_CORPCELEBRATE_PULL = "CorpCelebrate: Pre-pull banter (/corppull)"
+BINDING_NAME_CORPCELEBRATE_AFK = "CorpCelebrate: Step away / Out of Office (/corpafk)"
+BINDING_NAME_CORPCELEBRATE_FIRE = "CorpCelebrate: Campfire small talk (/corpfire)"
+BINDING_NAME_CORPCELEBRATE_DING = "CorpCelebrate: Congratulate on a level-up (/corpding)"
+
 SLASH_CORPCELEBRATE_WIN1 = "/corpwin"
 SlashCmdList["CORPCELEBRATE_WIN"] = function() Post("celebrations") end
 
@@ -319,8 +520,25 @@ SlashCmdList["CORPCELEBRATE_LOOT"] = function() Post("loot") end
 SLASH_CORPCELEBRATE_PULL1 = "/corppull"
 SlashCmdList["CORPCELEBRATE_PULL"] = function() Post("pulls") end
 
+-- Posts the AFK line and, outside battlegrounds/arenas when not already AFK, sets it as your
+-- <AFK> Out-of-Office auto-reply. Never sets AFK in PvP instances, where WoW kicks AFK players with Deserter.
 SLASH_CORPCELEBRATE_AFK1 = "/corpafk"
-SlashCmdList["CORPCELEBRATE_AFK"] = function() Post("afk") end
+SlashCmdList["CORPCELEBRATE_AFK"] = function()
+    local ok, msg = Post("afk")
+    if ok and msg and UnitIsAFK then
+        local inPvP = false
+        if IsInInstance then
+            local inInstance, instanceType = IsInInstance()
+            inPvP = inInstance and (instanceType == "pvp" or instanceType == "arena")
+        end
+        if not inPvP then
+            local okAfk, isAfk = pcall(UnitIsAFK, "player")
+            if okAfk and ns.Readable(isAfk) and not isAfk then
+                pcall(SendChat, msg, "AFK")
+            end
+        end
+    end
+end
 
 -- Always Say: the people round a campfire are often strangers.
 SLASH_CORPCELEBRATE_FIRE1 = "/corpfire"
@@ -336,9 +554,26 @@ SlashCmdList["CORPCELEBRATE_DING"] = function()
         Print("the game won't say what level " .. (other and "your target is." or "you are."))
         return
     end
+    local className = other and UnitClass and (UnitClass(unit)) or nil
+    if not (ns.Readable(className) and type(className) == "string" and className ~= "") then className = nil end
     -- Someone outside your group wouldn't see it in group chat.
     local inGroup = not other or UnitInParty("target") or UnitInRaid("target")
-    ns.PostDing(other and name or nil, level, false, not inGroup and "SAY" or nil)
+    ns.PostDing(other and name or nil, level, false, not inGroup and "SAY" or nil, className)
+end
+
+local BINDING_CMDS = {
+    win  = "CORPCELEBRATE_WIN",
+    wipe = "CORPCELEBRATE_WIPE",
+    loot = "CORPCELEBRATE_LOOT",
+    pull = "CORPCELEBRATE_PULL",
+    afk  = "CORPCELEBRATE_AFK",
+    fire = "CORPCELEBRATE_FIRE",
+    ding = "CORPCELEBRATE_DING",
+}
+
+function CorpCelebrate_RunCommand(which)
+    local cmd = BINDING_CMDS[which]
+    if cmd and SlashCmdList[cmd] then SlashCmdList[cmd]("") end
 end
 
 local function Normalise(s)
@@ -372,6 +607,7 @@ local function ShowHelp()
     Print("  /corp list - show personas")
     Print("  /corp on <persona>, /corp off <persona>")
     Print("  /corp all, /corp none - tick or untick every persona")
+    Print("  /corp char on, /corp char off - use separate personas for this character")
     Print("  /corp reset - back to the default persona only")
     Print("  /corp preview <persona> - show a sample line (only you see it)")
     Print("  /corp auto on, /corp auto off - post to your group automatically on boss kills, wipes, loot, level-ups and ready checks")
@@ -422,6 +658,17 @@ SlashCmdList["CORPCELEBRATE"] = function(input)
     elseif cmd == "reset" then
         ns.ResetPersonas()
         Print("back to the default persona only.")
+    elseif cmd == "char" then
+        rest = rest:lower()
+        if rest == "on" or rest == "off" then
+            ns.SetPerCharacterPersonas(rest == "on")
+        elseif rest ~= "" then
+            Print("use /corp char on or /corp char off.")
+            return
+        end
+        Print(ns.IsPerCharacterPersonas()
+            and "personas are saved separately for this character."
+            or "personas are shared across all your characters.")
     elseif cmd == "log" then
         local log = GetDB().log or {}
         if #log == 0 then Print("nothing logged yet.") end
@@ -487,6 +734,43 @@ SlashCmdList["CORPCELEBRATE"] = function(input)
     end
 end
 
+-- Minimap Addon Compartment button (10.1+ / modern clients).
+local MODE_CYCLE = { off = "test", test = "group", group = "off" }
+local MODE_LABELS = { off = "Off", test = "Just me", group = "My group" }
+
+function CorpCelebrate_OnAddonCompartmentClick(_, buttonName)
+    if buttonName == "RightButton" and ns.GetMode and ns.SetMode then
+        local nextMode = MODE_CYCLE[ns.GetMode()] or "test"
+        ns.SetMode(nextMode)
+        Print("automatic posting: " .. MODE_LABELS[nextMode] .. ".")
+    elseif buttonName == "MiddleButton" then
+        ns.PreviewActivePersona()
+    else
+        if not (ns.OpenOptions and ns.OpenOptions()) then ShowHelp() end
+    end
+end
+
+function CorpCelebrate_OnAddonCompartmentEnter(_, menuButtonFrame)
+    if not (GameTooltip and GameTooltip.SetOwner) then return end
+    GameTooltip:SetOwner(menuButtonFrame, "ANCHOR_LEFT")
+    GameTooltip:AddLine("CorpCelebrate", 1, 0.82, 0)
+    if ns.GetMode then
+        GameTooltip:AddLine("Automatic posting: " .. (MODE_LABELS[ns.GetMode()] or "Off"), 1, 1, 1)
+    end
+    local ids = ActivePersonaIds()
+    local scope = ns.IsPerCharacterPersonas() and " (this character)" or ""
+    GameTooltip:AddLine(string.format("Active personas: %d of %d%s", #ids, #ns.personaOrder, scope), 0.8, 0.8, 0.8)
+    GameTooltip:AddLine(" ")
+    GameTooltip:AddLine("Left-click: Open options", 0.2, 1, 0.6)
+    GameTooltip:AddLine("Right-click: Cycle automatic mode", 0.2, 1, 0.6)
+    GameTooltip:AddLine("Middle-click: Preview a line", 0.2, 1, 0.6)
+    GameTooltip:Show()
+end
+
+function CorpCelebrate_OnAddonCompartmentLeave()
+    if GameTooltip and GameTooltip.Hide then GameTooltip:Hide() end
+end
+
 ---------------------------------------------------------------------------
 -- Startup: saved settings are only available once ADDON_LOADED fires
 ---------------------------------------------------------------------------
@@ -499,6 +783,7 @@ if CreateFrame then
         self:UnregisterEvent("ADDON_LOADED")
         GetDB()
         ns.InvalidatePools()
+        if ns.SyncHealthWatch then ns.SyncHealthWatch() end
         if ns.BuildOptions then ns.BuildOptions() end
     end)
 end

@@ -63,9 +63,9 @@ ns.RegisterPersona({
 
     thanks = {
         "Thank you for {buff}! What a lovely stranger! Chat, show some love!",
-        "Thank you so much for {buff}! That's going in the highlights.",
-        "No way, thank you for {buff}! You're so kind.",
-        "Thank you for {buff}! Chat, this is how you treat a person.",
+        "Thank you so much for {buff}! That's going straight in the highlights.",
+        "No way, thank you for {buff}! Free buffs on stream? Massive W!",
+        "Thank you for {buff}! Chat, this is how you treat a creator.",
         "Thank you for {buff}! Honestly better than a gifted sub.",
     },
 
@@ -78,17 +78,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Thank you for {item}! Biggest donation of the night!",
-        "What a gift! Thank you for {item}, you legend.",
-        "Chat, look! Thank you for {item}! You're too kind.",
+        "Thank you for {item}! Biggest snack donation of the night!",
+        "What a drop! Thank you for {item}, you absolute legend.",
+        "Chat, look at this! Thank you for {item}! Officially my new sponsor.",
         "Thank you for {item}! I'm not crying, the webcam's just blurry.",
     },
 
     favours = {
-        "Thank you for {favour}! Best thing that's happened all stream!",
-        "What a great human! Thank you for {favour}, you legend.",
-        "Chat, look! Thank you for {favour}! You're too kind.",
-        "Thank you for {favour}! You just saved the stream.",
+        "Thank you for {favour}! Best save of the whole stream!",
+        "What a clutch play! Thank you for {favour}, you legend.",
+        "Chat, clip that! Thank you for {favour}! Massive W!",
+        "Thank you for {favour}! You literally just saved the broadcast.",
     },
 
     dings = {
@@ -105,5 +105,52 @@ ns.RegisterPersona({
         "LEVEL {level}, CHAT! Where are my gifted subs?!",
         "Ding! Level {level}! We're doing a 12 hour stream to celebrate. I'll last two.",
         "Level {level}! Couldn't have done it without chat. Could have, actually.",
+    },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "CHAT! {boss} is DOWN in {zone}! Clip it! That's going straight in the highlights!",
+            },
+            wipes = {
+                "That wipe to {boss} in {zone} was 100% lag, chat. Mods, delete the VOD.",
+            },
+        },
+        raid = {
+            celebrations = {
+                "FULL RAID CLEAR ON {boss} IN {zone}! W's in the chat, boys! I totally carried!",
+            },
+            wipes = {
+                "An entire raid wiped to {boss} in {zone} and chat is spamming 'skill issue'. Mods, ban everyone.",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "MASSIVE W in {zone}, chat! We just clipped {enemy} live on stream!",
+            },
+            wipes = {
+                "Clearly {enemy} are stream sniping us in {zone}, chat. Literally the only reason we wiped.",
+            },
+        },
+        world = {
+            celebrations = {
+                "IRL outdoor stream in {zone} popping off! Huge W, chat!",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "Chat, {item} just dropped on stream! Do I hit Need? Vote now! Clip it!",
+        },
+        dings = {
+            "Grats {name} on level {level}! Cracked {class}, chat, spam hearts!",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "3am subathon energy and we're still wiping, chat. My eyes are burning. Go next.",
+        },
     },
 })

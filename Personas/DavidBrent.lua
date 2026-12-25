@@ -20,6 +20,7 @@ ns.RegisterPersona({
         "Am I proud? Yes. Am I surprised? No. Because I trained you. Unofficially. Through osmosis.",
         "Easy, weren't it. Like shooting fish in a barrel. Actually, shouldn't say that. Big fan of fish. Do a lot of work for the aquarium.",
         "Not saying I carried, but if this raid was The Beatles, I'm Lennon, McCartney, and the manager. Tank's Ringo. Love Ringo.",
+        "Great kill, lads. And ladies. And gnomes. Don't see height, me. Some of my best friends are tiny.",
     },
 
     wipes = {
@@ -34,6 +35,7 @@ ns.RegisterPersona({
         "Some people would call that a failure. I call it a gig where the audience wasn't ready.",
         "Whoops. A bit of a fumble. Like going for a high five and getting a handshake. Happens to the best of us.",
         "Right, blame the tank if you want. I prefer not to judge. Some of my best mates are terrible at their jobs. Not me, obviously.",
+        "Look, we died, no big deal. I don't hold grudges. I'm like Nelson Mandela, if Nelson Mandela also did top DPS. Which I nearly did.",
     },
 
     loot = {
@@ -69,7 +71,7 @@ ns.RegisterPersona({
         "{buff}? For me? Cheers. I'd do the same for you, but I can't. I could write you a song, though.",
         "Cheers for {buff}. You're a hero. And I don't say that lightly. I usually say it about me.",
         "Thank you for {buff}. That's what it's all about, giving something back. You and me. Mainly you, this time.",
-        "Thanks for {buff}. You'll be getting a mention at the gig. Tuesday. Slough. Plenty of tickets left.",
+        "Cheers for {buff}. People say I'm hard to impress, and I am, but you've just made the inner circle. Don't let it go to your head.",
         "Thanks for {buff}. Bit choked up, actually. Give us a minute. Lovely stuff.",
     },
 
@@ -82,17 +84,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Thanks for the {item}! I'd have done the same. Not that I'd have had any. But in spirit.",
-        "Thank you for the {item}. That means a lot. I'll write you a song. It's already written.",
-        "Cheers for the {item}, mate! You're a top bloke. Don't tell the others I said that.",
-        "Thank you for the {item}. If you ever need a mate, or a song, I'm your man.",
+        "Thanks for the {item}! I'd have bought you one back, if I hadn't left my wallet in my other trousers.",
+        "Thank you for the {item}. Proper hospitality, that. You're welcome at my table any time.",
+        "Cheers for the {item}, mate! Top quality. You're a legend, don't tell the others I said that.",
+        "Thank you for the {item}. Looking after your mates -- that's what it's all about.",
     },
 
     favours = {
-        "Thanks for {favour}! I'd have done the same. Probably. Not that I could. But in spirit.",
-        "Thank you for {favour}. That means a lot. I'll write you a song. It's already written.",
-        "Cheers for {favour}, mate! You're a top bloke. Don't tell the others I said that.",
-        "Thank you for {favour}. If you ever need a mate, or a song, I'm your man.",
+        "Thanks for {favour}! I'd have done the same for you. Probably. Not that I have the spell. But in spirit.",
+        "Thank you for {favour}. That means a lot. I'll write you a song about it. It's already halfway written.",
+        "Cheers for {favour}, mate! Lifesaver. Literally. Or close enough.",
+        "Thank you for {favour}. If you ever need a mate, or a motivational speech, I'm your man.",
     },
 
     dings = {
@@ -109,5 +111,52 @@ ns.RegisterPersona({
         "Level {level}. Don't make a fuss. If you did want to make a fuss, I'm free from now.",
         "I'm level {level}, but I'm still just Dave. Same guy. Slightly better guy.",
         "Level {level}, and I've not let it change me. Has it changed me? Be honest. Don't be honest.",
+    },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "Brilliant stuff in {zone}. {boss} thought he was the big man in here. Turns out I'm the big man.",
+            },
+            wipes = {
+                "Ooh, bit awkward in {zone}. {boss} got the better of us there. Let's laugh it off. Ha. Ha.",
+            },
+        },
+        raid = {
+            celebrations = {
+                "Look at this room in {zone}. Full house, {boss} is dead, and I've brought the guitar. Nobody leave.",
+            },
+            wipes = {
+                "An entire raid of witnesses to us wiping on {boss} in {zone}. Character building, innit.",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "Massive win in {zone}. No hard feelings to {enemy}, just a bit of banter. And complete humiliation.",
+            },
+            wipes = {
+                "Right, {enemy} got the better of us in {zone}, fair play. I'd have beaten them if I'd been trying, obviously.",
+            },
+        },
+        world = {
+            celebrations = {
+                "Lovely bit of fresh air in {zone}. Boss down, team bonding done, drinks on whoever's got gold.",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "Rolling on {item}. Not because I need it, because I'm a showman and a showman needs {item}.",
+        },
+        dings = {
+            "Congratulations, {name}, on level {level}! Best {class} I've ever managed. And I don't say that to everyone.",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "Past midnight and we're still wiping. That's rock and roll, innit. Actually I've got work at nine.",
+        },
     },
 })

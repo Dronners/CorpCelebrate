@@ -89,17 +89,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Thank you for the {item}! You're a hero! An actual hero! I'm telling everyone!",
-        "Thanks for the {item}! I'm making you employee of the month! It's a promotion!",
-        "Thank you so much for the {item}! You're my new favourite person! Don't tell Toby.",
+        "Thank you for the {item}! Free snacks from a stranger? Best day ever!",
+        "Thanks for the {item}! You're officially Employee of the Month! It's a promotion!",
+        "Thank you so much for the {item}! You're my new favourite person! Don't tell the others.",
         "Cheers for the {item}! I'd give you an award for this. The good one.",
     },
 
     favours = {
         "Thank you for {favour}! You're a hero! An actual hero! I'm telling everyone!",
-        "Thanks for {favour}! I'm making you employee of the month! It's a promotion!",
-        "Thank you so much for {favour}! You're my new favourite person! Don't tell Toby.",
-        "Cheers for {favour}! I'd give you an award for this. The good one.",
+        "Thanks for {favour}! You saved my life! Well, my time. Same thing!",
+        "Thank you so much for {favour}! Are we best friends now? I feel like we're best friends.",
+        "Cheers for {favour}! I'm throwing you a party! There isn't a party. There is NOW!",
     },
 
     dings = {
@@ -116,5 +116,52 @@ ns.RegisterPersona({
         "I'm level {level}! I DECLARE... LEVEL {level}! You can't just say it, they told me. Well, I DECLARED it!",
         "Level {level}! I'd like to thank me. And I'd like me to say you're welcome. You're welcome, me!",
         "I got level {level}! Did you see the light? That was me! I was the light! Tell me you saw the light!",
+    },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "BOOM! Roasted! {boss} is dead and {zone} is officially OURS! Party Planning Committee, assemble!",
+            },
+            wipes = {
+                "NO! GOD! NO! {boss} just wiped us in {zone}! Conference room, five minutes!",
+            },
+        },
+        raid = {
+            celebrations = {
+                "A WHOLE RAID OF BEST FRIENDS in {zone} and we just took down {boss}! Group hug! Nobody leaves!",
+            },
+            wipes = {
+                "Okay, {boss} wiped the whole raid in {zone}. Nobody's in trouble. Several people are in big, big trouble.",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "WE WON {zone}! In your FACE, {enemy}! That's what she said! Best day ever!",
+            },
+            wipes = {
+                "Honestly, {enemy} in {zone} are the WORST. Like a whole battleground full of Tobys.",
+            },
+        },
+        world = {
+            celebrations = {
+                "Field trip to {zone} was a HUGE success! Nobody got lost! Okay, I got a little lost.",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "I'm not saying I want {item}. I'm saying I will literally cry if I don't get {item}.",
+        },
+        dings = {
+            "Congratulations, {name}, on level {level}! World's Best {class}! I'm getting mugs made!",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "It's way past midnight and we're still wiping! This is just like a sleepover, except everyone is mad at me!",
+        },
     },
 })

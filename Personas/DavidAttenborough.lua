@@ -127,4 +127,51 @@ ns.RegisterPersona({
         "Level {level}. Nature is not kind, but just occasionally it gives you one more point of stamina.",
         "I am level {level}. The squirrels remain unimpressed. I have tried telling them twice.",
     },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "Deep within {zone}, {boss} has fallen. The small pack celebrates, briefly forgetting who pulled the last pack.",
+            },
+            wipes = {
+                "Here in {zone}, {boss} proves once more that nature does not forgive standing in red circles.",
+            },
+        },
+        raid = {
+            celebrations = {
+                "An extraordinary migration. Dozens of adventurers entered {zone}, and somehow {boss} is the one lying down.",
+            },
+            wipes = {
+                "The entire herd has perished before {boss} in {zone}. Now begins the long, silent walk back.",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "Across {zone}, {enemy} retreat into the undergrowth. Victory is celebrated with jumping on the spot.",
+            },
+            wipes = {
+                "In {zone}, {enemy} prove swifter, fiercer, and marginally less distracted.",
+            },
+        },
+        world = {
+            celebrations = {
+                "Out in the open wilds of {zone}, the pack triumphs, before scattering without a single goodbye.",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "A rare {item} appears. Watch closely, as a group of adults pretends not to want it.",
+        },
+        dings = {
+            "Congratulations, {name}. Before our very eyes, this splendid {class} has emerged at level {level}.",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "Long past midnight, the nocturnal gamer wipes once more. Scientists still cannot explain why it does not go to bed.",
+        },
+    },
 })

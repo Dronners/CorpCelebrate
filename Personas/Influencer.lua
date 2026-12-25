@@ -89,6 +89,9 @@ ns.RegisterPersona({
         "Five Dragons couldn't have done that better. Mainly because they'd all have said 'I'm out'.",
         "What a pitch! What a kill! I'd like to make you an offer for the whole team.",
         "This week's task was to kill a boss. And for once, the project manager isn't getting fired.",
+        "I missed my own wedding to be here for this boss kill. My wife left me, but we got the drop. Priorities. Agree?",
+        "Everyone laughed when I hired a healer with zero gear and a dream. Today they healed us through a boss. (We still didn't pay them.) #Leadership",
+        "Boss down. I turned down a 200k gold offer to stay with this party. Nobody made that offer, but the loyalty is real.",
     },
 
     wipes = {
@@ -165,6 +168,9 @@ ns.RegisterPersona({
         "That was the worst task I've seen in twelve series. And I include the one with the sausages.",
         "Sharks, we're seeking one resurrection, in exchange for absolutely no equity.",
         "I've heard enough. The numbers don't stack up, and neither do the bodies. Actually, the bodies do.",
+        "We wiped. I didn't yell. I simply smiled, opened a spreadsheet, and quietly started replacing everyone. That's emotional intelligence.",
+        "My grandfather died on this boss in 2006. Today I died on it too. Generational alignment. Here's what it taught me about SaaS:",
+        "I fired the tank mid-pull for having a 'work-life balance'. We still wiped, but the culture is stronger for it. Agree?",
     },
 
     loot = {
@@ -235,6 +241,8 @@ ns.RegisterPersona({
         "Before you roll, what's your valuation, and why is it so ridiculous?",
         "That item is a great opportunity, and I'd be a fool to say 'I'm out'. So I'm in.",
         "There's a lot of Sharks circling this drop. I'm the one with the sharpest teeth.",
+        "I don't roll Need out of greed. I roll Need because I'm passionate about preventing underqualified teammates from owning nice things.",
+        "People say loot doesn't buy happiness. Those people are about to roll a 4. #Grindset",
     },
 
     pulls = {
@@ -278,7 +286,7 @@ ns.RegisterPersona({
         "Thank you for {buff}. I've endorsed you for three skills: Kindness, Buffs, and Walking Past At The Right Moment.",
         "Huge thanks for {buff}! Companies don't buff people. People buff people. Let's connect.",
         "Thank you for {buff}. I'm humbled. Some people walk past. You leaned in.",
-        "Thank you for {buff}! I didn't ask for it. Great leaders never wait to be asked.",
+        "Thank you for {buff}! Unsolicited value delivery with zero expectation of ROI. You're hired. (Unpaid, obviously.)",
         "Thank you for {buff}. This is what servant leadership looks like. Take notes, everyone.",
         "Thank you for {buff}! I'll be writing you a recommendation whether you like it or not.",
     },
@@ -297,17 +305,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Huge thanks for the {item}! Companies don't hydrate people. People hydrate people. Let's connect.",
-        "Thank you for the {item}. I'm humbled and honoured. Agree?",
-        "Thanks for the {item}! Genuine leadership isn't a title. It's a bottle of water. #Grateful",
-        "Thank you for the {item}. You've taught me more about generosity than any webinar.",
+        "Thank you for the {item}! Most people hoard resources. Top performers give away snacks to strangers. Let's connect.",
+        "Huge thanks for the {item}! Genuine leadership isn't a title. It's keeping a stranger hydrated. #Grateful",
+        "Thank you for the {item}. I'm humbled, honoured, and no longer thirsty. Agree?",
+        "Thanks for the {item}! You've taught me more about generosity than any three-day leadership retreat.",
     },
 
     favours = {
+        "Thank you for {favour}! When I needed help most, you showed up without asking for equity. Writing a 12-part post about you now.",
         "Huge thanks for {favour}! Companies don't rescue people. People rescue people. Let's connect.",
-        "Thank you for {favour}. I'm humbled and honoured. Agree?",
-        "Thanks for {favour}! Genuine leadership isn't a title. It's showing up. #Grateful",
-        "Thank you for {favour}. You've taught me more about teamwork than any webinar.",
+        "Thanks for {favour}! Real leaders don't wait for a calendar invite to save a stranger. #Grateful",
+        "Thank you for {favour}. I'm humbled, honoured, and spared a very long walk. Agree?",
     },
 
     dings = {
@@ -332,5 +340,59 @@ ns.RegisterPersona({
         "Some personal news: I'm now level {level}. They said I couldn't do it. Nobody said that. But imagine if they had.",
         "Level {level}. No shortcuts. No handouts. Just me, my morning routine, and four hundred boars. #Grindset",
         "I'm level {level}. I came into the Den with a dream and about nine hundred boars, and they all invested.",
+    },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "Thrilled to announce we've officially offboarded {boss} from {zone}. Huge cross-functional effort. Agree?",
+                "Five individual contributors walked into {zone} with a dream and zero budget. {boss} didn't stand a chance. #Leadership",
+            },
+            wipes = {
+                "What wiping to {boss} in {zone} taught me about Q3 pipeline management. Thread below.",
+            },
+        },
+        raid = {
+            celebrations = {
+                "That wasn't a raid kill, that was a company-wide all-hands where everyone actually stayed off mute. {boss} is offboarded!",
+                "Huge shout-out to the whole department for clearing {boss} in {zone}. Calendar invites for the retrospective are already out.",
+            },
+            wipes = {
+                "We cleared the whole company's calendars to wipe to {boss} in {zone}. Honestly? Best offsite I've ever attended. #Resilience",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "Hostile takeover of {zone} complete. Turns out {enemy} had passion, while we had synergy and better crowd control. Agree?",
+                "Big win in {zone}! Nothing builds company culture like aggressively disrupting {enemy}.",
+            },
+            wipes = {
+                "Tough quarter in {zone}. Clearly {enemy} out-executed us, and I'm choosing to view this as market research.",
+            },
+        },
+        world = {
+            celebrations = {
+                "Great outdoor offsite in {zone}! No walls, no HR, just pure grassroots execution.",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "Thrilled to announce I'm entering the roll for {item}! Grateful to RNG and leadership for believing in me. Agree?",
+            "I don't technically need {item}, but passing on strategic assets is how companies fail.",
+        },
+        dings = {
+            "Huge congratulations to {name} on level {level}! Just what this network needed: an even stronger {class}. Agree?",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "It's past midnight and we're still wiping. Some call it sleep deprivation; I call it dedication. #Grindset",
+        },
+        pulls = {
+            "Ready check! Everyone else is asleep. That's why we're the 1%. Pulling in 3... 2...",
+        },
     },
 })

@@ -4,6 +4,9 @@
 ## Version: 1.13.0
 ## Author: Dronners (Cantankerous Girth in game)
 ## IconTexture: Interface\Icons\INV_Misc_Note_01
+## AddonCompartmentFunc: CorpCelebrate_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: CorpCelebrate_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: CorpCelebrate_OnAddonCompartmentLeave
 ## Category: Chat
 ## X-Website: https://github.com/Dronners/CorpCelebrate
 ## X-License: MIT

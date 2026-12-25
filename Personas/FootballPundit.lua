@@ -63,7 +63,7 @@ ns.RegisterPersona({
 
     thanks = {
         "Thank you for {buff}! Out of nowhere, as well. Top class!",
-        "Thank you for {buff}. You can't teach that, Gary. That's pure class.",
+        "Thank you for {buff}. You can't teach that. That's pure class.",
         "Thank you for {buff}! What a team player. Lovely stuff.",
         "Thank you for {buff}! On a free transfer! In this market! Unbelievable business.",
         "Thank you for {buff}. It's been a game of two halves for me today, and you've just won me the second one.",
@@ -78,17 +78,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Thanks for the {item}! Absolute quality. That's what it's all about, Clive.",
-        "Thank you for the {item}. Not many would do that. It's a real captain's gesture.",
-        "Cheers for the {item}! Gary, did you see that? That's a top, top team player.",
-        "Thanks for the {item}, and I'll tell you what, that's what a good football club is built on.",
+        "Thanks for the {item}! Better than half-time orange segments. Absolute quality.",
+        "Thank you for the {item}. Top hospitality. You're buying the next round too, yeah?",
+        "Cheers for the {item}! Free transfer of snacks -- that's a top, top team player.",
+        "Thanks for the {item}! Refuelled and ready for the second half. Lovely stuff.",
     },
 
     favours = {
-        "Thanks for {favour}! Absolute quality. That's what it's all about, Clive.",
-        "Thank you for {favour}. Not many would do that. It's a real captain's gesture.",
-        "Cheers for {favour}! Gary, did you see that? That's a top, top team player.",
-        "Thanks for {favour}, and I'll tell you what, that's what a good football club is built on.",
+        "Thanks for {favour}! Absolute lifesaver. That's what a proper captain's gesture looks like.",
+        "Thank you for {favour}. Saved my legs there. Top, top performance.",
+        "Cheers for {favour}! Straight off the bench and straight into the action. Pure class.",
+        "Thanks for {favour}! You've just rescued my match rating. Unbelievable teamwork.",
     },
 
     dings = {
@@ -105,5 +105,52 @@ ns.RegisterPersona({
         "Level {level}! I've worked hard on the training ground for that, Gary. It was mostly wolves.",
         "I'm over the moon to be level {level}, Clive. But it's all about the three points. I've put them in stamina.",
         "Promoted to level {level}! People said I'd peaked. I had. I've peaked again.",
+    },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "Massive away win in {zone}, Gary! {boss} went missing in the second half and you can't do that at this level.",
+            },
+            wipes = {
+                "Shocking defending in {zone}, Clive. You cannot give {boss} that much space in the box.",
+            },
+        },
+        raid = {
+            celebrations = {
+                "Full stadium in {zone} and {boss} is down! The gaffer will be delighted with the whole squad.",
+            },
+            wipes = {
+                "Full raid in {zone} and {boss} has turned us over. The gaffer's lost the dressing room.",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "Get in! Three points against {enemy} in {zone}! They wanted it, Gary, but we wanted it more!",
+            },
+            wipes = {
+                "Tough afternoon in {zone}, Clive. Fair play to {enemy}, they've caught us completely on the break.",
+            },
+        },
+        world = {
+            celebrations = {
+                "Cracking result out in {zone}! Could they do it on a wet Tuesday night here? Turns out yes!",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "What a signing {item} would be, Gary! Straight into the starting eleven, and on a free transfer!",
+        },
+        dings = {
+            "Congratulations, {name}, on level {level}! What a talent! Top, top {class}!",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "It's gone midnight, Clive, and the legs have gone. We're into extra time and we're still wiping.",
+        },
     },
 })

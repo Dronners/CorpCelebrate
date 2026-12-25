@@ -145,4 +145,51 @@ ns.RegisterPersona({
         "Level {level}! Stormwind has given me a bigger desk. It's in the Stockade, but it's bigger.",
         "For the Alliance, I am now level {level}. My duties are the same, but I may now use the nice stairs.",
     },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "Stormwind Head Office is pleased to confirm {boss} has been removed from {zone}. Commemorative lanyards at the door.",
+            },
+            wipes = {
+                "Disappointing scenes in {zone}. {boss} has been added to the Stormwind risk register.",
+            },
+        },
+        raid = {
+            celebrations = {
+                "A full Alliance summit in {zone} and {boss} is down! Even Jaina sent a thumbs-up.",
+            },
+            wipes = {
+                "An entire raid of Alliance heroes wiped by {boss} in {zone}. Please queue neatly at the spirit healer; we are not the Horde.",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "Victory in {zone}! Stormwind will be sending a very smug memo to Orgrimmar first thing Monday.",
+            },
+            wipes = {
+                "A setback in {zone}. The House of Nobles has formed a subcommittee to blame the healers.",
+            },
+        },
+        world = {
+            celebrations = {
+                "Lovely outdoor win in {zone}! Proper Alliance teamwork, and nobody even got rained on.",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "Ooh, {item}! Before anyone rolls, the Stormwind Treasury will want a word about the tax.",
+        },
+        dings = {
+            "Congratulations to {name} on level {level}! Stormwind can always use another fine {class}.",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "Past midnight and we've wiped again. Even the guards in Stormwind have gone home.",
+        },
+    },
 })

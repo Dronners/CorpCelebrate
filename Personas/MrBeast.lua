@@ -78,17 +78,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Thank you for {item}! That's usually MY job!",
-        "NO WAY! Thank you for {item}! You're a legend!",
-        "Thank you for {item}! Best prize I've ever won!",
-        "Thank you for {item}! I was not ready for that!",
+        "Thank you for {item}! Giving away free stuff is usually MY job!",
+        "NO WAY! Thank you for {item}! Best free snacks I've ever won!",
+        "Thank you for {item}! I'm gonna double it and give it to the next person! Just kidding, I'm eating it.",
+        "Thank you for {item}! You just made the thumbnail!",
     },
 
     favours = {
         "Thank you for {favour}! You passed the kindness challenge!",
-        "NO WAY! Thank you for {favour}! You're a legend!",
-        "Thank you for {favour}! Best prize I've ever won!",
-        "Thank you for {favour}! I was not ready for that!",
+        "NO WAY! Thank you for {favour}! You just kept me in the video!",
+        "Thank you for {favour}! You're an absolute legend!",
+        "Thank you for {favour}! Fastest rescue I've ever seen, INSANE!",
     },
 
     dings = {
@@ -105,5 +105,52 @@ ns.RegisterPersona({
         "I just reached level {level} and you will NOT believe how I did it!",
         "Level {level}! To celebrate, I'm giving away absolutely nothing!",
         "I've been locked in this dungeon for 100 days and all I got was level {level}!",
+    },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "I locked five strangers in {zone} with {boss} and WE ACTUALLY WON! Subscribe!",
+            },
+            wipes = {
+                "ELIMINATED! {boss} just took out all five of us in {zone}! Nobody gets the prize!",
+            },
+        },
+        raid = {
+            celebrations = {
+                "I put a whole raid in {zone} versus {boss} and you will NOT believe what happened! WE WON!",
+            },
+            wipes = {
+                "EVERY SINGLE CONTESTANT ELIMINATED by {boss} in {zone}! That wipe cost more than the whole video!",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "WE JUST BEAT {enemy} IN {zone}! They get NOTHING! Subscribe or we queue again!",
+            },
+            wipes = {
+                "NO WAY! We got eliminated by {enemy} in {zone}! Last one to respawn loses!",
+            },
+        },
+        world = {
+            celebrations = {
+                "SURVIVING {zone} FOR 24 HOURS: CHALLENGE COMPLETE! That was INSANE!",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "Would you take {item}, or double it and give it to the next person?! GO!",
+        },
+        dings = {
+            "CONGRATULATIONS {name}! Level {level}! Easily the richest {class} in the video!",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "IT'S PAST MIDNIGHT AND WE'RE STILL WIPING! LAST ONE TO FALL ASLEEP WINS!",
+        },
     },
 })

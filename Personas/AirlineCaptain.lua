@@ -106,4 +106,52 @@ ns.RegisterPersona({
         "Captain here. We've climbed to level {level}. The view is lovely. I still can't find the runway.",
         "Folks, I'm now a level {level} captain. For those who asked: no, I wasn't fully qualified before.",
     },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "Ladies and gentlemen, {boss} has left the aircraft and we are now departing {zone}. Thank you for flying with us.",
+                "This is your captain. A lovely smooth landing in {zone}, with only minor screaming during {boss}.",
+            },
+            wipes = {
+                "Captain speaking. {boss} has caused some unexpected turbulence in {zone}. Please return to your corpses.",
+            },
+        },
+        raid = {
+            celebrations = {
+                "This is your captain welcoming all passengers aboard {zone}. {boss} is down and the drinks trolley is open.",
+            },
+            wipes = {
+                "Folks, we're holding a full jumbo jet's worth of ghosts outside {zone}. {boss} sends its apologies.",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "Captain speaking. We've cleared {zone} of {enemy} air traffic. Please applaud the crew.",
+            },
+            wipes = {
+                "Ladies and gentlemen, {enemy} have taken the runway in {zone}. We'll try again shortly.",
+            },
+        },
+        world = {
+            celebrations = {
+                "This is your captain. Lovely clear skies over {zone} today, and one fewer threat on the radar.",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "This is your captain. Please note that {item} must fit in the overhead locker or under the seat in front of you.",
+        },
+        dings = {
+            "Congratulations, {name}! Our finest {class} has reached a cruising altitude of level {level}.",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "This is your captain on the red-eye flight. We've wiped again, and the local time is far too late for this.",
+        },
+    },
 })

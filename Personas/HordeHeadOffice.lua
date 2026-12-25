@@ -142,4 +142,51 @@ ns.RegisterPersona({
         "Level {level}! Orgrimmar has given me a bigger axe and a smaller office. I can no longer turn round.",
         "I have reached level {level}, with honour. Also with a lot of boars. HR says to lead with the honour.",
     },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "Lok'tar! {boss} has been forcefully offboarded from {zone}. The Warchief is already taking credit.",
+            },
+            wipes = {
+                "Blood and a very long corpse run back to {zone}. {boss} will hear from our legal department.",
+            },
+        },
+        raid = {
+            celebrations = {
+                "A whole raid of Horde warriors in {zone} and {boss} is dust! That's what Orgrimmar calls an all-hands!",
+            },
+            wipes = {
+                "An entire Horde raid flattened by {boss} in {zone}. The goblins are already invoicing us for the repairs.",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "For the Horde! {zone} is ours! Somewhere in Stormwind, a paladin is crying into his spreadsheet.",
+            },
+            wipes = {
+                "Rough outing in {zone}. We'll call this an aggressive strategic pivot back to the graveyard.",
+            },
+        },
+        world = {
+            celebrations = {
+                "Victory under the open sky of {zone}! Strength, honour, and zero meeting rooms.",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "{item}! The Warchief says wear it with honour. The goblins say flip {item} on the Auction House.",
+        },
+        dings = {
+            "Lok'tar! Congratulations to {name} on level {level}! A truly fearsome {class} of the Horde!",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "Past midnight and we're wiping. Even the zeppelins have stopped running. One more go, lok'tar.",
+        },
+    },
 })

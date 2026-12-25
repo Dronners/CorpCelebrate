@@ -28,6 +28,7 @@ local DELAY_MIN, DELAY_SPREAD = 0.5, 2.0 -- random wait before answering an even
 local CONFIRM = 1.2                      -- seconds to listen for rival claims after claiming
 local LOCK_WAIT = 120                    -- seconds to wait for the game to let add-ons chat again
 local BOSS_LOOT = 180                    -- loot rolls this soon after a boss kill are the boss's loot
+local ENCOUNTER_LOOT_GRACE = 10          -- seconds: covers loot starting just before ENCOUNTER_END arrives
 local LOOT_MIN_QUALITY = 3               -- 3 = blue (rare), 4 = purple (epic)
 
 ns.AUTO_TRIGGERS = {
@@ -92,6 +93,9 @@ function ns.GetAuto(section, key)
     return DEFAULTS[section][key]
 end
 
+local eventFrame
+local SyncHealthWatch
+
 -- ns.SetAuto("enabled", true), ns.SetAuto("places", "raid", false)
 function ns.SetAuto(section, key, value)
     local auto = AutoDB()
@@ -100,6 +104,7 @@ function ns.SetAuto(section, key, value)
     else
         auto[section][key] = value
     end
+    if SyncHealthWatch then SyncHealthWatch() end
     if section == "whisperAs" then ns.InvalidatePools() -- which also refreshes the options
     elseif ns.RefreshOptions then ns.RefreshOptions() end
 end
@@ -118,6 +123,7 @@ end
 
 function ns.ResetAuto()
     ns.GetDB().auto = nil
+    if SyncHealthWatch then SyncHealthWatch() end
     ns.InvalidatePools()
 end
 
@@ -180,10 +186,27 @@ local function IsMe(sender)
     return sender:match("^[^%-]+") == me -- realm unknown: best we can do
 end
 
--- Unit tokens built once, so group scans don't create strings.
-local RAID_UNITS, PARTY_UNITS = {}, { [0] = "player" }
-for i = 1, 40 do RAID_UNITS[i] = "raid" .. i end
-for i = 1, 4 do PARTY_UNITS[i] = "party" .. i end
+-- Unit tokens built once, so group scans and membership checks don't allocate strings or run patterns.
+local RAID_UNITS, PARTY_UNITS, GROUP_UNIT_SET = {}, { [0] = "player" }, { player = true }
+for i = 1, 40 do
+    local u = "raid" .. i
+    RAID_UNITS[i] = u
+    GROUP_UNIT_SET[u] = true
+end
+for i = 1, 4 do
+    local u = "party" .. i
+    PARTY_UNITS[i] = u
+    GROUP_UNIT_SET[u] = true
+end
+
+local function InGroup()
+    if IsInRaid and IsInRaid() then return true end
+    if IsInGroup and IsInGroup() then return true end
+    if LE_PARTY_CATEGORY_INSTANCE and IsInGroup and IsInGroup(LE_PARTY_CATEGORY_INSTANCE) then return true end
+    if GetNumRaidMembers and GetNumRaidMembers() > 0 then return true end
+    if GetNumPartyMembers and GetNumPartyMembers() > 0 then return true end
+    return false
+end
 
 -- The group's unit list and how many of it to scan (party lists start at 0, the player).
 local function GroupList()
@@ -238,6 +261,7 @@ local lastFired = {}
 local busy = {}     -- [key] = true while our own post is waiting or confirming
 local wanted = {}   -- [key] = true while this copy means to answer an event nobody has settled yet
 local dings = {}    -- [key] = { name =, level = }: level-ups we've seen; no name when it's ours
+local triggerContext = {} -- [key] = { boss = ... }: extra context for the pending post
 local windows = {}  -- [key] = { [Name-Realm] = posted? }: claims heard for the event being settled
 
 local function Clock() return time and time() or Now() end -- wall clock: survives /reload and logout
@@ -312,10 +336,17 @@ local function Broadcast(key, posting)
     return Send(text, channel)
 end
 
+local function ClearContext(key)
+    triggerContext[key] = nil
+    dings[key] = nil
+end
+
 local function PostLine(key)
     local ding = dings[key]
-    if ding then return ns.PostDing(ding.name, ding.level, true) end
-    return ns.Post(TRIGGER_BY_ID[key].key, true)
+    local ctx = triggerContext[key]
+    ClearContext(key)
+    if ding then return ns.PostDing(ding.name, ding.level, true, nil, ding.class) end
+    return ns.Post(TRIGGER_BY_ID[key].key, true, nil, ctx)
 end
 
 -- Without this, losing to another copy looks like the add-on is broken.
@@ -348,7 +379,7 @@ local function CloseWindow(key)
     -- Only when their line went out: if their dice said no, nobody posted and there's nothing to explain.
     if winner ~= me and wanted[key] and claims[winner] then NoteHeldBack(id, winner) end
     wanted[key] = nil
-    if winner == me and claims[me] then PostLine(key) end
+    if winner == me and claims[me] then PostLine(key) elseif not busy[key] then ClearContext(key) end
 end
 
 -- The first claim for an event, ours or another copy's, opens a short window;
@@ -372,10 +403,13 @@ local function ExplainJustMe()
         .. "Esc > Options > AddOns > CorpCelebrate > Automation.")
 end
 
--- key is only needed for level-ups. Returns true if a post was scheduled (it may still lose to another copy or the dice).
-function ns.AutoTrigger(id, key)
+-- key is only needed for level-ups. ctx carries optional placeholder values (e.g. { boss = ... })
+-- and is stored only once the trigger is actually accepted, so skipped triggers never clobber a pending post.
+function ns.AutoTrigger(id, key, ctx)
     key = key or id
-    if not TRIGGER_BY_ID[id] or not ns.GetAuto("enabled") or not ns.GetAuto("triggers", id) then return false end
+    if not TRIGGER_BY_ID[id] or not ns.GetAuto("enabled") or not ns.GetAuto("triggers", id) then
+        return false
+    end
     if not ns.GetAuto("places", ns.CurrentPlace()) then
         ns.Log(id, "skipped: place unticked:", ns.CurrentPlace())
         return false
@@ -387,10 +421,16 @@ function ns.AutoTrigger(id, key)
     end
 
     busy[key], wanted[key] = true, true
+    if ctx then
+        if ctx.ding then dings[key] = ctx else triggerContext[key] = ctx end
+    else
+        triggerContext[key] = nil
+    end
     local giveUp = Now() + LOCK_WAIT
     local function Answer()
         if TooSoon(key) then -- another copy answered while we waited
             busy[key] = nil
+            ClearContext(key)
             ns.Log(id, "skipped: another copy answered")
             return
         end
@@ -401,6 +441,7 @@ function ns.AutoTrigger(id, key)
                 After(DELAY_MIN + math.random() * DELAY_SPREAD, Answer)
             else
                 busy[key], wanted[key] = nil, nil
+                ClearContext(key)
                 ns.Log(id, "gave up: chat locked")
                 ns.Print("no line for " .. TRIGGER_BY_ID[id].label:lower() .. ": the game is blocking add-on chat.")
             end
@@ -415,13 +456,17 @@ function ns.AutoTrigger(id, key)
         if ns.GetAuto("test") then -- tell nobody, so the group's real posts carry on as normal
             busy[key], wanted[key] = nil, nil
             Record(id, posting)
-            if posting and PostLine(key) then ExplainJustMe() end
+            if posting then
+                if PostLine(key) then ExplainJustMe() end
+            else
+                ClearContext(key)
+            end
         elseif Broadcast(key, posting) then
             AddClaim(key, MyName() or "", posting)
         else -- solo: nobody to agree with
             busy[key], wanted[key] = nil, nil
             Record(id, posting)
-            if posting then PostLine(key) end
+            if posting then PostLine(key) else ClearContext(key) end
         end
     end
     After(DELAY_MIN + math.random() * DELAY_SPREAD, Answer)
@@ -433,21 +478,57 @@ end
 ---------------------------------------------------------------------------
 
 local inEncounter = false
+local encounterName -- fallback boss name from ENCOUNTER_START if ENCOUNTER_END omits it
+local encounterEndedAt -- when IsEncounterInProgress flipped false before ENCOUNTER_END
 local bossKilledAt -- when the last boss died
 local FRESH_AFTER = 30 * 60 -- back in the same place after this long away counts as a new run
 local groupWiped = false -- so one group wipe gives one line, until someone's alive again
+local healthRegistered = false
 
 local function WatchingWipes()
     return ns.GetAuto("enabled") and ns.GetAuto("triggers", "wipe") and ns.GetAuto("places", ns.CurrentPlace())
 end
 
+local function PlayerIsDead()
+    if not UnitIsDeadOrGhost then return false end
+    local ok, dead = pcall(UnitIsDeadOrGhost, "player")
+    return ok and ns.Readable(dead) and dead and true or false
+end
+
+-- Only listen to UNIT_HEALTH when group-wipe detection is active and either outside a boss fight
+-- or after the player has died (so a missed ENCOUNTER_END while dead still catches the rest of the wipe).
+SyncHealthWatch = function()
+    if not eventFrame then return end
+    local want = WatchingWipes() and InGroup() and (not inEncounter or PlayerIsDead())
+    if want == healthRegistered then return end
+    healthRegistered = want
+    if want then
+        pcall(eventFrame.RegisterEvent, eventFrame, "UNIT_HEALTH")
+    else
+        pcall(eventFrame.UnregisterEvent, eventFrame, "UNIT_HEALTH")
+    end
+end
+ns.SyncHealthWatch = SyncHealthWatch
+
+-- Recovers if the game never fired ENCOUNTER_END (e.g. boss reset/evade).
+local function CheckEncounterEnded()
+    if inEncounter and IsEncounterInProgress and not IsEncounterInProgress() then
+        inEncounter = false
+        encounterName = nil
+        encounterEndedAt = Now()
+        SyncHealthWatch()
+    end
+end
+
 -- Called when a group member's health or life changes. Only scans the whole
 -- group when that member has just died and the group isn't already wiped.
 local function CheckGroupWipe(unit)
-    if inEncounter and IsEncounterInProgress and not IsEncounterInProgress() then
-        inEncounter = false -- missed ENCOUNTER_END
+    CheckEncounterEnded()
+    if inEncounter then
+        if unit == "player" then SyncHealthWatch() end
+        return -- boss wipes come from ENCOUNTER_END
     end
-    if inEncounter or not WatchingWipes() then return end -- boss wipes come from ENCOUNTER_END
+    if not WatchingWipes() then return end
     if IsAlive(unit) then
         groupWiped = false
     elseif not groupWiped and AllGroupDead() then
@@ -459,7 +540,7 @@ end
 local function CheckPlayer() CheckGroupWipe("player") end
 
 local function IsGroupUnit(unit)
-    return unit == "player" or (unit and (unit:match("^party%d$") or unit:match("^raid%d+$"))) ~= nil
+    return unit ~= nil and GROUP_UNIT_SET[unit] == true
 end
 
 ---------------------------------------------------------------------------
@@ -468,12 +549,11 @@ end
 
 local levels = {} -- [guid] = last known level of each group member
 
-local function OnDing(guid, name, level)
+local function OnDing(guid, name, level, className)
     ns.Log("level-up:", name or "me", level)
     if not guid or not ns.Readable(guid) then return end
     local key = "ding:" .. guid .. ":" .. level
-    dings[key] = { name = name, level = level }
-    ns.AutoTrigger("ding", key)
+    ns.AutoTrigger("ding", key, { ding = true, name = name, level = level, class = className })
 end
 
 local function LevelOf(unit)
@@ -502,7 +582,9 @@ local function CheckLevel(unit)
     levels[guid] = level
     if not old or level <= old then return end
     local name = UnitName(unit)
-    if name and ns.Readable(name) then OnDing(guid, name, level) end
+    local className = UnitClass and (UnitClass(unit))
+    if not (ns.Readable(className) and type(className) == "string" and className ~= "") then className = nil end
+    if name and ns.Readable(name) then OnDing(guid, name, level, className) end
 end
 
 ---------------------------------------------------------------------------
@@ -565,38 +647,59 @@ function ns.HandleWho(text, channel, sender)
 end
 
 -- The boss kill already gets a line, so its loot doesn't get another. The game doesn't
--- say what dropped an item, so go by time. The roll can start just before ENCOUNTER_END.
+-- say what dropped an item, so go by time. The roll can start just before ENCOUNTER_END,
+-- even after IsEncounterInProgress flips false, so keep a brief grace window after it ends.
 local function IsBossLoot()
-    return inEncounter or (bossKilledAt ~= nil and Now() - bossKilledAt < BOSS_LOOT)
+    CheckEncounterEnded()
+    return inEncounter
+        or (bossKilledAt ~= nil and Now() - bossKilledAt < BOSS_LOOT)
+        or (encounterEndedAt ~= nil and Now() - encounterEndedAt < ENCOUNTER_LOOT_GRACE)
 end
 
 local handlers = {
     ENCOUNTER_START = function(encounterID, name)
         ns.Log("ENCOUNTER_START", encounterID, name)
         inEncounter = true
+        encounterEndedAt = nil
+        encounterName = ns.Readable(name) and type(name) == "string" and name ~= "" and name or nil
+        SyncHealthWatch()
     end,
     ENCOUNTER_END = function(encounterID, name, _, _, success)
         ns.Log("ENCOUNTER_END", encounterID, name, "success:", success)
+        local fallback = encounterName
         inEncounter = false
+        encounterName = nil
+        encounterEndedAt = nil
+        SyncHealthWatch()
         local won = success == 1 or success == true
+        local id = won and "win" or "wipe"
         if won then bossKilledAt = Now() else groupWiped = AllGroupDead() end
-        ns.AutoTrigger(won and "win" or "wipe")
+        local boss = (ns.Readable(name) and type(name) == "string" and name ~= "" and name) or fallback
+        ns.AutoTrigger(id, nil, boss and { boss = boss } or nil)
     end,
     START_LOOT_ROLL = function(rollID)
-        local quality = GetLootRollItemInfo and select(4, GetLootRollItemInfo(rollID))
+        local itemName, quality
+        if GetLootRollItemInfo then
+            local _, name, _, q = GetLootRollItemInfo(rollID)
+            itemName, quality = name, q
+        end
         ns.Log("START_LOOT_ROLL quality:", quality)
         if not ns.Readable(quality) or not quality or quality < LOOT_MIN_QUALITY then return end
         if IsBossLoot() then
             ns.Log("loot skipped: from a boss")
         else
-            ns.AutoTrigger("loot")
+            local item = ns.Readable(itemName) and type(itemName) == "string" and itemName ~= "" and itemName or nil
+            ns.AutoTrigger("loot", nil, item and { item = item } or nil)
         end
     end,
     -- Some bosses may die without an ENCOUNTER_END; their loot is still boss loot.
     BOSS_KILL = function(encounterID, name)
         ns.Log("BOSS_KILL", encounterID, name)
         bossKilledAt = Now()
+        CheckEncounterEnded()
     end,
+    -- Combat ending is a cheap moment to notice a missed ENCOUNTER_END.
+    PLAYER_REGEN_ENABLED = CheckEncounterEnded,
     -- Only logged: sends the game refuses.
     ADDON_ACTION_BLOCKED = function(addon, action)
         if addon == ADDON_NAME then ns.Log("BLOCKED by the game:", action) end
@@ -611,10 +714,16 @@ local handlers = {
     UNIT_LEVEL = function(unit)
         if unit ~= "player" and IsGroupUnit(unit) then CheckLevel(unit) end
     end,
-    GROUP_ROSTER_UPDATE = LearnLevels,
+    GROUP_ROSTER_UPDATE = function()
+        LearnLevels()
+        SyncHealthWatch()
+    end,
     PLAYER_ENTERING_WORLD = function(isInitialLogin)
         LearnLevels()
         inEncounter = false -- zoned or reloaded mid-fight: ENCOUNTER_END may never come
+        encounterName = nil
+        encounterEndedAt = nil
+        SyncHealthWatch()
         local run = RunState(true)
         if isInitialLogin and run.loggedOutAt and (Clock() - run.loggedOutAt) > FRESH_AFTER then
             run.instance, run.leftAt = nil, nil -- logged out a while: whatever comes next is a new run
@@ -669,9 +778,13 @@ if CreateFrame then
         pcall(C_ChatInfo.RegisterAddonMessagePrefix, PREFIX)
     end
     local frame = CreateFrame("Frame")
+    eventFrame = frame
     for event in pairs(handlers) do
-        pcall(frame.RegisterEvent, frame, event)
+        if event ~= "UNIT_HEALTH" then
+            pcall(frame.RegisterEvent, frame, event)
+        end
     end
+    SyncHealthWatch()
     frame:SetScript("OnEvent", function(_, event, ...)
         handlers[event](...)
     end)

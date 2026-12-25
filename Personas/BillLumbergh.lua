@@ -68,10 +68,10 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "Yeahhh, thanks for {buff}. If you could go ahead and do that every day, that'd be great.",
+        "Yeahhh, thanks for {buff}. If you could go ahead and follow me around doing that all afternoon, that'd be great.",
         "Hiii. What's happening. Just wanted to say thanks for {buff}. Mmmkay? Great.",
-        "Mmmkay, thanks for {buff}. There was no cover sheet on it, but we'll let that go. Terrific.",
-        "Yeahhh, thanks a bunch for {buff}. I'm gonna go ahead and mention you to the Bobs. In a good way.",
+        "Mmmkay, thanks for {buff}. There was no cover sheet on it, but we'll let that slide. Terrific.",
+        "Yeahhh, thanks a bunch for {buff}. I'm gonna go ahead and mark you as 'exceeds expectations'.",
         "Yeahhh, thanks for {buff}. So I'm gonna go ahead and let you have Saturday off. Just the morning.",
     },
 
@@ -84,17 +84,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Yeahhh, thanks for the {item}. That's gonna be great for the, uh, morale. Mmmkay.",
-        "Hiii. Thank you for the {item}. I'm gonna go ahead and put that on a TPS report. Great.",
-        "Mmmkay, thanks for the {item}. If you could do that again on Saturday, that'd be terrific.",
-        "Thank you for the {item}. I'll tell the Bobs. They'll be thrilled. Probably.",
+        "Yeahhh, thanks for the {item}. That's gonna be great for, uh, break-room morale. Mmmkay.",
+        "Hiii. Thank you for the {item}. If you could go ahead and keep the snacks coming, that'd be terrific.",
+        "Mmmkay, thanks for the {item}. I'm gonna go ahead and expense that to petty cash. Great.",
+        "Thank you for the {item}. Really appreciate you stepping up on catering. Mmmkay? Thanks.",
     },
 
     favours = {
-        "Yeahhh, thanks for {favour}. That's gonna be great. I'll make sure the Bobs hear about it. Mmmkay.",
-        "Hiii. Thank you for {favour}. If you could do that again on Saturday, that'd be terrific.",
-        "Mmmkay, thanks for {favour}. I'm gonna go ahead and file that under 'synergy'.",
-        "Thank you for {favour}. I'll put it on a TPS report. Great.",
+        "Yeahhh, thanks for {favour}. Really saved me a long walk. That's terrific.",
+        "Hiii. Thank you for {favour}. If you could go ahead and be on call for that on Saturday too, that'd be great.",
+        "Mmmkay, thanks for {favour}. I'm gonna go ahead and file that under 'above and beyond'.",
+        "Thank you for {favour}. You're a real team player. Mmmkay? Great.",
     },
 
     dings = {
@@ -111,5 +111,52 @@ ns.RegisterPersona({
         "Yeahhh, so I'm level {level} now. If everyone could go ahead and be impressed, that'd be great.",
         "Mmmkay, I just hit level {level}. I'm gonna need you all to come in on Sunday to talk about it.",
         "Hiii. So I've gone ahead and become level {level}. There's a memo. Did you get the memo?",
+    },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "Yeahhh, so {boss} is down in {zone}. Great. If we could go ahead and clear the rest a little faster, that'd be terrific.",
+            },
+            wipes = {
+                "Mmmkay, so {boss} wiped us in {zone}. Did everybody get the memo about moving out of the fire?",
+            },
+        },
+        raid = {
+            celebrations = {
+                "Yeahhh, great raid kill on {boss} in {zone}. I'm gonna need the whole raid to come in Saturday to do it again.",
+            },
+            wipes = {
+                "Hiii. What's happening. Looks like {boss} wiped the whole raid in {zone}. Gonna need that fixed by end of day.",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "Yeahhh, nice win over {enemy} in {zone}. If we could go ahead and keep that up next match, that'd be great.",
+            },
+            wipes = {
+                "Mmmkay, so {enemy} just rolled over us in {zone}. I'm gonna have to go ahead and ask everyone to stay late and practise.",
+            },
+        },
+        world = {
+            celebrations = {
+                "Yeahhh, nice work out here in {zone}. If you could go ahead and file your outdoor expense report, that'd be great.",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "Yeahhh, if everyone could go ahead and pass on {item}, that'd be great. Mmmkay? Thanks.",
+        },
+        dings = {
+            "Yeahhh, congratulations {name} on level {level}. Always nice to see a {class} hitting their targets.",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "Yeahhh, I know it's past midnight, but I'm gonna need everyone to go ahead and stay for one more pull.",
+        },
     },
 })

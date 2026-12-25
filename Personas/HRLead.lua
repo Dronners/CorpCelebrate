@@ -27,6 +27,7 @@ ns.RegisterPersona({
         "Let's reframe 'who pulled?' as 'how can we better support our teammates' impulse control moving forward?'",
         "That wipe has been logged for our quarterly wellness review. Please complete the mandatory 45-minute fire-safety module.",
         "Just a gentle nudge that rage-quitting without two weeks' notice affects your rehire eligibility.",
+        "I'm noticing some unaligned positioning in the fire. Let's hold space to unpack why you chose to stand there.",
     },
 
     loot = {
@@ -73,17 +74,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Thank you so much for the {item}! I just want to hold space for how generous that was.",
-        "Thanks for the {item}! I'm adding a gold star to your file. A really big one.",
-        "Many thanks for the {item}. Your kindness has been logged in the engagement survey.",
-        "Thank you for the {item}! That's the kind of culture we're trying to build.",
+        "Thank you so much for the {item}! I just want to hold space for how well-fed I feel right now.",
+        "Thanks for the {item}! I'm adding a gold star to your file for outstanding break-room hospitality.",
+        "Many thanks for the {item}. Your snack generosity has been noted in the wellness survey.",
+        "Thank you for the {item}! Free refreshments are the kind of culture we're trying to build.",
     },
 
     favours = {
-        "Thank you so much for {favour}! I just want to hold space for how generous that was.",
-        "Thanks for {favour}! I'm adding a gold star to your file. A really big one.",
-        "Many thanks for {favour}. Your kindness has been logged in the engagement survey.",
-        "Thank you for {favour}! That's the kind of culture we're trying to build.",
+        "Thank you for {favour}! I've closed the incident ticket and marked you as 'exceeds expectations'.",
+        "Thanks for {favour}! That's the kind of radical support HR loves to see.",
+        "Many thanks for {favour}. I'm nominating you for our Safety & Rescue Champions newsletter.",
+        "Thank you for {favour}! I feel so seen, supported, and right where I need to be.",
     },
 
     dings = {
@@ -100,5 +101,52 @@ ns.RegisterPersona({
         "I'm thrilled to share that I'm now level {level}. My door is always open. It's a tent. It doesn't have a door.",
         "Level {level}! I gave myself a glowing appraisal, and then I actually glowed.",
         "I've grown to level {level}, and I'd like to thank everyone who completed the form saying I could.",
+    },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "So proud of how authentically this small team offboarded {boss} in {zone}. Big virtual hugs!",
+            },
+            wipes = {
+                "That wipe to {boss} in {zone} has been logged for our mandatory dungeon-safety workshop.",
+            },
+        },
+        raid = {
+            celebrations = {
+                "What an inclusive all-hands in {zone}! Even the three people who were AFK on {boss} felt supported.",
+            },
+            wipes = {
+                "I'm sensing a lot of big feelings in {zone} after {boss}. Let's schedule separate 1-on-1s with the whole raid.",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "Wonderful win in {zone}! Let's remember to be gracious winners while we dance on {enemy}.",
+            },
+            wipes = {
+                "Clearly {enemy} in {zone} did not respect our boundaries there. I'm drafting a strongly worded email.",
+            },
+        },
+        world = {
+            celebrations = {
+                "Love an outdoor team-building win in {zone}! Please remember to apply sunscreen and log your hours.",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "Let's practise radical transparency about {item}: I want it, so I'm rolling Need. Thank you for respecting my boundaries.",
+        },
+        dings = {
+            "Huge congratulations to {name} on level {level}! Such a valuable {class} on this team.",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "Friendly reminder that wiping past midnight is not aligned with our sleep-hygiene policy.",
+        },
     },
 })

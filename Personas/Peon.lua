@@ -78,17 +78,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Peon say thank you for {item}! Peon never get gift. Peon cry a little.",
-        "Thank you for {item}, friend! Peon work work for you if you want.",
-        "Many thanks for {item}! Peon tell overseer you very nice. Overseer not listen.",
-        "Peon thank you for {item}! Peon give you a stick. It is a good stick.",
+        "Peon say thank you for {item}! Better than overseer's one turnip. Peon cry a little.",
+        "Thank you for {item}, friend! Peon never get free lunch. Peon very happy.",
+        "Many thanks for {item}! Peon eat this behind big tree so overseer not take it.",
+        "Peon thank you for {item}! Peon give you a stick in return. It is a good stick.",
     },
 
     favours = {
         "Peon say thank you for {favour}! Peon never get help. Peon cry a little.",
-        "Thank you for {favour}, friend! Peon work work for you if you want.",
+        "Thank you for {favour}, friend! Saved Peon a long walk. Peon work work for you if you want.",
         "Many thanks for {favour}! Peon tell overseer you very nice. Overseer not listen.",
-        "Peon thank you for {favour}! Peon give you a stick. It is a good stick.",
+        "Peon thank you for {favour}! You better boss than Peon's real boss.",
     },
 
     dings = {
@@ -105,5 +105,52 @@ ns.RegisterPersona({
         "Peon is level {level}! Peon tell overseer! Overseer say 'more work, then'. Peon should not have told overseer.",
         "Ding! Peon level {level}! Peon now qualified for bigger tree.",
         "Peon reach level {level}! Peon ask for pay rise. First, Peon must ask for pay.",
+    },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "{boss} dead in {zone}! Peon ask if Peon can go home now. Overseer say: next room.",
+            },
+            wipes = {
+                "{boss} smash everyone in {zone}. Peon check contract. Dying in {zone} is 'other duties as required'.",
+            },
+        },
+        raid = {
+            celebrations = {
+                "Whole big raid in {zone} beat {boss}! Peon did one whole swing. Peon putting {zone} on CV.",
+            },
+            wipes = {
+                "Whole raid dead to {boss} in {zone}. Peon not paid enough for big meetings. Peon not paid.",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "We beat {enemy} in {zone}! Peon hit them with stick. Good stick.",
+            },
+            wipes = {
+                "Ouch, {enemy} hit Peon very hard in {zone}. Peon suggest we go back to chopping wood. Wood not hit back.",
+            },
+        },
+        world = {
+            celebrations = {
+                "Good win out in {zone}! Fresh air nice. Almost feel like holiday. Not holiday.",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "Ooh, {item}! Peon ask if peons can roll on {item}. Everyone laugh. Peon laugh too.",
+        },
+        dings = {
+            "Grats {name} on level {level}! Best {class} Peon ever work for! Peon clap very big!",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "It middle of night and we still wiping. Peon shift started at four. Peon very sleepy.",
+        },
     },
 })

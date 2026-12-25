@@ -123,8 +123,16 @@ local function Load(opts)
         if world.instance then return true, world.instance end
         return false, "none"
     end
-    world.unitNames, world.levels = {}, { player = 30 }
+    GetRealZoneText = function() return opts.zone end
+    GetZoneText = function() return opts.zone end
+    GetGameTime = function() return opts.hour or 14, 0 end
+    UnitFactionGroup = function()
+        if opts.faction == false then return nil end
+        return opts.faction or "Alliance"
+    end
+    world.unitNames, world.levels, world.classes = {}, { player = 30 }, {}
     UnitName = function(unit) return world.unitNames[unit] or "Me" end
+    UnitClass = function(unit) return world.classes[unit] end
     UnitLevel = function(unit) return world.levels[unit] or 0 end
     UnitIsPlayer = function(unit) return unit ~= "target" or not world.npc end
     UnitIsUnit = function(a, b) return world.guids[a] == world.guids[b] end
@@ -331,12 +339,80 @@ for _, id in ipairs(ns.personaOrder) do
                 check(line:find("{favour}", 1, true) and #line <= 200, id .. ": names the favour, with room for two: " .. line)
                 check(line:lower():find("thank") or line:find("[Cc]heers"), id .. ": says thanks: " .. line)
                 check(not line:gsub("{favour}", ""):find("{", 1, true), id .. ": no stray placeholder: " .. line)
+                for _, rezOnly in ipairs({ "my own death", "on the floor", "back on my feet" }) do
+                    check(not line:lower():find(rezOnly, 1, true), id .. ": favour line fits summons as well as rezzes: " .. line)
+                end
             elseif key == "dings" or key == "mydings" then
                 check(line:find("{level}", 1, true) and #line <= 200, id .. ": says the level, with room for a long name: " .. line)
                 check((line:find("{name}", 1, true) ~= nil) == (key == "dings"), id .. ": names other people, not yourself: " .. line)
                 check(not line:gsub("{name}", ""):gsub("{level}", ""):find("{", 1, true), id .. ": no stray placeholder: " .. line)
             else
                 check(not line:find("{", 1, true), id .. ": no stray {buff}: " .. line)
+            end
+        end
+    end
+    if p.places then
+        local validPlace = { dungeon = true, raid = true, pvp = true, world = true }
+        for place, byCat in pairs(p.places) do
+            check(validPlace[place], id .. ": valid place name: " .. tostring(place))
+            for key, lines in pairs(byCat) do
+                for _, line in ipairs(lines) do
+                    check(type(line) == "string" and #line > 0 and #line <= 255, id .. ": place line under 255 chars: " .. tostring(line))
+                    check(not line:find("[\128-\255]"), id .. ": place line plain ASCII: " .. line)
+                    check(not line:lower():find("pizza"), id .. ": place line no pizza: " .. line)
+                    check(not seenInPersona[line], id .. ": place line no duplicates: " .. line)
+                    seenInPersona[line] = true
+                    local stripped = line:gsub("{boss}", ""):gsub("{zone}", ""):gsub("{enemy}", "")
+                    check(not stripped:find("{", 1, true), id .. ": place line only {boss}/{zone}/{enemy}: " .. line)
+                    if line:find("{boss}", 1, true) or line:find("{zone}", 1, true) or line:find("{enemy}", 1, true) then
+                        check(#line <= 200, id .. ": place line with placeholder fits <= 200 chars: " .. line)
+                    end
+                    if line:find("{enemy}", 1, true) then
+                        check(not line:find("^{enemy}") and not line:find("[%.!%?]%s+{enemy}"),
+                            id .. ": {enemy} does not start a sentence (lowercase 'the'): " .. line)
+                    end
+                    if line:find("{zone}", 1, true) then
+                        check(not line:lower():find("the {zone}", 1, true),
+                            id .. ": no 'the {zone}' (would double 'The The Deadmines'): " .. line)
+                    end
+                end
+            end
+        end
+    end
+    if p.context then
+        for key, lines in pairs(p.context) do
+            for _, line in ipairs(lines) do
+                check(type(line) == "string" and #line > 0 and #line <= 200, id .. ": context line <= 200 chars: " .. tostring(line))
+                check(not line:find("[\128-\255]"), id .. ": context line plain ASCII: " .. line)
+                check(not line:lower():find("pizza"), id .. ": context line no pizza: " .. line)
+                check(not seenInPersona[line], id .. ": context line no duplicates: " .. line)
+                seenInPersona[line] = true
+                if key == "loot" then
+                    check(line:find("{item}", 1, true), id .. ": context loot names {item}: " .. line)
+                    check(not line:gsub("{item}", ""):find("{", 1, true), id .. ": context loot only {item}: " .. line)
+                elseif key == "dings" then
+                    check(line:find("{name}", 1, true) and line:find("{level}", 1, true) and line:find("{class}", 1, true),
+                        id .. ": context dings has {name}/{level}/{class}: " .. line)
+                    check(not line:gsub("{name}", ""):gsub("{level}", ""):gsub("{class}", ""):find("{", 1, true),
+                        id .. ": context dings no stray placeholder: " .. line)
+                    local low, at = line:lower(), 999
+                    for _, word in ipairs({ "congrat", "grats", "well done" }) do
+                        at = math.min(at, low:find(word, 1, true) or 999)
+                    end
+                    check(at <= 60, id .. ": context dings congratulates early: " .. line)
+                end
+            end
+        end
+    end
+    if p.lateNight then
+        for _, lines in pairs(p.lateNight) do
+            for _, line in ipairs(lines) do
+                check(type(line) == "string" and #line > 0 and #line <= 255, id .. ": lateNight line <= 255 chars: " .. tostring(line))
+                check(not line:find("[\128-\255]"), id .. ": lateNight line plain ASCII: " .. line)
+                check(not line:lower():find("pizza"), id .. ": lateNight line no pizza: " .. line)
+                check(not seenInPersona[line], id .. ": lateNight line no duplicates: " .. line)
+                seenInPersona[line] = true
+                check(not line:find("{", 1, true), id .. ": lateNight line no stray placeholder: " .. line)
             end
         end
     end
@@ -569,10 +645,30 @@ check(settingsState.opened == 7, "/corp opens the options panel")
 -- Automation
 ---------------------------------------------------------------------------
 
+local function MatchesTemplate(msg, line)
+    if line == msg then return true end
+    if not line:find("{", 1, true) then return false end
+    local pat = "^" .. line:gsub("([%(%)%.%%%+%-%*%?%[%]%^%$])", "%%%1"):gsub("{%a+}", ".+") .. "$"
+    return msg:find(pat) ~= nil
+end
+
 local function InPool(msg, key)
+    local function Has(lines)
+        for _, line in ipairs(lines or {}) do
+            if MatchesTemplate(msg, line) then return true end
+        end
+    end
     for _, id in ipairs(ns.personaOrder) do
         if ns.IsPersonaEnabled(id) then
-            for _, line in ipairs(ns.personas[id][key] or {}) do if line == msg then return true end end
+            local p = ns.personas[id]
+            if Has(p[key]) then return true end
+            if p.places then
+                for _, byCat in pairs(p.places) do
+                    if Has(byCat[key]) then return true end
+                end
+            end
+            if p.context and Has(p.context[key]) then return true end
+            if p.lateNight and Has(p.lateNight[key]) then return true end
         end
     end
     return false
@@ -1970,6 +2066,483 @@ check(From(ns.PickMessage("thanks"), "influencer", "thanks"), "whispers: an unkn
 ns.SetAuto("whisperAs", "ramsay")
 ns.ResetAuto()
 check(picker._text == "Same as group chat" and From(ns.PickMessage("thanks"), "influencer", "thanks"), "options: Defaults follows the ticks again")
+
+---------------------------------------------------------------------------
+-- Location-aware lines and {boss}/{zone} placeholders
+---------------------------------------------------------------------------
+
+-- Dungeon encounter fills both {boss} and {zone}, and never leaks literal placeholders.
+Load({ instance = "party", zone = "The Deadmines" })
+Corp("off influencer"); Corp("on president")
+local sawBoss, sawZone, leaked = false, false, false
+for _ = 1, 200 do
+    ns.Post("celebrations", false, "PARTY", { boss = "Edwin VanCleef" })
+    local msg = sent[#sent].msg
+    if msg:find("Edwin VanCleef", 1, true) then sawBoss = true end
+    if msg:find("The Deadmines", 1, true) then sawZone = true end
+    if msg:find("{boss}", 1, true) or msg:find("{zone}", 1, true) then leaked = true end
+end
+check(sawBoss and sawZone, "places: dungeon celebration fills {boss} and {zone}")
+check(not leaked, "places: no literal {boss} or {zone} ever sent")
+
+-- Manual /corpwin in a dungeon without a boss name skips {boss} lines cleanly.
+Load({ instance = "party", zone = "The Deadmines" })
+Corp("off influencer"); Corp("on president")
+leaked = false
+for _ = 1, 100 do
+    SlashCmdList.CORPCELEBRATE_WIN("")
+    local msg = sent[#sent].msg
+    if msg:find("{boss}", 1, true) or msg:find("{zone}", 1, true) then leaked = true end
+end
+check(not leaked, "places: manual /corpwin skips {boss} lines without leaking")
+
+-- Raid lines appear in raids and never in dungeons; PvP lines appear in PvP and never in dungeons.
+Load({ instance = "raid", zone = "Molten Core" })
+Corp("off influencer"); Corp("on president")
+local sawRaid, sawPvp = false, false
+for _ = 1, 200 do
+    ns.Post("celebrations", false, "RAID", { boss = "Ragnaros" })
+    local msg = sent[#sent].msg
+    if msg:find("An entire raid, all winners", 1, true) then sawRaid = true end
+    if msg:find("Landslide victory", 1, true) then sawPvp = true end
+end
+check(sawRaid, "places: raid-specific celebration appears in raids")
+check(not sawPvp, "places: pvp-specific celebration does not appear in raids")
+
+Load({ instance = "pvp", zone = "Warsong Gulch", faction = "Alliance" })
+Corp("off influencer"); Corp("on president")
+sawRaid, sawPvp = false, false
+for _ = 1, 200 do
+    ns.Post("celebrations", false, "INSTANCE_CHAT")
+    local msg = sent[#sent].msg
+    if msg:find("An entire raid, all winners", 1, true) then sawRaid = true end
+    if msg:find("Landslide victory in Warsong Gulch! We crushed the Horde!", 1, true) then sawPvp = true end
+end
+check(sawPvp, "places: pvp-specific celebration fills {zone} and {enemy} for Alliance")
+check(not sawRaid, "places: raid-specific celebration does not appear in battlegrounds")
+
+-- Horde players get "the Alliance" for {enemy}; neutral skips {enemy} lines cleanly.
+Load({ instance = "pvp", zone = "Arathi Basin", faction = "Horde" })
+Corp("off influencer"); Corp("on president")
+local sawAllianceEnemy = false
+for _ = 1, 200 do
+    ns.Post("celebrations", false, "INSTANCE_CHAT")
+    if sent[#sent].msg:find("We crushed the Alliance!", 1, true) then sawAllianceEnemy = true end
+end
+check(sawAllianceEnemy, "places: Horde gets 'the Alliance' for {enemy}")
+
+Load({ instance = "pvp", zone = "Arathi Basin", faction = "Neutral" })
+Corp("off influencer"); Corp("on president")
+leaked = false
+for _ = 1, 100 do
+    ns.Post("celebrations", false, "INSTANCE_CHAT")
+    if sent[#sent].msg:find("{enemy}", 1, true) then leaked = true end
+end
+check(not leaked, "places: neutral faction skips {enemy} lines without leaking")
+
+-- {item} on loot rolls: filled when provided, skipped on manual /corploot.
+Load({ instance = "party", zone = "The Deadmines" })
+Corp("off influencer"); Corp("on president")
+local sawItem = false
+leaked = false
+for _ = 1, 150 do
+    ns.Post("loot", false, "PARTY", { item = "Cruel Barb" })
+    local msg = sent[#sent].msg
+    if msg:find("Cruel Barb", 1, true) then sawItem = true end
+    if msg:find("{item}", 1, true) then leaked = true end
+end
+check(sawItem and not leaked, "context: loot fills {item} cleanly")
+
+Load({ instance = "party", zone = "The Deadmines" })
+Corp("off influencer"); Corp("on president")
+leaked = false
+for _ = 1, 100 do
+    SlashCmdList.CORPCELEBRATE_LOOT("")
+    if sent[#sent].msg:find("{item}", 1, true) then leaked = true end
+end
+check(not leaked, "context: manual /corploot skips {item} lines without leaking")
+
+-- Late-night lines appear at 2am and NOT at 2pm.
+Load({ instance = "party", hour = 2 })
+Corp("off influencer"); Corp("on ramsay")
+local sawLate = false
+for _ = 1, 200 do
+    SlashCmdList.CORPCELEBRATE_WIPE("")
+    if sent[#sent].msg:find("PAST MIDNIGHT", 1, true) then sawLate = true end
+end
+check(sawLate, "lateNight: late-night wipe line appears at 2am")
+
+Load({ instance = "party", hour = 14 })
+Corp("off influencer"); Corp("on ramsay")
+sawLate = false
+for _ = 1, 200 do
+    SlashCmdList.CORPCELEBRATE_WIPE("")
+    if sent[#sent].msg:find("PAST MIDNIGHT", 1, true) then sawLate = true end
+end
+check(not sawLate, "lateNight: late-night wipe line does not appear at 2pm")
+
+-- {class} on dings: filled when class is known, skipped cleanly when unknown.
+Load()
+Corp("off influencer"); Corp("on president")
+local sawClass = false
+leaked = false
+for _ = 1, 150 do
+    ns.PostDing("Thrall", 60, false, "PARTY", "Shaman")
+    local msg = sent[#sent].msg
+    if msg:find("Shaman", 1, true) then sawClass = true end
+    if msg:find("{class}", 1, true) then leaked = true end
+end
+check(sawClass and not leaked, "context: PostDing fills {class} cleanly")
+
+Load()
+Corp("off influencer"); Corp("on president")
+leaked = false
+for _ = 1, 100 do
+    ns.PostDing("Thrall", 60, false, "PARTY")
+    if sent[#sent].msg:find("{class}", 1, true) then leaked = true end
+end
+check(not leaked, "context: PostDing without class skips {class} lines without leaking")
+
+-- ENCOUNTER_END passes the boss name through automation into the posted line.
+Load({ instance = "party", zone = "Shadowfang Keep", home = true })
+Corp("auto on"); Corp("auto group"); Corp("off influencer"); Corp("on captain")
+ns.SetAuto("odds", "win", 1)
+-- Force captain's dungeon line by replacing base celebrations temporarily in this test.
+local origCel = ns.personas.captain.celebrations
+ns.personas.captain.celebrations = {}
+ns.InvalidatePools()
+for _, f in ipairs(frames) do
+    if f._events.ENCOUNTER_END and f._scripts.OnEvent then
+        f._scripts.OnEvent(f, "ENCOUNTER_END", 1, "Archmage Arugal", 1, 5, 1)
+    end
+end
+RunTimers()
+ns.personas.captain.celebrations = origCel
+check(#sent == 1 and sent[1].msg:find("Archmage Arugal", 1, true) and sent[1].msg:find("Shadowfang Keep", 1, true),
+    "automation: ENCOUNTER_END fills {boss} and {zone} automatically")
+
+---------------------------------------------------------------------------
+-- Out-of-Office AFK, Per-character personas, Bindings, Compartment, Health watch
+---------------------------------------------------------------------------
+
+-- /corpafk sets <AFK> Out-of-Office auto-reply when not already AFK.
+do
+    Load({ home = true })
+    local isAfk = false
+    UnitIsAFK = function() return isAfk end
+    Run(CMDS.afk)
+    check(#sent == 2 and sent[1].chan == "PARTY" and sent[2].chan == "AFK" and sent[1].msg == sent[2].msg,
+        "/corpafk: posts to group and sets matching <AFK> Out-of-Office auto-reply")
+    isAfk = true
+    Run(CMDS.afk)
+    check(#sent == 3 and sent[3].chan == "PARTY", "/corpafk: when already AFK, posts without toggling AFK off")
+    isAfk = "SECRET"; world.secret = "SECRET"
+    Run(CMDS.afk)
+    check(#sent == 4 and sent[4].chan == "PARTY", "/corpafk: skips <AFK> when UnitIsAFK is secret")
+    UnitIsAFK = nil
+
+    -- Never set <AFK> inside a battleground or arena (WoW kicks AFK players with Deserter).
+    for _, instType in ipairs({ "pvp", "arena" }) do
+        Load({ inst = true, instance = instType })
+        UnitIsAFK = function() return false end
+        Run(CMDS.afk)
+        check(#sent == 1 and sent[1].chan == "INSTANCE_CHAT",
+            "/corpafk: in " .. instType .. ", posts line only and never flags <AFK>")
+        UnitIsAFK = nil
+    end
+end
+
+-- Per-character persona profiles.
+do
+    Load({ settings = true })
+    Corp("on michael")
+    check(not ns.IsPerCharacterPersonas(), "per-char: starts shared across characters")
+    local perCharBox = WithText("CheckButton", "^Separate for this character$")[1]
+    check(perCharBox and not perCharBox._checked, "per-char: options checkbox starts unticked")
+    perCharBox:Click()
+    check(ns.IsPerCharacterPersonas() and perCharBox._checked, "per-char: ticking enables per-character personas")
+    check(ns.IsPersonaEnabled("michael") and ns.IsPersonaEnabled("influencer"), "per-char: snapshots account-wide choices")
+    check(#WithText("FontString", "%(this character%)") == 1, "per-char: summary notes (this character)")
+    Corp("off influencer"); Corp("on ramsay")
+    check(ns.IsPersonaEnabled("ramsay") and not ns.IsPersonaEnabled("influencer"), "per-char: character overrides apply")
+    check(CorpCelebrateDB.enabled.ramsay == nil and CorpCelebrateDB.enabled.michael == true, "per-char: account-wide untouched")
+
+    -- Switching to an alt uses account-wide choices.
+    local savedDB = CorpCelebrateDB
+    Load({ db = savedDB, settings = true })
+    world.unitNames.player = "Alt"
+    ns.InvalidatePools()
+    check(not ns.IsPerCharacterPersonas(), "per-char: alt starts on shared personas")
+    check(ns.IsPersonaEnabled("influencer") and ns.IsPersonaEnabled("michael") and not ns.IsPersonaEnabled("ramsay"),
+        "per-char: alt sees account-wide choices, not main's")
+
+    -- Switching back to main keeps main's choices; /corp reset only resets main; /corp char off reverts.
+    Load({ db = savedDB, settings = true })
+    world.unitNames.player = "Me"
+    ns.InvalidatePools()
+    check(ns.IsPerCharacterPersonas() and ns.IsPersonaEnabled("ramsay") and not ns.IsPersonaEnabled("influencer"),
+        "per-char: main keeps its own choices across reload")
+    Corp("reset")
+    check(ns.IsPerCharacterPersonas() and ns.IsPersonaEnabled("influencer") and not ns.IsPersonaEnabled("ramsay"),
+        "per-char: /corp reset resets only this character")
+    check(CorpCelebrateDB.enabled.michael == true, "per-char: /corp reset leaves account-wide intact")
+    Corp("on gavin")
+    Corp("char off")
+    check(not ns.IsPerCharacterPersonas() and ns.IsPersonaEnabled("michael") and not ns.IsPersonaEnabled("gavin"),
+        "per-char: /corp char off returns to account-wide")
+    check(CorpCelebrateDB.perCharacter == nil, "per-char: cleans up empty perCharacter flag table")
+    Corp("char on")
+    check(ns.IsPerCharacterPersonas() and ns.IsPersonaEnabled("gavin") and not ns.IsPersonaEnabled("michael"),
+        "per-char: /corp char on restores this character's previously saved picks")
+    check(LastPrinted():find("separately for this character", 1, true), "/corp char on prints status")
+    Corp("char bogus")
+    check(LastPrinted():find("use /corp char on", 1, true), "/corp char invalid arg prints usage")
+end
+
+-- Minimap Addon Compartment button and tooltip.
+do
+    Load({ settings = true })
+    local tipLines, tipShown = {}, false
+    GameTooltip = {
+        SetOwner = function() tipLines = {}; tipShown = false end,
+        AddLine = function(_, text) tipLines[#tipLines + 1] = text end,
+        Show = function() tipShown = true end,
+        Hide = function() tipShown = false end,
+    }
+    CorpCelebrate_OnAddonCompartmentEnter(ADDON_NAME, {})
+    local joined = table.concat(tipLines, "\n")
+    check(tipShown and joined:find("CorpCelebrate", 1, true) and joined:find("Just me", 1, true),
+        "compartment: hover shows tooltip with current mode")
+    CorpCelebrate_OnAddonCompartmentLeave()
+    check(not tipShown, "compartment: leave hides tooltip")
+
+    CorpCelebrate_OnAddonCompartmentClick(ADDON_NAME, "LeftButton")
+    check(settingsState.opened == 7, "compartment: left-click opens options")
+    CorpCelebrate_OnAddonCompartmentClick(ADDON_NAME, "RightButton")
+    check(ns.GetMode() == "group", "compartment: right-click cycles test -> group")
+    CorpCelebrate_OnAddonCompartmentClick(ADDON_NAME, "RightButton")
+    check(ns.GetMode() == "off", "compartment: right-click cycles group -> off")
+    CorpCelebrate_OnAddonCompartmentClick(ADDON_NAME, "RightButton")
+    check(ns.GetMode() == "test", "compartment: right-click cycles off -> test")
+    local printedBefore = #printed
+    CorpCelebrate_OnAddonCompartmentClick(ADDON_NAME, "MiddleButton")
+    check(#printed == printedBefore + 1 and #sent == 0, "compartment: middle-click previews locally without chatting")
+    GameTooltip = nil
+end
+
+-- Keybindings (Bindings.xml + globals + CorpCelebrate_RunCommand).
+do
+    Load({ home = true })
+    check(BINDING_HEADER_CORPCELEBRATE == "CorpCelebrate", "bindings: header defined")
+    local xml = assert(io.open(ROOT .. "/Bindings.xml", "r")):read("*a")
+    for _, name in ipairs({ "WIN", "WIPE", "LOOT", "PULL", "AFK", "FIRE", "DING" }) do
+        local label = _G["BINDING_NAME_CORPCELEBRATE_" .. name]
+        check(type(label) == "string" and label:find("^CorpCelebrate: ") ~= nil, "bindings: prefixed label for " .. name)
+        check(xml:find("CORPCELEBRATE_" .. name, 1, true) ~= nil, "Bindings.xml declares " .. name)
+    end
+    CorpCelebrate_RunCommand("win")
+    CorpCelebrate_RunCommand("fire")
+    check(#sent == 2 and sent[1].chan == "PARTY" and sent[2].chan == "SAY", "bindings: CorpCelebrate_RunCommand dispatches commands")
+end
+
+-- Dynamic UNIT_HEALTH registration optimization.
+do
+    local function HealthRegistered()
+        for _, f in ipairs(frames) do
+            if f._events.UNIT_HEALTH then return true end
+        end
+        return false
+    end
+
+    -- Solo outdoors: never watches UNIT_HEALTH.
+    Load({ home = false, instance = false })
+    check(not HealthRegistered(), "health watch: unregistered when solo")
+
+    -- Group in dungeon with automation on: watches UNIT_HEALTH, drops it during boss encounters.
+    AutoParty()
+    check(HealthRegistered(), "health watch: registered in dungeon group")
+    FireEvent("ENCOUNTER_START", 1, "Boss", 1, 5)
+    check(not HealthRegistered(), "health watch: unregistered during boss encounter")
+    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+    check(HealthRegistered(), "health watch: re-registered after boss encounter")
+
+    -- Unticking wipe, turning automation off, or entering unticked place unregisters UNIT_HEALTH.
+    ns.SetAuto("triggers", "wipe", false)
+    check(not HealthRegistered(), "health watch: unregistered when wipe trigger unticked")
+    ns.SetAuto("triggers", "wipe", true)
+    check(HealthRegistered(), "health watch: re-registered when wipe trigger ticked")
+    Corp("auto off")
+    check(not HealthRegistered(), "health watch: unregistered when automation off")
+
+    -- Raid unticked by default: unregistered in raid.
+    Load({ home = true, raid = true, instance = "raid" })
+    check(not HealthRegistered(), "health watch: unregistered in raid by default")
+
+    -- Missed ENCOUNTER_END recovery: combat end, loot roll, and dying mid-fight.
+    AutoParty({ encounterAPI = true })
+    world.encounter = true
+    FireEvent("ENCOUNTER_START", 1, "Boss", 1, 5)
+    check(not HealthRegistered(), "missed encounter end: unregistered during fight")
+    world.encounter = false -- game never sent ENCOUNTER_END
+    FireEvent("PLAYER_REGEN_ENABLED")
+    check(HealthRegistered(), "missed encounter end: PLAYER_REGEN_ENABLED re-enables UNIT_HEALTH")
+
+    -- Boss loot arriving after IsEncounterInProgress flips false but before ENCOUNTER_END: no double post.
+    AutoParty({ encounterAPI = true })
+    world.encounter = true
+    FireEvent("ENCOUNTER_START", 1, "Boss", 1, 5)
+    world.encounter = false -- fight ended in game state just before ENCOUNTER_END arrives
+    world.lootQuality[41] = 3
+    FireEvent("START_LOOT_ROLL", 41, 60)
+    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+    RunTimers()
+    check(#sent == 1 and InPool(sent[1].msg, "celebrations") and HealthRegistered(),
+        "boss loot before ENCOUNTER_END: skipped so only the boss kill posts")
+
+    -- Missed ENCOUNTER_END (e.g. boss reset): after the brief grace window, later trash loot posts again.
+    AutoParty({ encounterAPI = true })
+    world.encounter = true
+    FireEvent("ENCOUNTER_START", 1, "Boss", 1, 5)
+    world.encounter = false
+    FireEvent("PLAYER_REGEN_ENABLED")
+    world.lootQuality[42] = 3
+    FireEvent("START_LOOT_ROLL", 42, 60); RunTimers()
+    check(#sent == 0, "missed encounter end: loot inside grace window still treated as boss loot")
+    now = now + 15
+    world.lootQuality[43] = 3
+    FireEvent("START_LOOT_ROLL", 43, 60); RunTimers()
+    check(#sent == 1 and InPool(sent[1].msg, "loot"), "missed encounter end: trash loot after grace window posts")
+
+    AutoParty({ encounterAPI = true })
+    world.encounter = true
+    FireEvent("ENCOUNTER_START", 1, "Boss", 1, 5)
+    world.dead.player = true
+    FireEvent("PLAYER_DEAD")
+    check(HealthRegistered(), "missed encounter end: dying mid-fight re-enables UNIT_HEALTH")
+    world.encounter = false -- boss resets without ENCOUNTER_END while player is dead, then rest of group wipes
+    for _, u in ipairs({ "party1", "party2", "party3", "party4" }) do world.dead[u] = true end
+    FireEvent("UNIT_HEALTH", "party4"); RunTimers()
+    check(#sent == 1, "missed encounter end: group wipe after player died still detected")
+end
+
+-- Arena lines leave out {enemy} (opponents can be the same faction), while battlegrounds include it.
+do
+    Load({ instance = "arena", zone = "Nagrand Arena", faction = "Alliance" })
+    Corp("off influencer"); Corp("on president")
+    local sawEnemy, sawArenaZone, leakedEnemy = false, false, false
+    for _ = 1, 200 do
+        ns.Post("celebrations", false, "INSTANCE_CHAT")
+        local msg = sent[#sent].msg
+        if msg:find("the Horde", 1, true) or msg:find("the Alliance", 1, true) then sawEnemy = true end
+        if msg:find("Nagrand Arena", 1, true) then sawArenaZone = true end
+        if msg:find("{enemy}", 1, true) then leakedEnemy = true end
+    end
+    check(not sawEnemy and not leakedEnemy and sawArenaZone,
+        "arena: omits opposing faction ({enemy}) while still using {zone}-only lines")
+end
+
+-- Pending boss wipe keeps its boss name even if the last survivor dies before the line posts.
+do
+    AutoParty({ zone = "Shadowfang Keep" })
+    Corp("off influencer"); Corp("on captain")
+    local origWipes = ns.personas.captain.wipes
+    ns.personas.captain.wipes = {}
+    ns.InvalidatePools()
+    world.dead.player, world.dead.party1, world.dead.party2, world.dead.party3 = true, true, true, true
+    world.dead.party4 = nil -- one survivor when ENCOUNTER_END fires
+    FireEvent("ENCOUNTER_START", 1, "Archmage Arugal", 1, 5)
+    FireEvent("ENCOUNTER_END", 1, "Archmage Arugal", 1, 5, 0)
+    -- Last survivor dies before Answer() runs: must NOT erase Archmage Arugal.
+    world.dead.party4 = true
+    FireEvent("UNIT_HEALTH", "party4")
+    RunTimers()
+    ns.personas.captain.wipes = origWipes
+    check(#sent == 1 and sent[1].msg:find("Archmage Arugal", 1, true),
+        "boss wipe: subsequent AllGroupDead() does not erase pending boss name")
+
+    -- Fallback boss name from ENCOUNTER_START when ENCOUNTER_END omits it.
+    AutoParty({ zone = "Shadowfang Keep" })
+    Corp("off influencer"); Corp("on captain")
+    local origCel = ns.personas.captain.celebrations
+    ns.personas.captain.celebrations = {}
+    ns.InvalidatePools()
+    FireEvent("ENCOUNTER_START", 1, "Baron Silverlaine", 1, 5)
+    FireEvent("ENCOUNTER_END", 1, "", 1, 5, 1)
+    RunTimers()
+    ns.personas.captain.celebrations = origCel
+    check(#sent == 1 and sent[1].msg:find("Baron Silverlaine", 1, true),
+        "boss kill: falls back to ENCOUNTER_START boss name when ENCOUNTER_END omits it")
+end
+
+-- Manual /corpding passes target's {class} cleanly (mixes in occasionally, never leaks).
+do
+    Load({ home = true })
+    Corp("off influencer"); Corp("on president")
+    world.guids.target = "BOB"
+    world.unitNames.target = "Bob"
+    world.levels.target = 60
+    world.classes.target = "Mage"
+    world.targetInGroup = true
+    local sawMage, sawNoMage, leakedClass = false, false, false
+    for _ = 1, 150 do
+        Run("CORPCELEBRATE_DING")
+        local msg = sent[#sent].msg
+        if msg:find("Mage", 1, true) then sawMage = true else sawNoMage = true end
+        if msg:find("{class}", 1, true) then leakedClass = true end
+    end
+    check(sawMage and sawNoMage and not leakedClass, "/corpding: mixes in {class} lines without leaking")
+end
+
+-- Preview includes places, context, and lateNight lines and fills loot with Cruel Barb.
+do
+    Load()
+    local sawBoss, sawZone, sawLootItem, sawClass, leakedAny = false, false, false, false, false
+    for _ = 1, 800 do
+        local text = ns.PreviewPersona("president") or ""
+        if text:find("Hogger", 1, true) then sawBoss = true end
+        if text:find("The Deadmines", 1, true) then sawZone = true end
+        if text:find("Cruel Barb", 1, true) then sawLootItem = true end
+        if text:find("Paladin", 1, true) then sawClass = true end
+        if text:find("{", 1, true) then leakedAny = true end
+    end
+    check(sawBoss and sawZone and sawLootItem and sawClass and not leakedAny,
+        "preview: includes places/context lines and fills all sample placeholders cleanly")
+end
+
+-- Stale triggerContext is cleared when a rival wins the claim.
+do
+    AutoParty()
+    Corp("off influencer"); Corp("on president")
+    FireEvent("ENCOUNTER_END", 1, "Edwin VanCleef", 1, 5, 1)
+    RunNextTimer() -- we claim
+    FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Aaron-RealmA") -- rival wins
+    RunTimers()
+    check(#sent == 0, "stale context: rival won first kill")
+    now = now + 60
+    -- Next win has no boss name; old boss name must not leak into it.
+    local leakedOldBoss = false
+    for _ = 1, 40 do
+        FireEvent("ENCOUNTER_END", 2, "", 1, 5, 1)
+        RunTimers()
+        if sent[#sent] and sent[#sent].msg:find("Edwin VanCleef", 1, true) then leakedOldBoss = true end
+        now = now + 60
+    end
+    check(not leakedOldBoss, "stale context: old boss name cleared after losing claim")
+end
+
+-- Context/location lines surface ~30% of the time when fresh, even on large personas like Influencer.
+do
+    local specialHits, trials = 0, 250
+    for _ = 1, trials do
+        Load({ instance = "party", zone = "The Deadmines" })
+        local line = ns.PickMessage("celebrations", "dungeon", { boss = "Edwin VanCleef", zone = "The Deadmines" }, false)
+        if line and (line:find("{boss}", 1, true) or line:find("{zone}", 1, true)) then
+            specialHits = specialHits + 1
+        end
+    end
+    check(specialHits >= 45 and specialHits <= 110,
+        "special weighting: Influencer dungeon boss line shows ~30% on fresh pool (got " .. specialHits .. "/" .. trials .. ")")
+end
 
 print(string.format("%d/%d checks passed", checks - failures, checks))
 os.exit(failures == 0 and 0 or 1)

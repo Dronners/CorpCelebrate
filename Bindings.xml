@@ -1,0 +1,23 @@
+<Bindings>
+    <Binding name="CORPCELEBRATE_WIN" header="CORPCELEBRATE" category="ADDONS">
+        CorpCelebrate_RunCommand("win")
+    </Binding>
+    <Binding name="CORPCELEBRATE_WIPE" category="ADDONS">
+        CorpCelebrate_RunCommand("wipe")
+    </Binding>
+    <Binding name="CORPCELEBRATE_LOOT" category="ADDONS">
+        CorpCelebrate_RunCommand("loot")
+    </Binding>
+    <Binding name="CORPCELEBRATE_PULL" category="ADDONS">
+        CorpCelebrate_RunCommand("pull")
+    </Binding>
+    <Binding name="CORPCELEBRATE_AFK" category="ADDONS">
+        CorpCelebrate_RunCommand("afk")
+    </Binding>
+    <Binding name="CORPCELEBRATE_FIRE" category="ADDONS">
+        CorpCelebrate_RunCommand("fire")
+    </Binding>
+    <Binding name="CORPCELEBRATE_DING" category="ADDONS">
+        CorpCelebrate_RunCommand("ding")
+    </Binding>
+</Bindings>

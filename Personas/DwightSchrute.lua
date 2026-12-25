@@ -74,16 +74,16 @@ ns.RegisterPersona({
 
     gifts = {
         "Thank you for the {item}. I will pay you back in beets. Good beets.",
-        "Thank you for the {item}. Fact: you are now my friend.",
-        "Thanks for the {item}. It was excellent. I do not use that word lightly.",
-        "Thank you for the {item}. This is noted in my ledger, under 'allies'.",
+        "Thank you for the {item}. A generous ration. I tested it for poison and found none.",
+        "Thanks for the {item}. Superior provisions. I do not use that word lightly.",
+        "Thank you for the {item}. You have earned one Schrute Buck. Do not waste it.",
     },
 
     favours = {
-        "Thank you for {favour}. I will pay you back in beets. Good beets.",
-        "Thank you for {favour}. Fact: you are now my friend.",
-        "Thanks for {favour}. It was excellent. I do not use that word lightly.",
-        "Thank you for {favour}. This is noted in my ledger, under 'allies'.",
+        "Thank you for {favour}. Fact: you are now my ally. I owe you one rescue.",
+        "Thank you for {favour}. By Schrute law, I am now honour-bound to guard your flank.",
+        "Thanks for {favour}. Efficient. Tactical. You would survive a winter on my farm.",
+        "Thank you for {favour}. This has been recorded in my ledger, under 'trusted'.",
     },
 
     dings = {
@@ -100,5 +100,52 @@ ns.RegisterPersona({
         "I am level {level}. All of you should be slightly more afraid. Go on. I'll wait.",
         "Level {level}. My grandfather reached this level by the age of six. I have brought shame and also glory.",
         "I have reached level {level}. I will now celebrate with one beet, eaten in silence, facing the door.",
+    },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "Fact: {boss} has been neutralized and {zone} is now under Schrute jurisdiction. Now skin it.",
+            },
+            wipes = {
+                "Pathetic. {boss} defeated us in {zone}. Drop and give me twenty corpse runs.",
+            },
+        },
+        raid = {
+            celebrations = {
+                "A full raid phalanx in {zone}, and {boss} fell as predicted. I am upgrading this raid to 'adequate'.",
+            },
+            wipes = {
+                "An entire raid wiped by {boss} in {zone}. If this were Schrute Farms, you would all sleep in the barn.",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "Total regional dominance in {zone}. Clearly {enemy} are weak and their posture is terrible.",
+            },
+            wipes = {
+                "False. We did not get wiped by {enemy} in {zone}. We performed a tactical withdrawal to confuse them.",
+            },
+        },
+        world = {
+            celebrations = {
+                "Outdoor combat in {zone}: concluded. The perimeter is secure. Resume harvesting beets.",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "Question: which item is best? {item}, once it is safely confiscated into my inventory. Pass.",
+        },
+        dings = {
+            "Congratulations, {name}, on level {level}. Fact: an adequate {class} is useful on the farm.",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "It is past midnight and we are wiping. Sleep is for the weak. Also, I am slightly drowsy.",
+        },
     },
 })

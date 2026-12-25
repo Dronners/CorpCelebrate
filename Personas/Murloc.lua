@@ -78,17 +78,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Mrglglgl! (Translation: thank you for the {item}. The sea is grateful.)",
-        "Mrgl mrgl! (Translation: many thanks for the {item}. We will remember you at the next tide.)",
-        "Glrrgl! (Translation: cheers for the {item}. You are a friend of the shoreline.)",
-        "Mrrrggl! (Translation: thank you for the {item}. A fish has been set aside for you.)",
+        "Mrglglgl! (Translation: thank you for the {item}. Not fish, yet surprisingly delicious.)",
+        "Mrgl mrgl! (Translation: many thanks for the {item}. You have fed the shoreline.)",
+        "Glrrgl! (Translation: cheers for the {item}. Far fresher than what washes up on the beach.)",
+        "Mrrrggl! (Translation: thank you for the {item}. A lightly used clam has been set aside for you.)",
     },
 
     favours = {
         "Mrglglgl! (Translation: thank you for {favour}. The sea is grateful.)",
         "Mrgl mrgl! (Translation: many thanks for {favour}. We will remember you at the next tide.)",
-        "Glrrgl! (Translation: cheers for {favour}. You are a friend of the shoreline.)",
-        "Mrrrggl! (Translation: thank you for {favour}. A fish has been set aside for you.)",
+        "Glrrgl! (Translation: cheers for {favour}. You saved me a very damp walk.)",
+        "Mrrrggl! (Translation: thank you for {favour}. Twelve of my colleagues will NOT aggro you today.)",
     },
 
     dings = {
@@ -105,5 +105,52 @@ ns.RegisterPersona({
         "Mrgl! (Translation: I am now level {level}. I have more scales and more direct reports.)",
         "MRGLGLGLGL! (Translation: level {level}! I'd like to thank the tide, which has always been there, twice a day.)",
         "Rrrgl glub. (Translation: I've been promoted to level {level}. I'm moving to a slightly deeper puddle.)",
+    },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "Mrglglgl! (Translation: {boss} is down in {zone}. Way too dry in here, let's loot and leave.)",
+            },
+            wipes = {
+                "Mrrrgl... (Translation: {boss} wiped us in {zone}. I'm retreating to the nearest puddle.)",
+            },
+        },
+        raid = {
+            celebrations = {
+                "MRGLGLGL! (Translation: a whole raid of colleagues in {zone} and {boss} is finished. Almost as many of us as on a beach!)",
+            },
+            wipes = {
+                "Glub. (Translation: {boss} wiped the entire raid in {zone}. Even twelve extra murlocs wouldn't have saved that.)",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "Mrgl mrgl! (Translation: total victory over {enemy} in {zone}! We ran at them screaming and it worked!)",
+            },
+            wipes = {
+                "Grrrgl! (Translation: {enemy} flattened us in {zone}. I'm filing a formal complaint with the tide.)",
+            },
+        },
+        world = {
+            celebrations = {
+                "Mrglgl! (Translation: lovely outdoor win in {zone}. Still far too far from the coast.)",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "Mrgl?! (Translation: is anyone rolling on {item}, or can I put it in my mouth?)",
+        },
+        dings = {
+            "Mrglglgl! (Translation: congratulations to {name} on level {level}! Our favourite {class} on the shoreline!)",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "Mrrrgl... (Translation: it's past midnight and we're wiping. Even the tide has gone to sleep.)",
+        },
     },
 })

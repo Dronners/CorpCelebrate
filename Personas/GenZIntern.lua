@@ -62,11 +62,11 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "Thank you for {buff}! That's so sweet, I might cry at my desk.",
-        "Thank you for {buff}, bestie. You didn't have to and I really appreciate it.",
-        "Omg thank you for {buff}! Faith in people: restored.",
+        "Thank you for {buff}! That's so sweet, I might actually cry at my desk.",
+        "Thank you for {buff}, bestie. You didn't have to and I'm obsessed.",
+        "Omg thank you for {buff}! Faith in humanity: briefly restored.",
         "Thank you for {buff}! That's the nicest thing that's happened all shift.",
-        "Thank you for {buff}! You're a genuinely nice person.",
+        "Thank you for {buff}! No cap, you're carrying the vibes of this whole zone.",
     },
 
     campfire = {
@@ -78,17 +78,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Thank you for {item}! This is going straight on my story.",
-        "Thank you for {item}, you absolute legend.",
-        "Omg, thank you for {item}! Nobody at work even knows my name.",
-        "Cheers for {item}! That's so kind of you.",
+        "Thank you for the {item}! Honestly better benefits than my actual job.",
+        "Thank you for the {item}! Free snacks are my love language, you absolute legend.",
+        "Omg, thank you for the {item}! This is going straight on my story.",
+        "Cheers for the {item}! Keeping me fed and hydrated on company time.",
     },
 
     favours = {
-        "Thank you for {favour}! You seriously saved my whole day.",
-        "Thank you for {favour}, you absolute legend.",
-        "Omg, thank you for {favour}! Nobody at work even knows my name.",
-        "Cheers for {favour}! That's so kind of you.",
+        "Thank you for {favour}! You seriously saved my whole shift.",
+        "Thank you for {favour}, you absolute legend. Walking is not in my job description.",
+        "Omg, thank you for {favour}! Nobody at work would ever save me like that.",
+        "Cheers for {favour}! Protecting my peace and my time, love that for me.",
     },
 
     dings = {
@@ -105,5 +105,52 @@ ns.RegisterPersona({
         "Level {level}! I'll be expecting a pay rise by Friday.",
         "Just hit level {level}. That's enough growth for today, logging off.",
         "Level {level}, no cap. Mum, I made it.",
+    },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "{boss} is dead and {zone} could literally have been an email. Still logging off at five.",
+            },
+            wipes = {
+                "Getting wiped by {boss} in {zone} gave me the biggest ick. Updating my LinkedIn.",
+            },
+        },
+        raid = {
+            celebrations = {
+                "Not the entire raid actually locking in and deleting {boss} in {zone}. Main character era.",
+            },
+            wipes = {
+                "A full-raid wipe to {boss} in {zone} is deeply toxic for my mental health. Taking tomorrow off.",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "We ate {zone} and left no crumbs. Honestly {enemy} need to log off.",
+            },
+            wipes = {
+                "Why are {enemy} in {zone} doing way too much. Honestly embarrassing for them.",
+            },
+        },
+        world = {
+            celebrations = {
+                "Touched grass in {zone} and still got the win. Love that for us.",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "Not me rolling Need on {item} for purely emotional reasons. That's the drip.",
+        },
+        dings = {
+            "Congrats {name} on level {level}! Best {class} in the group, no cap.",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "It's literally past midnight and we're still wiping. My therapist is going to hear about this.",
+        },
     },
 })

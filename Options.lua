@@ -156,8 +156,9 @@ local function PersonaSummary()
         if ns.IsPersonaEnabled(id) then ticked = ticked + 1 end
         if ns.personas[id].enabledByDefault then default = default or ns.personas[id].name end
     end
-    if ticked == 0 then return "none ticked, so " .. (default or "the default") .. " is used" end
-    return string.format("%d of %d ticked", ticked, #ns.personaOrder)
+    local suffix = ns.IsPerCharacterPersonas and ns.IsPerCharacterPersonas() and " (this character)" or ""
+    if ticked == 0 then return "none ticked, so " .. (default or "the default") .. " is used" .. suffix end
+    return string.format("%d of %d ticked%s", ticked, #ns.personaOrder, suffix)
 end
 
 local function BuildMainPage()
@@ -257,19 +258,28 @@ local function BuildMainPage()
     for _, group in ipairs(ns.PersonaGroups()) do AddGroup(group) end
     content:SetHeight(math.max(1, -rowY))
 
+    local tickAll = AddButton(panel, 120, "Tick all", function() ns.SetAllPersonas(true) end)
+    tickAll:SetPoint("BOTTOMLEFT", 16, 12)
+    local untickAll = AddButton(panel, 120, "Untick all", function() ns.SetAllPersonas(false) end)
+    untickAll:SetPoint("LEFT", tickAll, "RIGHT", 8, 0)
+    local perChar
+    if ns.SetPerCharacterPersonas then
+        perChar = AddCheckbox(panel, 0, 0, "Separate for this character", function(on)
+            ns.SetPerCharacterPersonas(on)
+        end)
+        perChar:ClearAllPoints()
+        perChar:SetPoint("LEFT", untickAll, "RIGHT", 16, 0)
+    end
+
     local function Refresh()
         SyncContentWidth()
         summary:SetText("|cff999999" .. PersonaSummary() .. "|r")
+        if perChar then perChar:SetChecked(ns.IsPerCharacterPersonas()) end
         for id, cb in pairs(checkboxes) do
             cb:SetChecked(ns.IsPersonaEnabled(id))
         end
         for _, refresh in ipairs(refreshGroups) do refresh() end
     end
-
-    local tickAll = AddButton(panel, 120, "Tick all", function() ns.SetAllPersonas(true) end)
-    tickAll:SetPoint("BOTTOMLEFT", 16, 12)
-    local untickAll = AddButton(panel, 120, "Untick all", function() ns.SetAllPersonas(false) end)
-    untickAll:SetPoint("LEFT", tickAll, "RIGHT", 8, 0)
 
     -- Settings are saved as soon as something is clicked, so commit has nothing to do.
     panel.OnCommit = function() end

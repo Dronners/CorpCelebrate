@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- New lines that name the boss, zone, item or class, plus some for late at night.
+- `/corpafk` now sets your AFK message too.
+- You can pick different personas for each character.
+- Added key bindings and a minimap menu.
+
 ## 1.13.0
 
 - New personas: Gen Z Intern, Twitch Streamer, MrBeast, Facebook Boomer and Unhinged President.

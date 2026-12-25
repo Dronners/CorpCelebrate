@@ -33,6 +33,7 @@ ns.RegisterPersona({
         "Somebody leaked our strategy to the boss. I'm suing. Everyone.",
         "Do you know how many failed rockets it took to get to the moon? I don't either, I pay a guy to know. Fix it.",
         "I'm pulling our entire healing budget and reallocating it into a proprietary AI that tells us why we died.",
+        "Comparing this wipe to a tragedy is unfair. Tragedies happen to regular people, whereas this happened to me.",
     },
 
     loot = {
@@ -79,17 +80,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Thank you for the {item}. You're a visionary, and I don't call many people that. Just me.",
-        "Thanks for the {item}. You're making the world a better place, and I mean that.",
-        "Many thanks for the {item}. I'm moved. Genuinely. The keynote will mention you.",
-        "Thank you for the {item}. A small gesture, a giant leap for hydration. Let's talk.",
+        "Thank you for the {item}. You're a visionary of hospitality, and I don't call many people that. Just me.",
+        "Thanks for the {item}. You're disrupting hunger and making my corner of the world a better place.",
+        "Many thanks for the {item}. Better than my private chef's artisan bone broth. Don't tell him.",
+        "Thank you for the {item}. A small snack, a giant leap for hydration. Let's talk.",
     },
 
     favours = {
-        "Thank you for {favour}. You're a visionary, and I don't call many people that. Just me.",
-        "Thanks for {favour}. You're making the world a better place, and I mean that.",
-        "Many thanks for {favour}. I'm moved. Genuinely. The keynote will mention you.",
-        "Thank you for {favour}. A small gesture, a giant leap for humanity. Let's talk.",
+        "Thank you for {favour}. Saving a visionary is a thankless job, yet here you are.",
+        "Thanks for {favour}. You've kept the mission alive, and I mean that sincerely.",
+        "Many thanks for {favour}. I'm moved. Genuinely. The keynote will mention you briefly.",
+        "Thank you for {favour}. Seamless logistics. I'd acquire your entire operation on the spot.",
     },
 
     dings = {
@@ -106,5 +107,52 @@ ns.RegisterPersona({
         "I've reached level {level}. It isn't about me. But I've hired a string quartet, and they only know my name.",
         "I am now level {level}. I'd like to thank the team, all of whom have been reassigned.",
         "Level {level}. I don't want to live in a world where somebody else levels up better than I do.",
+    },
+
+    places = {
+        dungeon = {
+            celebrations = {
+                "We just disrupted {zone} and made {boss} completely obsolete. Investors, form an orderly queue.",
+            },
+            wipes = {
+                "{boss} in {zone} was merely a beta test with brutally honest user feedback. We'll iterate.",
+            },
+        },
+        raid = {
+            celebrations = {
+                "This raid in {zone} proves what happens when an entire organisation aligns behind one visionary: me. Goodbye, {boss}.",
+            },
+            wipes = {
+                "I'm shutting down {zone}, suing {boss}, and replacing this entire raid with a proprietary AI.",
+            },
+        },
+        pvp = {
+            celebrations = {
+                "We didn't just win {zone}. We crushed {enemy} and absorbed their market share.",
+            },
+            wipes = {
+                "Clearly {enemy} in {zone} stole our intellectual property. My lawyers are already zoning in.",
+            },
+        },
+        world = {
+            celebrations = {
+                "Making {zone} a better place, one outdoor disruption at a time. You're welcome, Azeroth.",
+            },
+        },
+    },
+
+    context = {
+        loot = {
+            "Loot should be open source. Except {item}. {item} is proprietary, and it belongs in my bags.",
+        },
+        dings = {
+            "Congratulations to {name} on level {level}! Truly a visionary {class}. Please quote me.",
+        },
+    },
+
+    lateNight = {
+        wipes = {
+            "It's past midnight and we're wiping. Even my spiritual advisor is asleep, and I pay him to stay awake.",
+        },
     },
 })
