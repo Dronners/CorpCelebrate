@@ -56,6 +56,7 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines,
 | Extremely online | **Gen Z Intern** | No cap, this raid could have been an email. Logs off at five. | 66 |
 |  | **Twitch Streamer** | Talks to chat. Did you clip that? Smash that follow button. | 66 |
 |  | **MrBeast** | Last one out of the fire wins. Subscribe. | 66 |
+|  | **Facebook Boomer** | Types with far too many dots... Regards, Keith | 66 |
 
 Only the LinkedIn Influencer is ticked to start with. If you untick everything, it's used anyway, so the commands always have something to say.
 

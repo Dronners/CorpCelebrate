@@ -34,6 +34,7 @@ Personas\AirlineCaptain.lua
 Personas\GenZIntern.lua
 Personas\TwitchStreamer.lua
 Personas\MrBeast.lua
+Personas\FacebookBoomer.lua
 Automation.lua
 Thanks.lua
 Options.lua
