@@ -62,7 +62,7 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "Thank you for {buff}. That's plus 10 DKP. You're not in the guild, but I've started you a row.",
+        "Thank you for {buff}. That's plus 10 DKP. You're not even in the guild, but you've earned it.",
         "Thank you for {buff}! Without being asked, too. I've been begging my own raid since March. Plus 20 DKP.",
         "Thank you for {buff}. We're recruiting, by the way. There's only a short exam.",
         "Thank you for {buff}. Right person, right time, no reminder needed. I've had to sit down.",

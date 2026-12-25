@@ -101,7 +101,7 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "Stormwind Head Office thanks you for {buff}. The King has been informed. He said \"who?\", but warmly.",
+        "Stormwind Head Office thanks you for {buff}. The King has been informed, and is very grateful.",
         "By the Light, {buff}! Thank you. A certificate is on its way to you by gryphon.",
         "Thank you for {buff}. In recognition, you may now use the good chairs in Stormwind Keep.",
         "Thank you for {buff}! Your kindness has been minuted, stamped and filed in triplicate.",
@@ -124,7 +124,7 @@ ns.RegisterPersona({
     },
 
     favours = {
-        "Stormwind Head Office thanks you for {favour}. The King has been informed, and asked who I was.",
+        "Stormwind Head Office thanks you for {favour}. The King has been informed, and I'm very grateful.",
         "Thank you for {favour}, citizen. A commemorative lanyard is on its way, in triplicate.",
         "Many thanks for {favour}. It's been logged under 'miracles', and then under 'expenses'.",
         "For the Alliance, thank you for {favour}! You're a true friend of Stormwind.",
@@ -137,7 +137,7 @@ ns.RegisterPersona({
         "Congratulations to {name} on level {level}! The gnomes have built you a cake. Stand well back from it.",
         "Well done, {name}, on level {level}! Magni Bronzebeard calls that 'nae bad', which is very high praise.",
         "Hear ye! Congratulations to {name} on level {level}! Stormwind has declared a half day in your honour.",
-        "Congratulations on level {level}, {name}. SI:7 knew it was coming, and sends its regards.",
+        "Congratulations on level {level}, {name}. All of Stormwind is proud of you.",
     },
 
     mydings = {

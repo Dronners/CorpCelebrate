@@ -92,7 +92,7 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "Congratulations to {name}, who has now arrived at level {level}. A very good service.",
+        "Congratulations to {name}, who has now arrived at level {level}. What an excellent journey.",
         "This is a passenger announcement: congratulations, {name}, on your upgrade to level {level}.",
         "Congratulations, {name}! Please come to the information desk to celebrate your level {level}.",
         "Well done, {name}, on level {level}! This service is now departing for even greater things.",

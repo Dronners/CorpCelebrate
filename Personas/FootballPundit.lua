@@ -62,9 +62,9 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "Thank you for {buff}! What a ball that is, Clive! They've picked me out from nowhere!",
-        "Thank you for {buff}. You can't teach that, Gary. That's pure instinct.",
-        "Thank you for {buff}! What an assist, right into my path. I couldn't miss.",
+        "Thank you for {buff}! Out of nowhere, as well. Top class!",
+        "Thank you for {buff}. You can't teach that, Gary. That's pure class.",
+        "Thank you for {buff}! What a team player. Lovely stuff.",
         "Thank you for {buff}! On a free transfer! In this market! Unbelievable business.",
         "Thank you for {buff}. It's been a game of two halves for me today, and you've just won me the second one.",
     },

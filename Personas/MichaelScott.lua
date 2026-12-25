@@ -92,20 +92,20 @@ ns.RegisterPersona({
         "Thank you for the {item}! You're a hero! An actual hero! I'm telling everyone!",
         "Thanks for the {item}! I'm making you employee of the month! It's a promotion!",
         "Thank you so much for the {item}! You're my new favourite person! Don't tell Toby.",
-        "Cheers for the {item}! I'd give you a Dundie for this. The good Dundie.",
+        "Cheers for the {item}! I'd give you an award for this. The good one.",
     },
 
     favours = {
         "Thank you for {favour}! You're a hero! An actual hero! I'm telling everyone!",
         "Thanks for {favour}! I'm making you employee of the month! It's a promotion!",
         "Thank you so much for {favour}! You're my new favourite person! Don't tell Toby.",
-        "Cheers for {favour}! I'd give you a Dundie for this. The good Dundie.",
+        "Cheers for {favour}! I'd give you an award for this. The good one.",
     },
 
     dings = {
         "Congratulations, {name}, on level {level}! They grow up so fast! I'm so proud!",
         "EVERYBODY STOP WORKING! Congratulations to {name} on level {level}! We're having cake!",
-        "Congratulations, {name}! Level {level}! I'm giving you a Dundie! The good one!",
+        "Congratulations, {name}! Level {level}! I'm giving you an award! The good one!",
         "Congratulations on level {level}, {name}! I'm so happy for you! And not at all jealous!",
         "Well done, {name}, level {level}! I'm not crying. Okay, I'm crying. Happy crying.",
         "Congratulations, {name}, on level {level}! I've booked a clown! The clown is me!",

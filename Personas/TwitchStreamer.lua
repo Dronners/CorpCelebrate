@@ -62,9 +62,9 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "Thank you for {buff}! W stranger. Chat, spam W!",
+        "Thank you for {buff}! What a lovely stranger! Chat, show some love!",
         "Thank you so much for {buff}! That's going in the highlights.",
-        "No way, thank you for {buff}! You're a real one.",
+        "No way, thank you for {buff}! You're so kind.",
         "Thank you for {buff}! Chat, this is how you treat a person.",
         "Thank you for {buff}! Honestly better than a gifted sub.",
     },
@@ -79,26 +79,26 @@ ns.RegisterPersona({
 
     gifts = {
         "Thank you for {item}! Biggest donation of the night!",
-        "W gift! Thank you for {item}, you legend.",
+        "What a gift! Thank you for {item}, you legend.",
         "Chat, look! Thank you for {item}! You're too kind.",
         "Thank you for {item}! I'm not crying, the webcam's just blurry.",
     },
 
     favours = {
-        "Thank you for {favour}! Biggest W of the whole stream!",
-        "W human! Thank you for {favour}, you legend.",
+        "Thank you for {favour}! Best thing that's happened all stream!",
+        "What a great human! Thank you for {favour}, you legend.",
         "Chat, look! Thank you for {favour}! You're too kind.",
         "Thank you for {favour}! You just saved the stream.",
     },
 
     dings = {
-        "Congrats {name} on level {level}! W in the chat!",
+        "Congrats {name} on level {level}! That's a massive win!",
         "Grats {name}! Level {level}! Somebody clip that glow!",
-        "Congratulations {name}! Level {level}! Huge W, huge!",
+        "Congratulations {name}! Level {level}! That's huge, well played!",
         "Well done {name}, level {level}! Chat, spam hearts!",
-        "Congrats on level {level}, {name}! Absolutely cracked.",
-        "Grats {name}, level {level}! New follower goal: you.",
-        "CONGRATS {name}! Level {level}! Pog! Pog! Pog!",
+        "Congrats on level {level}, {name}! You're unstoppable.",
+        "Grats {name}, level {level}! I'm officially a fan.",
+        "CONGRATS {name}! Level {level}! Chat is going wild!",
     },
 
     mydings = {

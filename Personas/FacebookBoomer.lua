@@ -81,24 +81,24 @@ ns.RegisterPersona({
         "Thank you for {item}... you shouldn't have... I mean it, what is it",
         "Thank you for {item}... very kind... I'll send a card",
         "Thank you for {item}... I'll keep it for best... Regards, Keith",
-        "Cheers for {item}... Barbara will be thrilled... she won't",
+        "Cheers for {item}... I'll be telling Barbara how kind you were",
     },
 
     favours = {
         "Thank you for {favour}... very kind of you... Regards, Keith",
         "Thank you for {favour}... and they say there's no community spirit left",
         "Thank you for {favour}... I'd give you petrol money but I haven't any",
-        "Cheers for {favour}... I'd have walked... I did it every day as a boy",
+        "Cheers for {favour}... you've saved my poor knees",
     },
 
     dings = {
         "Well done {name} on level {level}... your mother must be so proud... sent from my iPad",
         "Congratulations {name}... level {level}... they grow up so fast",
-        "Well done {name}... level {level} already... you weren't even born yesterday... or were you",
+        "Well done {name}... level {level} already... where does the time go",
         "Congratulations on level {level}, {name}... time to think about a pension",
         "Well done, {name}, on level {level}... get yourself a proper job next",
         "Congratulations {name}!!! level {level}!!! sorry, my finger stuck",
-        "Congratulations to {name} on level {level}... HAPPY BIRTHDAY ... wrong one... Keith",
+        "Congratulations to {name} on level {level}... I'd send a card but stamps are so dear... Keith",
     },
 
     mydings = {

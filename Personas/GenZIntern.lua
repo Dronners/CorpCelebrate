@@ -63,10 +63,10 @@ ns.RegisterPersona({
 
     thanks = {
         "Thank you for {buff}! That's so sweet, I might cry at my desk.",
-        "Thank you for {buff}, bestie. You didn't have to but you ate.",
+        "Thank you for {buff}, bestie. You didn't have to and I really appreciate it.",
         "Omg thank you for {buff}! Faith in people: restored.",
         "Thank you for {buff}! That's the nicest thing that's happened all shift.",
-        "Thank you for {buff}! Huge green flag behaviour.",
+        "Thank you for {buff}! You're a genuinely nice person.",
     },
 
     campfire = {
@@ -79,23 +79,23 @@ ns.RegisterPersona({
 
     gifts = {
         "Thank you for {item}! This is going straight on my story.",
-        "Thank you for {item}, you absolute green flag.",
+        "Thank you for {item}, you absolute legend.",
         "Omg, thank you for {item}! Nobody at work even knows my name.",
-        "Cheers for {item}! That's so real of you.",
+        "Cheers for {item}! That's so kind of you.",
     },
 
     favours = {
         "Thank you for {favour}! You seriously saved my whole day.",
-        "Thank you for {favour}, you absolute green flag.",
+        "Thank you for {favour}, you absolute legend.",
         "Omg, thank you for {favour}! Nobody at work even knows my name.",
-        "Cheers for {favour}! That's so real of you.",
+        "Cheers for {favour}! That's so kind of you.",
     },
 
     dings = {
-        "Congrats {name} on level {level}! You ate that.",
-        "Congratulations {name}, level {level}! It's giving promotion.",
+        "Congrats {name} on level {level}! You absolutely smashed it.",
+        "Congratulations {name}, level {level}! So proud of you, honestly.",
         "Grats {name}! Level {level} and not even burnt out. Teach me.",
-        "Well done {name}! Level {level}! Main character behaviour.",
+        "Well done {name}! Level {level}! Big day for you, love that.",
         "Congrats on level {level}, {name}! We love to see it.",
         "Grats {name}, level {level}! Go ask for a raise immediately.",
         "Congratulations {name}! Level {level}, no cap, that's huge.",

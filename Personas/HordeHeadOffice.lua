@@ -133,7 +133,7 @@ ns.RegisterPersona({
         "Congratulations, {name}! You've been promoted to level {level}. There is feasting in meeting room two.",
         "Strength and honour to {name}! Well done on level {level}! The goblins have sent a card.",
         "Congratulations on level {level}, {name}! The tauren wept. The trolls danced.",
-        "ZUG ZUG, {name}! Well done on level {level}! The Warchief has approved you one extra chair.",
+        "ZUG ZUG, {name}! Well done on level {level}! The Warchief is very impressed.",
         "Congratulations, {name}, on level {level}! Orgrimmar is stronger for it.",
     },
 

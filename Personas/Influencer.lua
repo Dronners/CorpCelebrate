@@ -312,19 +312,19 @@ ns.RegisterPersona({
 
     dings = {
         "Huge congratulations to {name} on being promoted to level {level}! No pay rise, but what a journey. Agree?",
-        "Congratulations, {name}, on level {level}! Yesterday you weren't. Today you are. Let that sink in.",
+        "Congratulations, {name}, on level {level}! You worked hard for that. Let that sink in.",
         "Congratulations to {name} on level {level}! I cried. Then I wrote a post about it. #Inspired",
         "Well done, {name}, on stepping up to level {level}. So proud to be in your network.",
-        "Congrats on your work anniversary, {name}! Sorry, level {level}. Congrats on level {level}!",
+        "Congrats, {name}, on reaching level {level}! What a proud day for all of us. Agree?",
         "Congratulations on level {level}, {name}! 99% of people never stop to celebrate. Be the 1%. #Leadership",
         "Congratulations, {name}! Reaching level {level} is what resilience looks like. Agree?",
         "Congratulations, {name}, on level {level}! Please add it to your profile so I can like it.",
         "Well done, {name}! Level {level} already. They grow up so fast when you micromanage them.",
         "Congrats {name} on level {level}! This calls for a 15-part post about what I taught you.",
         "Congratulations, {name}! Level {level}. Your hard work has been noticed, and will be rewarded with more work.",
-        "Grats {name} on level {level}! Excited to see where you take this role.",
-        "Congratulations, {name}, on level {level}! I'm in. I'll take 20% of your next one.",
-        "Well done, {name}! Level {level}! You're hired!",
+        "Grats {name} on level {level}! Excited to see how far you go.",
+        "Congratulations, {name}, on level {level}! If this was Dragons' Den, I'd invest in you.",
+        "Well done, {name}, on reaching level {level}! Brilliant work. You're hired!",
     },
 
     mydings = {

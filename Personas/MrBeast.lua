@@ -62,7 +62,7 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "Thank you for {buff}! You just won a private island! (You didn't.)",
+        "Thank you for {buff}! I'd give you a private island if I had a spare one!",
         "Thank you for {buff}! That is the nicest thing in the whole video!",
         "NO WAY! Thank you for {buff}! You're amazing!",
         "Thank you for {buff}! You did that for free?! INSANE!",
@@ -95,10 +95,10 @@ ns.RegisterPersona({
         "CONGRATULATIONS {name}! Level {level}! That's INSANE!",
         "Congrats {name}! Level {level}! You won the challenge!",
         "Well done {name}, level {level}! Somebody get them a giant cheque!",
-        "Congratulations {name}! Level {level}! You're now allowed out of the cube!",
+        "Congratulations {name}! Level {level}! What an amazing thing to do!",
         "Congratulations on level {level}, {name}! Confetti cannons, GO!",
-        "Congrats {name}, level {level}! Double it and go again!",
-        "WELL DONE {name}! Level {level}! Only one in a million... sort of!",
+        "Congrats {name}, level {level}! Now go for double!",
+        "WELL DONE {name}! Level {level}! You're one in a million!",
     },
 
     mydings = {
