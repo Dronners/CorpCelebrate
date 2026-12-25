@@ -11,13 +11,13 @@ ns.RegisterPersona({
         "We didn't just kill a boss. We made Azeroth a better place, through scalable synergy and disruptive violence.",
         "Today we disrupted the boss-killing space. Tomorrow? We disrupt the concept of bosses.",
         "That was a paradigm-shifting, blockchain-adjacent, AI-enabled boss kill. Investors, please form a queue.",
-        "Huge win. My spiritual advisor predicted this. He's also a dolphin. Long story.",
+        "Huge win. My spiritual advisor predicted this. He charges extra for predictions.",
         "Let's take a moment of mindful silence to honour the boss's data. Okay, that's enough. Loot.",
         "We moved fast and we broke things. Mainly the boss. Ship it.",
         "This kill will be the centrepiece of my keynote. Black turtleneck. Dramatic pause. Standing ovation.",
         "Our kill-to-wipe ratio is now best in category. I'm announcing a Series B.",
         "Congratulations, team. You are all now founding members of a boss-free future.",
-        "Consider the dragon. Thousands of years old, apex predator. Like the dinosaur, obsolete. We are the meteor. Also, subscribe to our newsletter.",
+        "Consider that boss. Big, old, scary. Like a fax machine, now obsolete. We are email. Please subscribe to our newsletter.",
         "This kill proves our guild is Carbon Neutral. Mostly because the mage's corpse isn't emitting anything anymore.",
     },
 
@@ -37,15 +37,15 @@ ns.RegisterPersona({
 
     loot = {
         "This loot is going to make the world a better place. My world. Specifically, my bags.",
-        "I'm not taking the sword. I'm acquiring its team and rebranding it.",
+        "I'm not taking that. I'm acquiring its team and rebranding it.",
         "Loot should be open source. Except this piece. This one's proprietary.",
         "I'll be rolling on that as part of our strategic realignment towards me.",
         "We're democratising loot. Everyone gets a vote. My vote counts for 51 percent.",
-        "Lost the roll? I'll just build a competitor sword. Ours will be better. Eventually. After funding.",
-        "That trinket is the future, and I am the future's largest shareholder.",
+        "If I lose this roll, I'll just build a competitor. Ours will be better. Eventually. After funding.",
+        "That item is the future, and I am the future's largest shareholder.",
         "Don't think of it as me winning loot. Think of it as an exit.",
         "I've copyrighted the colour purple. Every time an epic drops, you owe me a licensing fee.",
-        "Give me the trinket. If I don't get it, I will buy the dungeon, turn it into a parking lot, and vendor your mount.",
+        "Give me that. If I don't get it, I will buy the dungeon, turn it into a parking lot, and vendor your mount.",
     },
 
     pulls = {
@@ -75,7 +75,7 @@ ns.RegisterPersona({
     campfire = {
         "Fire. Community. Warmth. I'd like to announce that I have invented all three.",
         "I don't want to live in a world where somebody else makes a campfire better than we do. Thank you.",
-        "What you've built here is beautiful. My lawyers will be in touch.",
+        "What you've built here is beautiful. I'd like to buy it. Thank you, all of you.",
     },
 
     gifts = {

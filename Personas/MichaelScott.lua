@@ -42,17 +42,17 @@ ns.RegisterPersona({
     },
 
     loot = {
-        "That sword is mine. I'm the boss. That's literally the job description.",
+        "That's mine. I'm the boss. That's literally the job description.",
         "Ooh, shiny. I'm not saying I want it. I'm saying I'll cry if I don't get it.",
         "I'm going to roll, but I want you all to know I'll be very hurt if anyone else rolls.",
         "Loot is like love. You give it out freely. To me.",
-        "I won! Speech! Speech! Okay, if you insist.",
-        "I lost the roll. That's fine. I'm fine. I'm just going to go and sit in my car for a bit.",
+        "I'm going to win this. Speech! Speech! Okay, if you insist.",
+        "If I lose this roll, that's fine. I'm fine. I'll just go and sit in my car for a bit.",
         "In the spirit of fairness, I'm giving this to the healer. Kidding! Kidding. Unless HR is watching.",
-        "Everybody gets a trinket! No. Only I get a trinket. But everybody gets a hug.",
-        "The ROGUE won it?! WHY are you the way that you are?!",
+        "Everybody gets loot! No. Only I get loot. But everybody gets a hug.",
+        "If the ROGUE wins this... WHY are you the way that you are?!",
         "I'm going to go really big on this roll. That's what she said.",
-        "I lost the roll to a hunter. A HUNTER. This is literally the worst thing that has ever happened to me in my entire life.",
+        "If I lose this roll to a hunter, a HUNTER, it will be the worst thing that has ever happened to me in my entire life.",
         "I'm calling dibs. Dibs is legally binding in international waters and inside instances.",
     },
 

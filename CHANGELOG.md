@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Thank-you whispers and level-up messages are clearer and friendlier, especially from the meaner personas.
+- Loot lines no longer talk about who won before the roll is over.
+- Rewrote some confusing or creepy lines.
 
 ## 1.12.0
 

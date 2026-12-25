@@ -59,18 +59,18 @@ ns.RegisterPersona({
 
     loot = {
         "Loot! Under Alliance policy, gear is distributed fairly, transparently, and to whoever the raid leader likes most.",
-        "Congratulations on your new item. The Stormwind Treasury will be in touch about the tax.",
+        "Before anyone rolls: the Stormwind Treasury will want a word about the tax.",
         "Lovely drop. Please sign for it at the Ironforge Bank and allow three to five working days.",
         "Ooh, shiny. The Light provides. Mainly to paladins, if we're honest.",
         "An item! Need before Greed, in the true spirit of the Alliance and its many land disputes.",
-        "Well deserved. I'm putting you forward for the Order of the Silver Hand, or at least the staff newsletter.",
+        "Whoever wins this, I'm putting you forward for the Order of the Silver Hand, or at least the staff newsletter.",
         "Loot drop! The gnomes want to take it apart to see how it works. Please say no.",
-        "Congratulations. This is what meritocracy looks like when it also rolls a 100.",
+        "Meritocracy time. May the most deserving person roll a 100.",
         "Lovely drop. Jaina says it's a bit last season, but she says that about anything that isn't frost.",
-        "Congratulations. The King would like to borrow that for a portrait. You will not be getting it back.",
-        "Congratulations. I've been asked to pass the details to Elling Trias at the cheese shop. No reason. He just likes to know about loot. And cheese.",
+        "The King would like to borrow that for a portrait, whoever wins it. You will not be getting it back.",
+        "I've been asked to pass the details of that drop to Elling Trias at the cheese shop. No reason. He just likes to know about loot. And cheese.",
         "Lovely drop. Baron Revilgaz in Booty Bay has offered to 'look after it'. In Booty Bay, that means it's his now.",
-        "Congratulations! Unlike Baron Rivendare's horse, that actually dropped. Your promotion remains in the loot table.",
+        "Unlike Baron Rivendare's horse, that actually dropped. Your promotion remains in the loot table.",
     },
 
     pulls = {

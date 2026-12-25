@@ -34,10 +34,10 @@ ns.RegisterPersona({
         "While I respect your roll, that item is being reallocated to foster diversity of gear across my own equipment slots.",
         "Before rolling, let's check our privilege. And by privilege, I mean my loot priority.",
         "Friendly reminder that rolling Need on someone else's upgrade is a micro-aggression. Unless I do it, then it's growth.",
-        "Congrats on winning the roll! Please sign this waiver confirming the item is for personal and not retaliatory use.",
+        "Before you roll, please sign this waiver confirming the item is for personal and not retaliatory use.",
         "Loot is a sensitive topic, so let's keep the tone constructive while I politely take the trinket.",
-        "I'm logging your roll of 98 as 'overly competitive'. We'll unpack that during your annual review.",
-        "Let's practise radical transparency: I wanted it, so I took it. Thank you for respecting my boundaries.",
+        "Any roll over 90 will be logged as 'overly competitive'. We'll unpack that during your annual review.",
+        "Let's practise radical transparency: I want it, so I'm taking it. Thank you for respecting my boundaries.",
     },
 
     pulls = {

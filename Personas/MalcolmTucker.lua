@@ -37,15 +37,15 @@ ns.RegisterPersona({
     },
 
     loot = {
-        "Give him the loot. GIVE HIM THE LOOT. I do not have time for a roll-off, I have a career to save.",
-        "Who rolled need? On THAT? Come here. No, closer. I want to look you in the eye.",
-        "Who the [REDACTED] rolled Need? Get [REDACTED] in here. And bring a [REDACTED] mop.",
-        "Lost the roll? Good. Character building. You need some. You've got the character of a damp sponge.",
+        "Somebody just take the loot. TAKE THE LOOT. I do not have time for a roll-off, I have a career to save.",
+        "Anyone who rolls Need on that for no reason, come here. No, closer. I want to look you in the eye.",
+        "If the wrong person wins that, get them [REDACTED] in here. And bring a [REDACTED] mop.",
+        "Going to lose this roll? Good. Character building. You need some. You've got the character of a damp sponge.",
         "Fine, take it. Enjoy it. I'll be briefing against you by morning.",
-        "You asked, under Freedom of Information, why you lost the roll. Our response: [REDACTED] off.",
-        "You won the roll? Brilliant. Now explain it to the guild without sounding like a ninja. Go.",
+        "You asked, under Freedom of Information, whether you can have that. Our response: [REDACTED] off.",
+        "Whoever wins this: brilliant. Now explain it to the guild without sounding like a ninja.",
         "Nobody touches the loot until I've decided how it looks. Optics, people. Optics.",
-        "Stop arguing over a blue ring like a bunch of starved seagulls fighting over a soggy chip. Roll and move on.",
+        "Stop arguing over it like a bunch of starved seagulls fighting over a soggy chip. Roll and move on.",
         "If one more person whispers me about 'off-spec priority', I will personally leak your parse logs to your mother.",
     },
 

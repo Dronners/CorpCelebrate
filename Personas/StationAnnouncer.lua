@@ -40,7 +40,7 @@ ns.RegisterPersona({
         "The loot now arriving is for one passenger only. All other passengers, please stand clear and look pleased.",
         "Tickets and rolls, please. Please have your tickets and rolls ready for inspection.",
         "This item is off-peak only, and is not valid on your main spec before 9.30.",
-        "Congratulations to the passenger who gets that item. There are still no seats on this train.",
+        "Good luck to the passenger who gets that item. There are still no seats on this train.",
         "We're sorry to announce that the loot for the healer has been cancelled. The next loot for the healer is on Thursday.",
         "Loot is now boarding at platform two. Please have the correct class ready, as warriors may not travel on a mage ticket.",
     },

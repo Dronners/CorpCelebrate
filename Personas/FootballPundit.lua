@@ -42,7 +42,7 @@ ns.RegisterPersona({
         "Whoever gets that will be over the moon. Everyone else will be sick as a parrot.",
         "There's been a late bid for that item, Clive. The agent's on the phone. The agent's a gnome.",
         "Now that's an upgrade, Gary. You look at the old one and think, how did that ever make the squad?",
-        "Watch the rogue here, Clive. Off the shoulder, late run into the box, and it's rolled need on a staff.",
+        "Watch the rogue here, Clive. Off the shoulder, late run into the box, and straight onto the Need button.",
     },
 
     pulls = {

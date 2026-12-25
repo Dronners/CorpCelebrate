@@ -37,7 +37,7 @@ ns.RegisterPersona({
     loot = {
         "Mrgl?! (Translation: is anyone rolling on that, or can I put it in my mouth?)",
         "Mrglgl mrgl. (Translation: lovely drop. I have no pockets, but I'd like to be considered.)",
-        "Mrrrgl! (Translation: congratulations. It's shiny. That concludes my appraisal of the item.)",
+        "Mrrrgl! (Translation: a drop. It's shiny. That concludes my appraisal of the item.)",
         "Glrgl mrgl. (Translation: need. I can't use it. I just need to feel valued.)",
         "Mrgl mrgl glub. (Translation: loot is awarded on performance, seniority and number of fins.)",
         "Mrglmrgl. (Translation: I can offer three clams and a lightly used fish for that.)",

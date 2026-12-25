@@ -306,6 +306,13 @@ for _, id in ipairs(ns.personaOrder) do
                 end
                 check(at <= 60, id .. ": congratulates early: " .. line)
             end
+            if key == "loot" then
+                -- Posted as the roll starts, so nobody has won or lost anything yet.
+                for _, late in ipairs({ "congrat", "grats", "lost the roll", "losing that roll", "won the roll", "won it?",
+                        "i won!", "i won ", "you won", "well earned", "well deserved", "rolled", }) do
+                    check(not line:lower():find(late, 1, true), id .. ": no result before the roll: " .. line)
+                end
+            end
             if key == "thanks" or key == "gifts" or key == "favours" then
                 -- Whispered to someone who may not know the joke, so the thanks can't wait until the end.
                 local at = line:lower():find("thank") or line:lower():find("cheers")

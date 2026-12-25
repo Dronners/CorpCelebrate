@@ -30,11 +30,11 @@ ns.RegisterPersona({
     },
 
     loot = {
-        "Kiss my face! An upgrade! Stick that right up your... armour slot. Cashback.",
+        "Kiss my face! Look at that! An upgrade! For somebody, anyway. Cashback.",
         "Don't want it anyway. Cheap tat. Looks like something you'd buy off a bloke in a lay-by outside Norwich.",
-        "Aha! Into the travel bag it goes. That'll show the haters at Radio Norwich.",
-        "Lost the roll? Fine. I didn't care. I'm cool, I'm relaxed, I'm going to sit quietly in my Lexus.",
-        "Knowing me, Alan Partridge, knowing you, a sword. Aha!",
+        "Aha! I've already cleared a space for that in my travel bag. That'll show the haters at Radio Norwich.",
+        "If I lose this roll, that's fine. I'm cool, I'm relaxed, I'll go and sit quietly in my Lexus.",
+        "Knowing me, Alan Partridge, knowing you, a loot roll. Aha!",
         "Roll Need? Don't mind if I do. Like a badger after a particularly meaty pasty.",
         "Let's go to the phones. Line one, do you deserve this? No. Line two? No. Me, then.",
         "Lovely stuff. Better than a complimentary mini-shampoo from a three-star hotel.",

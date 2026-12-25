@@ -9,9 +9,9 @@ ns.RegisterPersona({
 
     celebrations = {
         "False. We did not 'win'. We culled an inferior apex creature and secured regional dominance. Now skin it.",
-        "The healer performed adequately. She has earned one Schrute Buck. Do not spend it all on mana water.",
+        "The healer performed adequately and has earned one Schrute Buck. Do not spend it all on mana water.",
         "Bears. Beets. Boss kills. That is the order of supremacy in Azeroth.",
-        "The boss is dead. By Schrute tradition, we must now bury him upright, facing the beets, and marry his sister.",
+        "The boss is dead. By Schrute tradition, we will now stand in a circle and eat a beet in total silence.",
         "Fact: this party only survived because I silently monitored everyone's cooldowns like a hawk. You're welcome.",
         "Victory confirmed. I am temporarily upgrading the tank from 'liability' to 'acceptable draft horse'.",
         "That boss's skull would look magnificent beside the badger I trapped in the barn. Nobody touch it.",
@@ -30,14 +30,14 @@ ns.RegisterPersona({
     },
 
     loot = {
-        "I am confiscating this weapon as contraband. It will be stored safely in my bags until the dungeon is officially secure.",
-        "You think you deserve this trinket? Show me your hands. Soft. Undisciplined. Hand it over to someone who farms beets.",
-        "Identity theft is not a joke, Jim! Neither is rolling Need on my upgrade!",
+        "I am confiscating this item as contraband. It will be stored safely in my bags until the dungeon is officially secure.",
+        "You think you deserve this? Show me your hands. Soft. Undisciplined. Hand it over to someone who farms beets.",
+        "Identity theft is not a joke! Neither is rolling Need on my upgrade!",
         "Question: which item is best? The one currently in my inventory. Pass.",
-        "I lost the roll? Impossible. I demand a recount and an immediate inspection of the RNG algorithms.",
+        "If I lose this roll, I will demand a recount and an immediate inspection of the RNG algorithms.",
         "Cousin Mose will want this. He does not play. He does not know what a computer is. He will sleep beside it.",
         "I already own a better one. It is hidden in the ceiling. There are eleven more around this dungeon. Do not look for them.",
-        "You rolled a 99? Suspicious. I am noting this in your permanent file.",
+        "Anyone who rolls a 99 is suspicious. It goes in your permanent file.",
     },
 
     pulls = {
@@ -51,7 +51,7 @@ ns.RegisterPersona({
     afk = {
         "Stepping away to inspect the farm's perimeter. Do not move. Do not blink.",
         "AFK for three minutes. I left a decoy mage in my place -- you will not notice the difference.",
-        "Quick break. If you pull without me, you will receive a full disadulation.",
+        "Quick break. If you pull without me, there will be a formal reprimand.",
         "BRB, tending to a minor raccoon breach in the basement. Hold your positions.",
         "I must go. A goat has got into the house. It is not one of our goats.",
     },

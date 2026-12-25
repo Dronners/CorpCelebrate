@@ -39,13 +39,13 @@ ns.RegisterPersona({
 
     loot = {
         "You want THAT?! You did less damage than a WET LETTUCE! Give it to someone who turned UP!",
-        "Oh, brilliant, a purple drop and you're fighting over it like toddlers. Honestly, jog on -- vendor the lot!",
+        "Oh, brilliant, a shiny drop and you're fighting over it like toddlers. Honestly, jog on -- vendor the lot!",
         "Smell that drop. Fresh! Untouched! Do NOT let the rogue ruin it by rolling Need!",
         "It's dry. It's rubbery. The stats are depressing. Take it if you want, I wouldn't feed it to a murloc.",
         "Yes! Proper bit of kit, that! Finally, something in this dungeon with a bit of flavour!",
-        "Who rolled Greed on a main-spec upgrade?! You're killing me here! Come on!",
+        "Don't you DARE roll Greed on your main-spec upgrade! You're killing me here! Come on!",
         "HANDS OFF! Nobody touches that loot! It's HOT! It's BEAUTIFUL! It's NOT FOR YOU, you donkey!",
-        "WHO rolled NEED on that?! It's CLOTH! You're wearing PLATE! What are you going to do, DUST with it?!",
+        "Think before you hit NEED! If you're in PLATE and that's CLOTH, what are you going to do, DUST with it?!",
     },
 
     pulls = {

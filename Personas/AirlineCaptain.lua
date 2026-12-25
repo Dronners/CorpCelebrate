@@ -38,10 +38,10 @@ ns.RegisterPersona({
         "Ladies and gentlemen, we're now coming round with a small selection of loot. It's the chicken or the sword.",
         "We'd now like to invite passengers with a roll of 90 or above to board the loot.",
         "This is your captain. If you look out of the left-hand side of the dungeon, you'll see a lovely drop.",
-        "Please note that your new item must fit in the overhead locker or under the seat in front of you.",
+        "Please note that any new items must fit in the overhead locker or under the seat in front of you.",
         "That item is duty free, folks, so do treat yourself before we begin our descent. We accept gold and most major cards.",
-        "This is your captain. I'm not allowed to roll on loot while flying. I've rolled.",
-        "Would the owner of this item please make themselves known to the cabin crew. Bring identification and a decent roll.",
+        "This is your captain. I'm not allowed to roll on loot while flying. I'm going to anyway.",
+        "Would the future owner of this item please make themselves known to the cabin crew. Bring identification and a decent roll.",
         "Captain here. We have one upgrade available today, folks. So that's one happy passenger, and a long flight for me.",
     },
 

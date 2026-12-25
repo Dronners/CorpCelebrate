@@ -39,12 +39,12 @@ ns.RegisterPersona({
         "Need? Greed? Kid, it's all greed. Need is just greed with better PR.",
         "That's not loot. That's an asset. And I acquire assets.",
         "Pass? I don't pass. I buy.",
-        "Nothing personal. You were just standing between me and the trinket.",
-        "You lost the roll because you played by the rules. Rules are for people who lose rolls.",
+        "Nothing personal. You're just standing between me and that drop.",
+        "You'll lose this roll because you play by the rules. Rules are for people who lose rolls.",
         "I don't roll for upgrades. I roll so you don't get one.",
         "Diversify my portfolio? I am. Into everything that drops.",
         "The only thing better than winning loot is watching someone else lose it.",
-        "DKP is a fiat currency backed by nothing. That sword is a hard asset. Hand it over.",
+        "DKP is a fiat currency backed by nothing. That drop is a hard asset. Hand it over.",
         "I'll give you 10 gold for it now, or nothing when I replace you with a guy from trade chat. Clock's ticking.",
     },
 
@@ -74,10 +74,10 @@ ns.RegisterPersona({
 
     campfire = {
         "Nice fire. Who owns it? I'll give you double.",
-        "A free fire with free buffs? Somebody here's getting fleeced, and for once it's not my fault. Thank you.",
+        "A free fire and free buffs? That's the best deal I've seen all week. Thank you.",
         "Lunch is for wimps. Campfires, I'll allow. Thanks, everybody.",
-        "You see a campfire. I see three people giving away assets. Thank you. Never change.",
-        "I've made some of my best deals round a fire. Usually I started it.",
+        "You see a campfire. I see people giving away free buffs. Thank you. Never change.",
+        "I've made some of my best deals round a fire. Pull up a log. Thank you.",
     },
 
     gifts = {

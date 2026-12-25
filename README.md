@@ -10,7 +10,7 @@ A lightweight World of Warcraft add-on that posts random, cringey corporate-jarg
 |-------------|------------------------------------|---------------------------------------|
 | `/corpwin`  | After a boss kill                  | "Synergy!" / "Boss offboarded."       |
 | `/corpwipe` | After a wipe or an accidental pull | "Learning opportunity." / "Scope creep." |
-| `/corploot` | Rolling on, winning or losing gear | "Procurement approved." / "Trickle-down loot." |
+| `/corploot` | When gear is up for a roll         | "Procurement approved." / "Trickle-down loot." |
 | `/corppull` | Before pulling a boss              | "Just waiting on stakeholder sign-off to engage." |
 | `/corpafk`  | Stepping away or bio breaks        | "Stepping away for a quick mindfulness break. Back in 5." |
 | `/corpfire` | Sitting round a campfire            | "I see a warm lead. Thank you for having me, everyone!" |
@@ -188,7 +188,7 @@ The `.toc` targets `## Interface: 16001, 16002` (WoW Forever 1.60.1 and 1.60.2).
 
 ## Adding your own lines
 
-Each persona is a file in `Personas/`. Open one and add strings to its `celebrations`, `wipes`, `loot`, `pulls`, `afk`, `thanks`, `gifts`, `favours`, `campfire`, `dings` (someone else levels up) or `mydings` (you do) tables. Keep each line under 255 characters, which is WoW's chat limit. In `thanks` lines, write `{buff}` where the buff's name should go (`{item}` in `gifts` lines, `{favour}` in `favours` lines), and keep them under 200 so long buff names fit. Level-up lines use `{name}` and `{level}` the same way; `mydings` lines only have `{level}`.
+Each persona is a file in `Personas/`. Open one and add strings to its `celebrations`, `wipes`, `loot`, `pulls`, `afk`, `thanks`, `gifts`, `favours`, `campfire`, `dings` (someone else levels up) or `mydings` (you do) tables. Loot lines post as a roll starts, so don't write them as if someone has already won. Keep each line under 255 characters, which is WoW's chat limit. In `thanks` lines, write `{buff}` where the buff's name should go (`{item}` in `gifts` lines, `{favour}` in `favours` lines), and keep them under 200 so long buff names fit. Level-up lines use `{name}` and `{level}` the same way; `mydings` lines only have `{level}`.
 
 ## Adding a persona
 

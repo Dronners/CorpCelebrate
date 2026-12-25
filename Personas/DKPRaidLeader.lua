@@ -38,7 +38,7 @@ ns.RegisterPersona({
         "Nice drop. Bidding starts at 100 DKP. If you have to ask how much you've got, you haven't got it.",
         "Loot's up! The loot council has met. The loot council is me. It was a short meeting.",
         "That's a big upgrade for someone with good attendance. So hands down, everyone who 'had a thing' on Tuesday.",
-        "Grats on the loot! That's eight months of DKP for something you'll replace in a fortnight.",
+        "Nice drop! That'll be eight months of DKP for something you'll replace in a fortnight.",
         "Loot here is decided by DKP. I'm the only one who understands the DKP. That's the system working.",
         "Lovely item. Whoever gets it, I'll be watching your damage. If it doesn't go up, your DKP goes down.",
         "Nice drop. You can have it on DKP finance: nothing now, and then your weekends until spring.",

@@ -36,7 +36,7 @@ ns.RegisterPersona({
         "Rolling Need as a value-preserving strategic hedge. Please direct all objections to our legal team.",
         "That epic carries significant synergy upside in my current loadout. Suggesting immediate transfer.",
         "Let's avoid over-indexing on 'class restrictions' and focus on the broader strategic narrative: I want it.",
-        "Losing that roll suggests a breakdown in governance. I'll be drafting a white paper on loot reform tonight.",
+        "If I lose this roll, that suggests a breakdown in governance. I have a white paper on loot reform ready.",
         "Consider this item a modest advisory fee for the strategic clarity I brought to the pull.",
     },
 
@@ -68,7 +68,7 @@ ns.RegisterPersona({
         "We've assessed this fire and it's warm. Full report to follow. Thank you all.",
         "Excellent fire. Have you considered moving it offshore?",
         "Thank you for the fire. I didn't build it, fuel it or light it, but I will be taking the credit.",
-        "Three people, three buffs, one fire. We'd recommend losing one of the people.",
+        "One fire, lots of buffs, no slides. We'd still recommend a restructure. Thank you all.",
         "I normally charge 500 gold an hour to sit and stare at something. This one's on me. Thank you.",
     },
 

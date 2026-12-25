@@ -14,45 +14,45 @@ ns.RegisterPersona({
         "A clean kill. Very nice. Hold the emotes, though. Celebrate with quiet dignity, like I do, from the top of the damage meter.",
         "Look at that clean combat log. The crisp formatting of it. Oh my God, not even a single overheal.",
         "I feel lethal. On the verge of frenzy. Actually, no, that was just a very clean phase two.",
-        "Lovely kill. Clean. Tasteful. I have a freezer that would fit him. Fit in. The kitchen. It would fit in the kitchen.",
+        "Lovely kill. Clean. Tasteful. I'm going to have it printed on a business card. Off-white. Raised lettering.",
         "Well done, everyone. I'm so happy for you. I'm smiling. This is the smile. Is it on correctly?",
     },
 
     wipes = {
-        "Look at that subtle off-white bone pile. The tasteful thickness of it. Oh my God, we even wiped on trash.",
+        "Look at that subtle off-white bone pile. The tasteful thickness of it. Oh my God. It's us.",
         "Excuse me, I need to scream into a guild tabard for ten minutes. Do not touch my macros.",
-        "What a mess. For blood, you want cold water, never hot. I read that. In a magazine.",
+        "What a mess. My suit is ruined. My hair is ruined. Nobody look at me until I've moisturised.",
         "My disappointment is immense, and my repair bill is an insult to fine tailoring.",
         "Do you have any idea how much it costs to replace this cloak's sheen after standing in shadowflame?",
         "I'm sweating. Why am I sweating? Did the hunter just pull another pack?",
-        "It's fine. Everybody dies. Some sooner than they've planned. I mean the tank. I mean in the game.",
+        "It's fine. I'm fine. I'm completely calm. I've only snapped two pens.",
         "Don't talk to me during the corpse run. I'm focusing entirely on keeping my jaw unclenched.",
     },
 
     loot = {
         "Is that a 0.3% crit upgrade with a raised bevel? My God, it even has a watermark.",
         "Don't just stare at it, roll Need.",
-        "Impressive roll. Very nice. Let's see Paul Allen's roll.",
+        "Impressive drop. Very nice. Let's see Paul Allen's drop.",
         "That shade of purple clashes horribly with my bracers. I'm rolling on it anyway so nobody else has it.",
-        "You won the trinket? Funny. I didn't realise we were dressing clowns tonight.",
+        "You're rolling on that? Funny. I didn't realise we were dressing clowns tonight.",
         "Look at the font weight on that tooltip. Silian Rail. Truly museum-grade itemisation.",
-        "Congratulations. It really suits you. Do you live alone? Just making conversation.",
-        "Nice cloak. Bone stitching. Eggshell lining. I'm perfectly calm. WHY IS IT BETTER THAN MINE?",
+        "It would really suit you. Almost as much as it suits me. I'm rolling Need.",
+        "Look at it. Bone stitching. Eggshell trim. I'm perfectly calm. WHY IS IT BETTER THAN MINE?",
     },
 
     pulls = {
         "Wait. Before we pull, let me reapply my sharpening stone, check my hair, and align my action bars symmetrically.",
         "I have a reservation at Dorsia at nine, so let's make this pull immaculate.",
         "Have you ever noticed how clean the boss's idle animation is? Truly underrated. Pulling in three.",
-        "I've put some plastic sheeting down. For the boss. It's for the boss.",
-        "Do you like Huey Lewis and the News? Never mind. Pull.",
+        "I've warmed up, I've moisturised and I've checked my hair twice. Pull.",
+        "Ready check. I've chosen some music for this one: Huey Lewis and the News. Pull when I nod.",
     },
 
     afk = {
         "Excuse me, I have to return some videotapes. BRB.",
         "Stepping away to do a thousand crunches. Do not pull before I'm back.",
         "AFK for three minutes. Just applying a deep-pore cleansing balm to my character portrait.",
-        "Back in five. If you hear a chainsaw, that's the neighbours.",
+        "Back in five. I need to check whether anyone has a better business card than me.",
         "Taking a moment in the restroom to stare intensely into a mirror. Back shortly.",
     },
 
@@ -65,9 +65,9 @@ ns.RegisterPersona({
     },
 
     campfire = {
-        "What a warm and pleasant fire. I'm copying everyone's facial expressions. Thank you.",
+        "What a warm and pleasant fire. I'm practising my friendly face. Is it working? Thank you.",
         "Impressive logs. Look at that grain. Is that birch? Oh my God. It is birch.",
-        "Do you like Huey Lewis and the News? Nobody move. It's a long answer.",
+        "Do you like Huey Lewis and the News? Get comfortable, I have a lot to say. Thanks for the fire.",
     },
 
     gifts = {
