@@ -31,6 +31,9 @@ Personas\StationAnnouncer.lua
 Personas\FootballPundit.lua
 Personas\DavidAttenborough.lua
 Personas\AirlineCaptain.lua
+Personas\GenZIntern.lua
+Personas\TwitchStreamer.lua
+Personas\MrBeast.lua
 Automation.lua
 Thanks.lua
 Options.lua

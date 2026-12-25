@@ -53,6 +53,9 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines,
 |  | **Football Pundit** | At the end of the day, the boss had health and we took it off him. | 66 |
 |  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 87 |
 |  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 66 |
+| Extremely online | **Gen Z Intern** | No cap, this raid could have been an email. Logs off at five. | 66 |
+|  | **Twitch Streamer** | Talks to chat. Did you clip that? Smash that follow button. | 66 |
+|  | **MrBeast** | Last one out of the fire wins. Subscribe. | 66 |
 
 Only the LinkedIn Influencer is ticked to start with. If you untick everything, it's used anyway, so the commands always have something to say.
 
