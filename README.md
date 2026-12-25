@@ -41,7 +41,6 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines,
 | Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 200 |
 |  | **Agile Scrum Master** | Not a boss, a 'servant leader'. Wants to put your corpse run in Jira. | 62 |
 |  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 62 |
-|  | **Big 4 Consultant** | Charges 500g/hr to recommend hitting the boss until it dies. | 62 |
 | Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 78 |
 |  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 73 |
 |  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 71 |

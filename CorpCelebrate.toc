@@ -19,7 +19,6 @@ Personas\GavinBelson.lua
 Personas\ScrumMaster.lua
 Personas\HRLead.lua
 Personas\DwightSchrute.lua
-Personas\Consultant.lua
 Personas\GordonRamsay.lua
 Personas\UnhingedPresident.lua
 Personas\AllianceHeadOffice.lua

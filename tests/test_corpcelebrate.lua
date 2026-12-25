@@ -282,7 +282,7 @@ local function LastPrinted() return printed[#printed] or "" end
 ---------------------------------------------------------------------------
 
 Load()
-check(#ns.personaOrder == 24, "24 personas registered (got " .. #ns.personaOrder .. ")")
+check(#ns.personaOrder == 23, "23 personas registered (got " .. #ns.personaOrder .. ")")
 check(ns.personaOrder[1] == "influencer", "default persona listed first")
 local defaults = 0
 for _, id in ipairs(ns.personaOrder) do
