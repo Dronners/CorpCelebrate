@@ -11,7 +11,7 @@ ns.RegisterPersona({
     celebrations = {
         "I just killed a boss with four random people and it was INSANE!",
         "BOSS DOWN! And I'm giving every one of you... a round of applause!",
-        "We spent 500 hours on that boss. Okay, five minutes. STILL INSANE!",
+        "BOSS DOWN! You're all free to leave the dungeon! Just kidding, 99 days to go!",
         "That was the world's most expensive boss kill. Look at the repair bill!",
         "I put 100 adventurers in a dungeon. Only five showed up. WE WON!",
         "NO WAY! THE BOSS IS DEAD! Subscribe or he comes back!",
@@ -20,7 +20,7 @@ ns.RegisterPersona({
         "WE DID IT! This is the craziest thing I've seen since the last video!",
         "The boss is dead! And that was only round one!",
         "I've never seen a kill like that, and I once filled a house with slime!",
-        "INSANE kill! You guys win a brand new... walk to the next boss!",
+        "You killed the boss! As a reward, I'm unlocking the door for five whole minutes!",
     },
 
     wipes = {
@@ -28,8 +28,8 @@ ns.RegisterPersona({
         "I put five people in front of a boss and EVERY SINGLE ONE got eliminated!",
         "Eliminated! All of us! Nobody takes home the prize!",
         "That wipe cost more than the whole video!",
-        "We survived 0 out of 24 hours. NEW RECORD!",
-        "Don't worry, we're doing it again but ten times bigger!",
+        "We wiped! Nobody leaves this dungeon until that boss is dead. I've locked the door.",
+        "That wipe just added 30 more days to everybody's time in the cube!",
         "Everyone is out of the challenge! Including me! Especially me!",
         "Last one to run back from the graveyard has to tank!",
     },
@@ -41,7 +41,7 @@ ns.RegisterPersona({
         "Last person to hit Need... also gets a go, that's how it works.",
         "THAT is the prize! Keep your hand on it to win!",
         "Would you take that item, or double it and give it to the next person?",
-        "I want that so bad I'd stand in a circle for 100 days for it!",
+        "Take that item and go home, or stay locked in for 50 more days and get two!",
         "This drop is INSANE! I've got to have it in the next video!",
     },
 
@@ -49,7 +49,7 @@ ns.RegisterPersona({
         "On three we pull! Last one to click ready gets eliminated!",
         "Ready check! For 10,000 imaginary dollars, is everyone ready?",
         "This boss versus five adventurers. Who wins? Let's find out!",
-        "Three! Two! One! Wait, subscribe first. Now pull!",
+        "I've locked the door behind us. The only way out is through the boss. Ready?",
         "This is the final challenge! Nobody leaves the circle!",
     },
 
@@ -57,7 +57,7 @@ ns.RegisterPersona({
         "BRB, I've got to go and buy an entire island. Two minutes!",
         "AFK! Last one to touch their keyboard wins!",
         "Stepping away to count the prize money. Nobody move!",
-        "BRB, filming an ad. Do NOT start the challenge without me!",
+        "BRB, it's feeding time for the guy I locked in a supermarket.",
         "Two minutes! I left 100 people in a cube and I should check on them.",
     },
 
@@ -70,7 +70,7 @@ ns.RegisterPersona({
     },
 
     campfire = {
-        "We've been sat at this fire for 100 hours! Okay, two minutes. Thank you!",
+        "Stay by this fire for 100 days and win a prize! No, you can't go home. Thank you!",
         "Last one to leave the campfire wins! No prize. Just friends. Hi!",
         "This is the best fire I've ever seen, and I once bought a volcano. Thanks!",
         "Thank you for the fire, everyone! You're all in the video now!",
@@ -95,7 +95,7 @@ ns.RegisterPersona({
         "CONGRATULATIONS {name}! Level {level}! That's INSANE!",
         "Congrats {name}! Level {level}! You won the challenge!",
         "Well done {name}, level {level}! Somebody get them a giant cheque!",
-        "Grats {name}! Level {level}! You're moving on to the next round!",
+        "Congratulations {name}! Level {level}! You're now allowed out of the cube!",
         "Congratulations on level {level}, {name}! Confetti cannons, GO!",
         "Congrats {name}, level {level}! Double it and go again!",
         "WELL DONE {name}! Level {level}! Only one in a million... sort of!",
@@ -104,6 +104,6 @@ ns.RegisterPersona({
     mydings = {
         "I just reached level {level} and you will NOT believe how I did it!",
         "Level {level}! To celebrate, I'm giving away absolutely nothing!",
-        "I spent 100 hours getting to level {level}. That's the video!",
+        "I've been locked in this dungeon for 100 days and all I got was level {level}!",
     },
 })
