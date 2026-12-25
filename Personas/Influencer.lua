@@ -203,11 +203,11 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "A stranger just gave me {buff}. They didn't have to. They chose to. Here's what it taught me about leadership. Thank you.",
-        "I wasn't going to share this, but someone just gave me {buff}. No ask. No agenda. Just impact. Thank you. Agree?",
+        "Thank you for {buff}. You didn't have to. You chose to. That's leadership.",
+        "Thank you for {buff}. No ask. No agenda. Just impact. Agree?",
         "Thank you for {buff}. I've endorsed you for three skills: Kindness, Buffs, and Walking Past At The Right Moment.",
         "Huge thanks for {buff}! Companies don't buff people. People buff people. Let's connect.",
-        "Humbled to receive {buff} today. Some people walk past. You leaned in. Thank you.",
+        "Thank you for {buff}. I'm humbled. Some people walk past. You leaned in.",
     },
 
     campfire = {
@@ -222,14 +222,14 @@ ns.RegisterPersona({
         "Huge thanks for the {item}! Companies don't hydrate people. People hydrate people. Let's connect.",
         "Thank you for the {item}. I'm humbled and honoured. Agree?",
         "Thanks for the {item}! Genuine leadership isn't a title. It's a bottle of water. #Grateful",
-        "Thank you for the {item}. What this taught me about generosity: a thread. 1/12.",
+        "Thank you for the {item}. You've taught me more about generosity than any webinar.",
     },
 
     favours = {
         "Huge thanks for {favour}! Companies don't rescue people. People rescue people. Let's connect.",
         "Thank you for {favour}. I'm humbled and honoured. Agree?",
         "Thanks for {favour}! Genuine leadership isn't a title. It's showing up. #Grateful",
-        "Thank you for {favour}. What this taught me about generosity: a thread. 1/12.",
+        "Thank you for {favour}. You've taught me more about teamwork than any webinar.",
     },
 
     dings = {

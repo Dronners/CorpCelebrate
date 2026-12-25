@@ -65,9 +65,9 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "{buff}. Fine. Thank you. Don't make a thing of it.",
-        "{buff}. What do you want? Nothing? Hm. Thank you.",
-        "You gave me {buff}. My own children never gave me {buff}. Thank you.",
+        "Thank you for {buff}. I mean it. Don't tell my children.",
+        "Thank you for {buff}. You wanted nothing for it. I respect that.",
+        "Thank you for {buff}. My own children never did that for me.",
         "Thank you for {buff}. You are a serious person.",
         "Thank you for {buff}. I don't say that. Ask anyone.",
     },
@@ -79,16 +79,16 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Thank you for the {item}. Don't make it a thing.",
-        "Thanks for the {item}. You'll be remembered. Not fondly, but remembered.",
-        "Fine. Thanks for the {item}. I don't say that. You heard it once.",
+        "Thank you for the {item}. You're all right, you are.",
+        "Thanks for the {item}. I'll remember that. Fondly, which is rare.",
+        "Thanks for the {item}. I don't say that often. You've earned it.",
         "Thank you for the {item}. It's the first useful thing anyone has done today.",
     },
 
     favours = {
-        "Thank you for {favour}. Don't make it a thing.",
-        "Thanks for {favour}. You'll be remembered. Not fondly, but remembered.",
-        "Fine. Thanks for {favour}. I don't say that. You heard it once.",
+        "Thank you for {favour}. You're all right, you are.",
+        "Thanks for {favour}. I'll remember that. Fondly, which is rare.",
+        "Thanks for {favour}. I don't say that often. You've earned it.",
         "Thank you for {favour}. It's the first useful thing anyone has done today.",
     },
 

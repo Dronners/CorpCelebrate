@@ -59,8 +59,8 @@ ns.RegisterPersona({
     thanks = {
         "Thank you for {buff}. Our analysis shows that I am now better. I'd normally charge for that insight.",
         "Thank you for {buff}. You've added more value in one second than we did in six months.",
-        "{buff}, free of charge? Fascinating business model. We'd advise against it. Thank you.",
-        "Key takeaways: 1. You gave me {buff}. 2. I'm grateful. 3. There's no slide for this. Thank you.",
+        "Thank you for {buff}, and free of charge too! You're far too generous to work here.",
+        "Thank you for {buff}. Key takeaways: 1. You're great. 2. I'm grateful. 3. There's no slide for this.",
         "Thank you for {buff}. I'll be presenting it to a client tomorrow as my own idea.",
     },
 
@@ -73,16 +73,16 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Thank you for the {item}. We'll be adding it to our deliverables, at a small premium.",
+        "Thank you for the {item}. Easily the most useful thing anyone's delivered all quarter.",
         "Many thanks for the {item}. I've recorded it as a quick win on slide fourteen.",
-        "Thanks for the {item}. We estimate a 12% uplift in thirst resilience. Invoice to follow.",
+        "Thanks for the {item}. We estimate a 100% uplift in my gratitude. No invoice this time.",
         "Thank you for the {item}. A strategic hydration engagement, delivered ahead of schedule.",
     },
 
     favours = {
-        "Thank you for {favour}. We'll add it to our deliverables, at a small premium.",
+        "Thank you for {favour}. If I could bill kindness, you'd be rich.",
         "Many thanks for {favour}. I've recorded it as a quick win on slide fourteen.",
-        "Thanks for {favour}. We estimate a 12% uplift in resurrection resilience. Invoice to follow.",
+        "Thanks for {favour}. My analysis shows you're brilliant. No charge for that one.",
         "Thank you for {favour}. A strategic engagement, delivered ahead of schedule.",
     },
 

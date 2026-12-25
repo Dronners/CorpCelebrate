@@ -70,7 +70,7 @@ ns.RegisterPersona({
     thanks = {
         "Yeahhh, thanks for {buff}. If you could go ahead and do that every day, that'd be great.",
         "Hiii. What's happening. Just wanted to say thanks for {buff}. Mmmkay? Great.",
-        "Mmmkay, so I got {buff}. Terrific. There was no cover sheet on it, but we'll let that go. Thanks.",
+        "Mmmkay, thanks for {buff}. There was no cover sheet on it, but we'll let that go. Terrific.",
         "Yeahhh, thanks a bunch for {buff}. I'm gonna go ahead and mention you to the Bobs. In a good way.",
         "Yeahhh, thanks for {buff}. So I'm gonna go ahead and let you have Saturday off. Just the morning.",
     },

@@ -57,10 +57,10 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "You have given me {buff}. By Schrute law, I now owe you one goat. Thank you.",
-        "Thank you for {buff}. I had everything under control. But your loyalty has been noted in the ledger.",
-        "I have tested {buff} for poison. There was none. Thank you. You may approach.",
-        "{buff}. A practical gift. Most people give candles. Thank you. You would survive a winter on the farm.",
+        "Thank you for {buff}. By Schrute law, I now owe you one goat.",
+        "Thank you for {buff}. Your loyalty has been noted in my ledger, under 'friends'.",
+        "Thank you for {buff}. I tested it for poison and found only kindness.",
+        "Thank you for {buff}. A practical gift. You would be welcome on my farm.",
         "Thank you for {buff}. You are now under my protection until sundown. Do not waste it.",
     },
 
@@ -73,16 +73,16 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Thank you for the {item}. I will pay you back in beets. Or in a favour. Or in fear.",
-        "Fact: the {item} was appreciated. Thank you. You may now be known as a friend.",
-        "Thanks for the {item}. It was acceptable. That is the highest praise I give.",
+        "Thank you for the {item}. I will pay you back in beets. Good beets.",
+        "Thank you for the {item}. Fact: you are now my friend.",
+        "Thanks for the {item}. It was excellent. I do not use that word lightly.",
         "Thank you for the {item}. This is noted in my ledger, under 'allies'.",
     },
 
     favours = {
-        "Thank you for {favour}. I will pay you back in beets. Or in a favour. Or in fear.",
-        "Fact: {favour} was appreciated. Thank you. You may now be known as a friend.",
-        "Thanks for {favour}. It was acceptable. That is the highest praise I give.",
+        "Thank you for {favour}. I will pay you back in beets. Good beets.",
+        "Thank you for {favour}. Fact: you are now my friend.",
+        "Thanks for {favour}. It was excellent. I do not use that word lightly.",
         "Thank you for {favour}. This is noted in my ledger, under 'allies'.",
     },
 

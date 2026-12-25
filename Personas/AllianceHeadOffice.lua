@@ -105,7 +105,7 @@ ns.RegisterPersona({
         "By the Light, {buff}! Thank you. A certificate is on its way to you by gryphon.",
         "Thank you for {buff}. In recognition, you may now use the good chairs in Stormwind Keep.",
         "Thank you for {buff}! Your kindness has been minuted, stamped and filed in triplicate.",
-        "Thank you for {buff}. In return, may I recommend a cheese shop? It's definitely just a cheese shop.",
+        "Thank you for {buff}. Stormwind has added you to the list of People We Like.",
     },
 
     campfire = {
@@ -117,17 +117,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Stormwind Head Office thanks you for the {item}. A formal acknowledgement is in the post, to the wrong address.",
-        "Thank you for the {item}, citizen. The King has been told. He asked which king.",
+        "Stormwind Head Office thanks you for the {item}. A medal is in the post. It's a small medal.",
+        "Thank you for the {item}, citizen. The King would thank you himself, but he's in a meeting.",
         "Many thanks for the {item}. It's been logged under 'morale', in triplicate.",
-        "For the Alliance, thanks for the {item}. The cheese shop will be hearing of this.",
+        "For the Alliance, thank you for the {item}! You've made a clerk very happy.",
     },
 
     favours = {
         "Stormwind Head Office thanks you for {favour}. The King has been informed, and asked who I was.",
         "Thank you for {favour}, citizen. A commemorative lanyard is on its way, in triplicate.",
         "Many thanks for {favour}. It's been logged under 'miracles', and then under 'expenses'.",
-        "For the Alliance, thanks for {favour}. The cheese shop will hear of this.",
+        "For the Alliance, thank you for {favour}! You're a true friend of Stormwind.",
     },
 
     dings = {

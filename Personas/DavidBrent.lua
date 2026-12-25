@@ -67,10 +67,10 @@ ns.RegisterPersona({
 
     thanks = {
         "{buff}? For me? Cheers. I'd do the same for you, but I can't. I could write you a song, though.",
-        "Cheers for {buff}. They say never meet your heroes. Well, you just have, and you've buffed him.",
+        "Cheers for {buff}. You're a hero. And I don't say that lightly. I usually say it about me.",
         "Thank you for {buff}. That's what it's all about, giving something back. You and me. Mainly you, this time.",
         "Thanks for {buff}. You'll be getting a mention at the gig. Tuesday. Slough. Plenty of tickets left.",
-        "Thanks for {buff}. Didn't need it, obviously. Bit choked up, actually. Give us a minute.",
+        "Thanks for {buff}. Bit choked up, actually. Give us a minute. Lovely stuff.",
     },
 
     campfire = {
@@ -85,14 +85,14 @@ ns.RegisterPersona({
         "Thanks for the {item}! I'd have done the same. Not that I'd have had any. But in spirit.",
         "Thank you for the {item}. That means a lot. I'll write you a song. It's already written.",
         "Cheers for the {item}, mate! You're a top bloke. Don't tell the others I said that.",
-        "Thank you for the {item}. Now, do I owe you? I'd rather not talk about it.",
+        "Thank you for the {item}. If you ever need a mate, or a song, I'm your man.",
     },
 
     favours = {
         "Thanks for {favour}! I'd have done the same. Probably. Not that I could. But in spirit.",
         "Thank you for {favour}. That means a lot. I'll write you a song. It's already written.",
         "Cheers for {favour}, mate! You're a top bloke. Don't tell the others I said that.",
-        "Thank you for {favour}. Now, do I owe you? I'd rather not talk about it.",
+        "Thank you for {favour}. If you ever need a mate, or a song, I'm your man.",
     },
 
     dings = {

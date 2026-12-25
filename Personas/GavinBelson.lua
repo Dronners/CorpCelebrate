@@ -66,10 +66,10 @@ ns.RegisterPersona({
 
     thanks = {
         "Thank you for {buff}. You've made the world a better place. Specifically, the bit I'm standing on.",
-        "Thank you for {buff}. My spiritual advisor said a stranger would bring me power. He also said it would be a heron, so he's on a warning.",
-        "{buff}! I'd like to acquire you. Not the spell. You. Thank you.",
-        "Thank you for {buff}. I'll be unveiling it on stage next week as something we invented.",
-        "I've never felt so empowered by somebody I don't pay. Thank you for {buff}.",
+        "Thank you for {buff}. My spiritual advisor said a kind stranger would appear. I didn't believe him.",
+        "Thank you for {buff}! I'd hire you on the spot.",
+        "Thank you for {buff}. I'll be mentioning you on stage, which I never do for other people.",
+        "Thank you for {buff}. I've never felt so empowered by somebody I don't pay.",
     },
 
     campfire = {
@@ -79,15 +79,15 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Thank you for the {item}. I'll be telling everybody it was my idea. I really believe that.",
-        "Thanks for the {item}. You're making the world a better place. I'd like to acquire that.",
+        "Thank you for the {item}. You're a visionary, and I don't call many people that. Just me.",
+        "Thanks for the {item}. You're making the world a better place, and I mean that.",
         "Many thanks for the {item}. I'm moved. Genuinely. The keynote will mention you.",
         "Thank you for the {item}. A small gesture, a giant leap for hydration. Let's talk.",
     },
 
     favours = {
-        "Thank you for {favour}. I'll tell everybody it was my idea. I really believe that.",
-        "Thanks for {favour}. You're making the world a better place. I'd like to acquire that.",
+        "Thank you for {favour}. You're a visionary, and I don't call many people that. Just me.",
+        "Thanks for {favour}. You're making the world a better place, and I mean that.",
         "Many thanks for {favour}. I'm moved. Genuinely. The keynote will mention you.",
         "Thank you for {favour}. A small gesture, a giant leap for humanity. Let's talk.",
     },

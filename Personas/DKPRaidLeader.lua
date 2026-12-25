@@ -63,7 +63,7 @@ ns.RegisterPersona({
 
     thanks = {
         "Thank you for {buff}. That's plus 10 DKP. You're not in the guild, but I've started you a row.",
-        "{buff}, without being asked? I've been begging my own raid for that since March. Thank you. Plus 20 DKP.",
+        "Thank you for {buff}! Without being asked, too. I've been begging my own raid since March. Plus 20 DKP.",
         "Thank you for {buff}. We're recruiting, by the way. There's only a short exam.",
         "Thank you for {buff}. Right person, right time, no reminder needed. I've had to sit down.",
         "Thank you for {buff}. I've added a tab to the spreadsheet called \"Nice People\". So far it's just you.",
@@ -79,15 +79,15 @@ ns.RegisterPersona({
 
     gifts = {
         "Thanks for the {item}! Plus 5 DKP. I'll update the spreadsheet in the next ten minutes.",
-        "Thank you for the {item}. That's a generous contribution. I'll make a note on your tab.",
-        "Cheers for the {item}! Plus 2 DKP. Minus 2 for not asking first.",
+        "Thank you for the {item}. That's a generous contribution. You've gone straight to the top of my list.",
+        "Cheers for the {item}! Plus 10 DKP. That's the most I've ever given anyone.",
         "Thanks for the {item}. You're now officially a good egg. The spreadsheet has been updated.",
     },
 
     favours = {
         "Thanks for {favour}! Plus 5 DKP. I'll update the spreadsheet in the next ten minutes.",
-        "Thank you for {favour}. That's a generous contribution. I'll make a note on your tab.",
-        "Cheers for {favour}! Plus 2 DKP. Minus 2 for dying in the first place.",
+        "Thank you for {favour}. Outstanding performance. I wish you were in my raid.",
+        "Cheers for {favour}! Plus 10 DKP. That's the most I've ever given anyone.",
         "Thanks for {favour}. You're now officially a good egg. The spreadsheet has been updated.",
     },
 

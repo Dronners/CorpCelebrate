@@ -62,11 +62,11 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "And here, something rarely seen in the wild. A stranger gives {buff}, and asks for nothing. Extraordinary. Thank you.",
-        "The stranger approaches, gives {buff}, and slips back into the long grass. Remarkable. Thank you.",
-        "In all my years, I have seldom witnessed such generosity. {buff}, freely given. Thank you.",
-        "{buff}. A small gesture. But to a creature as fragile as I am, it may mean survival. Thank you.",
-        "It was thought that kindness had died out in these parts. Then you gave me {buff}. Thank you.",
+        "Thank you for {buff}. Here is something rarely seen in the wild: a creature who asks for nothing in return.",
+        "Thank you for {buff}. You approach, you help, you slip back into the long grass. Remarkable.",
+        "Thank you for {buff}. In all my years, I have seldom witnessed such generosity.",
+        "Thank you for {buff}. A small gesture, but to a creature as fragile as I am, it may mean survival.",
+        "Thank you for {buff}. I had thought kindness extinct in these parts. I was delighted to be wrong.",
     },
 
     campfire = {
@@ -87,15 +87,15 @@ ns.RegisterPersona({
 
     gifts = {
         "Thank you for the {item}. In all my years, I have rarely seen such kindness between strangers.",
-        "Remarkable. A stranger offers {item}, expecting nothing. Thank you. The herd takes note.",
-        "Many thanks for the {item}. In the wild, such generosity is unheard of. Here, it is simply a Tuesday.",
+        "Thank you for the {item}. You expected nothing in return. The whole herd is impressed.",
+        "Many thanks for the {item}. A truly magnificent example of a kind creature.",
         "Thank you for the {item}. I shall remember this at the watering hole.",
     },
 
     favours = {
-        "Thank you for {favour}. In all my years, I have rarely seen such kindness between creatures.",
-        "Remarkable. A stranger offers {favour}, expecting nothing. Thank you. The herd takes note.",
-        "Many thanks for {favour}. In the wild, such generosity is unheard of. Here, it is simply a Tuesday.",
+        "Thank you for {favour}. In all my years, I have rarely seen such kindness.",
+        "Thank you for {favour}. A magnificent act. The whole herd is impressed.",
+        "Many thanks for {favour}. Without you, this documentary would be over.",
         "Thank you for {favour}. I shall remember this at the watering hole.",
     },
 

@@ -58,9 +58,9 @@ ns.RegisterPersona({
 
     thanks = {
         "{buff}, from a total stranger? Back of the net! Thank you!",
-        "Thank you for {buff}. You're a credit to your county. Unless it's Suffolk.",
-        "Aha! {buff}! Thank you, kind stranger. I'd offer you a lift, but I've just had the car valeted.",
-        "Thank you for {buff}. The next record is for you. I don't have a record. Just hum something.",
+        "Thank you for {buff}. You're a credit to your county, whichever one it is.",
+        "Thank you for {buff}! Aha! You can have a lift in my car any time. It's just been valeted.",
+        "Thank you for {buff}. If I still had a radio show, the next record would be for you.",
         "Thank you for {buff}. Lynn, put this person on the Christmas card list. The good cards.",
     },
 
@@ -76,13 +76,13 @@ ns.RegisterPersona({
         "Aha! Thanks for the {item}! Back of the net! I'll mention you on the radio. Possibly.",
         "Thank you for the {item}. Lynn, we've got a good one here. Put it in the diary.",
         "Lovely stuff, thanks for the {item}. I'd offer you a Toblerone but I've sat on it.",
-        "Cheers for the {item}! That's like Christmas, but in Norfolk, and with fewer people.",
+        "Cheers for the {item}! That's the nicest thing to happen to me since I got a second series.",
     },
 
     favours = {
         "Aha! Thanks for {favour}! Back of the net! I'll mention you on the radio. Possibly.",
-        "Thank you for {favour}. Lynn, make a note. Wait, no, don't, it's a bit embarrassing.",
-        "Cheers for {favour}! That's like a second series. Nobody expected it.",
+        "Thank you for {favour}. Lynn, send this lovely person some flowers. Nice ones.",
+        "Cheers for {favour}! Back of the net! You're a proper hero.",
         "Thanks for {favour}, mate. I'd offer you a Toblerone, but I've sat on it.",
     },
 

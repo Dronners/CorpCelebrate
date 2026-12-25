@@ -74,14 +74,14 @@ ns.RegisterPersona({
 
     gifts = {
         "Thank you so much for the {item}! I just want to hold space for how generous that was.",
-        "Thanks for the {item}! I'm adding a gold star to your file. Please don't ask what else is in it.",
+        "Thanks for the {item}! I'm adding a gold star to your file. A really big one.",
         "Many thanks for the {item}. Your kindness has been logged in the engagement survey.",
         "Thank you for the {item}! That's the kind of culture we're trying to build.",
     },
 
     favours = {
         "Thank you so much for {favour}! I just want to hold space for how generous that was.",
-        "Thanks for {favour}! I'm adding a gold star to your file. Please don't ask what else is in it.",
+        "Thanks for {favour}! I'm adding a gold star to your file. A really big one.",
         "Many thanks for {favour}. Your kindness has been logged in the engagement survey.",
         "Thank you for {favour}! That's the kind of culture we're trying to build.",
     },

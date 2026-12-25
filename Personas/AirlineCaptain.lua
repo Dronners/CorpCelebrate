@@ -64,9 +64,9 @@ ns.RegisterPersona({
     thanks = {
         "This is your captain speaking. Thanks to you, we've picked up {buff}, so it should be a much smoother flight from here.",
         "Thank you for {buff}. On behalf of the whole crew, you've been upgraded to business class.",
-        "Folks, a very kind passenger has just given me {buff}. Let's have a round of applause. Thank you.",
+        "Thank you for {buff}! Folks, let's have a big round of applause for our kindest passenger.",
         "Thank you for {buff}. We know you have a choice of people to buff, and we appreciate you choosing me.",
-        "We've just taken on {buff}, which is one more thing working than when we took off. Thank you.",
+        "Thank you for {buff}. Your captain now feels fully qualified to fly this thing.",
     },
 
     campfire = {
@@ -79,16 +79,16 @@ ns.RegisterPersona({
 
     gifts = {
         "This is your captain speaking. Thank you for the {item}. It's the best in-flight service I've had all journey.",
-        "Folks, I'd like to thank you for the {item}. We'll be serving it to nobody else.",
-        "Captain here. Many thanks for the {item}. I'm told there'll be no turbulence on my next shift.",
+        "Thank you for the {item}. You've just become my favourite member of the cabin crew.",
+        "Captain here. Many thanks for the {item}. You've earned a window seat for life.",
         "Thank you for the {item}. A smooth landing, a full cup, a very happy crew.",
     },
 
     favours = {
-        "This is your captain speaking. Thank you for {favour}. I'd like to say I was never in danger.",
-        "Folks, many thanks for {favour}. The cabin crew would like to remind you that this was not a scheduled stop.",
-        "Captain here. Thank you for {favour}. Please keep your seatbelt fastened for the rest of the journey.",
-        "Thank you for {favour}. A flawless landing, and a slightly less flawless take-off.",
+        "This is your captain speaking. Thank you for {favour}. You're welcome on my flight any time.",
+        "Folks, many thanks for {favour}. Please join me in a round of applause for this hero.",
+        "Captain here. Thank you for {favour}. You've been upgraded to first class.",
+        "Thank you for {favour}. Smoothest service I've had on any flight.",
     },
 
     dings = {

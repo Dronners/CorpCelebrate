@@ -73,7 +73,7 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "You gave me {buff}?! Are we best friends? I think we're best friends. Thank you!",
+        "Thank you for {buff}!! Are we best friends? I think we're best friends.",
         "{buff}! For ME?! I'm not crying. Thank you. Okay, I'm crying.",
         "Thank you for {buff}! You're invited to my party! There isn't a party. There is NOW!",
         "Thank you for {buff}! That's the nicest thing anyone's done for me since I bought myself that mug.",
@@ -89,17 +89,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Thank you for the {item}! You're a hero! Not a real one. A work one!",
+        "Thank you for the {item}! You're a hero! An actual hero! I'm telling everyone!",
         "Thanks for the {item}! I'm making you employee of the month! It's a promotion!",
-        "Thank you so much for the {item}! I love you! Not romantically! Okay, a little!",
-        "Cheers for the {item}! That's what she... no. Thank you. Genuinely.",
+        "Thank you so much for the {item}! You're my new favourite person! Don't tell Toby.",
+        "Cheers for the {item}! I'd give you a Dundie for this. The good Dundie.",
     },
 
     favours = {
-        "Thank you for {favour}! You're a hero! Not a real one. A work one!",
+        "Thank you for {favour}! You're a hero! An actual hero! I'm telling everyone!",
         "Thanks for {favour}! I'm making you employee of the month! It's a promotion!",
-        "Thank you so much for {favour}! I love you! Not romantically! Okay, a little!",
-        "Cheers for {favour}! That's what she... no. Thank you. Genuinely.",
+        "Thank you so much for {favour}! You're my new favourite person! Don't tell Toby.",
+        "Cheers for {favour}! I'd give you a Dundie for this. The good Dundie.",
     },
 
     dings = {

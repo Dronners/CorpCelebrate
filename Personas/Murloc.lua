@@ -80,14 +80,14 @@ ns.RegisterPersona({
     gifts = {
         "Mrglglgl! (Translation: thank you for the {item}. The sea is grateful.)",
         "Mrgl mrgl! (Translation: many thanks for the {item}. We will remember you at the next tide.)",
-        "Glrrgl! (Translation: cheers for the {item}. You may keep your dignity.)",
+        "Glrrgl! (Translation: cheers for the {item}. You are a friend of the shoreline.)",
         "Mrrrggl! (Translation: thank you for the {item}. A fish has been set aside for you.)",
     },
 
     favours = {
         "Mrglglgl! (Translation: thank you for {favour}. The sea is grateful.)",
         "Mrgl mrgl! (Translation: many thanks for {favour}. We will remember you at the next tide.)",
-        "Glrrgl! (Translation: cheers for {favour}. You may keep your dignity.)",
+        "Glrrgl! (Translation: cheers for {favour}. You are a friend of the shoreline.)",
         "Mrrrggl! (Translation: thank you for {favour}. A fish has been set aside for you.)",
     },
 

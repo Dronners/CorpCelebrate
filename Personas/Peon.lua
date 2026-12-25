@@ -62,9 +62,9 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "Someone give Peon {buff}! Nobody ever give Peon anything. Thank you. Peon feel special.",
+        "Thank you for {buff}! Nobody ever give Peon anything. Peon feel special.",
         "{buff}? For Peon? Not for overseer? You sure? Thank you!",
-        "Peon get no pay rise. Peon get no holiday. But Peon get {buff}! Thank you!",
+        "Thank you for {buff}! Peon get no pay rise and no holiday. But Peon get this!",
         "Thank you for {buff}! Now Peon can work twice as hard. Please don't tell overseer.",
         "Thank you for {buff}! Peon going to tell everyone at the lumber mill. Peon has nice friend now.",
     },

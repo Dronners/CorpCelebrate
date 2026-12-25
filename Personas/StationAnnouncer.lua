@@ -63,9 +63,9 @@ ns.RegisterPersona({
 
     thanks = {
         "This is a passenger announcement. Thank you to the person who provided {buff}. It's the best service we've had all year.",
-        "Now arriving, on time: {buff}. We apologise for any confusion this may cause. Thank you.",
-        "Thank you for {buff}. Please mind the gap between you and everybody else today. It's enormous.",
-        "Now arriving at platform me: the 14:05 {buff}. Thank you for travelling out of your way.",
+        "Thank you for {buff}. This service arrived on time, which is a first. Lovely.",
+        "Thank you for {buff}. This is a special announcement: you are very kind.",
+        "Thank you for {buff}. Would all passengers please give this person a wave.",
         "Thank you for {buff}. If you see something kind, say something kind. See it. Say it. Buffed.",
     },
 
@@ -78,17 +78,17 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Thank you for the {item}. We apologise for any inconvenience caused by your generosity.",
+        "Thank you for the {item}. This is a special announcement: you are very kind.",
         "Many thanks for the {item}. This kindness will be noted on the departures board.",
         "Thank you for the {item}. We'd like to remind you that your generosity is appreciated.",
-        "Thanks for the {item}. Please stand clear of the generosity as it departs.",
+        "Thanks for the {item}. Would all passengers please give this person a wave.",
     },
 
     favours = {
-        "Thank you for {favour}. We apologise for any inconvenience caused by your generosity.",
+        "Thank you for {favour}. This is a special announcement: you are very kind.",
         "Many thanks for {favour}. This kindness will be noted on the departures board.",
         "Thank you for {favour}. We'd like to remind you that your help is appreciated.",
-        "Thanks for {favour}. Please stand clear of the generosity as it departs.",
+        "Thanks for {favour}. Would all passengers please give this person a wave.",
     },
 
     dings = {

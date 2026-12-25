@@ -65,10 +65,10 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "{buff}, for nothing? Kid, you've got a lot to learn about business. But thank you.",
-        "Thank you for {buff}. Rule one: never give it away for free. Please don't learn it.",
-        "{buff}, and you didn't ask for a cut? I should be worried. Thank you, pal.",
-        "{buff} for zero down. Best deal I've made all year, and I didn't even have to lie. Thank you.",
+        "Thank you for {buff}, and for nothing in return! You're a class act, pal.",
+        "Thank you for {buff}. That's blue-chip kindness, pal.",
+        "Thank you for {buff}! And you didn't even ask for a cut. I owe you lunch.",
+        "Thank you for {buff}. Best deal I've had all year.",
         "Thank you for {buff}. Greed is good. But you're not so bad either.",
     },
 
@@ -84,14 +84,14 @@ ns.RegisterPersona({
         "Thanks for the {item}, pal. I'll remember it. I remember everything that makes me money.",
         "Thank you for the {item}. That's what I call a smart investment. You'll see a return.",
         "Cheers for the {item}. Lunch is for wimps, but this is nice.",
-        "Thanks for the {item}. Greed is good, but so is generosity when it's mine.",
+        "Thanks for the {item}. Greed is good, but today you're better.",
     },
 
     favours = {
         "Thanks for {favour}, pal. I'll remember it. I remember everything that makes me money.",
         "Thank you for {favour}. That's what I call a smart investment. You'll see a return.",
         "Cheers for {favour}. Lunch is for wimps, but this is nice.",
-        "Thanks for {favour}. Greed is good, but so is generosity when it's mine.",
+        "Thanks for {favour}. Greed is good, but today you're better.",
     },
 
     dings = {

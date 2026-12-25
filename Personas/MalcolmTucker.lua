@@ -66,7 +66,7 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "{buff}? From a total stranger? With no agenda? Who ARE you? Thank you.",
+        "Thank you for {buff}. From a total stranger, with no agenda? You're a [REDACTED] miracle.",
         "Thank you for {buff}. That's the first competent thing I've seen anybody do all [REDACTED] day.",
         "OFFICIAL STATEMENT: Thank you for {buff}. UNOFFICIAL STATEMENT: You're a [REDACTED] legend.",
         "Thank you for {buff}. I work with forty people and not one of them has ever done that. You're a diamond.",
@@ -84,15 +84,15 @@ ns.RegisterPersona({
     gifts = {
         "Thanks for the {item}. That's the one decent [REDACTED] thing that's happened all day.",
         "Thank you for the {item}. Don't tell anyone I said that. I'll deny it.",
-        "Cheers for the {item}. You're a [REDACTED] saint. Don't let it go to your head.",
-        "Thank you for the {item}. If anyone asks, it was my idea.",
+        "Cheers for the {item}. You're a [REDACTED] saint, you are.",
+        "Thank you for the {item}. I'll be telling everyone how [REDACTED] brilliant you are.",
     },
 
     favours = {
         "Thanks for {favour}. That's the one decent [REDACTED] thing that's happened all day.",
         "Thank you for {favour}. Don't tell anyone I said that. I'll deny it.",
-        "Cheers for {favour}. You're a [REDACTED] saint. Don't let it go to your head.",
-        "Thank you for {favour}. If anyone asks, it was my idea.",
+        "Cheers for {favour}. You're a [REDACTED] saint, you are.",
+        "Thank you for {favour}. I'll be telling everyone how [REDACTED] brilliant you are.",
     },
 
     dings = {

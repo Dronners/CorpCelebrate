@@ -58,9 +58,9 @@ ns.RegisterPersona({
 
     thanks = {
         "Thank you for {buff}! That wasn't even in the sprint. I've put a kudos card on the board.",
-        "BUFF-1, \"Stranger gives me {buff}\". Status: Done. No meeting required. Thank you!",
-        "Unplanned work, delivered instantly, without a stand-up? Thank you for {buff}. Please join my team.",
-        "We've deployed {buff} to production with zero defects. Thank you!",
+        "Thank you for {buff}! I've marked your ticket as Done, with a gold star.",
+        "Thank you for {buff}! Instant delivery, no meeting needed. Please join my team.",
+        "Thank you for {buff}! Deployed to me with zero defects. Great work.",
         "Thank you for {buff}. In the retro, under \"What went well\", I'm just going to write your name.",
     },
 
@@ -74,16 +74,16 @@ ns.RegisterPersona({
 
     gifts = {
         "Thanks for the {item}! Great collaboration. I'll add it to the board.",
-        "Thank you for the {item}! Amazing velocity on that gift. Let's retro it.",
+        "Thank you for the {item}! Amazing velocity. You're a ten out of ten team player.",
         "Thanks for the {item}! That unblocks me completely. Moving this to Done.",
-        "Thank you for the {item}! Love the proactive ownership. Let's sync later.",
+        "Thank you for the {item}! Love the proactive kindness. You've made my sprint.",
     },
 
     favours = {
         "Thanks for {favour}! Great collaboration. I'll add it to the board.",
-        "Thank you for {favour}! Amazing velocity on that. Let's retro it.",
+        "Thank you for {favour}! Amazing velocity. You're a ten out of ten team player.",
         "Thanks for {favour}! That unblocks me completely. Moving this to Done.",
-        "Thank you for {favour}! Love the proactive ownership. Let's sync later.",
+        "Thank you for {favour}! Love the proactive kindness. You've made my sprint.",
     },
 
     dings = {

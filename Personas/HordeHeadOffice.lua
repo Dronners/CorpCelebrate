@@ -98,11 +98,11 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "{buff}! Orgrimmar Head Office salutes you! Blood and thunder! And thank you!",
+        "Thank you for {buff}! Orgrimmar Head Office salutes you! Blood and thunder!",
         "Lok'tar! Thank you for {buff}! You have honour. HR will confirm this in writing.",
         "Thank you for {buff}. The Warchief will hear of this. It's on the agenda, under Any Other Business.",
-        "{buff}! You have strength, honour and, unusually, manners. Thank you!",
-        "Thank you for {buff}. A wolf never forgets a kindness. Neither does our expenses team.",
+        "Thank you for {buff}! You have strength, honour and excellent manners.",
+        "Thank you for {buff}. A wolf never forgets a kindness, and neither will I.",
     },
 
     campfire = {
@@ -114,16 +114,16 @@ ns.RegisterPersona({
     },
 
     gifts = {
-        "Lok'tar! Thank you for the {item}. The Warchief has been informed. He did not ask.",
+        "Lok'tar! Thank you for the {item}. The Warchief has been informed. He is very pleased.",
         "Thanks for the {item}, friend. Blood and thunder, and also courtesy.",
-        "Many thanks for the {item}. Orgrimmar has noted your honour and filed it under 'miscellaneous'.",
+        "Many thanks for the {item}. You bring great honour to the Horde. Or to whoever you're with.",
         "Thank you for the {item}. Strength and honour. And hydration.",
     },
 
     favours = {
-        "Lok'tar! Thank you for {favour}. The Warchief has been informed. He did not ask.",
+        "Lok'tar! Thank you for {favour}. The Warchief has been informed. He is very pleased.",
         "Thanks for {favour}, friend. Blood and thunder, and also courtesy.",
-        "Many thanks for {favour}. Orgrimmar has noted your honour and filed it under 'miscellaneous'.",
+        "Many thanks for {favour}. You have great honour, and excellent timing.",
         "Thank you for {favour}. Strength and honour. And a reasonable turnaround time.",
     },
 

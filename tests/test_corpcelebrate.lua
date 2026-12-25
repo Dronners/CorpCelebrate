@@ -299,6 +299,11 @@ for _, id in ipairs(ns.personaOrder) do
             check(not line:lower():find("pizza"), id .. ": no pizza: " .. line)
             check(not seenInPersona[line], id .. ": no duplicate lines: " .. line)
             seenInPersona[line] = true
+            if key == "thanks" or key == "gifts" or key == "favours" then
+                -- Whispered to someone who may not know the joke, so the thanks can't wait until the end.
+                local at = line:lower():find("thank") or line:lower():find("cheers")
+                check(at and at <= 50, id .. ": whisper says thanks early: " .. line)
+            end
             if key == "thanks" then -- the stranger has to be able to tell what it's for
                 check(line:find("{buff}", 1, true) and #line <= 200, id .. ": names the buff, with room for a long one: " .. line)
                 check(line:lower():find("thank") or line:find("[Cc]heers"), id .. ": says thanks: " .. line)

@@ -65,11 +65,11 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "{buff}?! For ME?! Finally, somebody who can COOK! Thank you! Beautiful!",
-        "{buff}! STUNNING! Done to PERFECTION! Thank you! Where have you BEEN all day?!",
-        "Look at that {buff}! LOOK at it! THAT'S how it's done! Thank you, you absolute STAR!",
-        "YES! {buff}! Fresh! Generous! And NOT RAW! Thank you!",
-        "Oh, come HERE, you! {buff}, for a total STRANGER?! What a big HEART! Thank you!",
+        "THANK YOU for {buff}! Finally, somebody who knows what they're DOING! Beautiful!",
+        "THANK YOU for {buff}! STUNNING! Done to PERFECTION!",
+        "THANK YOU for {buff}! LOOK at it! THAT'S how it's done, you absolute STAR!",
+        "YES! THANK YOU for {buff}! Fresh! Generous! And NOT RAW!",
+        "Oh, come HERE! THANK YOU for {buff}! What a big HEART!",
     },
 
     campfire = {
@@ -82,14 +82,14 @@ ns.RegisterPersona({
 
     gifts = {
         "THANK YOU for the {item}! Finally, someone in this kitchen who knows what they're DOING!",
-        "Thanks for the {item}! That's BEAUTIFUL! Don't let it go to your head, donkey!",
+        "Thanks for the {item}! That's BEAUTIFUL! You're a LEGEND!",
         "Thank you for the {item}, chef! You're the first person today who's not been RAW!",
         "Cheers for the {item}! I could KISS you! I won't, but I could!",
     },
 
     favours = {
         "THANK YOU for {favour}! Finally, someone in this kitchen who knows what they're DOING!",
-        "Thanks for {favour}! That's BEAUTIFUL! Don't let it go to your head, donkey!",
+        "Thanks for {favour}! That's BEAUTIFUL! You're a LEGEND!",
         "Thank you for {favour}, chef! You're the first person today who's not been RAW!",
         "Cheers for {favour}! I could KISS you! I won't, but I could!",
     },

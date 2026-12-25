@@ -57,11 +57,11 @@ ns.RegisterPersona({
     },
 
     thanks = {
-        "{buff}. Very nice. The subtle glow. The tasteful icon. My God. Thank you.",
+        "Thank you for {buff}. Very nice. The subtle glow. The tasteful icon. Impressive.",
         "Thank you for {buff}. I'd shake your hand, but I've just moisturised.",
-        "Thank you for {buff}. Paul Allen has it too, but yours is better. I feel so much calmer.",
-        "How thoughtful. Thank you for {buff}. I'll be thinking about it during my thousand crunches.",
-        "Thank you for {buff}. I'm smiling. I've checked in the mirror, and I'm definitely smiling.",
+        "Thank you for {buff}. It's even better than Paul Allen's. You've made my day.",
+        "Thank you for {buff}. How thoughtful. You have excellent taste.",
+        "Thank you for {buff}. I'm genuinely smiling. That doesn't happen often.",
     },
 
     campfire = {
@@ -72,14 +72,14 @@ ns.RegisterPersona({
 
     gifts = {
         "Thank you for the {item}. Very nice. The presentation is thoughtful.",
-        "Thanks for the {item}. I'll remember you. I'll remember everything about you.",
+        "Thanks for the {item}. That was really very kind. I'm impressed.",
         "Thank you for the {item}. That's a very generous gesture. Really tasteful.",
         "Cheers for the {item}. I'll have my people send you a business card.",
     },
 
     favours = {
-        "Thank you for {favour}. Very nice. The presentation is thoughtful.",
-        "Thanks for {favour}. I'll remember you. I'll remember everything about you.",
+        "Thank you for {favour}. Very nice. Flawless execution.",
+        "Thanks for {favour}. That was really very kind. I'm impressed.",
         "Thank you for {favour}. That's a very generous gesture. Really tasteful.",
         "Cheers for {favour}. I'll have my people send you a business card.",
     },
