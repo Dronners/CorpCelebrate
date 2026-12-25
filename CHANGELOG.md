@@ -7,6 +7,7 @@
 - Rewrote some confusing or creepy lines.
 - New personas: Gen Z Intern, Twitch Streamer, MrBeast, Facebook Boomer and Unhinged President.
 - Removed Logan Roy, Malcolm Tucker, Gordon Gekko, Patrick Bateman, Alan Partridge, the Big 4 Consultant and the Agile Scrum Master.
+- Lots more LinkedIn Influencer lines.
 - Renamed two announcers to UK Train Station Announcer and Soccer Pundit.
 
 ## 1.12.0

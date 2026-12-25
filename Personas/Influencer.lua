@@ -68,6 +68,21 @@ ns.RegisterPersona({
         "Unpopular opinion: boss kills aren't about DPS. They're about relationships. (We also did 400k DPS.) Agree?",
         "Just took a selfie next to the corpse. Dropping a 14-part carousel on Friday breaking down what this taught me about hiring.",
         "Let's give a massive virtual clap to the rogue who died at 94%. Visibility matters, even when you're on the floor.",
+        "I'm often asked how we did it. Nobody has asked yet. But when they do, I have a 40-slide deck ready.",
+        "Boss down. I didn't just see a kill. I saw a learning journey, a growth mindset and a really solid Q4.",
+        "Thrilled to share that we've closed the boss. Huge thanks to my team, my mentor and my 5am ice bath.",
+        "Ten years ago I couldn't kill a rat. Today I helped kill a boss. Never let anyone put a ceiling on you.",
+        "I hired a rogue with zero experience. Everyone said I was mad. Today that rogue stood near a dead boss. Agree?",
+        "That wasn't luck. That was preparation meeting opportunity, and then hitting it repeatedly with swords.",
+        "We don't have a team. We have a family. A family with performance targets. Great kill, everyone.",
+        "The boss asked for a work-life balance. We gave him the life part. Proud of this team.",
+        "Nobody talks about the emotional side of a boss kill. So I will. At length. On Monday.",
+        "This win is bigger than one person. It's about five. Mostly one. But officially five.",
+        "Honoured to have played a small part in this victory. By small, I mean pivotal.",
+        "Another milestone. I've ordered a cake. It has our logo on it. We don't have a logo. It's mine.",
+        "Delivered.",
+        "Big if true.",
+        "Huge. Just huge.",
     },
 
     wipes = {
@@ -126,6 +141,18 @@ ns.RegisterPersona({
         "My toast landed butter side down this morning. Then we wiped. Both taught me the same thing about cold outreach. Thread below.",
         "Someone asked if we should stop standing in the fire. I asked: what if fire is just feedback we haven't had the courage to hear?",
         "Huge respect to the tank for failing out loud. That takes psychological safety. It also takes 40 silver in repairs.",
+        "I wiped today. And I'm choosing to be open about it, because vulnerability gets great engagement.",
+        "Rejection. Failure. Death. Three things that happened in the last ten seconds, and all of them made me stronger.",
+        "Great news: we've identified 14 areas for improvement. Bad news: they're all people.",
+        "We didn't lose. We invested heavily in the graveyard.",
+        "What can a total party wipe teach us about customer retention? A lot. Here's a thread.",
+        "I always tell my team: it's OK to fail. I didn't think they'd take it so literally.",
+        "Nobody panic. I've already scheduled a meeting to discuss when we'll schedule the meeting about this.",
+        "The strategy was sound. The execution was also sound. The survival was where we fell short.",
+        "I've been to 200 leadership seminars and not one of them covered standing in fire.",
+        "Lying on the floor, looking at the ceiling, I finally understood what my coach meant by 'pause and reflect'.",
+        "Temporary setback.",
+        "Onwards.",
     },
 
     loot = {
@@ -178,6 +205,18 @@ ns.RegisterPersona({
         "Just hit 'Need' on something I can't even equip. Not because I can use it, but because growth happens outside your comfort zone.",
         "Whoever wins this, I've popped a 15-minute 'Loot Retro' in your calendar to unpack how you're planning to justify it.",
         "Vendor trash? No. Unmonetised heritage inventory.",
+        "Before anyone touches that, I'd like to say what an honour it is to be nominated.",
+        "I've never wanted anything more. Apart from a verified badge.",
+        "That item has great potential. With the right mentor, it could really go places. My bags, for instance.",
+        "I'm not asking for the loot. I'm asking for you to believe in me, and then give me the loot.",
+        "This drop is a fantastic opportunity for someone to show true leadership by passing.",
+        "Hiring freeze? Not for that item. Welcome aboard.",
+        "I've run the numbers. The numbers say Need. I also wrote the numbers.",
+        "A new item enters the market. Who's ready to disrupt?",
+        "Some chase loot. I let loot find me. Then I hit Need very quickly.",
+        "Exciting investment opportunity.",
+        "Adding to portfolio.",
+        "Headhunting that item.",
     },
 
     pulls = {
@@ -189,6 +228,11 @@ ns.RegisterPersona({
         "Let's circle up, double-check our buffs, and execute with intent. Pulling in 3... 2...",
         "Remember: we're not just pulling a boss, we're initiating a high-impact engagement.",
         "Quick sanity check before launch: is everyone's pet on passive? Asking for a friend.",
+        "Huddle up. Remember our values: Integrity, Innovation, and not pulling before the tank.",
+        "This isn't just a ready check. It's a chance to ask ourselves what 'ready' really means.",
+        "Ready check! I've had a cold shower, journalled and visualised success. Let's go.",
+        "Quick one before we pull: who's taking the minutes?",
+        "Let's make this pull the case study we want to see in the world.",
     },
 
     afk = {
@@ -200,6 +244,10 @@ ns.RegisterPersona({
         "Putting myself on Do Not Disturb to refill my coffee ROI. Agree?",
         "Quick bio break. Feel free to use this time for peer reflection.",
         "Away from keyboard, but never away from the mission. Back shortly.",
+        "Taking a short sabbatical. Back in three minutes with fresh perspective.",
+        "AFK. I get my best ideas in the toilet, so stand by for a post.",
+        "Stepping out to take a call I could have ignored but want you to know about.",
+        "Offline briefly. My personal brand needs a snack.",
     },
 
     thanks = {
@@ -208,6 +256,9 @@ ns.RegisterPersona({
         "Thank you for {buff}. I've endorsed you for three skills: Kindness, Buffs, and Walking Past At The Right Moment.",
         "Huge thanks for {buff}! Companies don't buff people. People buff people. Let's connect.",
         "Thank you for {buff}. I'm humbled. Some people walk past. You leaned in.",
+        "Thank you for {buff}! I didn't ask for it. Great leaders never wait to be asked.",
+        "Thank you for {buff}. This is what servant leadership looks like. Take notes, everyone.",
+        "Thank you for {buff}! I'll be writing you a recommendation whether you like it or not.",
     },
 
     campfire = {
@@ -216,6 +267,10 @@ ns.RegisterPersona({
         "Your network is your net worth. And tonight, my network is on some logs. Thank you all.",
         "Nobody at this fire asked for my job title. I told them anyway. Humbled. Thank you.",
         "Some people see a campfire. I see a warm lead. Thank you for having me, everyone!",
+        "Networking tip: find a fire. Sit down. Say nothing about your side hustle. Anyway, about my side hustle.",
+        "Grateful for this offsite. No agenda, great people, and only minor burns. Thank you all.",
+        "I'd like to thank this campfire for having me as a keynote speaker. Nobody asked. Here we go.",
+        "What a turnout! If everyone could fill in the feedback form on the way out. Thank you!",
     },
 
     gifts = {
@@ -240,6 +295,11 @@ ns.RegisterPersona({
         "Congrats on your work anniversary, {name}! Sorry, level {level}. Congrats on level {level}!",
         "Congratulations on level {level}, {name}! 99% of people never stop to celebrate. Be the 1%. #Leadership",
         "Congratulations, {name}! Reaching level {level} is what resilience looks like. Agree?",
+        "Congratulations, {name}, on level {level}! Please add it to your profile so I can like it.",
+        "Well done, {name}! Level {level} already. They grow up so fast when you micromanage them.",
+        "Congrats {name} on level {level}! This calls for a 15-part post about what I taught you.",
+        "Congratulations, {name}! Level {level}. Your hard work has been noticed, and will be rewarded with more work.",
+        "Grats {name} on level {level}! Excited to see where you take this role.",
     },
 
     mydings = {

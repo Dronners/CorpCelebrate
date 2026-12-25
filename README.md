@@ -38,7 +38,7 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines,
 |  | **Corporate Murloc** | Mrglglgl. Comes with a translation. | 66 |
 |  | **Overworked Peon** | Work, work. Would like a word about work-life balance. | 66 |
 |  | **DKP Raid Leader** | Performance management by spreadsheet. Everything costs you points. | 66 |
-| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 200 |
+| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 260 |
 |  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 62 |
 | Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 78 |
 |  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 73 |
