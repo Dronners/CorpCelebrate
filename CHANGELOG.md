@@ -1,16 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.13.0
 
-- Pick one persona for your thank-you whispers, on the Automation page.
-- No line comes round again until you've had all the others.
-- Thank-you whispers and level-up messages are clearer and friendlier.
-- Loot lines no longer talk about who won before the roll is over.
-- Rewrote some confusing or creepy lines.
 - New personas: Gen Z Intern, Twitch Streamer, MrBeast, Facebook Boomer and Unhinged President.
-- Removed Logan Roy, Malcolm Tucker, Gordon Gekko, Patrick Bateman, Alan Partridge, the Big 4 Consultant and the Agile Scrum Master.
-- Lots more LinkedIn Influencer lines, with nods to Dragons' Den, Shark Tank and The Apprentice.
-- Renamed two announcers to UK Train Station Announcer and Soccer Pundit.
+- Removed seven older personas.
+- Pick one persona for your thank-you whispers, on the Automation page.
+- Clearer lines, more of them, and fewer repeats.
 
 ## 1.12.0
 
