@@ -83,6 +83,12 @@ ns.RegisterPersona({
         "Delivered.",
         "Big if true.",
         "Huge. Just huge.",
+        "We walked into the Den asking for one dead boss, and we walked out with one dead boss. Great deal.",
+        "Sharks, today I'm seeking 100% of the credit for that kill, in exchange for 0% of the repair bill.",
+        "That boss came into the boardroom with no plan and a bad attitude. Boss, you're fired.",
+        "Five Dragons couldn't have done that better. Mainly because they'd all have said 'I'm out'.",
+        "What a pitch! What a kill! I'd like to make you an offer for the whole team.",
+        "This week's task was to kill a boss. And for once, the project manager isn't getting fired.",
     },
 
     wipes = {
@@ -153,6 +159,12 @@ ns.RegisterPersona({
         "Lying on the floor, looking at the ceiling, I finally understood what my coach meant by 'pause and reflect'.",
         "Temporary setback.",
         "Onwards.",
+        "I've listened to your pitch for that pull, and I'm afraid that for that reason, I'm out.",
+        "Someone's getting fired. Tank, healer, project manager: meet me in the boardroom.",
+        "You've valued that strategy at a million gold, and you've made zero sales. I'm out.",
+        "That was the worst task I've seen in twelve series. And I include the one with the sausages.",
+        "Sharks, we're seeking one resurrection, in exchange for absolutely no equity.",
+        "I've heard enough. The numbers don't stack up, and neither do the bodies. Actually, the bodies do.",
     },
 
     loot = {
@@ -217,6 +229,12 @@ ns.RegisterPersona({
         "Exciting investment opportunity.",
         "Adding to portfolio.",
         "Headhunting that item.",
+        "I'll make you an offer for that item: nothing now, and 3% royalties in perpetuity.",
+        "I love the product. I love the passion. I'm rolling Need.",
+        "I want all of it, and I'm not sharing it with any other Dragon.",
+        "Before you roll, what's your valuation, and why is it so ridiculous?",
+        "That item is a great opportunity, and I'd be a fool to say 'I'm out'. So I'm in.",
+        "There's a lot of Sharks circling this drop. I'm the one with the sharpest teeth.",
     },
 
     pulls = {
@@ -233,6 +251,9 @@ ns.RegisterPersona({
         "Ready check! I've had a cold shower, journalled and visualised success. Let's go.",
         "Quick one before we pull: who's taking the minutes?",
         "Let's make this pull the case study we want to see in the world.",
+        "Welcome to the Den. You have one pull to impress me.",
+        "Your task this week: kill the boss. Project manager, that's the tank. Good luck.",
+        "Sharks, are we ready? Because this boss isn't going to invest in itself.",
     },
 
     afk = {
@@ -248,6 +269,7 @@ ns.RegisterPersona({
         "AFK. I get my best ideas in the toilet, so stand by for a post.",
         "Stepping out to take a call I could have ignored but want you to know about.",
         "Offline briefly. My personal brand needs a snack.",
+        "Just stepping into the lift to wait nervously before my pitch. Back in five.",
     },
 
     thanks = {
@@ -271,6 +293,7 @@ ns.RegisterPersona({
         "Grateful for this offsite. No agenda, great people, and only minor burns. Thank you all.",
         "I'd like to thank this campfire for having me as a keynote speaker. Nobody asked. Here we go.",
         "What a turnout! If everyone could fill in the feedback form on the way out. Thank you!",
+        "This is the bit where the candidates sit in the cafe and blame each other. Lovely fire. Thank you!",
     },
 
     gifts = {
@@ -300,11 +323,14 @@ ns.RegisterPersona({
         "Congrats {name} on level {level}! This calls for a 15-part post about what I taught you.",
         "Congratulations, {name}! Level {level}. Your hard work has been noticed, and will be rewarded with more work.",
         "Grats {name} on level {level}! Excited to see where you take this role.",
+        "Congratulations, {name}, on level {level}! I'm in. I'll take 20% of your next one.",
+        "Well done, {name}! Level {level}! You're hired!",
     },
 
     mydings = {
         "I'm humbled and honoured to announce that I've been promoted to level {level}. Agree?",
         "Some personal news: I'm now level {level}. They said I couldn't do it. Nobody said that. But imagine if they had.",
         "Level {level}. No shortcuts. No handouts. Just me, my morning routine, and four hundred boars. #Grindset",
+        "I'm level {level}. I came into the Den with a dream and about nine hundred boars, and they all invested.",
     },
 })
