@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Pick one persona for your thank-you whispers, on the Automation page.
+- No line comes round again until you've had all the others.
 - Thank-you whispers and level-up messages are clearer and friendlier.
 - Loot lines no longer talk about who won before the roll is over.
 - Rewrote some confusing or creepy lines.

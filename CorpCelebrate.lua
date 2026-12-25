@@ -68,8 +68,11 @@ end
 
 -- Combined line lists for the ticked personas, rebuilt when choices change.
 local pools = {}
--- Last line sent per category, so the same line never comes up twice in a row.
-local lastMessage = {}
+-- Per category: the lines used since the last full round, and the one sent last.
+local used, lastMessage = {}, {}
+
+-- These are sent to one person, so they can be given a persona of their own.
+local WHISPERS = { thanks = true, gifts = true, favours = true }
 
 function ns.InvalidatePools()
     pools = {}
@@ -156,7 +159,10 @@ end
 local function GetPool(key)
     if pools[key] then return pools[key] end
     local pool = { list = {}, indexOf = {} }
-    for _, id in ipairs(ActivePersonaIds()) do
+    local ids = ActivePersonaIds()
+    local voice = WHISPERS[key] and ns.GetAuto and ns.GetAuto("whisperAs")
+    if voice and ns.personas[voice] then ids = { voice } end
+    for _, id in ipairs(ids) do
         for _, line in ipairs(ns.personas[id][key] or {}) do
             if not pool.indexOf[line] then
                 pool.list[#pool.list + 1] = line
@@ -168,23 +174,26 @@ local function GetPool(key)
     return pool
 end
 
--- Pick uniformly at random, skipping the last line sent when there's a choice.
+-- Pick at random, giving every line a turn before any comes round again.
 local function PickMessage(key)
     local pool = GetPool(key)
-    local n = #pool.list
-    if n == 0 then return nil end
+    if #pool.list == 0 then return nil end
 
-    local lastIdx = lastMessage[key] and pool.indexOf[lastMessage[key]]
-    local idx
-    if n > 1 and lastIdx then
-        idx = math.random(n - 1)
-        if idx >= lastIdx then idx = idx + 1 end
-    else
-        idx = math.random(n)
+    local seen, fresh = used[key] or {}, {}
+    for _, line in ipairs(pool.list) do
+        if not seen[line] then fresh[#fresh + 1] = line end
+    end
+    if #fresh == 0 then -- all used: start again, but not with the one just sent
+        seen = {}
+        for _, line in ipairs(pool.list) do
+            if line ~= lastMessage[key] or #pool.list == 1 then fresh[#fresh + 1] = line end
+        end
     end
 
-    lastMessage[key] = pool.list[idx]
-    return pool.list[idx]
+    local line = fresh[math.random(#fresh)]
+    seen[line] = true
+    used[key], lastMessage[key] = seen, line
+    return line
 end
 ns.PickMessage = PickMessage
 

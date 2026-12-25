@@ -49,6 +49,7 @@ ns.AUTO_ODDS = { 1, 2, 3, 4, 5, 10 } -- bag sizes: shown as 100%, 50%, 33%, 25%,
 function ns.OddsPercent(n) return math.floor(100 / n + 0.5) end
 
 local DEFAULTS = {
+    whisperAs = "group", -- or a persona id, for thank-you whispers
     enabled  = true,
     test     = true,  -- "Just me": lines go to your own chat window only
     triggers = { win = true, wipe = true, loot = true, pull = true, ding = true },
@@ -99,7 +100,8 @@ function ns.SetAuto(section, key, value)
     else
         auto[section][key] = value
     end
-    if ns.RefreshOptions then ns.RefreshOptions() end
+    if section == "whisperAs" then ns.InvalidatePools() -- which also refreshes the options
+    elseif ns.RefreshOptions then ns.RefreshOptions() end
 end
 
 -- "Post automatically" and test mode as the single choice the options page shows:
@@ -116,7 +118,7 @@ end
 
 function ns.ResetAuto()
     ns.GetDB().auto = nil
-    if ns.RefreshOptions then ns.RefreshOptions() end
+    ns.InvalidatePools()
 end
 
 ---------------------------------------------------------------------------

@@ -133,7 +133,7 @@ It's off until you turn it on. Tick **Whisper a thank-you to strangers who buff 
 - Whispers go out a few seconds after the buff, and never while you're fighting. If a fight lasts more than a minute, that thank-you is skipped.
 - The game hides buff details from add-ons during some fights, so buffs cast then may be missed.
 - People in your group aren't whispered.
-- Lines come from whichever personas you've ticked, like everything else.
+- Lines come from whichever personas you've ticked, like everything else. To keep whispers to one persona instead, pick it under **Whisper as** on the Automation page.
 - It works anywhere in the open world. In dungeons, raids, battlegrounds and arenas it follows your **Post in** choices.
 
 ## Installation
@@ -198,7 +198,7 @@ It appears in the options panel and in `/corp list` automatically. To remove a p
 
 ## Testing
 
-The tests load the add-on outside the game, in `.toc` order, with stand-ins for WoW's chat, group, frame, timer, event and settings functions. They check channel selection, slash commands, persona mixing and saved choices, the options panel's tick boxes, automatic posting (triggers, places, chance, cooldown, group wipes and the one-copy-posts rule), thank-you whispers, no back-to-back repeats, every line's length, and the fallback when a message can't be sent. You need Lua 5.1, the version WoW uses:
+The tests load the add-on outside the game, in `.toc` order, with stand-ins for WoW's chat, group, frame, timer, event and settings functions. They check channel selection, slash commands, persona mixing and saved choices, the options panel's tick boxes, automatic posting (triggers, places, chance, cooldown, group wipes and the one-copy-posts rule), thank-you whispers, no repeats until every line has had a turn, every line's length, and the fallback when a message can't be sent. You need Lua 5.1, the version WoW uses:
 
 ```sh
 sudo apt install lua5.1                                  # Debian / Ubuntu

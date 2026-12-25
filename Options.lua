@@ -280,6 +280,36 @@ local function BuildMainPage()
     return panel
 end
 
+-- One persona for the thank-you whispers, if wanted; the main page's ticks are for the group.
+local function AddWhisperVoice(area, y, refreshParts)
+    local ok, dropdown = pcall(CreateFrame, "DropdownButton", nil, area, "WowStyle1DropdownTemplate")
+    if not (ok and dropdown and dropdown.SetupMenu) then return y end
+    local SAME = "Same as group chat"
+
+    local label = area:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+    label:SetPoint("TOPLEFT", 4, y - 8)
+    label:SetText("Whisper as")
+    dropdown:SetPoint("LEFT", label, "RIGHT", 10, 0)
+    dropdown:SetWidth(220)
+
+    local function IsVoice(id) return ns.GetAuto("whisperAs") == id end
+    local function SetVoice(id) ns.SetAuto("whisperAs", id) end
+    dropdown:SetupMenu(function(_, root)
+        root:CreateRadio(SAME, IsVoice, SetVoice, "group")
+        for _, group in ipairs(ns.PersonaGroups()) do
+            local submenu = root:CreateButton(group.label)
+            for _, id in ipairs(group.ids) do
+                submenu:CreateRadio(ns.personas[id].name, IsVoice, SetVoice, id)
+            end
+        end
+    end)
+    refreshParts[#refreshParts + 1] = function()
+        local persona = ns.personas[ns.GetAuto("whisperAs")]
+        dropdown:OverrideText(persona and persona.name or SAME)
+    end
+    return y - 36
+end
+
 ---------------------------------------------------------------------------
 -- Automation page
 ---------------------------------------------------------------------------
@@ -385,7 +415,8 @@ local function BuildAutomationPage()
     local favours = AddCheckbox(area, 0, y, "Whisper a thank-you to whoever resurrects or summons you",
         function(on) ns.SetAuto("favours", on) end)
     refreshParts[#refreshParts + 1] = function() favours:SetChecked(ns.GetAuto("favours")) end
-    y = y - 30
+    y = y - 34
+    y = AddWhisperVoice(area, y, refreshParts)
     area:SetHeight(-y)
 
     local defaults = AddButton(panel, 120, "Defaults", function() ns.ResetAuto() end)

@@ -57,6 +57,8 @@ local function NewFrame(kind)
     f.SetChecked = function(self, v) self._checked = v and true or false end
     f.GetChecked = function(self) return self._checked end
     f.CreateFontString = function() return NewFrame("FontString") end
+    f.SetupMenu = function(self, fn) self._menu = fn end
+    f.OverrideText = f.SetText
     f._enabled = true
     f.SetEnabled = function(self, v) self._enabled = v and true or false end
     -- Like WoW, a check button flips its state before OnClick runs.
@@ -394,6 +396,14 @@ for which, key in pairs(KEY_FOR) do
     check(repeats == 0, "default " .. key .. ": no back-to-back repeats (got " .. repeats .. ")")
     check(AllFrom(seen, allowed), "default " .. key .. ": only Influencer lines")
     check(Count(seen) == #ns.personas.influencer[key], "default " .. key .. ": every Influencer line used")
+end
+
+-- Every line has a turn before any comes round again.
+Load()
+local total = #ns.personas.influencer.pulls
+for round = 1, 3 do
+    local turn = Sample("pull", total)
+    check(Count(turn) == total, "round " .. round .. ": every pull line once before any repeats")
 end
 
 -- Ticking Michael Scott mixes his lines in.
@@ -1921,6 +1931,45 @@ local notesBox = Box("^Tell me why")
 check(notesBox and notesBox._checked, "options: held-back notes start ticked")
 notesBox:Click()
 check(ns.GetAuto("notes") == false and not notesBox._checked, "options: unticking hides held-back notes")
+
+-- Whispers can have a persona of their own, whatever's ticked for group chat.
+local function From(line, id, key)
+    for _, known in ipairs(ns.personas[id][key]) do
+        if known == line then return true end
+    end
+    return false
+end
+Load({ settings = true })
+local picker
+for _, f in ipairs(frames) do if f._template == "WowStyle1DropdownTemplate" then picker = f end end
+check(picker and picker._text == "Same as group chat", "options: whispers start the same as group chat")
+check(From(ns.PickMessage("thanks"), "influencer", "thanks"), "whispers: follow the ticks to begin with")
+local choices = {}
+local function Menu()
+    return {
+        CreateRadio = function(_, text, isSelected, setSelected, data)
+            choices[text] = { isSelected = isSelected, click = function() setSelected(data) end, data = data }
+        end,
+        CreateButton = function() return Menu() end,
+    }
+end
+picker._menu(picker, Menu())
+local offered = 0
+for _ in pairs(choices) do offered = offered + 1 end
+check(offered == #ns.personaOrder + 1, "options: the menu offers every persona, plus following the ticks")
+choices["Gordon Ramsay"].click()
+check(picker._text == "Gordon Ramsay" and choices["Gordon Ramsay"].isSelected("ramsay"), "options: shows the chosen persona")
+for _, key in ipairs({ "thanks", "gifts", "favours" }) do
+    local all = true
+    for _ = 1, 40 do all = all and From(ns.PickMessage(key), "ramsay", key) end
+    check(all, "whispers: " .. key .. " come from the chosen persona")
+end
+check(From(ns.PickMessage("celebrations"), "influencer", "celebrations"), "whispers: group lines still follow the ticks")
+ns.SetAuto("whisperAs", "somebody who was removed")
+check(From(ns.PickMessage("thanks"), "influencer", "thanks"), "whispers: an unknown persona falls back to the ticks")
+ns.SetAuto("whisperAs", "ramsay")
+ns.ResetAuto()
+check(picker._text == "Same as group chat" and From(ns.PickMessage("thanks"), "influencer", "thanks"), "options: Defaults follows the ticks again")
 
 print(string.format("%d/%d checks passed", checks - failures, checks))
 os.exit(failures == 0 and 0 or 1)
