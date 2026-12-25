@@ -1,10 +1,10 @@
--- Persona: Football Pundit
+-- Persona: Soccer Pundit
 -- half-time analysis from the studio sofa
 local _, ns = ...
 
 ns.RegisterPersona({
     id = "pundit",
-    name = "Football Pundit",
+    name = "Soccer Pundit",
     group = "announcers",
     description = "At the end of the day, the boss had health and we took it off him.",
 

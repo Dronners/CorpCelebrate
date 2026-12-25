@@ -1,10 +1,10 @@
--- Persona: Train Station Announcer
+-- Persona: UK Train Station Announcer
 -- British railway announcements
 local _, ns = ...
 
 ns.RegisterPersona({
     id = "station",
-    name = "Train Station Announcer",
+    name = "UK Train Station Announcer",
     group = "announcers",
     description = "We apologise for the late running of this boss kill.",
 

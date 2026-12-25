@@ -48,8 +48,8 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines,
 | Ruthless bosses | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 68 |
 |  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 69 |
 |  | **Unhinged President** | Tremendous kills. The best. Many people are saying it. | 66 |
-| Announcers | **Train Station Announcer** | We apologise for the late running of this boss kill. | 66 |
-|  | **Football Pundit** | At the end of the day, the boss had health and we took it off him. | 66 |
+| Announcers | **UK Train Station Announcer** | We apologise for the late running of this boss kill. | 66 |
+|  | **Soccer Pundit** | At the end of the day, the boss had health and we took it off him. | 66 |
 |  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 87 |
 |  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 66 |
 | Extremely online | **Gen Z Intern** | No cap, this raid could have been an email. Logs off at five. | 66 |
