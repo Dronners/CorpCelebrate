@@ -47,12 +47,8 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines,
 |  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 71 |
 |  | **Alan Partridge** | Smell my cheese. Fiercely defensive. Blames Lynn. | 62 |
 |  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 62 |
-| Ruthless bosses | **Gordon Gekko** | Wall Street raider. Greed is good, and loot is better. | 70 |
-|  | **Malcolm Tucker** | Government spin doctor. Furious damage control, all the time. | 70 |
-|  | **Logan Roy** | Media tycoon. Contemptuous, terrifying, never satisfied. | 68 |
-|  | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 68 |
+| Ruthless bosses | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 68 |
 |  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 69 |
-|  | **Patrick Bateman** | Terrifyingly pedantic about gear scores, fonts, and Huey Lewis. | 60 |
 | Announcers | **Train Station Announcer** | We apologise for the late running of this boss kill. | 66 |
 |  | **Football Pundit** | At the end of the day, the boss had health and we took it off him. | 66 |
 |  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 87 |

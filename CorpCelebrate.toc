@@ -15,9 +15,6 @@ Personas\Influencer.lua
 Personas\MichaelScott.lua
 Personas\BillLumbergh.lua
 Personas\DavidBrent.lua
-Personas\GordonGekko.lua
-Personas\MalcolmTucker.lua
-Personas\LoganRoy.lua
 Personas\GavinBelson.lua
 Personas\ScrumMaster.lua
 Personas\HRLead.lua
@@ -25,7 +22,6 @@ Personas\AlanPartridge.lua
 Personas\DwightSchrute.lua
 Personas\Consultant.lua
 Personas\GordonRamsay.lua
-Personas\PatrickBateman.lua
 Personas\AllianceHeadOffice.lua
 Personas\HordeHeadOffice.lua
 Personas\Murloc.lua

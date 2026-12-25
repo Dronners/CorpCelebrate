@@ -2,9 +2,10 @@
 
 ## Unreleased
 
-- Thank-you whispers and level-up messages are clearer and friendlier, especially from the meaner personas.
+- Thank-you whispers and level-up messages are clearer and friendlier.
 - Loot lines no longer talk about who won before the roll is over.
 - Rewrote some confusing or creepy lines.
+- Removed Logan Roy, Malcolm Tucker, Gordon Gekko and Patrick Bateman.
 
 ## 1.12.0
 

@@ -282,7 +282,7 @@ local function LastPrinted() return printed[#printed] or "" end
 ---------------------------------------------------------------------------
 
 Load()
-check(#ns.personaOrder == 24, "24 personas registered (got " .. #ns.personaOrder .. ")")
+check(#ns.personaOrder == 20, "20 personas registered (got " .. #ns.personaOrder .. ")")
 check(ns.personaOrder[1] == "influencer", "default persona listed first")
 local defaults = 0
 for _, id in ipairs(ns.personaOrder) do
@@ -441,31 +441,31 @@ seen = Sample("win", 2000)
 check(AllFrom(seen, influencerOnly), "/corp reset: back to Influencer only")
 
 -- Saved choices survive a reload.
-Load({ db = { enabled = { influencer = false, gekko = true } } })
+Load({ db = { enabled = { influencer = false, gavin = true } } })
 seen = Sample("loot", 2000)
-check(AllFrom(seen, LineSet("gekko")), "saved settings: Gekko only after reload")
+check(AllFrom(seen, LineSet("gavin")), "saved settings: Gavin Belson only after reload")
 
 -- Persona name matching.
 Load()
 Corp("on Bill Lumbergh")
 check(ns.IsPersonaEnabled("lumbergh"), "matches by full name with spaces")
-Corp("on gek")
-check(ns.IsPersonaEnabled("gekko"), "matches by a unique start of the id")
-Corp("on gord")
-check(LastPrinted():find("no persona matches"), "ambiguous prefix 'gord' prints a hint")
+Corp("on gav")
+check(ns.IsPersonaEnabled("gavin"), "matches by a unique start of the id")
+Corp("on david")
+check(LastPrinted():find("no persona matches"), "ambiguous prefix 'david' prints a hint")
 Corp("on nobody")
 check(LastPrinted():find("no persona matches"), "unknown persona prints a hint")
 Corp("on ")
 check(LastPrinted():find("no persona matches"), "missing persona name prints a hint")
 local before = #printed
-Corp("preview tucker")
-check(#printed == before + 1 and LastPrinted():find("Malcolm Tucker"), "preview prints a line locally")
+Corp("preview peon")
+check(#printed == before + 1 and LastPrinted():find("Overworked Peon"), "preview prints a line locally")
 check(#sent == 0, "preview sends nothing to chat")
 Corp("list")
 local listed = table.concat(printed, "\n")
-check(listed:find("Gavin Belson") and listed:find("Patrick Bateman"), "/corp list shows personas")
+check(listed:find("Gavin Belson") and listed:find("Gordon Ramsay"), "/corp list shows personas")
 local at = {}
-for i, text in ipairs({ "World of Warcraft", "Horde Head", "Office types", "HR Business", "Awkward bosses", "Michael Scott", "Ruthless bosses", "Logan Roy" }) do
+for i, text in ipairs({ "World of Warcraft", "Horde Head", "Office types", "HR Business", "Awkward bosses", "Michael Scott", "Ruthless bosses", "Gordon Ramsay" }) do
     at[i] = listed:find(text, 1, true) or 0
 end
 local inOrder = true
@@ -1897,7 +1897,7 @@ check(not ns.GetAuto("thanks") and LastPrinted():find("are off"), "/corp thanks 
 Corp("thanks maybe")
 check(LastPrinted():find("use /corp thanks on"), "/corp thanks with another word explains itself")
 local strayBuff = false
-for _ = 1, 300 do if (ns.PreviewPersona("logan") or ""):find("{", 1, true) then strayBuff = true end end
+for _ = 1, 300 do if (ns.PreviewPersona("gavin") or ""):find("{", 1, true) then strayBuff = true end end
 check(not strayBuff, "Preview fills in a buff name")
 
 Load({ settings = true })
