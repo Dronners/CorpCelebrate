@@ -6,7 +6,7 @@
 - Loot lines no longer talk about who won before the roll is over.
 - Rewrote some confusing or creepy lines.
 - New personas: Gen Z Intern, Twitch Streamer and MrBeast.
-- Removed Logan Roy, Malcolm Tucker, Gordon Gekko and Patrick Bateman.
+- Removed Logan Roy, Malcolm Tucker, Gordon Gekko, Patrick Bateman and Alan Partridge.
 
 ## 1.12.0
 

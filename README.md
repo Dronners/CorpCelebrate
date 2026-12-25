@@ -45,7 +45,6 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines,
 | Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 78 |
 |  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 73 |
 |  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 71 |
-|  | **Alan Partridge** | Smell my cheese. Fiercely defensive. Blames Lynn. | 62 |
 |  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 62 |
 | Ruthless bosses | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 68 |
 |  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 69 |
