@@ -1341,7 +1341,7 @@ check(#sent == 0 and #addonSent == 0, "raids are off by default")
 do
     local function Notes()
         local n = 0
-        for _, line in ipairs(printed) do if line:find("your line was held back", 1, true) then n = n + 1 end end
+        for _, line in ipairs(printed) do if line:find("your line wasn't posted", 1, true) then n = n + 1 end end
         return n
     end
     local function Kill() FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1) end
@@ -1352,7 +1352,7 @@ do
     check(printed[#printed - 1]:find("(boss killed): Bob's CorpCelebrate", 1, true), "the note says what for and who posted")
     check(LastPrinted():find("Options > AddOns > CorpCelebrate > Automation", 1, true), "the first note says where to turn them off")
     now = now + 31; Kill(); Claim("CLAIM:win:1", "Bob"); RunTimers()
-    check(Notes() == 2 and LastPrinted():find("your line was held back", 1, true), "later notes don't repeat where to turn them off")
+    check(Notes() == 2 and LastPrinted():find("your line wasn't posted", 1, true), "later notes don't repeat where to turn them off")
     AutoParty(); Kill(); RunNextTimer(); Claim("CLAIM:win:1", "Aaron"); RunTimers()
     check(#sent == 0 and Notes() == 1, "lost a same-moment claim: one note")
     AutoParty(); Claim("CLAIM:win:1", "Bob"); Kill(); RunTimers()

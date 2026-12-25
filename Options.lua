@@ -390,7 +390,7 @@ local function BuildAutomationPage()
 
     AddHeading(area, y, "When someone else posts first")
     y = y - 20
-    local notes = AddCheckbox(area, 0, y, "Tell me why my line was held back",
+    local notes = AddCheckbox(area, 0, y, "Tell me why my line wasn't posted",
         function(on) ns.SetAuto("notes", on) end)
     refreshParts[#refreshParts + 1] = function() notes:SetChecked(ns.GetAuto("notes")) end
     local notesNote = area:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")

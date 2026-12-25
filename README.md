@@ -114,7 +114,7 @@ Also on the Automation page, you can:
 Good to know:
 
 - Lines go to party, raid or instance chat. The game doesn't let add-ons post in Say in the open world on their own, so when you're solo outdoors nothing is posted. Solo inside a dungeon, it posts in Say.
-- If someone else's CorpCelebrate posts instead of yours, a note in your own chat window says so. Untick **Tell me why my line was held back** on the Automation page to hide these notes.
+- If someone else's CorpCelebrate posts instead of yours, a note in your own chat window says so. Untick **Tell me why my line wasn't posted** on the Automation page to hide these notes.
 - If several people in your group run CorpCelebrate, only one of them posts, and they all share one chance and one count. Each copy waits a moment at random, then tells the others it's answering with a hidden add-on message. If two copies answer at the same moment, they hear each other and the one whose character name sorts first posts. So a boss kill gets one line whether one person or the whole raid runs it. `/corp who` shows who else has it; if they show up, the messages are getting through.
 - It posts at most one line of each kind every 30 seconds. Level-ups are the exception: everyone gets their own.
 - Lines arrive two to four seconds after the event, not on the same instant.

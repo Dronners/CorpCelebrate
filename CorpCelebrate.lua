@@ -470,7 +470,7 @@ SlashCmdList["CORPCELEBRATE"] = function(input)
             return
         end
         Print(ns.GetAuto("notes") and "notes are on: you're told when someone else's CorpCelebrate posts instead of yours."
-            or "notes are off: your lines are held back without a note.")
+            or "notes are off: you won't be told when your line isn't posted.")
     elseif cmd == "auto" and ns.GetAuto then
         rest = rest:lower()
         if rest == "on" or rest == "off" then

@@ -322,7 +322,7 @@ end
 -- Only the first note ever says how to turn them off.
 local function NoteHeldBack(id, winner)
     if not ns.GetAuto("notes") then return end
-    ns.Print(string.format("your line was held back (%s): %s's CorpCelebrate posted first, and only one of you "
+    ns.Print(string.format("your line wasn't posted (%s): %s's CorpCelebrate posted first, and only one of you "
         .. "posts each time.", TRIGGER_BY_ID[id].label:lower(), ShortName(winner)))
     local db = ns.GetDB()
     if not db.notesExplained then
