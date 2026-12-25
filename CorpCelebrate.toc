@@ -16,7 +16,6 @@ Personas\MichaelScott.lua
 Personas\BillLumbergh.lua
 Personas\DavidBrent.lua
 Personas\GavinBelson.lua
-Personas\ScrumMaster.lua
 Personas\HRLead.lua
 Personas\DwightSchrute.lua
 Personas\GordonRamsay.lua
