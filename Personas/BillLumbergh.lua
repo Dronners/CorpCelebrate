@@ -98,13 +98,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "Yeahhh, so {name} is level {level} now. That's terrific. I'm gonna need the new level on all your cover sheets.",
-        "Hiii, {name}. What's happening. So, level {level}. Great. That does mean Saturdays now. Mmmkay?",
-        "Mmmkay, congratulations to {name} on level {level}. There's cake in the break room. There was cake. Great.",
-        "Yeahhh, {name}, about level {level}. We're gonna go ahead and move your desk downstairs to celebrate.",
-        "So {name} made level {level}. I'm gonna go ahead and tell the Bobs it was my idea. That'd be great.",
-        "Yeahhh, {name} hit level {level}, so I'm gonna need you to train your replacement. Great.",
-        "Ohh, {name}. Level {level}. I'm gonna have to ask you to stop glowing in the office. Yeahhh.",
+        "Yeahhh, congratulations, {name}, on level {level}. That's terrific. I'm gonna need it on your cover sheet.",
+        "Hiii, {name}. What's happening. Congratulations on level {level}. That's really great. Mmmkay?",
+        "Mmmkay, congratulations to {name} on level {level}. There's cake in the break room.",
+        "Yeahhh, congratulations on level {level}, {name}. You can go ahead and have the good stapler.",
+        "Congratulations to {name} on level {level}. I'm gonna go ahead and tell the Bobs how well you're doing.",
+        "Yeahhh, well done on level {level}, {name}. If you could keep that up, that'd be great.",
+        "Ohh, congratulations, {name}. Level {level}. I'm gonna have to ask you to celebrate. Yeahhh.",
     },
 
     mydings = {

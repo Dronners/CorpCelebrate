@@ -96,13 +96,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "{name}, level {level}. Brilliant. Did I help? Not for me to say. But yeah. Massively.",
-        "Congratulations to {name} on level {level}. I don't see levels, I see people. But I do see it's lower than mine.",
-        "Level {level}, {name}! I've written you a song. It's called \"Level {level}\". I had it ready, I just change the number.",
-        "{name} is level {level}. They grow up fast. I feel like a proud dad. A cool dad. More of a brother.",
-        "Well done, {name}, level {level}. No pay rise, obviously. But you've got my respect, and you can't spend that.",
-        "{name}! Level {level}! I taught {name} everything. Not the fighting. The attitude.",
-        "Level {level} for {name}. I'm not crying. I've got something in my eye. It's pride. And a bit of sandwich.",
+        "Congratulations, {name}, on level {level}! Brilliant. I always knew you had it in you.",
+        "Congratulations to {name} on level {level}. I don't see levels, I see people. And I see a great one.",
+        "Congratulations on level {level}, {name}! I've written you a song. It's called \"Level {level}\".",
+        "Well done, {name}, level {level}! I feel like a proud dad. A cool dad.",
+        "Well done, {name}, level {level}. No pay rise, obviously. But you've got my respect.",
+        "Congratulations, {name}! Level {level}! That's inspiring, that is. You've inspired me.",
+        "Congratulations on level {level}, {name}. I'm not crying. I've just got some pride in my eye.",
     },
 
     mydings = {

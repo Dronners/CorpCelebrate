@@ -87,13 +87,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "Congrats to {name} on shipping level {level}! There are no breaking changes, but the old armour is deprecated.",
-        "{name} has been bumped to level {level}. Release notes: minor improvements, known issues remain.",
-        "LEVEL-{level}, assigned to {name}, moved to Done! Let's all give it a thumbs up in the ticket. Not here. In the ticket.",
-        "Amazing velocity, {name}! Level {level}! At this rate we'll hit the cap in three to nineteen sprints.",
-        "Well done, {name}, on level {level}! Before you enjoy it, could you estimate the next one in story points?",
-        "{name} hit level {level}! Can we get that in the burndown chart? It's going up, which is wrong.",
-        "Level {level}, {name}! Great stand-up energy. Please now sit down, we're over time.",
+        "Congrats to {name} on shipping level {level}! Great release, no bugs found.",
+        "Congratulations, {name}! You've been bumped to level {level}. Lovely release notes.",
+        "Congrats, {name}! Level {level}, moved to Done! Let's all give it a thumbs up.",
+        "Congratulations on the amazing velocity, {name}! Level {level}! The team is thrilled.",
+        "Well done, {name}, on level {level}! That's a story point well earned.",
+        "Congrats, {name}, on level {level}! The chart is going up, and for once that's good.",
+        "Well done on level {level}, {name}! Great energy. That's going in the retro.",
     },
 
     mydings = {

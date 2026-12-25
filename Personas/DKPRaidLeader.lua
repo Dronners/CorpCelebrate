@@ -92,13 +92,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "Grats to {name} on level {level}! Plus 5 DKP. Minus 5 DKP for glowing during my speech.",
-        "{name} is level {level}. I've updated the spreadsheet. You've moved from 'dead weight' to 'weight'.",
-        "Level {level}, {name}! That's great. Now do it again until I can use you.",
-        "Congratulations to {name} on level {level}. Your application for more DKP will be reviewed in March.",
-        "{name} dinged level {level}! Everybody say grats. I'm counting. That's minus 2 DKP for the quiet ones.",
-        "{name} is level {level}. Great. That's one less excuse for standing in fire.",
-        "Grats {name}, level {level}! Plus 3 DKP. Minus 3 for doing it on raid time.",
+        "Grats to {name} on level {level}! Plus 5 DKP, and no, you don't have to be in my guild.",
+        "Congratulations, {name}! Level {level}. I've updated the spreadsheet with a little gold star.",
+        "Grats on level {level}, {name}! That's great work. Plus 10 DKP, just this once.",
+        "Congratulations to {name} on level {level}. Your DKP has been rounded up in celebration.",
+        "Grats, {name}! Level {level}! Everybody say grats. That's an order.",
+        "Congratulations on level {level}, {name}. That's the best performance I've seen all week.",
+        "Grats {name}, level {level}! Plus 3 DKP for turning up and being excellent.",
     },
 
     mydings = {

@@ -299,6 +299,13 @@ for _, id in ipairs(ns.personaOrder) do
             check(not line:lower():find("pizza"), id .. ": no pizza: " .. line)
             check(not seenInPersona[line], id .. ": no duplicate lines: " .. line)
             seenInPersona[line] = true
+            if key == "dings" then -- a stranger hears these in Say, so they must sound like congratulations
+                local low, at = line:lower(), 999
+                for _, word in ipairs({ "congrat", "grats", "well done" }) do
+                    at = math.min(at, low:find(word, 1, true) or 999)
+                end
+                check(at <= 60, id .. ": congratulates early: " .. line)
+            end
             if key == "thanks" or key == "gifts" or key == "favours" then
                 -- Whispered to someone who may not know the joke, so the thanks can't wait until the end.
                 local at = line:lower():find("thank") or line:lower():find("cheers")

@@ -128,13 +128,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "Lok'tar, {name}! Level {level}! Your new title is the same as your old title, but louder.",
-        "Blood and thunder! {name} is level {level}! The Warchief is proud, and has asked who you are.",
-        "{name} has been promoted to level {level}. In the Horde we mark this with a fight. The fight is in meeting room two.",
-        "Strength and honour to {name}, now level {level}! The goblins in finance have sent a card, and a bill for the card.",
-        "Level {level} for {name}! The tauren wept. The trolls danced. The Forsaken gave a slow, unsettling clap.",
-        "ZUG ZUG, {name}! Level {level}! The Warchief has approved you for one extra chair.",
-        "{name} is level {level}! Grom would have wept. Then filed it under 'morale'.",
+        "Lok'tar! Congratulations, {name}, on level {level}! The Horde salutes you!",
+        "Blood and thunder! Congratulations to {name} on level {level}! The Warchief is proud.",
+        "Congratulations, {name}! You've been promoted to level {level}. There is feasting in meeting room two.",
+        "Strength and honour to {name}! Well done on level {level}! The goblins have sent a card.",
+        "Congratulations on level {level}, {name}! The tauren wept. The trolls danced.",
+        "ZUG ZUG, {name}! Well done on level {level}! The Warchief has approved you one extra chair.",
+        "Congratulations, {name}, on level {level}! Orgrimmar is stronger for it.",
     },
 
     mydings = {

@@ -103,13 +103,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "{name} is level {level}! They grow up so fast! I raised you! I didn't. But in a very real way, I did!",
-        "EVERYBODY STOP WORKING! {name} is level {level}! We're having cake! I'll pick the flavour! It's MY cake!",
-        "Congratulations, {name}! Level {level}! I made you a Dundie! It says 'Whitest Sneakers'. It's an old one. I love you.",
-        "Level {level}! {name}, I'm so happy for you! And not at all jealous! I am SO not jealous! Who said jealous?!",
-        "{name} went up to level {level}. That's what she... no. No, that doesn't work. I'm so proud of you.",
-        "{name} is level {level}! I've booked a clown! The clown is me! I'm the clown!",
-        "Level {level}! {name}! You're my favourite. Don't tell the others. I told the others.",
+        "Congratulations, {name}, on level {level}! They grow up so fast! I'm so proud!",
+        "EVERYBODY STOP WORKING! Congratulations to {name} on level {level}! We're having cake!",
+        "Congratulations, {name}! Level {level}! I'm giving you a Dundie! The good one!",
+        "Congratulations on level {level}, {name}! I'm so happy for you! And not at all jealous!",
+        "Well done, {name}, level {level}! I'm not crying. Okay, I'm crying. Happy crying.",
+        "Congratulations, {name}, on level {level}! I've booked a clown! The clown is me!",
+        "Well done on level {level}, {name}! You're my favourite. Don't tell the others.",
     },
 
     mydings = {

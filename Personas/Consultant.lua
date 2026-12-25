@@ -87,13 +87,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "Congratulations to {name} on level {level}. Our model forecast this growth, in a version we wrote just now.",
-        "{name} has reached level {level}. We'd recommend a six-month review to find out how, and an invoice either way.",
-        "Level {level} for {name}. That's growth of exactly one, quarter on quarter. We'll use a chart that starts at zero point nine.",
-        "Three observations. 1. {name} is level {level}. 2. This is good. 3. There's a phase two, and it's billable.",
-        "{name} has been benchmarked at level {level}. Best-in-class peers are at the level above. Happy to discuss, for a fee.",
-        "{name} has achieved level {level}. We're calling it a transformation journey, so we can bill for the journey.",
-        "Level {level} for {name}. We've added a traffic light. It's amber, because green ends the contract.",
+        "Congratulations to {name} on level {level}. Our model forecast great things, and here they are.",
+        "Congratulations, {name}, on level {level}! Our review found you to be excellent. No invoice.",
+        "Well done, {name}, on level {level}. That's strong growth. I've put it on a chart that only goes up.",
+        "Congratulations, {name}! Three observations. 1. You're level {level}. 2. This is good. 3. Well done.",
+        "Congratulations on level {level}, {name}. We've benchmarked you, and you're best in class.",
+        "Congratulations to {name} on level {level}! A successful transformation, delivered on time.",
+        "Well done on level {level}, {name}. We've given you a traffic light, and it's green.",
     },
 
     mydings = {

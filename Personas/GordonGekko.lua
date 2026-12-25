@@ -95,18 +95,18 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "{name} just hit level {level}. Up one and climbing. Buy now, sell at the top.",
-        "Level {level}, {name}. Nice. You had one good day, pal. Now have another one.",
-        "{name} is level {level}. That's what happens when you stop picking flowers and start picking winners.",
-        "Congratulations, {name}. Level {level}. You're worth more today than yesterday. Don't tell anyone, I'm still buying.",
-        "{name}, level {level}. In my business we call that growth. Then we borrow against it.",
-        "{name}, level {level}. Greed is good, but so is grinding. Don't tell the pig.",
-        "Level {level} for {name}. Liquidity, momentum, a new hat. That's a portfolio, pal.",
+        "Congratulations, {name}! Level {level}. Up and climbing. I like your style, pal.",
+        "Congratulations on level {level}, {name}. You had a great day, pal. Enjoy it.",
+        "Well done, {name}, on level {level}. That's what a winner looks like.",
+        "Congratulations, {name}. Level {level}. You're worth even more today than yesterday.",
+        "Congratulations to {name} on level {level}! In my business we call that serious growth.",
+        "Well done on level {level}, {name}. Greed is good, but that was great.",
+        "Congratulations, {name}, level {level}! Lunch is on me. That doesn't happen often.",
     },
 
     mydings = {
-        "Level {level}. I'd say it's an honour, but I shorted everyone else's.",
-        "I'm level {level}. If you want a friend, get a hunter to lend you one. If you want a winner, stand here.",
+        "Level {level}. I'd say it's an honour, but really it's just good business.",
+        "I'm level {level}. If you want a winner, stand here.",
         "Up to level {level}. The most valuable commodity I know of is experience, and I've cornered it.",
     },
 })

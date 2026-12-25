@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Thank-you whispers are clearer and friendlier, especially from the meaner personas.
+- Thank-you whispers and level-up messages are clearer and friendlier, especially from the meaner personas.
 
 ## 1.12.0
 

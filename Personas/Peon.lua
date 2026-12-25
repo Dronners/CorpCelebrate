@@ -92,13 +92,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "{name} is level {level}! Peon clap! Peon only allowed to clap once. Peon make it a big one.",
-        "Ooh, {name} glowing! Level {level}! Peon glowed once. Was on fire.",
-        "Grats, {name}! Level {level}! You remember Peon when you important, yes? Peon write name down for you.",
-        "{name} level {level} now. Peon ask overseer how to get level. Overseer say: chop wood. Peon seeing pattern.",
-        "Level {level} for {name}! Peon get you gift. Is stick. Peon worked hard on stick.",
-        "{name} level {level}! Peon make banner. Peon not know letters. Banner is brown.",
-        "Work work... OH! {name} level {level}! Peon stop work! Peon get hit.",
+        "Congratulations, {name}, on level {level}! Peon clap! Peon clap very big!",
+        "Grats, {name}! Level {level}! Ooh, you glowing! Very pretty!",
+        "Grats, {name}! Level {level}! You remember Peon now you important, yes?",
+        "Well done, {name}, on level {level}! Peon very happy. Peon tell everyone.",
+        "Congratulations on level {level}, {name}! Peon get you gift. Is stick. Very good stick.",
+        "Grats on level {level}, {name}! Peon make banner. Peon not know letters. Banner is brown.",
+        "Work work... OH! Well done, {name}! Level {level}! Peon stop work to cheer!",
     },
 
     mydings = {

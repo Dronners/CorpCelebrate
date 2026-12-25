@@ -93,18 +93,18 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "{name}. Level {level}. Fine. Somebody get them a biscuit.",
-        "Level {level}, {name}? Good. Don't look at me like that. I said good.",
-        "{name} is level {level}. I had children who took longer to do less.",
-        "So {name} made level {level}. Watch that one. Not with pride. Just watch.",
-        "{name}. Level {level}. Uh-huh. You think that makes you a serious person? It's a start.",
-        "Level {level}, {name}. Uh-huh. Come back when it's a number that frightens someone.",
-        "{name} is level {level}. Cancel nothing. Carry on.",
+        "Congratulations, {name}. Level {level}. Somebody get them a biscuit.",
+        "Well done on level {level}, {name}. Don't look at me like that. I mean it.",
+        "Congratulations, {name}, on level {level}. You've done better than my children.",
+        "Congratulations to {name} on level {level}. That one's going places.",
+        "Congratulations, {name}. Level {level}. Now you're a serious person.",
+        "Well done, {name}. Level {level}. I don't say that often.",
+        "Congratulations on level {level}, {name}. Carry on like that.",
     },
 
     mydings = {
         "Level {level}. Nobody gave it to me. Nobody ever gave me anything. I took it off a pig.",
-        "I'm level {level}. No cake. No singing. Get out.",
-        "I've gone up to level {level}. The succession question is closed. It's me again.",
+        "I'm level {level}. No cake. No singing. Well, maybe a little.",
+        "I've gone up to level {level}. Not bad for an old man.",
     },
 })

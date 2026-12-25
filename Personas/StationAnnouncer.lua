@@ -92,13 +92,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "The {name} service has now arrived at level {level}. We apologise for the wait, and for the noise.",
-        "This is a passenger announcement. {name} has been upgraded to level {level}. Fares will rise accordingly.",
-        "Will {name} please come to the information desk, where a level {level} is waiting to be collected.",
-        "{name} is now at level {level}. Please take the stairs to the next level. The lift is out of order, and always was.",
-        "We are pleased to report that {name} reached level {level} on time. An inquiry has been opened.",
-        "{name} has arrived at level {level}. Mind the gap between this level and the next one.",
-        "The {level} o'clock... correction, {name} is now level {level}. We apologise for any confusion.",
+        "Congratulations to {name}, who has now arrived at level {level}. A very good service.",
+        "This is a passenger announcement: congratulations, {name}, on your upgrade to level {level}.",
+        "Congratulations, {name}! Please come to the information desk to celebrate your level {level}.",
+        "Well done, {name}, on level {level}! This service is now departing for even greater things.",
+        "Congratulations to {name}, who reached level {level} exactly on time.",
+        "Congratulations, {name}, on level {level}! Mind the gap as you step up.",
+        "Well done on level {level}, {name}! All passengers are invited to applaud.",
     },
 
     mydings = {

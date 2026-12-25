@@ -85,13 +85,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "{name} is level {level}. Impressive. Very nice. Look at that glow. The tasteful goldness of it.",
-        "Congratulations, {name}. Level {level}. I'm not sweating. It's a very light mist. It's a skincare thing.",
-        "Oh my God. {name} is level {level}. It even has a sound effect.",
-        "Level {level}, {name}? That's really super. I'm so happy. I have to go and stand in a cupboard now.",
-        "Let's see {name}'s level. Level {level}. Off-gold shimmer, crisp numeral. Something wrong? No. Nothing's wrong.",
-        "{name} is level {level}. I have to return some video tapes, but first: congratulations.",
-        "Level {level}, {name}. New level. Raised lettering. Is that a watermark? My God.",
+        "Congratulations, {name}. Level {level}. Impressive. Very nice.",
+        "Congratulations, {name}, on level {level}. The tasteful gold of that glow. Flawless.",
+        "Oh my God. Congratulations, {name}, on level {level}. It even has a sound effect.",
+        "Well done on level {level}, {name}. That's really super. I'm so happy for you.",
+        "Congratulations to {name} on level {level}. Crisp numeral. Excellent choice.",
+        "Congratulations, {name}, on level {level}. I'd shake your hand, but I've just moisturised.",
+        "Well done, {name}. Level {level}. Raised lettering. Truly impressive.",
     },
 
     mydings = {

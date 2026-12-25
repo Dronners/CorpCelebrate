@@ -95,13 +95,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "LEVEL {level}! {name}, come HERE! Look at me! That's BEAUTIFUL! Now do it with your eyes OPEN!",
-        "{name}! Level {level}! You came in here RAW! And now look at you! Still a bit pink, but LOOK at you!",
-        "STOP! Everybody STOP! {name} is level {level}! Take a GOOD look! THAT'S what turning up looks like!",
-        "Level {level}, {name}! FINALLY! I've had CHEESE that matured faster than that! Well DONE!",
-        "Oh, {name}, you big golden DOUGHNUT! Level {level}! I'm so PROUD! Now get back to WORK!",
-        "{name}, level {level}! FINALLY something in this kitchen that's GONE UP and not CAUGHT FIRE!",
-        "Oh, WOW. Level {level}, {name}! I could KISS you! I won't. You smell of MURLOC!",
+        "WELL DONE, {name}! LEVEL {level}! Come HERE! Look at me! That's BEAUTIFUL!",
+        "CONGRATULATIONS, {name}! Level {level}! LOOK at you! Absolutely STUNNING!",
+        "Well DONE, {name}! Level {level}! Everybody STOP and take a GOOD look at this!",
+        "CONGRATULATIONS on level {level}, {name}! Cooked to PERFECTION!",
+        "Well DONE on level {level}, {name}, you big golden DOUGHNUT! I'm so PROUD!",
+        "CONGRATULATIONS, {name}! Level {level}! FINALLY something in this kitchen that's GONE UP!",
+        "Well DONE, {name}! Level {level}! I could KISS you! I won't, but I could!",
     },
 
     mydings = {

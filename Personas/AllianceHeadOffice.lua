@@ -131,13 +131,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "Stormwind Head Office congratulates {name} on reaching level {level}. A lanyard in the new colour is on its way.",
-        "By the Light! {name} is level {level}! The King has been informed. He said \"which one's that?\", but proudly.",
-        "{name} has been promoted to level {level}. The House of Nobles approved it unanimously, by accident.",
-        "Congratulations to {name} on level {level}! The gnomes have built you a cake. Please stand well back from the cake.",
-        "Level {level} for {name}! Magni Bronzebeard calls that 'nae bad'. Frame it. He's never said it twice.",
-        "Hear ye! {name} has attained level {level}. Stormwind has declared a half day, for one person, not you.",
-        "{name} is level {level}. SI:7 knew last week. They would not say how.",
+        "Stormwind Head Office congratulates {name} on reaching level {level}. A lanyard is on its way.",
+        "By the Light! Congratulations, {name}, on level {level}! The King has been informed.",
+        "Congratulations, {name}! You've been promoted to level {level}. The House of Nobles approves.",
+        "Congratulations to {name} on level {level}! The gnomes have built you a cake. Stand well back from it.",
+        "Well done, {name}, on level {level}! Magni Bronzebeard calls that 'nae bad', which is very high praise.",
+        "Hear ye! Congratulations to {name} on level {level}! Stormwind has declared a half day in your honour.",
+        "Congratulations on level {level}, {name}. SI:7 knew it was coming, and sends its regards.",
     },
 
     mydings = {

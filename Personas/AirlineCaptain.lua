@@ -92,13 +92,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "This is your captain speaking. {name} has now reached a cruising altitude of level {level}. Congratulations.",
-        "Ladies and gentlemen, if you look out to the right, you'll see {name} climbing to level {level}. Please do wave.",
-        "Captain here. {name} has been upgraded to level {level}. It's the same seat, but there's a small biscuit.",
-        "Folks, that golden light was not an engine. It was {name} reaching level {level}. The engine is a separate announcement.",
-        "Congratulations to {name}, who has landed safely at level {level}. Please stay seated until the glowing has stopped.",
-        "Cabin crew, {name} is now level {level}. Please prepare the complimentary round of applause. It's one clap each.",
-        "Folks, air traffic control confirms {name} at level {level}. They'd also like {name} to stop flying so close to the boars.",
+        "Congratulations, {name}! This is your captain speaking: you've reached a cruising altitude of level {level}.",
+        "Congratulations to {name} on level {level}! Ladies and gentlemen, please give them a wave.",
+        "Congratulations, {name}! You've been upgraded to level {level}. It comes with a small biscuit.",
+        "Well done, {name}, on level {level}! That golden glow was you, and not one of our engines.",
+        "Congratulations to {name}, who has landed safely at level {level}. A very smooth arrival.",
+        "Congratulations, {name}, on level {level}! Cabin crew, the complimentary round of applause, please.",
+        "Well done, {name}! Air traffic control confirms you at level {level}. Enjoy the view.",
     },
 
     mydings = {

@@ -93,12 +93,12 @@ ns.RegisterPersona({
 
     dings = {
         "Mrglglgl! (Translation: congratulations to {name} on level {level}. HR has approved one celebratory fish.)",
-        "Mrgl mrgl MRGL! (Translation: {name} is level {level}! We'd throw a party, but we only know how to swarm.)",
-        "Aaaaughibbrgubugbugrguburgle! (Translation: well done on level {level}, {name}. Please stop farming my department.)",
-        "Grglmrgl! (Translation: {name} has reached level {level}. I knew them when they were spawn.)",
-        "Mmmrrggl! (Translation: level {level}! {name}, you shine like a wet pebble. That's our top award.)",
-        "Mrgl! (Translation: {name}, level {level}. A banner has been made. It is seaweed.)",
-        "Glrrgl mrrg! (Translation: level {level}! {name} may now sit on the big rock.)",
+        "Mrgl mrgl MRGL! (Translation: congratulations on level {level}, {name}! We are throwing you a party.)",
+        "Aaaaughibbrgubugbugrguburgle! (Translation: well done on level {level}, {name}. That was a happy noise.)",
+        "Grglmrgl! (Translation: congratulations, {name}, on level {level}. The tadpoles will hear of this.)",
+        "Mmmrrggl! (Translation: well done, {name}, level {level}! You shine like a wet pebble. That's our top award.)",
+        "Mrgl! (Translation: congratulations on level {level}, {name}. A banner has been made. It is seaweed.)",
+        "Glrrgl mrrg! (Translation: well done on level {level}, {name}! You may now sit on the big rock.)",
     },
 
     mydings = {

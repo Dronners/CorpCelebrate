@@ -87,13 +87,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "Huge congratulations to {name} on level {level}! You'll find it comes with more responsibility and a new mug.",
-        "So proud of {name} for reaching level {level}! We don't compare colleagues. But some of you might like to reflect.",
-        "{name} is level {level}! Please sign the card. There's one pen, and I know who had it last.",
-        "Celebrating {name} today! Level {level}! Pay is a separate conversation, and we won't be having it.",
-        "Congratulations, {name}! Level {level} looks wonderful on you. I'm required to say that about every level.",
-        "Level {level} for {name}! Let's hold space for that. A small space. We're short on rooms.",
-        "Well done {name} on level {level}! I've added a gold star to your file, next to the other notes.",
+        "Huge congratulations to {name} on level {level}! You'll find it comes with a new mug.",
+        "So proud of {name} for reaching level {level}! Well done, you. Really well done.",
+        "Congratulations, {name}, on level {level}! Please sign your own card. There's only one pen.",
+        "Celebrating {name} today! Congratulations on level {level}! You're a real asset.",
+        "Congratulations, {name}! Level {level} looks wonderful on you.",
+        "Congratulations on level {level}, {name}! Let's all hold space for that achievement.",
+        "Well done, {name}, on level {level}! I've added a gold star to your file.",
     },
 
     mydings = {

@@ -93,13 +93,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "Congratulations to {name} on level {level}. When one of us grows, my valuation grows. That's community.",
-        "{name} just scaled to level {level}. I'd like to acquire that. Name your price. No. Lower.",
-        "Level {level}. {name} is making the world a better place, one number at a time. I'll be taking the number on tour.",
-        "I've always believed in {name}. As of level {level}. Before that, my lawyers advised me not to comment.",
-        "Today {name} becomes level {level}. Consider the caterpillar. Then the butterfly. Then the net. I own the net.",
-        "{name} is level {level}. I'm announcing a foundation in {name}'s name. It will fund my next foundation.",
-        "Level {level}, {name}. Disruptive. I'd like it disrupted less while I'm talking.",
+        "Congratulations to {name} on level {level}. When one of us grows, we all grow. Mostly me.",
+        "Congratulations, {name}! You've scaled to level {level}. I couldn't be prouder.",
+        "Congratulations on level {level}, {name}. You're making the world a better place, one level at a time.",
+        "Congratulations, {name}, on level {level}. I've always believed in you. Please quote me.",
+        "Congratulations to {name} on level {level}! Today the caterpillar becomes the butterfly.",
+        "Well done, {name}, on level {level}! I'm announcing a foundation in your name.",
+        "Congratulations on level {level}, {name}. Truly disruptive. I mean that as a compliment.",
     },
 
     mydings = {

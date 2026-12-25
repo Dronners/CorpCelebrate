@@ -96,13 +96,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "{name} is level {level}. Well [REDACTED] done. Now nobody brief the press until I've worked out how it was my idea.",
-        "FOR IMMEDIATE RELEASE: {name} has reached level {level}. No questions. Especially not about the last level.",
-        "Level {level}, {name}! Look at you, glowing like a radioactive [REDACTED] satsuma. I'm proud. Tell no one.",
-        "Congratulations to {name} on level {level}. That's the first number to go up on my watch since the election.",
-        "{name}, level {level}. Brilliant. That's one competent person. If I find another I can form a [REDACTED] government.",
-        "{name}'s level {level}. Get it on the front page before somebody [REDACTED] deletes it.",
-        "Level {level}, {name}. Fantastic. Now smile, wave, and don't [REDACTED] touch anything.",
+        "Congratulations, {name}! Level {level}. Well [REDACTED] done.",
+        "FOR IMMEDIATE RELEASE: Congratulations to {name} on reaching level {level}. No questions.",
+        "Congratulations on level {level}, {name}! You're glowing like a [REDACTED] satsuma. I'm proud.",
+        "Congratulations to {name} on level {level}. That's the best news I've had since the election.",
+        "Well done, {name}, level {level}. Brilliant. At last, somebody [REDACTED] competent.",
+        "Congratulations, {name}, on level {level}. Get it on the front page!",
+        "Well done on level {level}, {name}. Fantastic. Now smile and wave.",
     },
 
     mydings = {

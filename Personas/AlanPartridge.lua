@@ -87,13 +87,13 @@ ns.RegisterPersona({
     },
 
     dings = {
-        "Back of the net! {name} is level {level}! And that's the news. Coming up: more of this.",
-        "Aha! {name}, level {level}! I'd put you on the show, but we've got a man who's grown a very straight leek.",
-        "Congratulations to {name} on level {level}. Lynn, send flowers. Not the good flowers. Garage flowers.",
-        "{name} is level {level}. Marvellous. When I was at that level I had my own chat show. Just putting that out there.",
-        "Level {level} for {name}! Jurassic Park! This next song goes out to you. It's about a lorry.",
-        "Stop the clock! {name}, level {level}! That's bigger news than the pedestrianisation of Norwich city centre.",
-        "Level {level}, {name}. Lovely stuff. I'd high five you, but I've just applied hand cream.",
+        "Back of the net! Congratulations to {name} on level {level}! That's the big story today.",
+        "Aha! Congratulations, {name}, on level {level}! I'd put you on the show, if I had one.",
+        "Congratulations to {name} on level {level}. Lynn, send flowers. The good flowers.",
+        "Well done, {name}, level {level}! Marvellous. That calls for a full English.",
+        "Congratulations, {name}! Level {level}! This next song goes out to you.",
+        "Stop the clock! Congratulations to {name} on level {level}! Bigger than any news out of Norwich.",
+        "Well done on level {level}, {name}. Lovely stuff. I'd high five you, but I've just applied hand cream.",
     },
 
     mydings = {
