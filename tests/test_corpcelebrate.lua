@@ -138,7 +138,9 @@ local function Load(opts)
         return opts.faction or "Alliance"
     end
     world.unitNames, world.levels, world.classes = {}, { player = 30 }, {}
-    UnitName = function(unit) return world.unitNames[unit] or "Me" end
+    world.unitSeconds = {} -- the realm, or on WoW Forever the surname
+    UnitName = function(unit) return world.unitNames[unit] or "Me", world.unitSeconds[unit] end
+    GetBuildInfo = function() return "1", "1", "", opts.toc or 110000 end
     UnitClass = function(unit) return world.classes[unit] end
     UnitLevel = function(unit) return world.levels[unit] or 0 end
     UnitIsPlayer = function(unit) return unit ~= "target" or not world.npc end
@@ -1900,7 +1902,7 @@ do
     local theirs, mine, gold
     local function Trade(guid, their, my, money)
         world.guids.NPC = guid
-        world.unitNames.NPC = world.names[guid] and world.names[guid][1]
+        world.unitNames.NPC, world.unitSeconds.NPC = unpack(world.names[guid] or {})
         theirs, mine, gold = their or {}, my or {}, money or 0
         GetTradeTargetItemInfo = function(i) return theirs[i] and theirs[i].name end
         GetTradeTargetItemLink = function(i) return theirs[i] and theirs[i].link end
@@ -1963,9 +1965,9 @@ do
 
     Gifts({ home = true }); world.guids.party1 = BOB
     Trade(BOB, { WATER }); Done(); RunTimers()
-    check(#sent == 0, "gifts: group members aren't whispered")
+    check(#sent == 1 and sent[1].target == "Bob", "gifts: group members are thanked too")
     Trade(ANN, { WATER }); Done(); RunTimers()
-    check(#sent == 1 and sent[1].target == "Ann-RealmB", "gifts: strangers are, even in a group")
+    check(#sent == 2 and sent[2].target == "Ann-RealmB", "gifts: another realm is addressed Name-Realm")
 
     Gifts(); Corp("auto off"); Trade(BOB, { WATER }); Done(); RunTimers()
     check(#sent == 0, "gifts: nothing while automatic posting is off")
@@ -1983,6 +1985,38 @@ do
     fighting = false; RunNextTimer()
     check(#sent == 1 and #timers == 0, "gifts: goes out once the fight ends")
     InCombatLockdown = nil
+
+    -- WoW Forever: the second name is a surname, and whispers need "First Surname".
+    local function Log() return table.concat(CorpCelebrateDB.log or {}, "\n") end
+    local JAINA = "Player-1-JAINA"
+    Gifts({ toc = 16001, noRealm = true }); world.names[JAINA] = { "Jaina", "Proudmoore" }
+    Trade(JAINA, { WATER }); FireEvent("TRADE_CLOSED"); Done(); RunTimers()
+    check(#sent == 1 and sent[1].target == "Jaina Proudmoore", "gifts: Forever, whispers First Surname")
+    check(Log():find("got Conjured Water (0/5) - whispering", 1, true) and Log():find("whisper to Jaina Proudmoore sent", 1, true),
+        "gifts: the log says what happened")
+    Trade(JAINA, { WATER }); Done(); RunTimers()
+    check(#sent == 1 and Log():find("thanked them in the last half hour", 1, true), "gifts: the log says why not")
+    Gifts({ toc = 16001 }); ns.SetAuto("thanks", true); world.names[JAINA] = { "Jaina", "Proudmoore" }
+    Buff(JAINA); RunTimers()
+    check(#sent == 1 and sent[1].target == "Jaina Proudmoore", "thanks: Forever, whispers First Surname")
+    Gifts({ toc = 16001 }); ns.SetAuto("thanks", true); world.names[JAINA] = { "Jaina" }
+    GetPlayerInfoByGUID = function() return "Mage", "MAGE", "Human", "Human", 3, "Jaina", "Proudmoore" end
+    Buff(JAINA); RunTimers()
+    check(sent[1] and sent[1].target == "Jaina Proudmoore", "thanks: Forever, finds a missing surname")
+    GetPlayerInfoByGUID = nil
+    Gifts({ toc = 16001 }); world.names[JAINA] = { "Jaina Proudmoore", "Proudmoore" }
+    Trade(JAINA, { WATER }); Done(); RunTimers()
+    check(sent[1] and sent[1].target == "Jaina Proudmoore", "gifts: Forever, surname not added twice")
+    -- The partner is gone but the window still has news: keep what we saw.
+    Gifts(); Trade(BOB, { WATER }); world.guids.NPC, theirs = nil, {}
+    FireEvent("TRADE_ACCEPT_UPDATE", 0, 0); Done(); RunTimers()
+    check(#sent == 1, "gifts: emptying the closing window doesn't lose the water")
+    -- A rez names only the first name; the group knows the rest.
+    Gifts({ toc = 16001, home = true }); ns.SetAuto("favours", true)
+    world.unitNames.party2, world.unitSeconds.party2 = "Jaina", "Proudmoore"
+    world.dead.player = true; FireEvent("RESURRECT_REQUEST", "Jaina"); world.dead.player = nil
+    FireEvent("PLAYER_ALIVE"); RunTimers()
+    check(sent[1] and sent[1].target == "Jaina Proudmoore", "favours: Forever, whispers First Surname")
 
     Gifts()
     check(pcall(FireEvent, "UI_INFO_MESSAGE", 1, "SECRET") and pcall(FireEvent, "UI_INFO_MESSAGE") and #timers == 0, "gifts: hidden or missing messages are skipped")

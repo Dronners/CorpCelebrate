@@ -6,6 +6,7 @@
 - `/corpafk` now sets your AFK message too.
 - You can pick different personas for each character.
 - Added key bindings and a minimap button, which you can drag or hide.
+- Fixed thank-you whispers not arriving, and people in your group now get one for food and water too.
 
 ## 1.13.0
 

@@ -127,7 +127,7 @@ CorpCelebrate can whisper a thank-you to strangers who buff you. For example, fr
 It's off until you turn it on. Tick **Whisper a thank-you to strangers who buff you** on the Automation page, or type `/corp thanks on`. It's part of automatic posting, so that has to be on too. With **Just me (try it out)** you see the whispers but nobody gets them.
 
 - Each person gets one whisper every half hour at most. If they cast several buffs in a row, the whisper names them all.
-- A second tickbox, **Whisper a thank-you to anyone who trades you food or water**, thanks a mage who trades you conjured water or food, as long as you give nothing back. It shares the half-hour limit, so a mage who hands you water then food gets one whisper. Tables don't count, because the game doesn't say who made them.
+- A second tickbox, **Whisper a thank-you to anyone who trades you food or water**, thanks a mage who trades you conjured water or food, as long as you give nothing back. Unlike the buff thank-yous, this includes people in your group. It shares the half-hour limit, so a mage who hands you water then food gets one whisper. Tables don't count, because the game doesn't say who made them.
 - A third tickbox, **Whisper a thank-you to whoever resurrects or summons you**, thanks them once you accept. These are rare, so group members count too. The same half-hour limit applies, and a rez then a summon from the same person is one whisper.
 - Topping up a buff you already have counts too.
 - Only buffs that last two minutes or more count, so heals and shields don't set it off.

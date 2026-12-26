@@ -9,9 +9,9 @@
 -- out. Nothing goes out while you're fighting; it waits a minute for the fight to end.
 --
 -- A second, separate tickbox thanks anyone who trades you food or water, and
--- gives nothing back. Same rules: strangers only, once per person every half hour
+-- gives nothing back. Group members count too. Once per person every half hour
 -- (shared with the buff thank-yous), never mid-fight. Trades only: a conjured
--- table doesn't say who made it.
+-- table doesn't say who made it. Each trade is noted in /corp log.
 --
 -- A third tickbox thanks whoever resurrects or summons you, once you accept. Unlike
 -- buffs these are rare, so group members count too. The same half-hour limit applies.
@@ -73,15 +73,46 @@ local function CasterGUID(aura)
     if Readable(aura.sourceUnit) and aura.sourceUnit then return (Ask(UnitGUID, aura.sourceUnit)) end
 end
 
-local function NameFor(guid)
-    local name, realm = Ask(UnitNameFromGUID, guid)
-    if not name and GetPlayerInfoByGUID then
-        local ok, _, _, _, _, _, n, r = pcall(GetPlayerInfoByGUID, guid)
-        if ok and Readable(n) and Readable(r) then name, realm = n, r end
-    end
+-- WoW Forever has surnames and no realms: where other clients return a name and a
+-- realm, it returns a first name and a surname. A whisper only arrives if it's
+-- addressed to "First Surname" there, and to "Name-Realm" everywhere else.
+local function HasSurnames()
+    local toc = GetBuildInfo and select(4, GetBuildInfo())
+    return type(toc) == "number" and toc >= 16000 and toc < 20000
+end
+
+local function Address(name, second)
     if type(name) ~= "string" or name == "" then return nil end
-    if type(realm) == "string" and realm ~= "" then return name .. "-" .. realm end
-    return name
+    if type(second) ~= "string" or second == "" then return name end
+    if not HasSurnames() then return name .. "-" .. second end
+    if name:find(" ", 1, true) then return name end -- already whole
+    local names = Constants and Constants.CharacterNameSeparatorConsts
+    local separator = names and names.CHARACTERNAME_SURNAME_SEPARATOR
+    return name .. (type(separator) == "string" and separator ~= "" and separator or " ") .. second
+end
+
+local function NameFor(guid)
+    local name, second = Ask(UnitNameFromGUID, guid)
+    if GetPlayerInfoByGUID and (not name or (HasSurnames() and (second or "") == "")) then
+        local ok, _, _, _, _, _, n, s = pcall(GetPlayerInfoByGUID, guid)
+        if ok and Readable(n) and Readable(s) and n and n ~= "" then name, second = n, s end
+    end
+    return Address(name, second)
+end
+
+-- Resurrections and summons only give us a name. If it's just a first name, our group may know the rest.
+local function WithSurname(name)
+    if not HasSurnames() or name:find(" ", 1, true) then return name end
+    local found
+    local prefix = IsInRaid and IsInRaid() and "raid" or "party"
+    for i = 1, GetNumGroupMembers and GetNumGroupMembers() or 0 do
+        local first, surname = Ask(UnitName, prefix .. i)
+        if first == name then
+            if found then return name end -- two of them: can't tell which
+            found = Address(first, surname)
+        end
+    end
+    return found or name
 end
 
 local function InMyGroup(guid)
@@ -122,8 +153,10 @@ local function SendThanks(guid, name, giveUp)
     line = filled
     if ns.GetAuto("test") then
         ns.Print("|cff999999(only you see this)|r To " .. name .. ": " .. line)
-    elseif not ns.Whisper(line, name) then
-        return
+    else
+        local sent = ns.Whisper(line, name)
+        ns.Log(kind, "whisper to", name, sent and "sent" or "blocked by the game")
+        if not sent then return end
     end
     Thanked()[guid] = Clock()
 end
@@ -165,23 +198,30 @@ end
 
 local MAX_TRADE_SLOTS = 6
 local FOOD_AND_DRINK = 5 -- item subclass of consumables you eat or drink
-local trade             -- what the last trade window looked like: { guid, name, foods, gave }
+local trade             -- what the last trade window looked like: { guid, name, foods, items, gave }
 
+-- Also returns the item's class, for the log.
 local function IsFood(link)
     local info = C_Item and C_Item.GetItemInfoInstant or GetItemInfoInstant
-    if not (info and link) then return false end
+    if not (info and link) then return false, "?" end
     local ok, _, _, _, _, _, class, subclass = pcall(info, link)
-    return ok and Readable(class) and Readable(subclass) and class == 0 and subclass == FOOD_AND_DRINK
+    if not (ok and Readable(class) and Readable(subclass)) then return false, "?" end
+    return class == 0 and subclass == FOOD_AND_DRINK, tostring(class) .. "/" .. tostring(subclass)
 end
 
 -- The trade window is gone by the time "Trade complete" arrives, so keep a copy.
 local function LookAtTrade()
     local guid = Ask(UnitGUID, "NPC")
-    local snap = { guid = guid, foods = {}, gave = false }
-    snap.name = guid and NameFor(guid) or (Ask(UnitName, "NPC"))
+    if not guid and trade then return end -- already closing: keep the last good look
+    local snap = { guid = guid, foods = {}, items = {}, gave = false }
+    snap.name = Address(Ask(UnitName, "NPC")) or (guid and NameFor(guid))
     for slot = 1, MAX_TRADE_SLOTS do
         local theirs = Ask(GetTradeTargetItemInfo, slot)
-        if theirs and IsFood(Ask(GetTradeTargetItemLink, slot)) then AddName(snap.foods, theirs) end
+        if theirs then
+            local food, class = IsFood((Ask(GetTradeTargetItemLink, slot)))
+            if food then AddName(snap.foods, theirs) end
+            snap.items[#snap.items + 1] = theirs .. " (" .. class .. ")"
+        end
         if Ask(GetTradePlayerItemInfo, slot) then snap.gave = true end
     end
     local money = Ask(GetPlayerTradeMoney)
@@ -192,12 +232,20 @@ end
 local function TradeDone()
     local snap = trade
     trade = nil
-    if not snap or not Active("gifts") then return end
-    local guid = snap.guid
-    if snap.gave or #snap.foods == 0 or type(guid) ~= "string" or not guid:find("^Player%-") then return end
-    if guid == Ask(UnitGUID, "player") or pending[guid] or ThankedRecently(guid) or InMyGroup(guid) then return end
-    local name = snap.name
-    if type(name) ~= "string" or name == "" then return end
+    if not ns.GetAuto("gifts") then return end
+    if not snap then ns.Log("trade: complete, but we never saw what was in it") return end
+    local guid, name = snap.guid, snap.name
+    local why
+    if not Active("gifts") then why = "automatic posting is off, or this place is unticked"
+    elseif #snap.foods == 0 then why = "no food or water"
+    elseif snap.gave then why = "we gave something back"
+    elseif type(guid) ~= "string" or not guid:find("^Player%-") or guid == Ask(UnitGUID, "player")
+        or type(name) ~= "string" or name == "" then why = "can't tell who it was"
+    elseif pending[guid] then why = "a whisper to them is already on its way"
+    elseif ThankedRecently(guid) then why = "thanked them in the last half hour" end
+    ns.Log("trade: complete with", name or "?", "- got", #snap.items > 0 and table.concat(snap.items, ", ") or "nothing",
+        "-", why and "no whisper: " .. why or "whispering")
+    if why then return end
 
     pending[guid] = snap.foods
     pending[guid].kind = "gifts"
@@ -217,8 +265,8 @@ local function Favour(kind, label)
     local offer = offers[kind]
     offers[kind] = nil
     if not offer or GetTime() - offer.at > OFFER_LIFE or not Active("favours") then return end
-    local name = offer.name
-    if name == Ask(UnitName, "player") then return end
+    if offer.name == Ask(UnitName, "player") then return end
+    local name = WithSurname(offer.name)
     local guid = Ask(UnitGUID, name)
     local key = type(guid) == "string" and guid or "name:" .. name
     if pending[key] then AddName(pending[key], label) return end
@@ -268,7 +316,7 @@ end
 if CreateFrame and C_Timer and C_Timer.After then
     local trades = CreateFrame("Frame")
     for _, event in ipairs({ "TRADE_SHOW", "TRADE_ACCEPT_UPDATE", "TRADE_TARGET_ITEM_CHANGED",
-        "TRADE_PLAYER_ITEM_CHANGED", "TRADE_MONEY_CHANGED", "UI_INFO_MESSAGE" }) do
+        "TRADE_PLAYER_ITEM_CHANGED", "TRADE_MONEY_CHANGED", "TRADE_CLOSED", "UI_INFO_MESSAGE" }) do
         pcall(trades.RegisterEvent, trades, event)
     end
     trades:SetScript("OnEvent", function(_, event, _, message)
@@ -277,6 +325,8 @@ if CreateFrame and C_Timer and C_Timer.After then
         elseif event == "TRADE_SHOW" then
             trade = nil
             LookAtTrade()
+        elseif event == "TRADE_CLOSED" then -- done or cancelled: only the message above says which
+            if ns.GetAuto("gifts") then ns.Log("trade: window closed") end
         else
             LookAtTrade()
         end
