@@ -5,7 +5,7 @@
 - New lines that name the boss, zone, item or class, plus some for late at night.
 - `/corpafk` now sets your AFK message too.
 - You can pick different personas for each character.
-- Added key bindings and a minimap menu.
+- Added key bindings and a minimap button, which you can drag or hide.
 
 ## 1.13.0
 

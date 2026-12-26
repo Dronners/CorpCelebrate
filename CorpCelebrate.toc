@@ -3,7 +3,7 @@
 ## Notes: Posts random, cringey corporate-jargon lines after boss kills, wipes, loot, level-ups, pulls and AFK, by command or automatically. /corp
 ## Version: 1.13.0
 ## Author: Dronners (Cantankerous Girth in game)
-## IconTexture: Interface\Icons\INV_Misc_Note_01
+## IconTexture: Interface\AddOns\CorpCelebrate\Icon
 ## AddonCompartmentFunc: CorpCelebrate_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: CorpCelebrate_OnAddonCompartmentEnter
 ## AddonCompartmentFuncOnLeave: CorpCelebrate_OnAddonCompartmentLeave
@@ -39,3 +39,4 @@ Personas\FacebookBoomer.lua
 Automation.lua
 Thanks.lua
 Options.lua
+Minimap.lua

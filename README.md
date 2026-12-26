@@ -60,7 +60,7 @@ Only the LinkedIn Influencer is ticked to start with. If you untick everything, 
 
 ### Choosing personas
 
-Open **Esc → Options → AddOns → CorpCelebrate**, type `/corp`, or click CorpCelebrate in the minimap Addon Compartment (Left-click opens options, Right-click cycles automatic posting mode, Middle-click previews a line). There's a tick box for each persona, a **Preview** button that shows you a sample line (only you see it), **Tick all** / **Untick all** buttons, and a **Separate for this character** checkbox if you want alts to keep their own persona picks. Personas are listed in groups, and each group has a button that ticks or unticks all of it. If nothing is ticked, the default persona (LinkedIn Influencer) is used.
+Open **Esc → Options → AddOns → CorpCelebrate**, type `/corp`, or click the CorpCelebrate button on the minimap or its entry in the add-on menu there (Left-click opens options, Right-click cycles automatic posting mode, Middle-click previews a line). Drag the button to move it, or untick **Minimap button** in the options to hide it. There's a tick box for each persona, a **Preview** button that shows you a sample line (only you see it), **Tick all** / **Untick all** buttons, and a **Separate for this character** checkbox if you want alts to keep their own persona picks. Personas are listed in groups, and each group has a button that ticks or unticks all of it. If nothing is ticked, the default persona (LinkedIn Influencer) is used.
 
 You can do the same from chat:
 

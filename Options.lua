@@ -167,6 +167,7 @@ local function BuildMainPage()
 
     local _, above = AddTitle(panel, PANEL_NAME, "Corporate jargon for your boss kills, wipes, loot, level-ups and ready checks.")
 
+    local minimap
     if ns.GetAuto then
         local automation = AddButton(panel, 120, "Automation...", function()
             if not OpenCategory(ns.automationCategory) then
@@ -174,6 +175,13 @@ local function BuildMainPage()
             end
         end)
         automation:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -34, -12) -- level with the title
+
+        if ns.SetMinimapButtonShown then
+            minimap = AddCheckbox(panel, 0, 0, "Minimap button", ns.SetMinimapButtonShown)
+            minimap:ClearAllPoints()
+            minimap:SetPoint("RIGHT", automation, "LEFT", -130, 0) -- leaves room for the words
+            minimap:SetHitRectInsets(0, -110, 0, 0) -- and stops short of the button
+        end
     end
 
     local heading = panel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
@@ -275,6 +283,7 @@ local function BuildMainPage()
         SyncContentWidth()
         summary:SetText("|cff999999" .. PersonaSummary() .. "|r")
         if perChar then perChar:SetChecked(ns.IsPerCharacterPersonas()) end
+        if minimap then minimap:SetChecked(ns.IsMinimapButtonShown()) end
         for id, cb in pairs(checkboxes) do
             cb:SetChecked(ns.IsPersonaEnabled(id))
         end

@@ -57,6 +57,13 @@ local function NewFrame(kind)
     f.SetChecked = function(self, v) self._checked = v and true or false end
     f.GetChecked = function(self) return self._checked end
     f.CreateFontString = function() return NewFrame("FontString") end
+    f.CreateTexture = function()
+        local texture = NewFrame("Texture")
+        texture.SetTexture = function(self, path) self._path = path end
+        return texture
+    end
+    f.SetShown = function(self, v) self._shown = v end
+    f.SetPoint = function(self, ...) self._point = { ... } end
     f.SetupMenu = function(self, fn) self._menu = fn end
     f.OverrideText = f.SetText
     f._enabled = true
@@ -172,8 +179,17 @@ local function Load(opts)
     canaccessvalue = nil
     GetLootRollItemInfo = function(rollID) return "icon", "Item", 1, world.lootQuality[rollID] end
     DEFAULT_CHAT_FRAME = { AddMessage = function(_, m) printed[#printed + 1] = m end }
-    CreateFrame = function(kind, _, _, template)
+    Minimap = nil
+    if opts.minimap then
+        Minimap = NewFrame("Minimap")
+        Minimap.GetWidth = function() return 140 end
+        Minimap.GetHeight = function() return 140 end
+        Minimap.GetCenter = function() return 500, 500 end
+        Minimap.GetEffectiveScale = function() return 2 end
+    end
+    CreateFrame = function(kind, name, _, template)
         local f = NewFrame(kind)
+        f._name = name
         f._template = template
         return f
     end
@@ -286,6 +302,64 @@ local function AllFrom(seen, allowed)
 end
 
 local function LastPrinted() return printed[#printed] or "" end
+
+---------------------------------------------------------------------------
+-- Minimap button
+---------------------------------------------------------------------------
+do
+    local function Button()
+        for _, f in ipairs(frames) do if f._name == "CorpCelebrateMinimapButton" then return f end end
+    end
+    local tips = {}
+    Load({ settings = true })
+    check(Button() == nil, "minimap: no minimap, no button and no error")
+
+    GameTooltip = NewFrame("GameTooltip")
+    GameTooltip.SetOwner = function() tips = {} end
+    GameTooltip.AddLine = function(_, text) tips[#tips + 1] = text end
+
+    Load({ settings = true, minimap = true })
+    local button = Button()
+    check(button and button._shown == true, "minimap: button shown by default")
+    button._scripts.OnClick(button, "LeftButton")
+    check(settingsState.opened == 7, "minimap: left-click opens the options")
+    button._scripts.OnClick(button, "RightButton")
+    check(ns.GetMode() == "group" and table.concat(tips, "|"):find("My group", 1, true) ~= nil,
+        "minimap: right-click changes mode and the tooltip says so")
+
+    -- Dragging: straight above the minimap's centre is 90 degrees.
+    button._scripts.OnDragStart(button)
+    GetCursorPosition = function() return 1000, 1400 end
+    button._scripts.OnUpdate(button)
+    button._scripts.OnDragStop(button)
+    check(button._scripts.OnUpdate == nil, "minimap: letting go stops the drag")
+    check(math.abs(CorpCelebrateDB.minimap.angle - 90) < 0.01, "minimap: position saved")
+    check(math.abs(button._point[4]) < 0.01 and math.abs(button._point[5] - 75) < 0.01, "minimap: sits on the edge")
+
+    local tick = WithText("CheckButton", "^Minimap button$")[1]
+    check(tick and tick:GetChecked(), "minimap: tick box starts ticked")
+    tick:Click()
+    check(button._shown == false and not ns.IsMinimapButtonShown(), "minimap: unticking hides it")
+
+    local db = CorpCelebrateDB
+    Load({ settings = true, minimap = true, db = db })
+    check(Button()._shown == false, "minimap: still hidden after a reload")
+    WithText("CheckButton", "^Minimap button$")[1]:Click()
+    check(Button()._shown == true, "minimap: ticking brings it back")
+    check(math.abs(Button()._point[5] - 75) < 0.01, "minimap: position kept after a reload")
+
+    -- The icon the .toc and button name must be in the package, in a form the game reads.
+    local art = io.open(ROOT .. "/Icon.tga", "rb")
+    local head = art and art:read(18) or ""
+    if art then art:close() end
+    check(head:byte(3) == 2 and head:byte(13) == 64 and head:byte(15) == 64 and head:byte(17) == 32,
+        "icon: 64x64 uncompressed 32-bit TGA")
+    for line in io.lines(ROOT .. "/CorpCelebrate.toc") do
+        local path = line:match("^## IconTexture:%s*(.-)%s*$")
+        if path then check(path == "Interface\\AddOns\\CorpCelebrate\\Icon", "icon: the .toc uses it") end
+    end
+    GameTooltip = nil
+end
 
 ---------------------------------------------------------------------------
 -- Persona content

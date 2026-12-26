@@ -785,5 +785,6 @@ if CreateFrame then
         ns.InvalidatePools()
         if ns.SyncHealthWatch then ns.SyncHealthWatch() end
         if ns.BuildOptions then ns.BuildOptions() end
+        if ns.BuildMinimapButton then ns.BuildMinimapButton() end
     end)
 end
