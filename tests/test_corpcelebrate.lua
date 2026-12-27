@@ -1889,6 +1889,17 @@ Outdoors({ sendErrors = true })
 Buff(BOB)
 check(pcall(RunTimers), "thanks: a blocked whisper causes no error")
 
+-- Shouts never count, even from someone outside the group.
+Outdoors()
+C_Spell = { GetSpellName = function(id) return id == 6673 and "Battle Shout" or nil end }
+Buff(BOB, { name = "Battle Shout", spellId = 11551 }); RunTimers()
+check(#sent == 0, "thanks: a higher rank of Battle Shout doesn't count")
+C_Spell = nil
+Buff(BOB, { name = "Schlachtruf", spellId = 6673 }); RunTimers()
+check(#sent == 0, "thanks: Battle Shout is known by its number too")
+Buff(BOB, { name = "Arcane Intellect", spellId = 1459 }); RunTimers()
+check(#sent == 1, "thanks: other buffs from the same person still do")
+
 -- Older clients without GetAuraCasterGUID.
 Outdoors()
 C_UnitAuras = nil

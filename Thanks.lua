@@ -169,12 +169,26 @@ local function AddName(names, buff)
     names[#names + 1] = buff
 end
 
+-- Shouts are for fighting, not a favour. They last long enough to count, and only the
+-- group check would stop them otherwise. Matched by name, so every rank and language works.
+local SHOUTS = { 6673, 469 } -- Battle Shout, Commanding Shout
+local function IsShout(aura)
+    local nameOf = C_Spell and C_Spell.GetSpellName or GetSpellInfo
+    for _, id in ipairs(SHOUTS) do
+        if Readable(aura.spellId) and aura.spellId == id then return true end
+        local shout = Ask(nameOf, id)
+        if shout and Readable(aura.name) and aura.name == shout then return true end
+    end
+    return false
+end
+
 local function Consider(aura)
     if not Readable(aura) or type(aura) ~= "table" then return end
     local duration, expires = aura.duration, aura.expirationTime
     if not (Readable(aura.isHelpful) and Readable(aura.auraInstanceID) and Readable(duration) and Readable(expires)) then return end
     if not aura.isHelpful or not duration or not expires or duration < MIN_DURATION then return end
     if GetTime() - (expires - duration) > JUST_CAST then return end
+    if IsShout(aura) then return end
 
     local guid = CasterGUID(aura)
     if type(guid) ~= "string" or not guid:find("^Player%-") or guid == Ask(UnitGUID, "player") then return end
