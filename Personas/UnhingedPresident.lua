@@ -97,12 +97,20 @@ ns.RegisterPersona({
         "Thank you very much for {item}! Great taste. The best taste. Five-star catering.",
         "Thank you for {item}! Tremendous hospitality. I'm going to put my name on it in gold.",
     },
+    healthstones = {
+        "Thank you for the {item}! I'm the healthiest player ever, the doctors can't believe it. Now even healthier.",
+        "Thank you very much for the {item}! Beautiful stone, very green. Warlocks love me, they really do.",
+    },
 
     favours = {
         "Thank you for {favour}! Total lifesaver. I'd give you a cabinet position, frankly. Very strong work.",
         "Thank you for {favour}! Very strong, very brave. Nobody saves me better than you.",
         "Thank you very much for {favour}! The best service I've ever had, and I've had many.",
         "Thank you for {favour}! Best deal I've made all day. I'll say nice things about you. Very rare.",
+    },
+    lockpicks = {
+        "Thank you for opening my {item}! They said it couldn't be opened. I know the best rogues. The best.",
+        "Thank you very much for opening my {item}! Totally legal, by the way. Everyone's saying how legal it was.",
     },
 
     dings = {

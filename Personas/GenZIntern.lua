@@ -83,12 +83,20 @@ ns.RegisterPersona({
         "Omg, thank you for the {item}! This is going straight on my story.",
         "Cheers for the {item}! Keeping me fed and hydrated on company time.",
     },
+    healthstones = {
+        "Thank you for the {item}! This is literally the only healthcare I have.",
+        "Omg, thank you for the {item}! Free healthcare AND it glows? You're iconic.",
+    },
 
     favours = {
         "Thank you for {favour}! You seriously saved my whole shift.",
         "Thank you for {favour}, you absolute legend. Walking is not in my job description.",
         "Omg, thank you for {favour}! Nobody at work would ever save me like that.",
         "Cheers for {favour}! Protecting my peace and my time, love that for me.",
+    },
+    lockpicks = {
+        "Thank you for opening my {item}! Lockpicking is such a niche skill, I'm obsessed.",
+        "Omg, thank you for opening my {item}! Real-life unboxing content, and I didn't even need a password.",
     },
 
     dings = {

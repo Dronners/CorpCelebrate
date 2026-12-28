@@ -83,12 +83,20 @@ ns.RegisterPersona({
         "Cheers for the {item}! Free transfer of snacks -- that's a top, top team player.",
         "Thanks for the {item}! Refuelled and ready for the second half. Lovely stuff.",
     },
+    healthstones = {
+        "Thanks for the {item}! Better than the magic sponge. I could run all day now.",
+        "Cheers for the {item}! That's the physio's job, and you've done it for him. Top, top professional.",
+    },
 
     favours = {
         "Thanks for {favour}! Absolute lifesaver. That's what a proper captain's gesture looks like.",
         "Thank you for {favour}. Saved my legs there. Top, top performance.",
         "Cheers for {favour}! Straight off the bench and straight into the action. Pure class.",
         "Thanks for {favour}! You've just rescued my match rating. Unbelievable teamwork.",
+    },
+    lockpicks = {
+        "Thanks for opening my {item}! Unlocked it like a tired back four. Lovely, lovely hands.",
+        "Cheers for opening my {item}! That defence was shut tight, and you've found the gap. Different class.",
     },
 
     dings = {

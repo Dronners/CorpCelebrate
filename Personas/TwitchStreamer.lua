@@ -83,12 +83,20 @@ ns.RegisterPersona({
         "Chat, look at this! Thank you for {item}! Officially my new sponsor.",
         "Thank you for {item}! I'm not crying, the webcam's just blurry.",
     },
+    healthstones = {
+        "Thank you for the {item}! That's a clutch heal waiting to happen. Chat, remind me I've got it.",
+        "Huge thanks for the {item}! I'll forget to press it and die live on stream, but thank you!",
+    },
 
     favours = {
         "Thank you for {favour}! Best save of the whole stream!",
         "What a clutch play! Thank you for {favour}, you legend.",
         "Chat, clip that! Thank you for {favour}! Massive W!",
         "Thank you for {favour}! You literally just saved the broadcast.",
+    },
+    lockpicks = {
+        "Thank you for opening my {item}! Chat, it's unboxing time! Place your bets!",
+        "Huge thanks for opening my {item}! Cleanest lockpick ever seen on this stream. Total speedrun.",
     },
 
     dings = {

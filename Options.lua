@@ -427,11 +427,11 @@ local function BuildAutomationPage()
     thanksNote:SetPoint("LEFT", thanks.label, "RIGHT", 10, 0)
     thanksNote:SetText("|cff999999Spam protection built in|r")
     y = y - 30
-    local gifts = AddCheckbox(area, 0, y, "Whisper a thank-you to anyone who trades you food or water",
+    local gifts = AddCheckbox(area, 0, y, "Whisper a thank-you to anyone who trades you food, water or a healthstone",
         function(on) ns.SetAuto("gifts", on) end)
     refreshParts[#refreshParts + 1] = function() gifts:SetChecked(ns.GetAuto("gifts")) end
     y = y - 30
-    local favours = AddCheckbox(area, 0, y, "Whisper a thank-you to whoever resurrects or summons you",
+    local favours = AddCheckbox(area, 0, y, "Whisper a thank-you for resurrections, summons and opened lockboxes",
         function(on) ns.SetAuto("favours", on) end)
     refreshParts[#refreshParts + 1] = function() favours:SetChecked(ns.GetAuto("favours")) end
     y = y - 34

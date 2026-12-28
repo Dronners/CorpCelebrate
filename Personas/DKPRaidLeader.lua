@@ -83,12 +83,20 @@ ns.RegisterPersona({
         "Cheers for the {item}! Plus 10 DKP. That's the most I've ever given anyone.",
         "Thanks for the {item}. You're now officially a good egg. The spreadsheet has been updated.",
     },
+    healthstones = {
+        "Thanks for the {item}! Plus 5 DKP. Minus 50 if I forget to use it.",
+        "Thank you for the {item}. Finally, someone who comes prepared. I'm putting you in charge of everyone else.",
+    },
 
     favours = {
         "Thanks for {favour}! Plus 5 DKP. I'll update the spreadsheet in the next ten minutes.",
         "Thank you for {favour}. Outstanding performance. I wish you were in my raid.",
         "Cheers for {favour}! Plus 10 DKP. That's the most I've ever given anyone.",
         "Thanks for {favour}. You're now officially a good egg. The spreadsheet has been updated.",
+    },
+    lockpicks = {
+        "Thanks for opening my {item}! Plus 5 DKP. The contents are going to loot council. I am the loot council.",
+        "Thank you for opening my {item}. A rogue doing something useful. I'm marking the date in the spreadsheet.",
     },
 
     dings = {

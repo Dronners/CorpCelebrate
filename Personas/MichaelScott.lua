@@ -94,12 +94,20 @@ ns.RegisterPersona({
         "Thank you so much for the {item}! You're my new favourite person! Don't tell the others.",
         "Cheers for the {item}! I'd give you an award for this. The good one.",
     },
+    healthstones = {
+        "Thank you for the {item}! It's green! It glows! I'm never using it! I'm going to have it framed!",
+        "Thanks for the {item}! You basically saved my life in advance! That's how friendship works!",
+    },
 
     favours = {
         "Thank you for {favour}! You're a hero! An actual hero! I'm telling everyone!",
         "Thanks for {favour}! You saved my life! Well, my time. Same thing!",
         "Thank you so much for {favour}! Are we best friends now? I feel like we're best friends.",
         "Cheers for {favour}! I'm throwing you a party! There isn't a party. There is NOW!",
+    },
+    lockpicks = {
+        "Thank you for opening my {item}! That was like a heist! We just did a heist! Best day ever!",
+        "Thanks for opening my {item}! You're so good at crime! I mean that in the nicest way!",
     },
 
     dings = {

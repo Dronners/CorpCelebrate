@@ -89,12 +89,20 @@ ns.RegisterPersona({
         "Cheers for the {item}, mate! Top quality. You're a legend, don't tell the others I said that.",
         "Thank you for the {item}. Looking after your mates -- that's what it's all about.",
     },
+    healthstones = {
+        "Thanks for the {item}! Health and safety, that's my thing. I've got the certificate. Well, I went on the course.",
+        "Cheers for the {item}, mate! People say warlocks are evil. I say, evil people don't look after their mates.",
+    },
 
     favours = {
         "Thanks for {favour}! I'd have done the same for you. Probably. Not that I have the spell. But in spirit.",
         "Thank you for {favour}. That means a lot. I'll write you a song about it. It's already halfway written.",
         "Cheers for {favour}, mate! Lifesaver. Literally. Or close enough.",
         "Thank you for {favour}. If you ever need a mate, or a motivational speech, I'm your man.",
+    },
+    lockpicks = {
+        "Thanks for opening my {item}! I'd nearly got it myself. I'd loosened it for you, basically.",
+        "Cheers for opening my {item}, mate! Some people see a criminal. I see a people person with skills.",
     },
 
     dings = {

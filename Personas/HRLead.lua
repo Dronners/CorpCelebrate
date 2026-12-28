@@ -79,12 +79,20 @@ ns.RegisterPersona({
         "Many thanks for the {item}. Your snack generosity has been noted in the wellness survey.",
         "Thank you for the {item}! Free refreshments are the kind of culture we're trying to build.",
     },
+    healthstones = {
+        "Thank you so much for the {item}! It's so important that we all feel safe to not die at work.",
+        "Many thanks for the {item}! I'm adding it to our wellbeing offer, right next to the fruit bowl.",
+    },
 
     favours = {
         "Thank you for {favour}! I've closed the incident ticket and marked you as 'exceeds expectations'.",
         "Thanks for {favour}! That's the kind of radical support HR loves to see.",
         "Many thanks for {favour}. I'm nominating you for our Safety & Rescue Champions newsletter.",
         "Thank you for {favour}! I feel so seen, supported, and right where I need to be.",
+    },
+    lockpicks = {
+        "Thank you so much for opening my {item}! I love how you help others unlock their potential.",
+        "Many thanks for opening my {item}! I'll be leaving this skill off your official record, just to be safe.",
     },
 
     dings = {

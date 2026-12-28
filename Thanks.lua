@@ -8,13 +8,14 @@
 -- per person every half hour, naming every buff they'd given you by the time it goes
 -- out. Nothing goes out while you're fighting; it waits a minute for the fight to end.
 --
--- A second, separate tickbox thanks anyone who trades you food or water, and
+-- A second, separate tickbox thanks anyone who trades you food, water or a healthstone, and
 -- gives nothing back. Group members count too. Once per person every half hour
 -- (shared with the buff thank-yous), never mid-fight. Trades only: a conjured
 -- table doesn't say who made it. Each trade is noted in /corp log.
 --
 -- A third tickbox thanks whoever resurrects or summons you, once you accept. Unlike
 -- buffs these are rare, so group members count too. The same half-hour limit applies.
+-- It also thanks a rogue who opens the lockbox in your "will not be traded" slot.
 --
 -- In fights the game hides buff details from add-ons ("secret" values). Anything
 -- we can't read is skipped, so those buffs go unthanked.
@@ -73,23 +74,7 @@ local function CasterGUID(aura)
     if Readable(aura.sourceUnit) and aura.sourceUnit then return (Ask(UnitGUID, aura.sourceUnit)) end
 end
 
--- WoW Forever has surnames and no realms: where other clients return a name and a
--- realm, it returns a first name and a surname. A whisper only arrives if it's
--- addressed to "First Surname" there, and to "Name-Realm" everywhere else.
-local function HasSurnames()
-    local toc = GetBuildInfo and select(4, GetBuildInfo())
-    return type(toc) == "number" and toc >= 16000 and toc < 20000
-end
-
-local function Address(name, second)
-    if type(name) ~= "string" or name == "" then return nil end
-    if type(second) ~= "string" or second == "" then return name end
-    if not HasSurnames() then return name .. "-" .. second end
-    if name:find(" ", 1, true) then return name end -- already whole
-    local names = Constants and Constants.CharacterNameSeparatorConsts
-    local separator = names and names.CHARACTERNAME_SURNAME_SEPARATOR
-    return name .. (type(separator) == "string" and separator ~= "" and separator or " ") .. second
-end
+local HasSurnames, Address = ns.HasSurnames, ns.Address
 
 local function NameFor(guid)
     local name, second = Ask(UnitNameFromGUID, guid)
@@ -141,7 +126,7 @@ local function SendThanks(guid, name, giveUp)
     if InCombatLockdown and InCombatLockdown() then return end
     local kind = buffs.kind or "thanks"
     if not Active(kind) then return end -- switched off, or moved somewhere it's unticked, while waiting
-    local line = ns.PickMessage(kind)
+    local line = ns.PickMessage(buffs.lines or kind)
     if not line then return end
     local count = #buffs
     local function Filled() local text = JoinNames(buffs, count); return ns.Fill(line, { buff = text, item = text, favour = text }) end
@@ -159,6 +144,12 @@ local function SendThanks(guid, name, giveUp)
         if not sent then return end
     end
     Thanked()[guid] = Clock()
+end
+
+local function Queue(key, name)
+    local at = math.max(GetTime() + DELAY_MIN + math.random() * DELAY_SPREAD, nextFree)
+    nextFree = at + SPACING
+    C_Timer.After(at - GetTime(), function() SendThanks(key, name, at + FIGHT_WAIT) end)
 end
 
 local function AddName(names, buff)
@@ -201,71 +192,147 @@ local function Consider(aura)
 
     pending[guid] = {}
     AddName(pending[guid], buff)
-    local at = math.max(GetTime() + DELAY_MIN + math.random() * DELAY_SPREAD, nextFree)
-    nextFree = at + SPACING
-    C_Timer.After(at - GetTime(), function() SendThanks(guid, name, at + FIGHT_WAIT) end)
+    Queue(guid, name)
 end
 
 ---------------------------------------------------------------------------
--- Food and water from a trade
+-- Food, water and healthstones from a trade
 ---------------------------------------------------------------------------
 
 local MAX_TRADE_SLOTS = 6
 local FOOD_AND_DRINK = 5 -- item subclass of consumables you eat or drink
-local trade             -- what the last trade window looked like: { guid, name, foods, items, gave }
+local trade             -- what the last trade window looked like: { guid, name, gifts, food, items, gave, box }
 
--- Also returns the item's class, for the log.
-local function IsFood(link)
+-- Minor, Lesser, plain, Greater and Major, then the two talented versions of each.
+local HEALTHSTONES = { [5512] = true, [5511] = true, [5509] = true, [5510] = true, [9421] = true }
+for id = 19004, 19013 do HEALTHSTONES[id] = true end
+
+-- "food", "healthstone" or nil, and the item's class for the log.
+local function GiftKind(link, name)
     local info = C_Item and C_Item.GetItemInfoInstant or GetItemInfoInstant
-    if not (info and link) then return false, "?" end
-    local ok, _, _, _, _, _, class, subclass = pcall(info, link)
-    if not (ok and Readable(class) and Readable(subclass)) then return false, "?" end
-    return class == 0 and subclass == FOOD_AND_DRINK, tostring(class) .. "/" .. tostring(subclass)
+    if not (info and link) then return nil, "?" end
+    local ok, id, _, _, _, _, class, subclass = pcall(info, link)
+    if not (ok and Readable(class) and Readable(subclass)) then return nil, "?" end
+    local kind
+    if class == 0 and subclass == FOOD_AND_DRINK then kind = "food"
+    -- The name is for any the list doesn't know; other languages rely on the list.
+    elseif class == 0 and (Readable(id) and HEALTHSTONES[id] or name:find("Healthstone", 1, true)) then kind = "healthstone" end
+    return kind, tostring(class) .. "/" .. tostring(subclass)
+end
+
+local NOT_TRADED = 7      -- the "will not be traded" slot, where a rogue can open a lockbox
+local BOX_CHECKS = 4      -- after the trade, look for the opened box this many times, a second apart
+
+local function SaysLocked(bag, slot)
+    local data = Ask(C_TooltipInfo.GetBagItem, bag, slot)
+    if type(data) ~= "table" or not Readable(data.lines) or type(data.lines) ~= "table" then return nil end
+    for _, line in ipairs(data.lines) do
+        local text = Readable(line) and line.leftText
+        if Readable(text) and text == LOCKED then return true end
+    end
+    return false
+end
+
+-- How many of this item in our bags are locked, and how many aren't.
+local function CountBoxes(id)
+    local locked, open = 0, 0
+    for bag = 0, NUM_BAG_SLOTS or 4 do
+        for slot = 1, Ask(C_Container.GetContainerNumSlots, bag) or 0 do
+            if Ask(C_Container.GetContainerItemID, bag, slot) == id then
+                local isLocked = SaysLocked(bag, slot)
+                if isLocked then locked = locked + 1 elseif isLocked == false then open = open + 1 end
+            end
+        end
+    end
+    return locked, open
+end
+
+-- Our lockbox in the trade window. It never leaves our bags, so the sign that it was
+-- picked is one more unlocked box in there afterwards than when it was put in.
+local function LookAtBox(last)
+    if not (C_TooltipInfo and C_TooltipInfo.GetBagItem and C_Container and LOCKED) then return nil end
+    local name = Ask(GetTradePlayerItemInfo, NOT_TRADED)
+    local link = Ask(GetTradePlayerItemLink, NOT_TRADED)
+    local id = name and link and tonumber(link:match("item:(%d+)"))
+    if not id then return nil end
+    if last and last.id == id then return last end
+    local locked, open = CountBoxes(id)
+    return locked > 0 and { id = id, name = name, open = open } or nil
 end
 
 -- The trade window is gone by the time "Trade complete" arrives, so keep a copy.
 local function LookAtTrade()
     local guid = Ask(UnitGUID, "NPC")
     if not guid and trade then return end -- already closing: keep the last good look
-    local snap = { guid = guid, foods = {}, items = {}, gave = false }
+    local snap = { guid = guid, gifts = {}, food = false, items = {}, gave = false }
     snap.name = Address(Ask(UnitName, "NPC")) or (guid and NameFor(guid))
     for slot = 1, MAX_TRADE_SLOTS do
         local theirs = Ask(GetTradeTargetItemInfo, slot)
         if theirs then
-            local food, class = IsFood((Ask(GetTradeTargetItemLink, slot)))
-            if food then AddName(snap.foods, theirs) end
+            local kind, class = GiftKind((Ask(GetTradeTargetItemLink, slot)), theirs)
+            if kind then AddName(snap.gifts, theirs) end
+            if kind == "food" then snap.food = true end
             snap.items[#snap.items + 1] = theirs .. " (" .. class .. ")"
         end
         if Ask(GetTradePlayerItemInfo, slot) then snap.gave = true end
     end
     local money = Ask(GetPlayerTradeMoney)
     if money and money > 0 then snap.gave = true end
+    snap.box = LookAtBox(trade and trade.box)
     trade = snap
+end
+
+local function IsOtherPlayer(guid, name)
+    return type(guid) == "string" and guid:find("^Player%-") and guid ~= Ask(UnitGUID, "player")
+        and type(name) == "string" and name ~= ""
+end
+
+-- The box can take a moment to show as unlocked.
+local function ThankForBox(snap, checksLeft)
+    local guid, name, box = snap.guid, snap.name, snap.box
+    local why
+    local _, open = CountBoxes(box.id)
+    if open <= box.open then
+        if checksLeft > 1 then
+            C_Timer.After(1, function() ThankForBox(snap, checksLeft - 1) end)
+            return
+        end
+        why = "it's still locked"
+    elseif not Active("favours") then why = "automatic posting is off, or this place is unticked"
+    elseif not IsOtherPlayer(guid, name) then why = "can't tell who it was"
+    elseif pending[guid] then why = "a whisper to them is already on its way"
+    elseif ThankedRecently(guid) then why = "thanked them in the last half hour" end
+    ns.Log("lockbox:", box.name, "with", name or "?", "-", why and "no whisper: " .. why or "whispering")
+    if why then return end
+    pending[guid] = { box.name, kind = "favours", lines = "lockpicks" }
+    Queue(guid, name)
 end
 
 local function TradeDone()
     local snap = trade
     trade = nil
+    if snap and snap.box and ns.GetAuto("favours") then
+        C_Timer.After(1, function() ThankForBox(snap, BOX_CHECKS) end)
+    end
     if not ns.GetAuto("gifts") then return end
     if not snap then ns.Log("trade: complete, but we never saw what was in it") return end
     local guid, name = snap.guid, snap.name
     local why
     if not Active("gifts") then why = "automatic posting is off, or this place is unticked"
-    elseif #snap.foods == 0 then why = "no food or water"
+    elseif #snap.gifts == 0 then why = "no food, water or healthstone"
     elseif snap.gave then why = "we gave something back"
-    elseif type(guid) ~= "string" or not guid:find("^Player%-") or guid == Ask(UnitGUID, "player")
-        or type(name) ~= "string" or name == "" then why = "can't tell who it was"
+    elseif not IsOtherPlayer(guid, name) then why = "can't tell who it was"
     elseif pending[guid] then why = "a whisper to them is already on its way"
     elseif ThankedRecently(guid) then why = "thanked them in the last half hour" end
     ns.Log("trade: complete with", name or "?", "- got", #snap.items > 0 and table.concat(snap.items, ", ") or "nothing",
         "-", why and "no whisper: " .. why or "whispering")
     if why then return end
 
-    pending[guid] = snap.foods
+    pending[guid] = snap.gifts
     pending[guid].kind = "gifts"
-    local at = math.max(GetTime() + DELAY_MIN + math.random() * DELAY_SPREAD, nextFree)
-    nextFree = at + SPACING
-    C_Timer.After(at - GetTime(), function() SendThanks(guid, name, at + FIGHT_WAIT) end)
+    -- The gift lines are about eating and drinking, so healthstones have their own.
+    if not snap.food then pending[guid].lines = "healthstones" end
+    Queue(guid, name)
 end
 
 ---------------------------------------------------------------------------
@@ -287,9 +354,7 @@ local function Favour(kind, label)
     if ThankedRecently(key) then return end
     pending[key] = { kind = "favours" }
     AddName(pending[key], label)
-    local at = math.max(GetTime() + DELAY_MIN + math.random() * DELAY_SPREAD, nextFree)
-    nextFree = at + SPACING
-    C_Timer.After(at - GetTime(), function() SendThanks(key, name, at + FIGHT_WAIT) end)
+    Queue(key, name)
 end
 
 local function Offer(kind, name)

@@ -83,12 +83,20 @@ ns.RegisterPersona({
         "Glrrgl! (Translation: cheers for the {item}. Far fresher than what washes up on the beach.)",
         "Mrrrggl! (Translation: thank you for the {item}. A lightly used clam has been set aside for you.)",
     },
+    healthstones = {
+        "Mrglglgl! (Translation: thank you for the {item}. The shiniest pebble on the whole beach.)",
+        "Glrrgl! (Translation: cheers for the {item}. I usually die in two hits. Now it's three.)",
+    },
 
     favours = {
         "Mrglglgl! (Translation: thank you for {favour}. The sea is grateful.)",
         "Mrgl mrgl! (Translation: many thanks for {favour}. We will remember you at the next tide.)",
         "Glrrgl! (Translation: cheers for {favour}. You saved me a very damp walk.)",
         "Mrrrggl! (Translation: thank you for {favour}. Twelve of my colleagues will NOT aggro you today.)",
+    },
+    lockpicks = {
+        "Mrglglgl! (Translation: thank you for opening my {item}. It is very hard to do with fins.)",
+        "Glrrgl! (Translation: cheers for opening my {item}. I had been biting it since Tuesday.)",
     },
 
     dings = {

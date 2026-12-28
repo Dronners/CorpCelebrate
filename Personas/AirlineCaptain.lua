@@ -83,12 +83,20 @@ ns.RegisterPersona({
         "Captain here. Many thanks for the {item}. You've earned a window seat for life.",
         "Thank you for the {item}. A smooth landing, a full cup, a very happy crew.",
     },
+    healthstones = {
+        "Captain here. Thank you for the {item}. It's now part of the safety demonstration.",
+        "Thank you for the {item}. In the event of an emergency, I'll be putting my own on first.",
+    },
 
     favours = {
         "This is your captain speaking. Thank you for {favour}. You're welcome on my flight any time.",
         "Folks, many thanks for {favour}. Please join me in a round of applause for this hero.",
         "Captain here. Thank you for {favour}. You've been upgraded to first class.",
         "Thank you for {favour}. Smoothest service I've had on any flight.",
+    },
+    lockpicks = {
+        "Captain here. Thank you for opening my {item}. The contents may have shifted during the flight.",
+        "Thank you for opening my {item}. Smoothest unlocking I've seen in thirty years of flying.",
     },
 
     dings = {

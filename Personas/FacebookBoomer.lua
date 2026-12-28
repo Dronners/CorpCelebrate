@@ -84,12 +84,20 @@ ns.RegisterPersona({
         "Thank you for {item}... I'll keep it for best... Regards, Keith",
         "Cheers for {item}... I'll be telling Barbara how kind you were",
     },
+    healthstones = {
+        "Thank you for the {item}... the doctor can't see me until March so this is very handy... Keith",
+        "Cheers for the {item}... Barbara says I'm not to have it on an empty stomach... Regards, Keith",
+    },
 
     favours = {
         "Thank you for {favour}... my knees aren't what they were and walking back was out of the question... Keith",
         "Thank you for {favour}... and they say there's no community spirit left",
         "Thank you for {favour}... I'd give you petrol money but I haven't any",
         "Cheers for {favour}... very kind of you... Regards, Keith",
+    },
+    lockpicks = {
+        "Thank you for opening my {item}... I'd put the key somewhere safe and that's the last I saw of it... Keith",
+        "Cheers for opening my {item}... can you do the shed as well... Regards, Keith",
     },
 
     dings = {

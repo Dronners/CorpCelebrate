@@ -85,12 +85,20 @@ ns.RegisterPersona({
         "Many thanks for the {item}. Better than my private chef's artisan bone broth. Don't tell him.",
         "Thank you for the {item}. A small snack, a giant leap for hydration. Let's talk.",
     },
+    healthstones = {
+        "Thank you for the {item}. My longevity team has spent nine billion trying to build one of these.",
+        "Many thanks for the {item}. My survival matters to so many people. Mostly me, but so many people.",
+    },
 
     favours = {
         "Thank you for {favour}. Saving a visionary is a thankless job, yet here you are.",
         "Thanks for {favour}. You've kept the mission alive, and I mean that sincerely.",
         "Many thanks for {favour}. I'm moved. Genuinely. The keynote will mention you briefly.",
         "Thank you for {favour}. Seamless logistics. I'd acquire your entire operation on the spot.",
+    },
+    lockpicks = {
+        "Thank you for opening my {item}. You found a flaw in its security. My lawyers usually respond differently.",
+        "Many thanks for opening my {item}. I only support open systems when they're somebody else's, but well done.",
     },
 
     dings = {

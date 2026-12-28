@@ -86,12 +86,20 @@ ns.RegisterPersona({
         "Thank you for the {item}, chef! You're the first person today who's not been RAW!",
         "Cheers for the {item}! Five stars! I could KISS you! I won't, but I could!",
     },
+    healthstones = {
+        "THANK YOU for the {item}! At last, something in here that WON'T give me food poisoning!",
+        "Cheers for the {item}! With the muppets I'm working with, I'm going to NEED it!",
+    },
 
     favours = {
         "THANK YOU for {favour}! Finally, someone round here who knows how to save a DISASTER!",
         "Thanks for {favour}! STUNNING service! You're an absolute LEGEND!",
         "Thank you for {favour}, chef! Saved me from a total meltdown! Brilliant!",
         "Cheers for {favour}! That's how you rescue a service! Take a bow!",
+    },
+    lockpicks = {
+        "THANK YOU for opening my {item}! That lock was tighter than an overcooked STEAK!",
+        "Cheers for opening my {item}! Quick, clean, PRECISE! Why can't my own team work like that?!",
     },
 
     dings = {

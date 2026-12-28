@@ -19,6 +19,8 @@
 -- the bag refills once it posts. So it posts once somewhere in every five. The copy
 -- that claims an event rolls the dice and sends the result with its claim,
 -- so every copy in the group keeps the same count.
+--
+-- Boss kills wait for the loot rolls to finish, or nobody would see the line go by.
 
 local ADDON_NAME, ns = ...
 
@@ -29,6 +31,11 @@ local CONFIRM = 1.2                      -- seconds to listen for rival claims a
 local LOCK_WAIT = 120                    -- seconds to wait for the game to let add-ons chat again
 local BOSS_LOOT = 180                    -- loot rolls this soon after a boss kill are the boss's loot
 local ENCOUNTER_LOOT_GRACE = 10          -- seconds: covers loot starting just before ENCOUNTER_END arrives
+local ROLLS_START = 8                    -- after a boss kill, give the loot rolls this long to start
+local ROLLS_QUIET = 3                    -- then post once the loot chat has been quiet this long
+local ROLLS_STALLED = 10                 -- or this long, if someone still hasn't rolled
+local ROLL_LIFE = 65                     -- a roll lasts a minute; forget any we never heard the end of
+local ROLLS_MAX = 45                     -- but never later than this after the kill
 local LOOT_MIN_QUALITY = 3               -- 3 = blue (rare), 4 = purple (epic)
 
 ns.AUTO_TRIGGERS = {
@@ -59,8 +66,8 @@ local DEFAULTS = {
     places   = { world = true, dungeon = true, raid = false, pvp = false },
     notes    = true,  -- say so when another copy's line goes out instead of ours
     thanks   = false, -- whisper strangers who buff you (Thanks.lua)
-    gifts    = false, -- whisper anyone who trades you food or water (Thanks.lua)
-    favours  = false, -- whisper whoever resurrects or summons you (Thanks.lua)
+    gifts    = false, -- whisper anyone who trades you food, water or a healthstone (Thanks.lua)
+    favours  = false, -- whisper whoever resurrects or summons you, or opens your lockbox (Thanks.lua)
 }
 
 local TRIGGER_BY_ID = {}
@@ -148,7 +155,9 @@ end
 
 -- Names are compared as Name-Realm, so same-named players on different realms
 -- aren't mistaken for each other. A sender without a realm is on ours.
+-- WoW Forever has no realms: names are "First Surname" there, and used as they come.
 local function MyRealm()
+    if ns.HasSurnames() then return nil end
     local realm = GetNormalizedRealmName and GetNormalizedRealmName()
     if (not realm or realm == "") and UnitFullName then realm = select(2, UnitFullName("player")) end
     if realm and realm ~= "" then return realm end
@@ -167,19 +176,23 @@ local function ShortName(name)
     return name
 end
 
--- The game can name us differently as a sender than UnitName does (WoW Forever has
--- surnames), and it sends our own messages back to us. So before our first message we
+-- The game can name us differently as a sender than UnitName does,
+-- and it sends our own messages back to us. So before our first message we
 -- send "ME:<random token>": whoever that comes back from is us, spelled the way the
 -- other copies see it too.
 local senderName
 local myToken
 
 local function MyName()
-    return senderName or FullName(UnitName and UnitName("player"))
+    if senderName then return senderName end
+    if not UnitName then return nil end
+    if ns.HasSurnames() then return ns.Address(UnitName("player")) end
+    return FullName((UnitName("player")))
 end
 
 local function IsMe(sender)
     if senderName then return FullName(sender) == senderName end
+    if ns.HasSurnames() then return sender ~= nil and sender == MyName() end
     local me = UnitName and UnitName("player")
     if not me or not sender then return false end
     if MyRealm() then return FullName(sender) == FullName(me) end
@@ -300,6 +313,36 @@ end
 function ns.ResetAutoCounts()
     local run = RunState(true)
     run.seen, run.misses = {}, {}
+end
+
+-- When each loot roll still going started, by the loot it belongs to, and when the loot chat last moved.
+local rolls = {}
+local lastLootChat = 0
+
+local function StillRolling()
+    for loot, started in pairs(rolls) do
+        if Now() - started > ROLL_LIFE then rolls[loot] = nil end
+    end
+    return next(rolls) ~= nil
+end
+
+local function AnsweredSince(key, t) return lastFired[key] ~= nil and lastFired[key] >= t end
+
+-- Calls fn once the boss's loot has been rolled for, or another copy has answered.
+local function AfterRolls(key, fn)
+    if not (C_Timer and C_Timer.After) then return fn() end
+    local killed = Now()
+    local function Look()
+        local waited, quiet, rolling = Now() - killed, Now() - lastLootChat, StillRolling()
+        if AnsweredSince(key, killed) or waited >= ROLLS_MAX
+            or (waited >= ROLLS_START and quiet >= (rolling and ROLLS_STALLED or ROLLS_QUIET)) then
+            ns.Log(TriggerId(key), "waited", math.floor(waited), "seconds for the loot", rolling and "- still rolling" or "")
+            fn()
+        else
+            After(1, Look)
+        end
+    end
+    After(1, Look)
 end
 
 local function TooSoon(key)
@@ -426,9 +469,10 @@ function ns.AutoTrigger(id, key, ctx)
     else
         triggerContext[key] = nil
     end
-    local giveUp = Now() + LOCK_WAIT
+    local asked = Now()
+    local giveUp = asked + LOCK_WAIT
     local function Answer()
-        if TooSoon(key) then -- another copy answered while we waited
+        if TooSoon(key) or AnsweredSince(key, asked) then -- another copy answered while we waited
             busy[key] = nil
             ClearContext(key)
             ns.Log(id, "skipped: another copy answered")
@@ -469,7 +513,8 @@ function ns.AutoTrigger(id, key, ctx)
             if posting then PostLine(key) else ClearContext(key) end
         end
     end
-    After(DELAY_MIN + math.random() * DELAY_SPREAD, Answer)
+    local function Wait() After(DELAY_MIN + math.random() * DELAY_SPREAD, Answer) end
+    if id == "win" then AfterRolls(key, Wait) else Wait() end
     return true
 end
 
@@ -482,7 +527,8 @@ local encounterName -- fallback boss name from ENCOUNTER_START if ENCOUNTER_END 
 local encounterEndedAt -- when IsEncounterInProgress flipped false before ENCOUNTER_END
 local bossKilledAt -- when the last boss died
 local FRESH_AFTER = 30 * 60 -- back in the same place after this long away counts as a new run
-local groupWiped = false -- so one group wipe gives one line, until someone's alive again
+local groupWiped = false -- so one group wipe gives one line, until the group's back on its feet
+local knownDead = {} -- [guid] = true: deaths already counted, so a ghost isn't taken for a new one
 local healthRegistered = false
 
 local function WatchingWipes()
@@ -520,18 +566,50 @@ local function CheckEncounterEnded()
     end
 end
 
--- Called when a group member's health or life changes. Only scans the whole
--- group when that member has just died and the group isn't already wiped.
+-- By guid, because party1, party2... are renumbered when someone leaves.
+local function WhoIs(unit)
+    local ok, guid = pcall(UnitGUID, unit)
+    return ok and ns.Readable(guid) and guid or unit
+end
+
+local function NoteTheDead()
+    local list, first, last = GroupList()
+    for i = first, last do
+        local unit = list[i]
+        if IsPresent(unit) and UnitIsDeadOrGhost(unit) then knownDead[WhoIs(unit)] = true end
+    end
+end
+
+local function TwoAlive()
+    local list, first, last = GroupList()
+    local alive = 0
+    for i = first, last do
+        if IsAlive(list[i]) then alive = alive + 1 end
+        if alive == 2 then return true end
+    end
+    return false
+end
+
+-- Called when a group member's health or life changes. A wipe is the moment the last one
+-- standing dies: someone leaving, or a ghost releasing, doesn't make one. After a wipe, two
+-- people have to be up again before there can be another.
 local function CheckGroupWipe(unit)
     CheckEncounterEnded()
+    local alive = IsAlive(unit)
+    if alive then knownDead[WhoIs(unit)] = nil end
     if inEncounter then
         if unit == "player" then SyncHealthWatch() end
         return -- boss wipes come from ENCOUNTER_END
     end
-    if not WatchingWipes() then return end
-    if IsAlive(unit) then
-        groupWiped = false
-    elseif not groupWiped and AllGroupDead() then
+    if alive then
+        if groupWiped and TwoAlive() then groupWiped = false end
+        return
+    end
+    if not IsPresent(unit) then return end -- logged off, not died
+    local who = WhoIs(unit)
+    if knownDead[who] then return end
+    knownDead[who] = true
+    if WatchingWipes() and not groupWiped and AllGroupDead() then
         groupWiped = true
         ns.AutoTrigger("wipe")
     end
@@ -674,10 +752,20 @@ local handlers = {
         local won = success == 1 or success == true
         local id = won and "win" or "wipe"
         if won then bossKilledAt = Now() else groupWiped = AllGroupDead() end
+        NoteTheDead()
         local boss = (ns.Readable(name) and type(name) == "string" and name ~= "" and name) or fallback
         ns.AutoTrigger(id, nil, boss and { boss = boss } or nil)
     end,
-    START_LOOT_ROLL = function(rollID)
+    CHAT_MSG_LOOT = function() lastLootChat = Now() end,
+    LOOT_ROLLS_COMPLETE = function(loot)
+        ns.Log("LOOT_ROLLS_COMPLETE")
+        lastLootChat = Now()
+        rolls.unknown = nil
+        if ns.Readable(loot) and loot then rolls[loot] = nil end
+    end,
+    START_LOOT_ROLL = function(rollID, _, loot)
+        lastLootChat = Now()
+        rolls[ns.Readable(loot) and loot or "unknown"] = Now()
         local itemName, quality
         if GetLootRollItemInfo then
             local _, name, _, q = GetLootRollItemInfo(rollID)
@@ -724,6 +812,7 @@ local handlers = {
         encounterName = nil
         encounterEndedAt = nil
         SyncHealthWatch()
+        NoteTheDead() -- a /reload as a ghost isn't a fresh death
         local run = RunState(true)
         if isInitialLogin and run.loggedOutAt and (Clock() - run.loggedOutAt) > FRESH_AFTER then
             run.instance, run.leftAt = nil, nil -- logged out a while: whatever comes next is a new run

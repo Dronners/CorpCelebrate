@@ -83,12 +83,20 @@ ns.RegisterPersona({
         "Thank you for the {item}. This is a special announcement: first-class catering.",
         "Thanks for the {item}. Far better than a lukewarm station sandwich.",
     },
+    healthstones = {
+        "Thank you for the {item}. In an emergency, please break glass and eat the green rock.",
+        "Many thanks for the {item}. My own termination has been delayed until further notice.",
+    },
 
     favours = {
         "Thank you for {favour}. Normal service has now been resumed.",
         "Many thanks for {favour}. Beats waiting for the replacement bus service.",
         "Thank you for {favour}. This rescue arrived on time, which is a first.",
         "Thanks for {favour}. Would all passengers please give this hero a wave.",
+    },
+    lockpicks = {
+        "Thank you for opening my {item}. Please stand clear of the opening lid.",
+        "Many thanks for opening my {item}. This is the only thing on the network to open on time today.",
     },
 
     dings = {

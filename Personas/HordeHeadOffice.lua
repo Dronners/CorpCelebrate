@@ -119,12 +119,20 @@ ns.RegisterPersona({
         "Many thanks for the {item}. You bring great honour to the Horde. Or to whoever you're with.",
         "Thank you for the {item}. Strength and honour. And hydration.",
     },
+    healthstones = {
+        "Lok'tar! Thank you for the {item}. I'll die gloriously some other day. It's in the calendar.",
+        "Many thanks for the {item}. A warrior needs no healing. This one will keep it in his bag, just in case.",
+    },
 
     favours = {
         "Lok'tar! Thank you for {favour}. The Warchief has been informed. He is very pleased.",
         "Thanks for {favour}, friend. Blood and thunder, and also courtesy.",
         "Many thanks for {favour}. You have great honour, and excellent timing.",
         "Thank you for {favour}. Strength and honour. And a reasonable turnaround time.",
+    },
+    lockpicks = {
+        "Lok'tar! Thank you for opening my {item}. We were going to use an axe. We always use an axe.",
+        "Many thanks for opening my {item}. Subtle work. The Warchief didn't know there was any other kind.",
     },
 
     dings = {

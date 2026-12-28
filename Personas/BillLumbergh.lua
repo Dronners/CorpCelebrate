@@ -89,12 +89,20 @@ ns.RegisterPersona({
         "Mmmkay, thanks for the {item}. I'm gonna go ahead and expense that to petty cash. Great.",
         "Thank you for the {item}. Really appreciate you stepping up on catering. Mmmkay? Thanks.",
     },
+    healthstones = {
+        "Yeahhh, thanks for the {item}. Now I'm gonna need me to go ahead and not die. Mmmkay? Great.",
+        "Hiii. Thank you for the {item}. That's, uh, way better than our actual health plan. Terrific.",
+    },
 
     favours = {
         "Yeahhh, thanks for {favour}. Really saved me a long walk. That's terrific.",
         "Hiii. Thank you for {favour}. If you could go ahead and be on call for that on Saturday too, that'd be great.",
         "Mmmkay, thanks for {favour}. I'm gonna go ahead and file that under 'above and beyond'.",
         "Thank you for {favour}. You're a real team player. Mmmkay? Great.",
+    },
+    lockpicks = {
+        "Yeahhh, thanks for opening my {item}. I'm gonna need you to stay away from my office, though. Mmmkay?",
+        "Hiii. Thank you for opening the {item}. If you could go ahead and do the supply cupboard next, that'd be great.",
     },
 
     dings = {

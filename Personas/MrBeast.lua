@@ -83,12 +83,20 @@ ns.RegisterPersona({
         "Thank you for {item}! I'm gonna double it and give it to the next person! Just kidding, I'm eating it.",
         "Thank you for {item}! You just made the thumbnail!",
     },
+    healthstones = {
+        "Thank you for the {item}! Last one to die wins, and you just gave me an extra life!",
+        "NO WAY! Thank you for the {item}! This changes the ENTIRE challenge!",
+    },
 
     favours = {
         "Thank you for {favour}! You passed the kindness challenge!",
         "NO WAY! Thank you for {favour}! You just kept me in the video!",
         "Thank you for {favour}! You're an absolute legend!",
         "Thank you for {favour}! Fastest rescue I've ever seen, INSANE!",
+    },
+    lockpicks = {
+        "Thank you for opening my {item}! I've locked people in boxes for less than what's in here!",
+        "NO WAY! Thank you for opening my {item}! Everybody else is still looking for the key!",
     },
 
     dings = {

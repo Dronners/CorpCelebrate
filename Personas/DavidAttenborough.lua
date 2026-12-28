@@ -91,12 +91,20 @@ ns.RegisterPersona({
         "Many thanks for the {item}. A truly magnificent example of a kind creature.",
         "Thank you for the {item}. I shall remember this at the watering hole.",
     },
+    healthstones = {
+        "Thank you for the {item}. With this small green stone, an ageing creature may yet see another spring.",
+        "Many thanks for the {item}. The warlock, so often misunderstood, turns out to be a most caring animal.",
+    },
 
     favours = {
         "Thank you for {favour}. In all my years, I have rarely seen such kindness.",
         "Thank you for {favour}. A magnificent act. The whole herd is impressed.",
         "Many thanks for {favour}. Without you, this documentary would be over.",
         "Thank you for {favour}. I shall remember this at the watering hole.",
+    },
+    lockpicks = {
+        "Thank you for opening my {item}. Such nimble fingers. The rogue, at work in its natural habitat.",
+        "Many thanks for opening my {item}. A rare sight: a rogue handing something back.",
     },
 
     dings = {

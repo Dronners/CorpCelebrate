@@ -83,12 +83,20 @@ ns.RegisterPersona({
         "Many thanks for {item}! Peon eat this behind big tree so overseer not take it.",
         "Peon thank you for {item}! Peon give you a stick in return. It is a good stick.",
     },
+    healthstones = {
+        "Peon say thank you for the {item}! Peon never have sick leave before.",
+        "Many thanks for the {item}! Peon thought it was sweet and almost ate it. Oh. Peon meant to eat it?",
+    },
 
     favours = {
         "Peon say thank you for {favour}! Peon never get help. Peon cry a little.",
         "Thank you for {favour}, friend! Saved Peon a long walk. Peon work work for you if you want.",
         "Many thanks for {favour}! Peon tell overseer you very nice. Overseer not listen.",
         "Peon thank you for {favour}! You better boss than Peon's real boss.",
+    },
+    lockpicks = {
+        "Peon say thank you for opening {item}! Peon hit it with hammer all morning. Peon now need new hammer.",
+        "Many thanks for opening {item}! Peon hope there is lunch inside.",
     },
 
     dings = {

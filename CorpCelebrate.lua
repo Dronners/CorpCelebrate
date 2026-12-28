@@ -20,7 +20,7 @@ local GROUPS = {
     { id = "others",   label = "Others" },
 }
 
-local CATEGORIES = { "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "gifts", "favours", "campfire", "dings", "mydings" }
+local CATEGORIES = { "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "gifts", "healthstones", "favours", "lockpicks", "campfire", "dings", "mydings" }
 local PLACES = { "dungeon", "raid", "pvp", "world" }
 local CONTEXT_TAGS = { boss = true, zone = true, enemy = true, class = true }
 
@@ -50,6 +50,24 @@ local function GetDB()
     return CorpCelebrateDB
 end
 ns.GetDB = GetDB
+
+-- WoW Forever has surnames and no realms: where other clients return a name and a
+-- realm, it returns a first name and a surname. Players are known as "First Surname"
+-- there (whispers only arrive if addressed that way), and as "Name-Realm" elsewhere.
+function ns.HasSurnames()
+    local toc = GetBuildInfo and select(4, GetBuildInfo())
+    return type(toc) == "number" and toc >= 16000 and toc < 20000
+end
+
+function ns.Address(name, second)
+    if type(name) ~= "string" or name == "" then return nil end
+    if type(second) ~= "string" or second == "" then return name end
+    if not ns.HasSurnames() then return name .. "-" .. second end
+    if name:find(" ", 1, true) then return name end -- already whole
+    local names = Constants and Constants.CharacterNameSeparatorConsts
+    local separator = names and names.CHARACTERNAME_SURNAME_SEPARATOR
+    return name .. (type(separator) == "string" and separator ~= "" and separator or " ") .. second
+end
 
 local function CharacterKey()
     local name = UnitName and UnitName("player")
@@ -130,7 +148,7 @@ local pools = {}
 local used, lastMessage = {}, {}
 
 -- These are sent to one person, so they can be given a persona of their own.
-local WHISPERS = { thanks = true, gifts = true, favours = true }
+local WHISPERS = { thanks = true, gifts = true, healthstones = true, favours = true, lockpicks = true }
 
 function ns.InvalidatePools()
     pools = {}

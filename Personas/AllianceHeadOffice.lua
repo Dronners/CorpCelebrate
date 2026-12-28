@@ -122,12 +122,20 @@ ns.RegisterPersona({
         "Many thanks for the {item}. It's been logged under 'morale', in triplicate.",
         "For the Alliance, thank you for the {item}! You've made a clerk very happy.",
     },
+    healthstones = {
+        "Stormwind Head Office thanks you for the {item}. Please don't tell the Cathedral where we got it.",
+        "Many thanks for the {item}, citizen. It's been filed under 'medical supplies', and we've asked no further questions.",
+    },
 
     favours = {
         "Stormwind Head Office thanks you for {favour}. The King has been informed, and I'm very grateful.",
         "Thank you for {favour}, citizen. A commemorative lanyard is on its way, in triplicate.",
         "Many thanks for {favour}. It's been logged under 'miracles', and then under 'expenses'.",
         "For the Alliance, thank you for {favour}! You're a true friend of Stormwind.",
+    },
+    lockpicks = {
+        "Stormwind Head Office thanks you for opening the {item}. We won't be asking where you learned that.",
+        "Many thanks for opening my {item}, citizen. SI:7 has a vacancy, if you'd like to do this legally.",
     },
 
     dings = {

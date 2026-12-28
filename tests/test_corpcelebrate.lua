@@ -19,7 +19,7 @@ local KEY_FOR = {
     afk = "afk",
     fire = "campfire",
 }
-local MIN_LINES = { celebrations = 8, wipes = 8, loot = 8, pulls = 5, afk = 5, thanks = 5, gifts = 4, favours = 4, campfire = 3, dings = 5, mydings = 3 }
+local MIN_LINES = { celebrations = 8, wipes = 8, loot = 8, pulls = 5, afk = 5, thanks = 5, gifts = 4, healthstones = 2, favours = 4, lockpicks = 2, campfire = 3, dings = 5, mydings = 3 }
 
 local failures, checks = 0, 0
 local function check(cond, label)
@@ -265,6 +265,16 @@ local function RunNextTimer()
     t.fn()
 end
 
+-- Boss kills wait 8 seconds for loot rolls to start. Runs the clock up to the end of that.
+local function WaitOutLoot()
+    local stop = now + 8
+    while true do
+        table.sort(timers, function(x, y) return x.at < y.at end)
+        if not timers[1] or timers[1].at > stop then return end
+        RunNextTimer()
+    end
+end
+
 -- Run every pending C_Timer callback in time order.
 local function RunTimers()
     while #timers > 0 do RunNextTimer() end
@@ -376,7 +386,7 @@ for _, id in ipairs(ns.personaOrder) do
     if p.enabledByDefault then defaults = defaults + 1 end
     check(type(p.name) == "string" and type(p.description) == "string", id .. ": has a name and description")
     local seenInPersona = {}
-    for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "gifts", "favours", "campfire", "dings", "mydings" }) do
+    for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "gifts", "healthstones", "favours", "lockpicks", "campfire", "dings", "mydings" }) do
         local minCount = MIN_LINES[key]
         check(type(p[key]) == "table" and #p[key] >= minCount, id .. ": at least " .. minCount .. " " .. key)
         for _, line in ipairs(p[key] or {}) do
@@ -399,7 +409,7 @@ for _, id in ipairs(ns.personaOrder) do
                     check(not line:lower():find(late, 1, true), id .. ": no result before the roll: " .. line)
                 end
             end
-            if key == "thanks" or key == "gifts" or key == "favours" then
+            if key == "thanks" or key == "gifts" or key == "healthstones" or key == "favours" or key == "lockpicks" then
                 -- Whispered to someone who may not know the joke, so the thanks can't wait until the end.
                 local at = line:lower():find("thank") or line:lower():find("cheers")
                 check(at and at <= 50, id .. ": whisper says thanks early: " .. line)
@@ -407,7 +417,7 @@ for _, id in ipairs(ns.personaOrder) do
             if key == "thanks" then -- the stranger has to be able to tell what it's for
                 check(line:find("{buff}", 1, true) and #line <= 200, id .. ": names the buff, with room for a long one: " .. line)
                 check(line:lower():find("thank") or line:find("[Cc]heers"), id .. ": says thanks: " .. line)
-            elseif key == "gifts" then
+            elseif key == "gifts" or key == "healthstones" or key == "lockpicks" then
                 check(line:find("{item}", 1, true) and #line <= 200, id .. ": names the item, with room for two: " .. line)
                 check(line:lower():find("thank") or line:find("[Cc]heers"), id .. ": says thanks: " .. line)
                 check(not line:gsub("{item}", ""):find("{", 1, true), id .. ": no stray placeholder: " .. line)
@@ -917,9 +927,9 @@ FireEvent("UNIT_HEALTH", "party2"); RunTimers()
 check(#sent == 1, "group wipe: one line per wipe")
 FireEvent("UNIT_HEALTH", "nameplate3"); RunTimers()
 check(#sent == 1, "group wipe: non-group units ignored")
-world.dead.player = nil
-FireEvent("PLAYER_ALIVE"); RunTimers()
-world.dead.player = true
+world.dead.player, world.dead.party1 = nil, nil
+FireEvent("UNIT_HEALTH", "party1"); FireEvent("PLAYER_ALIVE"); RunTimers()
+world.dead.player, world.dead.party1 = true, true
 now = now + 60
 FireEvent("PLAYER_DEAD"); RunTimers()
 check(#sent == 2, "group wipe: next wipe posts again")
@@ -979,7 +989,7 @@ check(#printed == printedBefore, "auto post send failure stays silent")
 AutoParty()
 local chatLocked = true
 C_ChatInfo.InChatMessagingLockdown = function() return chatLocked end
-FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); WaitOutLoot()
 for _ = 1, 5 do RunNextTimer() end
 check(#sent == 0 and #addonSent == 0 and #timers == 1, "chat locked: waits without claiming")
 check(ns.AutoOdds("win") == 1, "chat locked: the first kill isn't used up")
@@ -998,7 +1008,7 @@ check(#sent == 1, "chat locked: the next kill posts after giving up")
 for _, unitName in ipairs({ "Cantankerous", "Cantankerous Girth", "Aaa", "Zzz" }) do
     AutoParty()
     UnitName = function() return unitName end
-    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); WaitOutLoot()
     RunNextTimer() -- we claim
     FireEvent("CHAT_MSG_ADDON", "CorpCeleb", world.intro, "PARTY", "Cantankerous Girth-Girth")
     FireEvent("CHAT_MSG_ADDON", "CorpCeleb", addonSent[1].text, "PARTY", "Cantankerous Girth-Girth")
@@ -1007,13 +1017,13 @@ for _, unitName in ipairs({ "Cantankerous", "Cantankerous Girth", "Aaa", "Zzz" }
     world.intro = nil
     now = now + 60
     ns.SetAuto("odds", "win", 1)
-    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); WaitOutLoot()
     RunNextTimer()
     FireEvent("CHAT_MSG_ADDON", "CorpCeleb", addonSent[2].text, "PARTY", "Cantankerous Girth-Girth")
     RunTimers()
     check(#sent == 2 and world.intro == nil, "name learned once, and the next kill posts too")
     now = now + 60
-    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); WaitOutLoot()
     RunNextTimer()
     FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Aaron")
     RunTimers()
@@ -1151,26 +1161,26 @@ check(#sent == 1, "realm unknown: falls back to matching the name")
 
 -- Two copies claim at almost the same moment: the Name-Realm that sorts first posts.
 AutoParty()
-FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); WaitOutLoot()
 RunNextTimer() -- our random wait ends: we claim
 check(#addonSent == 1 and #sent == 0, "claim sent, then a short wait for rival claims")
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "PARTY", "Aaron-RealmA")
 RunTimers()
 check(#sent == 0, "rival claim that sorts first wins: we stay quiet")
 AutoParty()
-FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); WaitOutLoot()
 RunNextTimer()
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "PARTY", "Zed")
 RunTimers()
 check(#sent == 1, "rival claim that sorts later loses: we post")
 AutoParty()
-FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); WaitOutLoot()
 RunNextTimer()
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win", "PARTY", "Me-Aardvark")
 RunTimers()
 check(#sent == 0, "same-name rival on a realm that sorts first wins")
 AutoParty({ home = false, instance = "party" })
-FireEvent("ENCOUNTER_END", 1, "Boss", 1, 1, 1)
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 1, 1); WaitOutLoot()
 RunNextTimer()
 check(#sent == 1 and #timers == 0, "solo: no claim, so no confirmation wait")
 
@@ -1495,7 +1505,7 @@ AutoParty()
 ns.SetAuto("first", "win", false)
 ns.SetAuto("odds", "win", 5)
 AlwaysMiss()
-FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
+FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); WaitOutLoot()
 RunNextTimer() -- we claim, and miss
 FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Aaron") -- Aaron sorts first and posted
 RunTimers()
@@ -1525,11 +1535,11 @@ do
     check(LastPrinted():find("Options > AddOns > CorpCelebrate > Automation", 1, true), "the first note says where to turn them off")
     now = now + 31; Kill(); Claim("CLAIM:win:1", "Bob"); RunTimers()
     check(Notes() == 2 and LastPrinted():find("your line wasn't posted", 1, true), "later notes don't repeat where to turn them off")
-    AutoParty(); Kill(); RunNextTimer(); Claim("CLAIM:win:1", "Aaron"); RunTimers()
+    AutoParty(); Kill(); WaitOutLoot(); RunNextTimer(); Claim("CLAIM:win:1", "Aaron"); RunTimers()
     check(#sent == 0 and Notes() == 1, "lost a same-moment claim: one note")
     AutoParty(); Claim("CLAIM:win:1", "Bob"); Kill(); RunTimers()
     check(#sent == 0 and Notes() == 1, "claim heard before our own event: one note")
-    AutoParty(); Kill(); RunNextTimer(); Claim("CLAIM:win:1", "Zed"); RunTimers()
+    AutoParty(); Kill(); WaitOutLoot(); RunNextTimer(); Claim("CLAIM:win:1", "Zed"); RunTimers()
     check(#sent == 1 and Notes() == 0, "we won: no note")
     AutoParty(); Kill(); Claim("CLAIM:win:0", "Bob"); RunTimers()
     check(#sent == 0 and Notes() == 0, "their dice said no line: no note")
@@ -1907,6 +1917,139 @@ world.guids.target = BOB
 Buff(BOB, { sourceUnit = "target" }); RunTimers()
 check(#sent == 1 and sent[1].target == "Bob", "thanks: falls back to the caster's unit")
 
+-- One wipe is one wipe: only a fresh death counts, and only once the group has recovered.
+do
+    local size
+    local function Party()
+        AutoParty(); size = 5
+        GetNumGroupMembers = function() return size end
+        for i = 1, 4 do world.guids["party" .. i] = "Player-1-P" .. i end
+    end
+    local function Die(...)
+        for _, unit in ipairs({ ... }) do
+            world.dead[unit] = true
+            FireEvent(unit == "player" and "PLAYER_DEAD" or "UNIT_HEALTH", unit)
+        end
+    end
+    local function Rise(...)
+        for _, unit in ipairs({ ... }) do
+            world.dead[unit] = nil
+            FireEvent(unit == "player" and "PLAYER_UNGHOST" or "UNIT_HEALTH", unit)
+        end
+    end
+    local function Wipes() RunTimers(); now = now + 160; return #sent end
+    local function Release() FireEvent("PLAYER_ALIVE"); for i = 1, 4 do FireEvent("UNIT_HEALTH", "party" .. i) end end
+
+    Party(); Die("party1", "party2", "party3", "party4", "player")
+    check(Wipes() == 1, "wipe: everyone dead posts once")
+    Rise("party4"); size = 4; FireEvent("GROUP_ROSTER_UPDATE"); Release()
+    check(Wipes() == 1, "wipe: someone gets up and leaves, the same wipe isn't counted again")
+
+    Party(); Die("party1", "party2", "party3", "party4", "player"); Wipes()
+    Rise("party4"); Die("party4")
+    check(Wipes() == 1, "wipe: one person dying again on the way back isn't a new wipe")
+    Rise("party1", "party2", "party3", "party4", "player"); Die("party1", "party2", "party3", "party4", "player")
+    check(Wipes() == 2, "wipe: a proper second wipe still counts")
+
+    Party(); Die("party1", "party2", "party3", "player"); Wipes()
+    size = 4; FireEvent("GROUP_ROSTER_UPDATE"); Release()
+    check(Wipes() == 0, "wipe: the last survivor leaving isn't a wipe")
+    Party(); Die("party1", "party2", "party3", "player"); Wipes()
+    world.offline.party4 = true; Release()
+    check(Wipes() == 0, "wipe: nor is the last survivor logging off")
+
+    -- A /reload while everyone's a ghost.
+    Party(); for _, unit in ipairs({ "player", "party1", "party2", "party3", "party4" }) do world.dead[unit] = true end
+    FireEvent("PLAYER_ENTERING_WORLD", false, true); Release()
+    check(Wipes() == 0, "wipe: a /reload as a ghost doesn't count it again")
+    Rise("party1", "player"); Die("party1", "player")
+    check(Wipes() == 1, "wipe: the next one after a /reload counts")
+
+    -- A boss fight that ends with a survivor, who then leaves.
+    Party(); FireEvent("ENCOUNTER_START", 1, "Boss"); Die("party1", "party2", "party3", "player")
+    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 0)
+    check(Wipes() == 1, "wipe: a lost boss fight posts")
+    size = 4; FireEvent("GROUP_ROSTER_UPDATE"); Release()
+    check(Wipes() == 1, "wipe: the boss wipe isn't counted again when the survivor leaves")
+end
+
+-- Boss kill lines wait for the loot rolls, or they're lost in the roll messages.
+do
+    local killedAt
+    local function Kill() AutoParty(); killedAt = now; FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1) end
+    local function Until(seconds) -- run the clock to this long after the kill
+        while true do
+            table.sort(timers, function(a, b) return a.at < b.at end)
+            if not timers[1] or timers[1].at > killedAt + seconds then break end
+            RunNextTimer()
+        end
+        now = killedAt + seconds
+    end
+    local function Roll(id, loot) FireEvent("START_LOOT_ROLL", id, 60000, loot) end
+    local function LootChat() FireEvent("CHAT_MSG_LOOT", "Someone has selected Need") end
+
+    Kill(); Until(8)
+    check(#sent == 0 and #addonSent == 0, "boss loot: waits to see if rolls start")
+    Until(13)
+    check(#sent == 1, "boss loot: no rolls, posts soon after")
+
+    Kill(); Until(5); Roll(51, 7); Roll(52, 7); Until(9); LootChat(); Until(14); LootChat(); Until(20)
+    check(#sent == 0, "boss loot: waits while people are rolling")
+    FireEvent("LOOT_ROLLS_COMPLETE", 7); LootChat(); Until(22)
+    check(#sent == 0, "boss loot: lets the winner messages finish")
+    Until(29)
+    check(#sent == 1 and InPool(sent[1].msg, "celebrations"), "boss loot: posts once the rolls are done")
+
+    Kill(); Until(4); Roll(53, 7); Roll(54, 8); Until(9); FireEvent("LOOT_ROLLS_COMPLETE", 7); Until(16)
+    check(#sent == 0, "boss loot: one item done, still waiting for the other")
+    Until(24)
+    check(#sent == 1, "boss loot: doesn't wait for ever for someone who hasn't rolled")
+
+    Kill(); Until(4); Roll(55, 7)
+    for t = 5, 44 do Until(t); LootChat() end
+    check(#sent == 0, "boss loot: still busy, still waiting")
+    for t = 45, 50 do Until(t); LootChat() end
+    check(#sent == 1, "boss loot: posts in the end, however busy it is")
+
+    -- An older copy answers straight away. We're still waiting long after its 30-second gap.
+    Kill(); Until(2); FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Zed")
+    for t = 3, 44 do Until(t); LootChat() end
+    RunTimers()
+    check(#sent == 0, "boss loot: another copy already posted, so ours doesn't")
+
+    -- A trash roll we never heard the end of doesn't hold up a later boss.
+    AutoParty(); Roll(56, 9); now = now + 66; killedAt = now
+    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); LootChat(); Until(12)
+    check(#sent == 1, "boss loot: old rolls are forgotten")
+
+    AutoParty(); FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 0); killedAt = now; Until(4)
+    check(#sent == 1 and InPool(sent[1].msg, "wipes"), "boss loot: wipes don't wait")
+end
+
+-- WoW Forever has surnames, not realms: ours must never be added to someone else's name.
+do
+    AutoParty({ toc = 16001, noRealm = true })
+    world.unitNames.player, world.unitSeconds.player = "Cantankerous", "Girth"
+    UnitFullName = function(unit) return world.unitNames[unit], world.unitSeconds[unit] end
+    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); WaitOutLoot(); RunNextTimer()
+    FireEvent("CHAT_MSG_ADDON", "CorpCeleb", world.intro, "PARTY", "Cantankerous Girth")
+    FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Cantankerous Girth")
+    FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Burt Cutter")
+    RunTimers()
+    local log = table.concat(CorpCelebrateDB.log, "\n")
+    check(#sent == 0 and log:find("win answered by Burt Cutter$") ~= nil, "Forever: the winner's own name is logged")
+    check(not log:find("-Girth", 1, true) and not log:find("the game calls us", 1, true), "Forever: our surname isn't used as a realm")
+    check(table.concat(printed, "|"):find("Burt Cutter's CorpCelebrate", 1, true) ~= nil, "Forever: the note names them in full")
+
+    -- Same first name, different surname: two different people.
+    AutoParty({ toc = 16001, noRealm = true })
+    world.unitNames.player, world.unitSeconds.player = "Cantankerous", "Girth"
+    FireEvent("ENCOUNTER_END", 1, "Boss", 1, 5, 1); WaitOutLoot(); RunNextTimer()
+    FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Cantankerous Abbott")
+    RunTimers()
+    check(#sent == 0, "Forever: a shared first name isn't us")
+end
+
 -- Food and water from a trade.
 do
     ERR_TRADE_COMPLETE = "Trade complete."
@@ -1922,7 +2065,7 @@ do
         C_Item = C_Item or {}
         C_Item.GetItemInfoInstant = function(link)
             local sub = world.itemClass[link]
-            return 1, "t", "s", "", 0, sub and sub[1], sub and sub[2]
+            return sub and sub[3] or 1, "t", "s", "", 0, sub and sub[1], sub and sub[2]
         end
         FireEvent("TRADE_SHOW")
         FireEvent("TRADE_ACCEPT_UPDATE", 1, 1)
@@ -1996,6 +2139,88 @@ do
     fighting = false; RunNextTimer()
     check(#sent == 1 and #timers == 0, "gifts: goes out once the fight ends")
     InCombatLockdown = nil
+
+    -- Healthstones: same tick box and limits, their own lines.
+    local STONE = { name = "Greater Healthstone", link = "item:STONE" }
+    local function IsStoneLine(msg, item)
+        for _, line in ipairs(ns.personas.influencer.healthstones) do
+            if ns.Fill(line, { item = item }) == msg then return true end
+        end
+        return false
+    end
+    Gifts(); world.itemClass["item:STONE"] = { 0, 8 }
+    Trade(BOB, { STONE }); Done(); RunTimers()
+    check(#sent == 1 and sent[1].target == "Bob" and IsStoneLine(sent[1].msg, "Greater Healthstone"), "healthstone: a healthstone line")
+    Trade(BOB, { STONE }); Done(); RunTimers()
+    check(#sent == 1, "healthstone: shares the half-hour limit")
+    Gifts(); world.itemClass["item:STEIN"] = { 0, 8, 5510 }
+    Trade(BOB, { { name = "Grosser Gesundheitsstein", link = "item:STEIN" } }); Done(); RunTimers()
+    check(#sent == 1 and IsStoneLine(sent[1].msg, "Grosser Gesundheitsstein"), "healthstone: known by id in other languages")
+    Gifts(); world.itemClass["item:STONE"] = { 0, 8 }
+    Trade(BOB, { STONE, WATER }); Done(); RunTimers()
+    check(#sent == 1 and sent[1].msg:find("Greater Healthstone and Conjured Water", 1, true) and not IsStoneLine(sent[1].msg, "Greater Healthstone and Conjured Water"),
+        "healthstone: with water, one food line naming both")
+    Gifts(); world.itemClass["item:STONE"] = { 0, 8 }
+    Trade(BOB, { STONE }, { { name = "Linen Cloth" } }); Done(); RunTimers()
+    check(#sent == 0, "healthstone: a swap isn't a gift")
+    Gifts(); world.itemClass["item:BOOK"] = { 9, 0 }
+    Trade(BOB, { { name = "Book of Healthstone", link = "item:BOOK" } }); Done(); RunTimers()
+    check(#sent == 0, "healthstone: only the stone itself")
+
+    -- A rogue opening our lockbox in the "will not be traded" slot.
+    do
+        LOCKED = "Locked"
+        local BOX = { name = "Strong Iron Lockbox", link = "|Hitem:4637::|h", id = 4637 }
+        local bags, slot7
+        local function Boxes(extra)
+            Gifts(extra); ns.SetAuto("gifts", false); ns.SetAuto("favours", true)
+            slot7 = BOX
+            bags = { { id = 4637, locked = true }, { id = 4637, locked = true }, { id = 4637 }, { id = 117 } }
+            C_Container = {
+                GetContainerNumSlots = function(bag) return bag == 0 and 6 or 0 end,
+                GetContainerItemID = function(_, slot) return bags[slot] and bags[slot].id end,
+            }
+            C_TooltipInfo = { GetBagItem = function(_, slot)
+                return { lines = { { leftText = "An item" }, { leftText = bags[slot].locked and LOCKED or "Right-click to open" } } }
+            end }
+            GetTradePlayerItemLink = function(i) return i == 7 and slot7 and slot7.link or nil end
+        end
+        local function Swap(guid, my, money)
+            Trade(guid, {}, my, money)
+            local others = GetTradePlayerItemInfo
+            GetTradePlayerItemInfo = function(i) if i == 7 then return slot7 and slot7.name end return others(i) end
+            FireEvent("TRADE_PLAYER_ITEM_CHANGED", 7)
+        end
+        local function IsLockLine(msg)
+            for _, line in ipairs(ns.personas.influencer.lockpicks) do
+                if ns.Fill(line, { item = BOX.name }) == msg then return true end
+            end
+            return false
+        end
+
+        Boxes(); Swap(BOB); bags[1].locked = nil; Done(); RunTimers()
+        check(#sent == 1 and sent[1].chan == "WHISPER" and sent[1].target == "Bob" and IsLockLine(sent[1].msg), "lockbox: thanks the rogue")
+        Swap(BOB); bags[2].locked = nil; Done(); RunTimers()
+        check(#sent == 1, "lockbox: a second box, no second whisper")
+        Boxes(); Swap(BOB); Done(); RunNextTimer(); bags[1].locked = nil; RunTimers()
+        check(#sent == 1, "lockbox: waits for the box to show as unlocked")
+        Boxes(); Swap(BOB, {}, 5000); bags[1].locked = nil; Done(); RunTimers()
+        check(#sent == 1, "lockbox: a tip doesn't stop the thanks")
+        Boxes(); Swap(BOB); Done(); RunTimers()
+        check(#sent == 0 and #timers == 0, "lockbox: still locked, no whisper")
+        Boxes(); Swap(BOB); FireEvent("TRADE_CLOSED"); RunTimers()
+        check(#sent == 0, "lockbox: a cancelled trade gets no whisper")
+        Boxes(); slot7 = { name = "Sword", link = "|Hitem:117::|h" }; Swap(BOB); Done(); RunTimers()
+        check(#sent == 0 and #timers == 0, "lockbox: an enchanted item isn't a lockbox")
+        Boxes(); ns.SetAuto("favours", false); Swap(BOB); bags[1].locked = nil; Done(); RunTimers()
+        check(#sent == 0, "lockbox: nothing while unticked")
+        Boxes(); ns.SetAuto("gifts", true); Trade(BOB, { WATER }); Swap(BOB); bags[1].locked = nil
+        theirs = { WATER }; FireEvent("TRADE_ACCEPT_UPDATE", 1, 1); Done(); RunTimers()
+        check(#sent == 1, "lockbox: water and a lockpick in one trade is one whisper")
+        Boxes(); C_TooltipInfo = nil; Swap(BOB); bags[1].locked = nil; Done(); RunTimers()
+        check(#sent == 0, "lockbox: no error where the game can't say what's locked")
+        C_Container, C_TooltipInfo, GetTradePlayerItemLink, LOCKED = nil, nil, nil, nil
+    end
 
     -- WoW Forever: the second name is a surname, and whispers need "First Surname".
     local function Log() return table.concat(CorpCelebrateDB.log or {}, "\n") end
@@ -2136,7 +2361,7 @@ local giftsBox = WithText("CheckButton", "^Whisper a thank%-you to anyone who tr
 check(giftsBox and not giftsBox._checked, "options: gifts starts unticked")
 giftsBox:Click()
 check(ns.GetAuto("gifts") == true and ns.GetAuto("thanks") == false, "options: ticking it turns gifts on, not buff thanks")
-local favoursBox = WithText("CheckButton", "^Whisper a thank%-you to whoever resurrects")[1]
+local favoursBox = WithText("CheckButton", "^Whisper a thank%-you for resurrections")[1]
 check(favoursBox and not favoursBox._checked, "options: favours starts unticked")
 favoursBox:Click()
 check(ns.GetAuto("favours") == true and ns.GetAuto("gifts") == true, "options: ticking it turns favours on")
@@ -2174,7 +2399,7 @@ for _ in pairs(choices) do offered = offered + 1 end
 check(offered == #ns.personaOrder + 1, "options: the menu offers every persona, plus following the ticks")
 choices["Gordon Ramsay"].click()
 check(picker._text == "Gordon Ramsay" and choices["Gordon Ramsay"].isSelected("ramsay"), "options: shows the chosen persona")
-for _, key in ipairs({ "thanks", "gifts", "favours" }) do
+for _, key in ipairs({ "thanks", "gifts", "healthstones", "favours" }) do
     local all = true
     for _ = 1, 40 do all = all and From(ns.PickMessage(key), "ramsay", key) end
     check(all, "whispers: " .. key .. " come from the chosen persona")
@@ -2632,7 +2857,7 @@ end
 do
     AutoParty()
     Corp("off influencer"); Corp("on president")
-    FireEvent("ENCOUNTER_END", 1, "Edwin VanCleef", 1, 5, 1)
+    FireEvent("ENCOUNTER_END", 1, "Edwin VanCleef", 1, 5, 1); WaitOutLoot()
     RunNextTimer() -- we claim
     FireEvent("CHAT_MSG_ADDON", "CorpCeleb", "CLAIM:win:1", "PARTY", "Aaron-RealmA") -- rival wins
     RunTimers()

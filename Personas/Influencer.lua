@@ -310,12 +310,20 @@ ns.RegisterPersona({
         "Thank you for the {item}. I'm humbled, honoured, and no longer thirsty. Agree?",
         "Thanks for the {item}! You've taught me more about generosity than any three-day leadership retreat.",
     },
+    healthstones = {
+        "Thank you for the {item}! Most people wait for burnout. Top performers carry a healthstone. Agree?",
+        "Huge thanks for the {item}! A warlock taught me that self-care starts with somebody else's soul. Let's connect.",
+    },
 
     favours = {
         "Thank you for {favour}! When I needed help most, you showed up without asking for equity. Writing a 12-part post about you now.",
         "Huge thanks for {favour}! Companies don't rescue people. People rescue people. Let's connect.",
         "Thanks for {favour}! Real leaders don't wait for a calendar invite to save a stranger. #Grateful",
         "Thank you for {favour}. I'm humbled, honoured, and spared a very long walk. Agree?",
+    },
+    lockpicks = {
+        "Thank you for opening my {item}! I used to see locked doors. Now I see rogues I haven't networked with yet. Agree?",
+        "Huge thanks for opening my {item}! Nobody unlocks success alone. Somebody else does it for you. Let's connect.",
     },
 
     dings = {

@@ -78,12 +78,20 @@ ns.RegisterPersona({
         "Thanks for the {item}. Superior provisions. I do not use that word lightly.",
         "Thank you for the {item}. You have earned one Schrute Buck. Do not waste it.",
     },
+    healthstones = {
+        "Thank you for the {item}. Fact: it is forged from a soul. I have no further questions.",
+        "Thanks for the {item}. I do not normally need healing, but I respect a well-stocked emergency kit.",
+    },
 
     favours = {
         "Thank you for {favour}. Fact: you are now my ally. I owe you one rescue.",
         "Thank you for {favour}. By Schrute law, I am now honour-bound to guard your flank.",
         "Thanks for {favour}. Efficient. Tactical. You would survive a winter on my farm.",
         "Thank you for {favour}. This has been recorded in my ledger, under 'trusted'.",
+    },
+    lockpicks = {
+        "Thank you for opening my {item}. Impressive. I will now be changing every lock on my farm.",
+        "Thanks for opening my {item}. I could have used my teeth, but your method was quieter.",
     },
 
     dings = {
