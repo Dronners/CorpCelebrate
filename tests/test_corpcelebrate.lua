@@ -1783,6 +1783,26 @@ for i = 1, 20 do Buff(BOB, { name = "Quite A Long Buff Name " .. i }) end
 RunTimers()
 check(#sent == 1 and #sent[1].msg <= 255 and sent[1].msg:find(" and Quite A Long Buff Name %d"), "thanks: names as many as fit")
 
+-- The game may not know a passing stranger's name until a moment after the buff lands.
+do
+    local function Log() return table.concat(CorpCelebrateDB.log or {}, "\n") end
+    Outdoors(); world.names[BOB] = nil; Buff(BOB); world.names[BOB] = { "Bob" }; RunTimers()
+    check(#sent == 1 and sent[1].target == "Bob", "thanks: looks the name up again if it wasn't ready")
+    Outdoors(); world.names[BOB] = nil; Buff(BOB); RunNextTimer(); world.names[BOB] = { "Bob" }; RunTimers()
+    check(#sent == 1 and sent[1].target == "Bob", "thanks: keeps trying for the name")
+    Outdoors(); world.names[BOB] = nil; Buff(BOB); RunTimers()
+    check(#sent == 0 and #timers == 0 and Log():find("couldn't find out their name", 1, true), "thanks: gives up on the name, and logs it")
+    world.names[BOB] = { "Bob" }; now = now + 60; Buff(BOB); RunTimers()
+    check(#sent == 1, "thanks: giving up doesn't use up their thank-you")
+    Buff(BOB); Buff(BOB); RunTimers()
+    local _, lines = Log():gsub("buff: Arcane Intellect from Bob %- no whisper: thanked them in the last half hour", "")
+    check(lines == 1, "thanks: the log says why a buff was skipped, once")
+    Outdoors({ home = true }); world.guids.party1 = BOB; Buff(BOB); RunTimers()
+    check(#sent == 0 and Log():find("no whisper: they're in your group", 1, true), "thanks: the log says they're in your group")
+    Outdoors(); Buff(BOB, { duration = 30, expirationTime = now + 30 }); RunTimers()
+    check(not Log():find("buff:", 1, true), "thanks: short buffs aren't logged")
+end
+
 -- Topping up a buff arrives as an update.
 local function Update(by, extra)
     nextAura = nextAura + 1

@@ -117,14 +117,23 @@ local function JoinNames(names, count)
 end
 
 local function SendThanks(guid, name, giveUp)
-    if InCombatLockdown and InCombatLockdown() and GetTime() < giveUp then
+    -- A stranger's name, or their surname, can take the game a moment to find.
+    if (not name or (HasSurnames() and not name:find(" ", 1, true))) and guid:find("^Player%-") then
+        name = NameFor(guid) or name
+    end
+    local fighting = InCombatLockdown and InCombatLockdown()
+    if (fighting or not name) and GetTime() < giveUp then
         C_Timer.After(FIGHT_CHECK, function() SendThanks(guid, name, giveUp) end)
         return
     end
     local buffs = pending[guid]
     pending[guid] = nil
-    if InCombatLockdown and InCombatLockdown() then return end
     local kind = buffs.kind or "thanks"
+    if fighting or not name then
+        ns.Log(kind, "no whisper to", name or "?", "for", JoinNames(buffs, #buffs) .. ":",
+            fighting and "the fight went on too long" or "couldn't find out their name")
+        return
+    end
     if not Active(kind) then return end -- switched off, or moved somewhere it's unticked, while waiting
     local line = ns.PickMessage(buffs.lines or kind)
     if not line then return end
@@ -173,6 +182,15 @@ local function IsShout(aura)
     return false
 end
 
+-- For /corp log. One buff can arrive as several updates, so the same line isn't repeated.
+local lastSkip, lastSkipAt
+local function LogSkip(guid, buff, why)
+    local line = string.format("buff: %s from %s - no whisper: %s", buff or "?", NameFor(guid) or "?", why)
+    if line == lastSkip and GetTime() - lastSkipAt < 60 then return end
+    lastSkip, lastSkipAt = line, GetTime()
+    ns.Log(line)
+end
+
 local function Consider(aura)
     if not Readable(aura) or type(aura) ~= "table" then return end
     local duration, expires = aura.duration, aura.expirationTime
@@ -185,14 +203,12 @@ local function Consider(aura)
     if type(guid) ~= "string" or not guid:find("^Player%-") or guid == Ask(UnitGUID, "player") then return end
     local buff = Readable(aura.name) and aura.name or nil
     if pending[guid] then AddName(pending[guid], buff) return end -- covered by the whisper on its way
-    if ThankedRecently(guid) then return end
-    if InMyGroup(guid) then return end
-    local name = NameFor(guid)
-    if not name then return end
+    if ThankedRecently(guid) then return LogSkip(guid, buff, "thanked them in the last half hour") end
+    if InMyGroup(guid) then return LogSkip(guid, buff, "they're in your group") end
 
     pending[guid] = {}
     AddName(pending[guid], buff)
-    Queue(guid, name)
+    Queue(guid, NameFor(guid)) -- no name yet is fine: it's looked up again before sending
 end
 
 ---------------------------------------------------------------------------
