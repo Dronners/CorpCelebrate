@@ -1,15 +1,14 @@
 # Changelog
 
-## Unreleased
+## 1.14.0
 
 - New lines that name the boss, zone, item or class, plus some for late at night.
+- Pick different personas for each character.
+- New minimap button and key bindings.
 - `/corpafk` now sets your AFK message too.
-- You can pick different personas for each character.
-- Added key bindings and a minimap button, which you can drag or hide.
-- Fixed thank-you whispers not arriving, or missing people who buff you in passing, and people in your group now get one for food and water too.
-- Thank-you whispers for warlocks who trade you a healthstone and rogues who open your lockbox.
-- Boss kill lines now wait for the loot rolls to finish, so they don't get lost in the chat.
-- Fixed a wipe sometimes getting a second line later on.
+- Whisper a thank-you to warlocks for healthstones and rogues for opening lockboxes.
+- Boss kill lines now wait for the loot rolls to finish.
+- Fixed thank-you whispers not arriving, and wipes sometimes getting a second line.
 
 ## 1.13.0
 
