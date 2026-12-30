@@ -21,6 +21,8 @@ ns.RegisterPersona({
         "Ladies and gentlemen, the boss is dead and has left the aircraft. We wish it a pleasant onward journey.",
         "This is your captain. The boss is dead, so I've switched off the seat belt sign. Rogues, please put the trolley back.",
         "Well, that's a win, folks. From myself and the first officer, who slept through it, congratulations.",
+        "Captain here. The boss is dead. 'Surely you can't be serious?' I am serious. And please don't call me Shirley.",
+        "We have clearance to loot, Clarence. Roger, Roger. What's our vector, Victor? Sorry, folks. Boss dead. Carry on.",
     },
 
     wipes = {
@@ -32,6 +34,10 @@ ns.RegisterPersona({
         "Captain speaking. We've lost a tank. In here that's a small orange light. Back there I imagine it's more of an issue.",
         "Please take a moment to find your nearest spirit healer, remembering that it may be behind you.",
         "Folks, we're being held above the graveyard for about ten minutes. There's a queue of other groups.",
+        "Looks like I picked the wrong week to give up healing potions.",
+        "There's no reason to be alarmed, folks, and we hope you enjoy the rest of your wipe. By the way, does anyone on board know how to tank?",
+        "It's a graveyard, folks. It's a big field where the dead people stand, but that's not important right now.",
+        "The tank had the fish. The healer had the fish. I had the fish. In hindsight, folks, everyone should have had the chicken.",
     },
 
     loot = {
@@ -43,6 +49,7 @@ ns.RegisterPersona({
         "This is your captain. I'm not allowed to roll on loot while flying. I'm going to anyway.",
         "Would the future owner of this item please make themselves known to the cabin crew. Bring identification and a decent roll.",
         "Captain here. We have one upgrade available today, folks. So that's one happy passenger, and a long flight for me.",
+        "What do I make of this drop, folks? Well, I could make a hat, or a brooch, or a small pterodactyl.",
     },
 
     pulls = {
@@ -51,6 +58,8 @@ ns.RegisterPersona({
         "This is your captain with a ready check. Flight time is about six minutes, or forty seconds if it goes like last time.",
         "Your emergency exits are here, here and here. The boss is standing in front of all of them.",
         "Good evening from the flight deck. We're cleared for the pull. I'd put the tray tables away for this one.",
+        "Pulling a boss is no different from riding a bicycle, folks. It's just a lot harder to put baseball cards in the spokes.",
+        "How soon can we pull? I can't tell. 'You can tell me, I'm a healer.' No, I mean I don't know. Doors to automatic.",
     },
 
     afk = {
@@ -59,6 +68,8 @@ ns.RegisterPersona({
         "This is your captain. There's a slight delay while we wait for some paperwork. The paperwork is a cup of tea.",
         "I'm leaving the cockpit for a moment. The first officer has the controls. The first officer is a gnome on a box.",
         "This is your captain. I'm stepping out of the cockpit for five minutes. If anything beeps, it was already doing that.",
+        "I'm wanted in the cockpit, folks. What is it? It's the little room at the front where I sit, but that's not important right now. Back in five.",
+        "Captain here. I'm leaving the controls to the inflatable autopilot. If it starts to sag, please send someone up.",
     },
 
     thanks = {
@@ -75,6 +86,7 @@ ns.RegisterPersona({
         "The seatbelt sign is off, and the temperature at the campfire is a very pleasant toasty. Thank you, everyone.",
         "Thank you for the fire, folks. It's lovely to see flames and not have to fill in a form.",
         "Cabin crew will be round shortly with a hot towel and a stick. Thank you for choosing this campfire.",
+        "Tell me, have you ever been in a cockpit before? Do you like stories about gladiators? No? Lovely fire, though. Thank you.",
     },
 
     gifts = {
@@ -107,6 +119,7 @@ ns.RegisterPersona({
         "Congratulations to {name}, who has landed safely at level {level}. A very smooth arrival.",
         "Congratulations, {name}, on level {level}! Cabin crew, the complimentary round of applause, please.",
         "Well done, {name}! Air traffic control confirms you at level {level}. Enjoy the view.",
+        "Congratulations, {name}, on level {level}! 'Surely not?' Yes, {name}. And we've talked about calling me Shirley.",
     },
 
     mydings = {
@@ -120,6 +133,7 @@ ns.RegisterPersona({
         "A warm welcome to {name}, who has just joined us at the gate. Please stow your bags and your pets.",
         "Welcome to the group, {name}. In the event of a wipe, the exits are here, here, and back at the graveyard.",
         "Welcome on board, {name}. We've held the doors for you, and nobody has complained out loud.",
+        "Welcome aboard, {name}. We have clearance, Clarence. Sorry, {name}. Clarence is the healer.",
     },
 
     groupwelcomes = {
@@ -136,6 +150,7 @@ ns.RegisterPersona({
             },
             wipes = {
                 "Captain speaking. {boss} has caused some unexpected turbulence in {zone}. Please return to your corpses.",
+                "They bought their tickets, folks. They knew what they were getting into in {zone}. {boss} says let them crash.",
             },
         },
         raid = {

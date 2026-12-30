@@ -4,7 +4,7 @@
 
 - New `/corpwelcome` command and key binding: welcomes the group member you're targeting, or the whole group.
 - Level-up lines now use people's surnames too.
-- More lines for the Unhinged President.
+- Hundreds of new lines for the LinkedIn Influencer, Unhinged President, Gordon Ramsay, Gavin Belson, Michael Scott, Dwight Schrute and the Airline Captain.
 
 ## 1.14.0
 

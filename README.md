@@ -39,19 +39,19 @@ Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines,
 |  | **Corporate Murloc** | Mrglglgl. Comes with a translation. | 87 |
 |  | **Overworked Peon** | Work, work. Would like a word about work-life balance. | 87 |
 |  | **DKP Raid Leader** | Performance management by spreadsheet. Everything costs you points. | 87 |
-| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 323 |
+| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 377 |
 |  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 84 |
-| Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 99 |
+| Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 143 |
 |  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 94 |
 |  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 94 |
-|  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 83 |
-| Ruthless bosses | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 90 |
-|  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 90 |
+|  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 128 |
+| Ruthless bosses | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 137 |
+|  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 137 |
 |  | **Unhinged President** | Tremendous kills. The best. Many people are saying it. | 206 |
 | Announcers | **UK Train Station Announcer** | We apologise for the late running of this boss kill. | 88 |
 |  | **Soccer Pundit** | At the end of the day, the boss had health and we took it off him. | 87 |
 |  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 108 |
-|  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 88 |
+|  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 103 |
 | Extremely online | **Gen Z Intern** | No cap, this raid could have been an email. Logs off at five. | 87 |
 |  | **Twitch Streamer** | Talks to chat. Did you clip that? Smash that follow button. | 87 |
 |  | **MrBeast** | Last one out of the fire wins. Subscribe. | 87 |
