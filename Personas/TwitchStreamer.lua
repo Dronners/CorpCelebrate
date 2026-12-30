@@ -115,6 +115,19 @@ ns.RegisterPersona({
         "Level {level}! Couldn't have done it without chat. Could have, actually.",
     },
 
+    welcomes = {
+        "Welcome in, {name}! Chat, say hi to {name}! Best new teammate of the day!",
+        "Yooo {name}, welcome to the party! You're live, by the way. Act natural.",
+        "Welcome {name}! Huge pickup for the squad! Somebody get them a mod badge!",
+        "Welcome to the group {name}! No spoilers, no backseating, unless I'm about to die.",
+    },
+
+    groupwelcomes = {
+        "Welcome in, everyone! The squad is stacked, chat! This run is going to be clean!",
+        "Welcome to the group, legends! First wipe goes straight in the highlights reel!",
+        "Welcome everybody! Chat's already voting on who dies first. Sorry. It's very close.",
+    },
+
     places = {
         dungeon = {
             celebrations = {

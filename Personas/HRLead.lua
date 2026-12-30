@@ -111,6 +111,19 @@ ns.RegisterPersona({
         "I've grown to level {level}, and I'd like to thank everyone who completed the form saying I could.",
     },
 
+    welcomes = {
+        "A huge welcome to {name}! Please tell us your name, your role, and one fun fact we can hold on file.",
+        "Welcome to the team, {name}! We're a family here. There's a form for that.",
+        "Welcome, {name}! I'll be your point of contact for any concerns, and for being the concern.",
+        "So thrilled to welcome {name} to the group! Your induction is only nine modules. The tenth is a surprise.",
+    },
+
+    groupwelcomes = {
+        "A warm welcome to everyone! Before we start, let's all agree on what we won't be calling each other.",
+        "Welcome, team! Mandatory fun begins shortly. Attendance is voluntary, and noted.",
+        "Welcome, everyone! My door is always open. I've had it removed so I can hear you better.",
+    },
+
     places = {
         dungeon = {
             celebrations = {

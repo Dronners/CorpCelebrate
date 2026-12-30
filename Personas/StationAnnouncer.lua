@@ -115,6 +115,19 @@ ns.RegisterPersona({
         "I am now a level {level} announcer. My voice will be just as hard to hear, but with more authority.",
     },
 
+    welcomes = {
+        "Welcome aboard, {name}. We apologise for the condition of this group.",
+        "We would like to welcome {name}, who has joined the group at this station. Please move down inside the dungeon.",
+        "Welcome, {name}. This group is in two halves. Please check that you're in the front half, as the rear half is lost.",
+        "Welcome to this service, {name}. If you see something that doesn't look right, it's probably our tank.",
+    },
+
+    groupwelcomes = {
+        "Welcome aboard this group, calling at trash, more trash, the first boss, and all stations to the graveyard.",
+        "Welcome, everyone. Please keep your belongings with you, or the rogue will.",
+        "We would like to welcome all passengers joining this group. The quiet coach is not available. It never is.",
+    },
+
     places = {
         dungeon = {
             celebrations = {

@@ -115,6 +115,19 @@ ns.RegisterPersona({
         "Promoted to level {level}! People said I'd peaked. I had. I've peaked again.",
     },
 
+    welcomes = {
+        "Welcome to the club, {name}! Deadline day, Clive, and they've got their signing over the line!",
+        "Welcome, {name}! Straight into the starting line-up. No pressure, but the last one got booed off.",
+        "Big welcome to {name}! On paper, that's a superb signing. But the game's not played on paper, Gary.",
+        "Welcome to the team, {name}! Shirt's on, scarf's up, and the fans are already singing the wrong name.",
+    },
+
+    groupwelcomes = {
+        "Welcome, everyone! The teams are out, the pitch looks great, and the healer's already having words with the ref.",
+        "Welcome to the squad, lads and lasses. It's a group of two halves, and I like at least one of them.",
+        "Welcome, team! Take each boss as it comes, give it a hundred and ten percent, and mark your adds!",
+    },
+
     places = {
         dungeon = {
             celebrations = {

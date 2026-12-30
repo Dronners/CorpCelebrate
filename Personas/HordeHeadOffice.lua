@@ -151,6 +151,19 @@ ns.RegisterPersona({
         "I have reached level {level}, with honour. Also with a lot of boars. HR says to lead with the honour.",
     },
 
+    welcomes = {
+        "Lok'tar, {name}! Welcome to the group! Blood and thunder start at nine. Biscuits at eleven.",
+        "Welcome, {name}! Orgrimmar Head Office has carved your name on a rock. It is your contract.",
+        "Throm-Ka, {name}, and welcome! Strength and honour! The parking is behind the zeppelin tower.",
+        "Welcome to the warband, {name}! The tauren will hug you now. This is not optional.",
+    },
+
+    groupwelcomes = {
+        "Lok'tar, warriors! Welcome, all of you! Today we meet our targets, and then we hit them!",
+        "Orgrimmar Head Office welcomes this fine group! The Warchief expects victory, and receipts.",
+        "Welcome, all! Strength! Honour! And a short presentation from the goblins about liability!",
+    },
+
     places = {
         dungeon = {
             celebrations = {

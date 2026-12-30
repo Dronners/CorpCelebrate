@@ -15,6 +15,7 @@ A lightweight World of Warcraft add-on that posts random, cringey corporate-jarg
 | `/corpafk`  | Stepping away or bio breaks (also sets your `<AFK>` Out-of-Office auto-reply outside battlegrounds and arenas) | "Stepping away for a quick mindfulness break. Back in 5." |
 | `/corpfire` | Sitting round a campfire            | "I see a warm lead. Thank you for having me, everyone!" |
 | `/corpding` | Someone levels up: your target, or you if you haven't got one | "Huge congratulations to Bob on being promoted to level 42!" |
+| `/corpwelcome` | Someone joins: welcomes the group member you're targeting by name, or the whole group if you aren't targeting one | "Welcome aboard, Bob. This is your captain speaking. Your seat is wherever the healer can see you." |
 
 The add-on picks the chat channel for you:
 
@@ -23,38 +24,38 @@ The add-on picks the chat channel for you:
 - **Say** when you're solo
 - **Instance chat** when you're only in an instance group, such as a battleground
 
-`/corpfire` is the exception. It always uses **Say**, because the people round a campfire are often strangers. `/corpding` uses Say too if your target isn't in your group.
+`/corpfire` is the exception. It always uses **Say**, because the people round a campfire are often strangers. `/corpding` uses Say too if your target isn't in your group. `/corpwelcome` only posts when you're in a group.
 
 It never posts the same line twice in a row, and it only posts when you type a command or press a macro, unless you turn on [automatic posting](#automatic-posting).
 
 ## Personas
 
-Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines, AFK excuses, thank-yous, campfire small talk and level-up congratulations — plus location-aware lines for dungeons, raids, battlegrounds and the open world (naming the boss, zone or opposing faction), item-aware loot roll lines, class-aware level-up lines, and late-night lines between midnight and 5am. Tick as many as you like: the commands pick at random from every ticked persona, so you can have one small list or one big one.
+Each persona has its own celebrations, wipe excuses, loot lines, pre-pull lines, AFK excuses, thank-yous, campfire small talk, level-up congratulations and welcomes — plus location-aware lines for dungeons, raids, battlegrounds and the open world (naming the boss, zone or opposing faction), item-aware loot roll lines, class-aware level-up lines, and late-night lines between midnight and 5am. Tick as many as you like: the commands pick at random from every ticked persona, so you can have one small list or one big one.
 
 | Group | Persona | What they're like | Lines |
 |---|---|---|---|
-| World of Warcraft | **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 115 |
-|  | **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 112 |
-|  | **Corporate Murloc** | Mrglglgl. Comes with a translation. | 76 |
-|  | **Overworked Peon** | Work, work. Would like a word about work-life balance. | 76 |
-|  | **DKP Raid Leader** | Performance management by spreadsheet. Everything costs you points. | 76 |
-| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 309 |
-|  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 73 |
-| Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 88 |
-|  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 83 |
-|  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 83 |
-|  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 72 |
-| Ruthless bosses | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 79 |
-|  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 79 |
-|  | **Unhinged President** | Tremendous kills. The best. Many people are saying it. | 95 |
-| Announcers | **UK Train Station Announcer** | We apologise for the late running of this boss kill. | 77 |
-|  | **Soccer Pundit** | At the end of the day, the boss had health and we took it off him. | 76 |
-|  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 97 |
-|  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 77 |
-| Extremely online | **Gen Z Intern** | No cap, this raid could have been an email. Logs off at five. | 76 |
-|  | **Twitch Streamer** | Talks to chat. Did you clip that? Smash that follow button. | 76 |
-|  | **MrBeast** | Last one out of the fire wins. Subscribe. | 76 |
-|  | **Facebook Boomer** | Types with far too many dots... Regards, Keith | 77 |
+| World of Warcraft | **Alliance Head Office** | Stormwind middle management. The Light, the King and the quarterly review. | 126 |
+|  | **Horde Head Office** | Orgrimmar middle management. Blood, thunder and blue-sky thinking. | 123 |
+|  | **Corporate Murloc** | Mrglglgl. Comes with a translation. | 87 |
+|  | **Overworked Peon** | Work, work. Would like a word about work-life balance. | 87 |
+|  | **DKP Raid Leader** | Performance management by spreadsheet. Everything costs you points. | 87 |
+| Office types | **LinkedIn Influencer** (default) | The original middle-management cringe. Agree? | 323 |
+|  | **HR Business Partner** | Weaponised empathy. Mandatory fun. Already drafting your exit interview. | 84 |
+| Awkward bosses | **Michael Scott** | World's Best Boss. Wants to be loved. Has prepared a speech. | 99 |
+|  | **Bill Lumbergh** | Passive-aggressive manager. Gonna need you in on Saturday. | 94 |
+|  | **David Brent** | A mate first, a boss second. Has brought his guitar. | 94 |
+|  | **Dwight Schrute** | Assistant (to the) Raid Leader. Trusts nobody, especially mages. | 83 |
+| Ruthless bosses | **Gavin Belson** | Tech CEO. Every boss kill makes the world a better place. | 90 |
+|  | **Gordon Ramsay** | Caps lock stuck on. It's RAW. You're an idiot sandwich. | 90 |
+|  | **Unhinged President** | Tremendous kills. The best. Many people are saying it. | 206 |
+| Announcers | **UK Train Station Announcer** | We apologise for the late running of this boss kill. | 88 |
+|  | **Soccer Pundit** | At the end of the day, the boss had health and we took it off him. | 87 |
+|  | **David Attenborough** | Nature documentary, in a hushed voice. Must never interfere. | 108 |
+|  | **Airline Captain** | This is your captain speaking. We're expecting some light wiping. | 88 |
+| Extremely online | **Gen Z Intern** | No cap, this raid could have been an email. Logs off at five. | 87 |
+|  | **Twitch Streamer** | Talks to chat. Did you clip that? Smash that follow button. | 87 |
+|  | **MrBeast** | Last one out of the fire wins. Subscribe. | 87 |
+|  | **Facebook Boomer** | Types with far too many dots... Regards, Keith | 88 |
 
 Only the LinkedIn Influencer is ticked to start with. If you untick everything, it's used anyway, so the commands always have something to say.
 
@@ -173,7 +174,7 @@ If you prefer action-bar buttons, press **Esc → Macros → New**, pick an icon
 /corpwin
 ```
 
-Drag the macro to an action bar. Do the same for `/corpwipe`, `/corploot`, `/corppull`, `/corpafk`, `/corpfire` and `/corpding`.
+Drag the macro to an action bar. Do the same for `/corpwipe`, `/corploot`, `/corppull`, `/corpafk`, `/corpfire`, `/corpding` and `/corpwelcome`.
 
 ## "Out of date" add-on
 
@@ -190,7 +191,7 @@ The `.toc` targets `## Interface: 16001, 16002` (WoW Forever 1.60.1 and 1.60.2).
 
 ## Adding your own lines
 
-Each persona is a file in `Personas/`. Open one and add strings to its `celebrations`, `wipes`, `loot`, `pulls`, `afk`, `thanks`, `gifts`, `healthstones`, `favours`, `lockpicks`, `campfire`, `dings` (someone else levels up) or `mydings` (you do) tables. You can also add optional `places` (`dungeon`, `raid`, `pvp`, `world`, supporting `{boss}`, `{zone}` and `{enemy}`), `context` (`loot` with `{item}`, `dings` with `{name}`, `{level}` and `{class}`), and `lateNight` (midnight–5am) tables. Loot lines post as a roll starts, so don't write them as if someone has already won. Keep each line under 255 characters, which is WoW's chat limit (and under 200 for lines with placeholders so long names fit). In `thanks` lines, write `{buff}` where the buff's name should go (`{item}` in `gifts`, `healthstones` and `lockpicks` lines, `{favour}` in `favours` lines). Level-up lines use `{name}` and `{level}` the same way; `mydings` lines only have `{level}`.
+Each persona is a file in `Personas/`. Open one and add strings to its `celebrations`, `wipes`, `loot`, `pulls`, `afk`, `thanks`, `gifts`, `healthstones`, `favours`, `lockpicks`, `campfire`, `dings` (someone else levels up), `mydings` (you do), `welcomes` (one person) or `groupwelcomes` (everyone) tables. You can also add optional `places` (`dungeon`, `raid`, `pvp`, `world`, supporting `{boss}`, `{zone}` and `{enemy}`), `context` (`loot` with `{item}`, `dings` with `{name}`, `{level}` and `{class}`), and `lateNight` (midnight–5am) tables. Loot lines post as a roll starts, so don't write them as if someone has already won. Keep each line under 255 characters, which is WoW's chat limit (and under 200 for lines with placeholders so long names fit). In `thanks` lines, write `{buff}` where the buff's name should go (`{item}` in `gifts`, `healthstones` and `lockpicks` lines, `{favour}` in `favours` lines). Level-up lines use `{name}` and `{level}` the same way; `mydings` lines only have `{level}`. `welcomes` lines use `{name}`; `groupwelcomes` lines have no placeholders.
 
 ## Adding a persona
 

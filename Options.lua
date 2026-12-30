@@ -95,7 +95,7 @@ end
 
 local MODES = {
     { id = "off",   label = "Off",
-      status = "Nothing posts by itself. You can still type /corpwin, /corpwipe, /corploot, /corppull, /corpafk, /corpfire or /corpding." },
+      status = "Nothing posts by itself. You can still type /corpwin, /corpwipe, /corploot, /corppull, /corpafk, /corpfire, /corpding or /corpwelcome." },
     { id = "test",  label = "Just me (try it out)",
       status = "Automatic lines show only in your own chat window. Nobody else sees anything. Choose My group to share them." },
     { id = "group", label = "My group",

@@ -115,6 +115,19 @@ ns.RegisterPersona({
         "Peon reach level {level}! Peon ask for pay rise. First, Peon must ask for pay.",
     },
 
+    welcomes = {
+        "Welcome, {name}! Peon so happy! Now is two of us to do work!",
+        "Ooh, new person! Welcome, {name}! You want job? You can have Peon job.",
+        "Welcome to group, {name}! Peon save you seat. Is rock. Peon already warm it.",
+        "Welcome, {name}! Overseer say be nice to new worker. Peon was going to anyway.",
+    },
+
+    groupwelcomes = {
+        "Welcome, everybody! Peon never been in group before. Peon usually just in hole.",
+        "Welcome to group, all! Peon carry bags. Peon carry everything. Is fine. Work, work.",
+        "Hello and welcome! Peon make sign say 'welcome'. Peon not know letters. Is picture of pig.",
+    },
+
     places = {
         dungeon = {
             celebrations = {

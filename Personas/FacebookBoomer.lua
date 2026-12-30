@@ -116,6 +116,19 @@ ns.RegisterPersona({
         "How do I tell everyone I'm level {level}... oh... I just have",
     },
 
+    welcomes = {
+        "Welcome {name}... lovely to have you... are you Susan's youngest",
+        "Welcome to the group {name}... please read the rules pinned at the top... regards, Keith",
+        "Welcome {name}... don't mind me, I only came on here to look for a lawnmower",
+        "A big welcome to {name}... we're all friends here, except Barry, and he knows why",
+    },
+
+    groupwelcomes = {
+        "Welcome everyone... how do I leave this group... only joking... but how do I",
+        "Welcome all... so nice to see young people out of the house... in a cave, but still",
+        "Hello and welcome everybody... Keith here... I'll be typing with one finger so bear with me",
+    },
+
     places = {
         dungeon = {
             celebrations = {

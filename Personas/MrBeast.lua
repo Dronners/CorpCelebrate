@@ -115,6 +115,19 @@ ns.RegisterPersona({
         "I've been locked in this dungeon for 100 days and all I got was level {level}!",
     },
 
+    welcomes = {
+        "WELCOME {name}! You just joined the challenge! Last one standing in this dungeon wins!",
+        "Welcome {name}! I've locked the door behind you! You can leave in 100 days, or when we kill the boss!",
+        "Everybody welcome {name}! They have no idea what they signed up for! Neither do my lawyers!",
+        "Welcome to the group {name}! Would you rather have one gold now, or a mystery box with a boss in it?",
+    },
+
+    groupwelcomes = {
+        "WELCOME everyone! I put total strangers in a group, and nobody can leave until every boss is dead!",
+        "Welcome to the challenge, everybody! First one to stand in the fire is OUT!",
+        "Welcome everyone! The snacks run out on day three! Good luck, and subscribe!",
+    },
+
     places = {
         dungeon = {
             celebrations = {

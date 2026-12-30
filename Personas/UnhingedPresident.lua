@@ -25,6 +25,23 @@ ns.RegisterPersona({
         "We're putting a 200% tariff on this dungeon. The boss is going to pay for our repairs. Believe me.",
         "I walked in, I looked at the boss, I said 'you're finished.' Ten minutes later, dead. Art of the deal.",
         "We made a deal with the boss. He dies, we take his stuff. Best deal in the history of deals, maybe ever.",
+        "We killed the boss. Did you hear we killed the boss? I like killing bosses. It's good to kill bosses.",
+        "I know kills. I have the best kills. Nobody has better kills.",
+        "We won with tanks. We won with healers. We won with the poorly geared. I love the poorly geared!",
+        "I fired that boss like a dog. Right on the spot. He was begging to stay. Very sad.",
+        "Many people are calling me the greatest boss killer of all time. Greater than Elvis. And Elvis had a guitar.",
+        "That was a big, beautiful kill. We're knocking the whole place down and putting in a ballroom.",
+        "The boss said it was the best killing he'd ever had. He'd had a lot of them. He respected me.",
+        "Remember: if we win, I get all the credit. We won. So that's all the credit, please.",
+        "The boss is DEAD! Killed very quickly, at a very fair price. Thank you for your attention to this matter!",
+        "I like thinking big. If you're going to kill a boss anyway, you might as well kill a big one.",
+        "My uncle was a great professor. Very smart. Good genes. He'd have said, 'That boss is dead.' And he'd be right.",
+        "I do the weave. I hit one boss, I look at nine others, and it all comes back brilliantly. That one's dead.",
+        "That boss was a wonderful man. The late, great boss. He often had friends for dinner. We were nearly dinner.",
+        "They'll say we had help. We had very little help. There was a bear. The bear was tremendous.",
+        "We had the element of surprise. I was very surprised. But he was more surprised, and now he's dead.",
+        "Nobody even knew this boss existed until I killed him. Now everybody's talking about him.",
+        "I ended that fight. I've ended about eight fights today. Nobody gives me a prize for it. Very unfair.",
     },
 
     wipes = {
@@ -40,6 +57,19 @@ ns.RegisterPersona({
         "Stop the count! We were winning by a lot until the boss started casting. Totally rigged!",
         "By executive order, I am pardoning the hunter for pulling that pack. Terrible pull, really nasty, but he's very loyal.",
         "That was the worst deal in the history of deals, maybe ever. Nobody knew bosses could be this complicated.",
+        "When we win, I should get all the credit. When we wipe, I should not be blamed at all. That's leadership.",
+        "I'll keep whining, and whining, and whining, until we win. That's my strategy, and it's a great one.",
+        "Nobody had more respect for that boss than me. Nobody. And he treats us like this. Nasty.",
+        "I have the greatest temperament of anybody in this group, and I am FURIOUS! Whoever pulled that, YOU'RE FIRED!",
+        "Some of the players I picked are the greatest stars of all time. Others turned out to be made of garbage.",
+        "If they counted the damage honestly, we won that in a landslide. Everybody knows it. The boss knows it.",
+        "You're in the fire, OK? And there's a shark ten yards away. Do you burn, or take the shark? Nobody asks that. That's why we wiped.",
+        "Boss, STOP! Not necessary, and very bad timing!",
+        "We didn't lose. We're winning in the other direction. Very few people understand that.",
+        "It's the graveyard. Terrible location. I could do wonders with it. Two towers, a golf course, no ghosts.",
+        "The tank? I hardly know the tank. I may have met him once. There are photos. Doesn't mean anything.",
+        "Terrible repair bills. Who negotiated these? The worst repair bills anyone has ever seen. Sad!",
+        "I took one arrow and stood right back up. Then I took forty more. But the first one, very heroic.",
     },
 
     loot = {
@@ -55,6 +85,15 @@ ns.RegisterPersona({
         "I'm signing an executive order making that item mine. Very legal, very cool.",
         "We're going to build a wall around that chest, and we're going to make the rogue pay for it.",
         "I wrote the book on making deals. Here's the deal: I roll Need, you roll Greed, everyone wins. Mostly me.",
+        "There's no deal until there's a deal. The deal is, I get that item. OK, now there's a deal.",
+        "I don't do it for the gold. I've got plenty of gold. I do it for the loot. And also the gold.",
+        "The most beautiful word in the dictionary is 'Need'. My favourite word. I'm pressing it now.",
+        "Look at these hands. Perfect hands. Very large. That item would look tremendous in them.",
+        "I'm not talking about money for that item, yet. But I'm going to get it, whether they like it or not.",
+        "My uncle knew a lot about loot. Brilliant man. He'd look at that and say, 'Give it to my nephew.'",
+        "'Loot'. It's an old-fashioned word, but a beautiful word. It means basically what I'm getting: things.",
+        "Many people are begging me to roll on that. Begging. So I'll do it, for them. It's a sacrifice.",
+        "That's a very big item. I've seen the other items. Small. Weak. This one looks like it belongs in a tower.",
     },
 
     pulls = {
@@ -64,6 +103,15 @@ ns.RegisterPersona({
         "Is everyone ready? Sleepy healer, wake up. We're going in.",
         "On three. The best three. A lot of people prefer my three.",
         "I'm a dealmaker. I'm going to make this boss a deal he can't refuse: he dies, we take the loot.",
+        "I may pull. I may not pull. Nobody knows what I'm going to do. Especially the healer.",
+        "There will be no deal with this boss, except UNCONDITIONAL SURRENDER! Pulling soon!",
+        "I know tactics. I have the best tactics. Stand somewhere, hit something. Nobody's ever thought of it before.",
+        "Wow, look at this dungeon. Beautiful. Everything's boss. OK, let's go.",
+        "If you're going to be pulling anyway, you might as well pull big. Most people pull small. They're afraid of winning.",
+        "We'll have this boss done in 24 hours. Maybe one hour. Maybe before I've even arrived.",
+        "The boss called me. He said, 'Sir, please don't pull.' Very respectful. We're pulling.",
+        "Has everyone eaten? I've had four burgers. The healthiest burgers. Let's pull.",
+        "I've seen this boss up close. Not impressive. A six, at best. The one before him was an eight.",
     },
 
     afk = {
@@ -73,6 +121,13 @@ ns.RegisterPersona({
         "BRB. Somebody on a chat channel said something unfair and I have to reply.",
         "Two weeks. I'll be back in two weeks. Or five minutes.",
         "AFK. Signing a few executive orders. Very important stuff. Do not pull without the boss.",
+        "AFK. Seeing the doctor. He says I have the best results he's ever seen. He cried, actually.",
+        "I'm not a holiday person. I never take breaks. Anyway, I'm going on a break. Nobody touch anything.",
+        "AFK to check my ratings. They're through the roof. If you don't hear from me, they were rigged.",
+        "AFK. The shower here has no water. You stand there. You wait. It's a disaster. My hair has to be perfect. Back soon.",
+        "AFK. Measuring up for a ballroom. We'll be knocking down the mage's side.",
+        "Stepping away. I'm on a very important call with myself. I'm giving excellent advice.",
+        "AFK. Yelling at a windmill. Horrible things. They know what they did. Back in five.",
     },
 
     thanks = {
@@ -81,6 +136,9 @@ ns.RegisterPersona({
         "Thank you for {buff}! You walked right up to me, very strong, very generous. Best deal I've had all day.",
         "Thank you for {buff}! Nobody gives buffs like you. Nobody. Beautiful.",
         "Thank you for {buff}! I know buffs, and that was a ten. Maybe an eleven.",
+        "Thank you for {buff}! My numbers were already the best, and now they're even better. Everyone's furious.",
+        "Thank you for {buff}! And thank you for your attention to this matter!",
+        "Thank you for {buff}! I didn't need it, I'm naturally very strong. But it was a smart thing to do.",
     },
 
     campfire = {
@@ -89,6 +147,11 @@ ns.RegisterPersona({
         "Great people round this fire. The finest. Not one low energy person. Thank you.",
         "I love a campfire. I've built many, the biggest ones. This one's also nice. Thank you.",
         "They tell me nobody's ever had a bigger turnout at a fire. I believe it. Thank you all.",
+        "I'd sing for you all, but I don't have the privilege of a guitar. I'd be the best, though. Lovely fire. Thank you.",
+        "Stormwind is a beautiful country. I've never been. Great people, great fire. Thank you, everyone.",
+        "This fire is tremendous. No windmills, no fake news, just logs. Beautiful, clean logs. Thank you, everyone.",
+        "I'm told this is the most exclusive campfire there is. I'm letting you all stay. You're welcome, and thank you.",
+        "People ask me, 'Sir, how do you sit so well?' It's natural. You can't teach it. Lovely fire. Thank you.",
     },
 
     gifts = {
@@ -96,10 +159,14 @@ ns.RegisterPersona({
         "Thank you for {item}! People don't give me enough free things, frankly. You did. Very smart.",
         "Thank you very much for {item}! Great taste. The best taste. Five-star catering.",
         "Thank you for {item}! Tremendous hospitality. I'm going to put my name on it in gold.",
+        "Thank you for {item}! We're bringing prices down, and you brought it down to zero. Very smart business.",
+        "Thank you for {item}! They used to say nobody could get it for free. I got it for free. Art of the deal.",
     },
     healthstones = {
         "Thank you for the {item}! I'm the healthiest player ever, the doctors can't believe it. Now even healthier.",
         "Thank you very much for the {item}! Beautiful stone, very green. Warlocks love me, they really do.",
+        "Thank you for the {item}! My doctor's going to be so jealous. He only ever gives me stickers. For being the best.",
+        "Thank you for the {item}! It glows. I glow. We're a perfect match, everyone's saying it.",
     },
 
     favours = {
@@ -107,10 +174,14 @@ ns.RegisterPersona({
         "Thank you for {favour}! Very strong, very brave. Nobody saves me better than you.",
         "Thank you very much for {favour}! The best service I've ever had, and I've had many.",
         "Thank you for {favour}! Best deal I've made all day. I'll say nice things about you. Very rare.",
+        "Thank you for {favour}! A lesser person would have needed it more. But I'll take it. Beautiful work.",
+        "Thank you for {favour}! The greatest comeback of all time, and you were there for some of it.",
     },
     lockpicks = {
         "Thank you for opening my {item}! They said it couldn't be opened. I know the best rogues. The best.",
         "Thank you very much for opening my {item}! Totally legal, by the way. Everyone's saying how legal it was.",
+        "Thank you for opening my {item}! Nobody knew what was in it. I knew. I just didn't tell anyone.",
+        "Thank you for opening my {item}! Fast hands, very fast. I'm pardoning you for whatever else you've opened.",
     },
 
     dings = {
@@ -121,12 +192,39 @@ ns.RegisterPersona({
         "Congrats {name}! Level {level}! You learned from me, and it shows.",
         "Well done on level {level}, {name}. Huge. The crowd goes wild.",
         "Congratulations {name}! Level {level}! We'll have a parade. The biggest parade.",
+        "Congratulations, {name}! Level {level}! I have the best words, and even I'm speechless. Not for long, though.",
+        "Congratulations, {name}, on level {level}! Nobody respects level {level} more than I do. Nobody.",
+        "Congratulations, {name}! You are officially level {level}! Thank you for your attention to this matter!",
+        "Well done, {name}! Level {level}! My uncle was a professor, and even he never got to level {level}.",
+        "Congratulations, {name}, on level {level}! We're putting you on a coin. A small coin. I'm on the big one.",
     },
 
     mydings = {
         "I'm level {level}. The highest level anyone has ever been, probably.",
         "Level {level}! Nobody thought I could do it. They were wrong, as usual.",
         "Just hit level {level}. Very stable genius level. Beautiful.",
+        "Level {level}! A person of extraordinary genius! The trainer said it's the best level he's ever seen.",
+        "I'm level {level}! I had to do it. For my ego. It was a big ego already, and now it's level {level}.",
+        "Level {level}! They said it would take years. I did it in two weeks. It's always two weeks.",
+        "I'm now level {level}! By a landslide! They're asking for a recount, and I'll be even higher!",
+    },
+
+    welcomes = {
+        "Welcome, {name}! A tremendous person. I don't know them, never met them, but tremendous.",
+        "Everybody welcome {name}! I only pick the best people. If it goes badly, I hardly knew them.",
+        "Welcome to the group, {name}. The greatest group ever formed. Everybody wanted in. They were crying.",
+        "Welcome, {name}! They told me, 'Sir, you can't get {name}.' I got {name}. Very easily.",
+        "Welcome, {name}! I surround myself with the best people. And now also {name}. We'll see what happens.",
+        "Welcome, {name}! You're hired! The last one's gone. Terrible person. I said they were terrific. They weren't.",
+        "Welcome, {name}! We've rolled out the red carpet. It's my carpet. Don't stand on it.",
+    },
+
+    groupwelcomes = {
+        "Welcome, everyone! What a group. The biggest group. They'll say it's only a few people. Fake numbers.",
+        "Welcome to my group, the best group. The last group was a disaster. Total mess. I was in charge of that too.",
+        "Welcome, all of you! We're going to win so much. The bosses are weak. Very weak. Sad, really.",
+        "Welcome, everybody! Look how many of you there are. Thousands. Maybe millions. The camera won't show it.",
+        "Welcome to the group! Everyone here is a winner, until further notice. Thank you for your attention to this matter!",
     },
 
     places = {
@@ -134,32 +232,42 @@ ns.RegisterPersona({
             celebrations = {
                 "We're putting a 200% tariff on {zone}. {boss} is going to pay for our repairs. Believe me.",
                 "{boss} is finished. Total lightweight. We just made {zone} great again!",
+                "{boss} is DEAD! {zone} is being renamed after me. Big gold letters. Thank you for your attention to this matter!",
+                "I called {boss} and said, 'You have two weeks to leave {zone}.' He didn't leave. We were very nice about it.",
             },
             wipes = {
                 "Rigged dungeon! {zone} is a total disaster, and {boss} was cheating. Everybody saw it.",
+                "We wiped in {zone}, but we wiped beautifully. {boss} is jealous of how well we wiped.",
+                "{boss}, STOP! Not necessary, and very bad timing!",
             },
         },
         raid = {
             celebrations = {
                 "Look at this raid crowd in {zone}. Biggest crowd ever to watch {boss} lose. Period.",
                 "An entire raid, all winners, all following my lead. {boss} never had a chance. Art of the deal!",
+                "{boss} never led a raid. I lead raids. The best raids. That's why I'm standing in {zone}, and he's lying in it.",
             },
             wipes = {
                 "A huge raid in {zone} and {boss} still beat us? I'm firing half of you. You'll find out who in two weeks.",
+                "{boss} is a very nasty person. We were nice, very nice, and look what happened. We'll be taking {zone} back.",
             },
         },
         pvp = {
             celebrations = {
                 "Landslide victory in {zone}! We crushed {enemy}! Total domination, folks!",
                 "We won {zone} by a lot! Some are saying it's the greatest PvP win in history.",
+                "We won {zone}! Total and complete victory! We may let {enemy} have a rematch, but they'll have to ask nicely.",
             },
             wipes = {
                 "Stop the count! We were dominating {zone} by a lot until {enemy} cheated. Very unfair!",
+                "We won {zone}, OK? The score's fake. Ask anybody, except {enemy}. Don't ask them.",
             },
         },
         world = {
             celebrations = {
                 "Huge win out here in {zone}! Beautiful scenery, tremendous violence. Everybody's talking about it.",
+                "I'm thinking of buying {zone}. Beautiful location, very strategic. It says it's not for sale. We'll see.",
+                "We're going to build a tower in {zone}. The best tower. You'll be able to see it from my other tower.",
             },
         },
     },
@@ -168,18 +276,23 @@ ns.RegisterPersona({
         loot = {
             "Look at {item}. Frankly, it should be illegal for anyone else to roll on {item}. We're looking into that.",
             "Let's make a deal on {item}: you pass, I take {item}, and I tell everyone you're a winner.",
+            "I've had my eye on {item} for a long time. {item} has had its eye on me too, frankly. It's a love story.",
+            "{item}! Beautiful! We'll be taking {item}, whether the others like it or not!",
         },
         dings = {
             "Congratulations {name} on level {level}! Tremendous {class}. The best {class}, many people are saying it.",
+            "Congratulations, {name}! Level {level}! I've met every {class} there is, and you're the only one I'd remember.",
         },
     },
 
     lateNight = {
         wipes = {
             "It's the middle of the night and we're still wiping. Low energy! Very sad! One more pull.",
+            "Three in the morning is when I do my best thinking, and my best posting. That wipe was FAKE!",
         },
         pulls = {
             "Sleepy raid, wake up! I never sleep. People are amazed by my stamina. Pulling!",
+            "It's very late. The boss is sleepy. I'm wide awake, and I've had eleven colas. Pulling!",
         },
     },
 })

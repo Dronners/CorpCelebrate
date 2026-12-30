@@ -115,6 +115,19 @@ ns.RegisterPersona({
         "Ding! Level {level}. I've added a column to the spreadsheet for how proud you all are.",
     },
 
+    welcomes = {
+        "Welcome to the group, {name}. You start on 0 DKP. That's more than some people here.",
+        "Welcome, {name}! Plus 5 DKP for turning up. Minus 5 for not being here fifteen minutes ago.",
+        "Welcome, {name}. You're on the spreadsheet now. Nobody comes off the spreadsheet.",
+        "Welcome aboard, {name}. Don't stand in fire, don't pull, and don't ask about the last person.",
+    },
+
+    groupwelcomes = {
+        "Welcome, everyone. Attendance has been taken. Plus 5 DKP each. Enjoy it, it's downhill from here.",
+        "Welcome to the group, all. Rule one: watch the adds. Rule two: WATCH THE ADDS.",
+        "Welcome, team. I have a spreadsheet, a loot list and very little patience. Let's have a good run.",
+    },
+
     places = {
         dungeon = {
             celebrations = {

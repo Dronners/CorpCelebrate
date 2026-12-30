@@ -350,6 +350,22 @@ ns.RegisterPersona({
         "I'm level {level}. I came into the Den with a dream and about nine hundred boars, and they all invested.",
     },
 
+    welcomes = {
+        "Thrilled to welcome {name} to the team! They had no experience. I hired them anyway. Here's what happened next.",
+        "Please join me in welcoming {name}! Huge things coming. I can't say what, because I don't know. Agree?",
+        "Welcome to the group, {name}! We don't hire for skill here. We hire for attitude. And we need a healer.",
+        "A big welcome to {name}! Your first 90 days start now. This dungeon should take about that long.",
+        "Welcome aboard, {name}! I'd love to pick your brain, circle back, and take the credit. #Teamwork",
+        "Welcome, {name}! I turned down 400 applicants for this spot. OK, nobody else replied. Agree?",
+    },
+
+    groupwelcomes = {
+        "Welcome to the team, everyone! We're not a group, we're a family. A family with performance targets. Agree?",
+        "Humbled to welcome such a talented group! Let's quickly go round and each share our personal brand.",
+        "Welcome, everyone! Teamwork makes the dream work. I came up with that. Please tag me. #Leadership",
+        "A warm welcome to all our new joiners! There's no 'I' in team, but there is one in LinkedIn. There are two.",
+    },
+
     places = {
         dungeon = {
             celebrations = {

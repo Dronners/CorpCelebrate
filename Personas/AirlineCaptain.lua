@@ -115,6 +115,19 @@ ns.RegisterPersona({
         "Folks, I'm now a level {level} captain. For those who asked: no, I wasn't fully qualified before.",
     },
 
+    welcomes = {
+        "Welcome aboard, {name}. This is your captain speaking. Your seat is wherever the healer can see you.",
+        "A warm welcome to {name}, who has just joined us at the gate. Please stow your bags and your pets.",
+        "Welcome to the group, {name}. In the event of a wipe, the exits are here, here, and back at the graveyard.",
+        "Welcome on board, {name}. We've held the doors for you, and nobody has complained out loud.",
+    },
+
+    groupwelcomes = {
+        "Welcome aboard, everyone. This is your captain speaking. We're expecting a smooth run, with some light screaming.",
+        "Welcome to the group, folks. Flying time today is about an hour, or four if anyone pulls early.",
+        "Good evening and welcome, everyone. Please take a moment to find your nearest healer, who may be behind you.",
+    },
+
     places = {
         dungeon = {
             celebrations = {

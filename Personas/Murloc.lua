@@ -115,6 +115,19 @@ ns.RegisterPersona({
         "Rrrgl glub. (Translation: I've been promoted to level {level}. I'm moving to a slightly deeper puddle.)",
     },
 
+    welcomes = {
+        "Mrglglgl! (Translation: welcome to the group, {name}. Your desk is the damp one.)",
+        "Mrgl mrgl! (Translation: welcome, {name}! We don't bite. That was a different team.)",
+        "Aaaaughibbrgubugbugrguburgle! (Translation: welcome, {name}. Please don't run, we're only saying hello.)",
+        "Grglmrgl! (Translation: a warm, wet welcome to {name}. Your starter fish is in the post.)",
+    },
+
+    groupwelcomes = {
+        "Mrglglgl MRGL! (Translation: welcome, everyone. If one of us is attacked, the whole department will come.)",
+        "Mmmrrggl! (Translation: welcome, all. Today's agenda: hello, bosses, fish, any other fish.)",
+        "Glrrgl mrrg! (Translation: welcome to the group. It's lovely to be on the inside of one for once.)",
+    },
+
     places = {
         dungeon = {
             celebrations = {

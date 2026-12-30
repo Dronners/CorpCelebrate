@@ -659,10 +659,10 @@ local function CheckLevel(unit)
     local old = levels[guid]
     levels[guid] = level
     if not old or level <= old then return end
-    local name = UnitName(unit)
+    local name = ns.SpokenName(unit)
     local className = UnitClass and (UnitClass(unit))
     if not (ns.Readable(className) and type(className) == "string" and className ~= "") then className = nil end
-    if name and ns.Readable(name) then OnDing(guid, name, level, className) end
+    if name then OnDing(guid, name, level, className) end
 end
 
 ---------------------------------------------------------------------------

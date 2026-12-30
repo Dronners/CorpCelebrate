@@ -117,6 +117,19 @@ ns.RegisterPersona({
         "Level {level}. I don't want to live in a world where somebody else levels up better than I do.",
     },
 
+    welcomes = {
+        "Welcome to the team, {name}. You're now part of something bigger than yourself. Me.",
+        "Welcome, {name}. Everything you think of from this moment on belongs to me. Congratulations.",
+        "Welcome, {name}. My spiritual adviser said someone important would join today. We'll wait for them together.",
+        "Welcome aboard, {name}. I see enormous potential in you. If I stop seeing it, security will see you out.",
+    },
+
+    groupwelcomes = {
+        "Welcome, all of you. Together we'll make the world a better place, and I'll accept the award.",
+        "Welcome to the team. I don't think of you as employees. My lawyers insist that I don't.",
+        "Welcome, everyone. Look to your left. Look to your right. I'll be replacing both of those people.",
+    },
+
     places = {
         dungeon = {
             celebrations = {

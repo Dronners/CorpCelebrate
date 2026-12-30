@@ -19,7 +19,7 @@ local KEY_FOR = {
     afk = "afk",
     fire = "campfire",
 }
-local MIN_LINES = { celebrations = 8, wipes = 8, loot = 8, pulls = 5, afk = 5, thanks = 5, gifts = 4, healthstones = 2, favours = 4, lockpicks = 2, campfire = 3, dings = 5, mydings = 3 }
+local MIN_LINES = { celebrations = 8, wipes = 8, loot = 8, pulls = 5, afk = 5, thanks = 5, gifts = 4, healthstones = 2, favours = 4, lockpicks = 2, campfire = 3, dings = 5, mydings = 3, welcomes = 4, groupwelcomes = 3 }
 
 local failures, checks = 0, 0
 local function check(cond, label)
@@ -386,7 +386,7 @@ for _, id in ipairs(ns.personaOrder) do
     if p.enabledByDefault then defaults = defaults + 1 end
     check(type(p.name) == "string" and type(p.description) == "string", id .. ": has a name and description")
     local seenInPersona = {}
-    for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "gifts", "healthstones", "favours", "lockpicks", "campfire", "dings", "mydings" }) do
+    for _, key in ipairs({ "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "gifts", "healthstones", "favours", "lockpicks", "campfire", "dings", "mydings", "welcomes", "groupwelcomes" }) do
         local minCount = MIN_LINES[key]
         check(type(p[key]) == "table" and #p[key] >= minCount, id .. ": at least " .. minCount .. " " .. key)
         for _, line in ipairs(p[key] or {}) do
@@ -432,6 +432,12 @@ for _, id in ipairs(ns.personaOrder) do
                 check(line:find("{level}", 1, true) and #line <= 200, id .. ": says the level, with room for a long name: " .. line)
                 check((line:find("{name}", 1, true) ~= nil) == (key == "dings"), id .. ": names other people, not yourself: " .. line)
                 check(not line:gsub("{name}", ""):gsub("{level}", ""):find("{", 1, true), id .. ": no stray placeholder: " .. line)
+            elseif key == "welcomes" or key == "groupwelcomes" then
+                local at = line:lower():find("welcom")
+                check(at and at <= 60, id .. ": says welcome early: " .. line)
+                check(#line <= 200, id .. ": room for a long name: " .. line)
+                check((line:find("{name}", 1, true) ~= nil) == (key == "welcomes"), id .. ": names one person, but not a whole group: " .. line)
+                check(not line:gsub("{name}", ""):find("{", 1, true), id .. ": no stray placeholder: " .. line)
             else
                 check(not line:find("{", 1, true), id .. ": no stray {buff}: " .. line)
             end
@@ -1218,8 +1224,8 @@ do
         end
         return false
     end
-    local function Group()
-        AutoParty()
+    local function Group(toc)
+        AutoParty({ toc = toc })
         world.guids.party1, world.unitNames.party1, world.levels.party1 = "BOB", "Bob", 41
         world.guids.party2, world.unitNames.party2, world.levels.party2 = "ANN", "Ann", 20
         FireEvent("GROUP_ROSTER_UPDATE")
@@ -1288,6 +1294,36 @@ do
     world.npc = true; Run("CORPCELEBRATE_DING")
     check(#sent == 3 and IsDing(sent[3].msg, "mydings", nil, 30), "/corpding: with an NPC targeted, it's about you")
     check(SLASH_CORPCELEBRATE_DING1 == "/corpding", "/corpding registered")
+
+    -- /corpwelcome
+    Load({ home = true }); Run("CORPCELEBRATE_WELCOME")
+    check(sent[1].chan == "PARTY" and IsDing(sent[1].msg, "groupwelcomes"), "/corpwelcome: no target, welcomes the whole group")
+    world.guids.target, world.unitNames.target = "BOB", "Bob"; Run("CORPCELEBRATE_WELCOME")
+    check(sent[2].chan == "PARTY" and IsDing(sent[2].msg, "groupwelcomes"), "/corpwelcome: target isn't in the group, so not named")
+    world.targetInGroup = true; CorpCelebrate_RunCommand("welcome")
+    check(sent[3].chan == "PARTY" and IsDing(sent[3].msg, "welcomes", "Bob"), "/corpwelcome: a group member, by name (and from a key binding)")
+    world.guids.target = world.guids.player; Run("CORPCELEBRATE_WELCOME")
+    check(#sent == 4 and IsDing(sent[4].msg, "groupwelcomes"), "/corpwelcome: targeting yourself welcomes the group")
+    world.guids.target, world.npc = "BOB", true; Run("CORPCELEBRATE_WELCOME")
+    check(#sent == 5 and IsDing(sent[5].msg, "groupwelcomes"), "/corpwelcome: an NPC is never named")
+    world.npc = false; world.unitNames.target = nil
+    Load(); Run("CORPCELEBRATE_WELCOME")
+    check(#sent == 0 and LastPrinted():find("not in a group", 1, true), "/corpwelcome: solo, says so and posts nothing")
+    for _, case in ipairs({
+        { toc = 16001, second = "Cutter", expect = "Bob Cutter", what = "first name and surname on WoW Forever" },
+        { toc = 16001, second = nil, expect = "Bob", what = "no surname yet, just the first name" },
+        { toc = 110000, second = "Silvermoon", expect = "Bob", what = "elsewhere the realm is left out" },
+    }) do
+        Load({ home = true, toc = case.toc })
+        world.guids.target, world.unitNames.target, world.unitSeconds.target = "BOB", "Bob", case.second
+        world.targetInGroup = true; Run("CORPCELEBRATE_WELCOME")
+        check(#sent == 1 and IsDing(sent[1].msg, "welcomes", case.expect), "/corpwelcome: " .. case.what)
+        world.levels.target = 42; Run("CORPCELEBRATE_DING")
+        check(#sent == 2 and IsDing(sent[2].msg, "dings", case.expect, 42), "/corpding: " .. case.what)
+        Group(case.toc); world.unitSeconds.party1 = case.second; Level("party1", 42); RunTimers()
+        check(#sent == 1 and IsDing(sent[1].msg, "dings", case.expect, 42), "automatic level-up: " .. case.what)
+    end
+    check(SLASH_CORPCELEBRATE_WELCOME1 == "/corpwelcome", "/corpwelcome registered")
 
     -- Too long for one message: cut between letters, never through an accented one.
     Load()
@@ -2699,7 +2735,7 @@ do
     Load({ home = true })
     check(BINDING_HEADER_CORPCELEBRATE == "CorpCelebrate", "bindings: header defined")
     local xml = assert(io.open(ROOT .. "/Bindings.xml", "r")):read("*a")
-    for _, name in ipairs({ "WIN", "WIPE", "LOOT", "PULL", "AFK", "FIRE", "DING" }) do
+    for _, name in ipairs({ "WIN", "WIPE", "LOOT", "PULL", "AFK", "FIRE", "DING", "WELCOME" }) do
         local label = _G["BINDING_NAME_CORPCELEBRATE_" .. name]
         check(type(label) == "string" and label:find("^CorpCelebrate: ") ~= nil, "bindings: prefixed label for " .. name)
         check(xml:find("CORPCELEBRATE_" .. name, 1, true) ~= nil, "Bindings.xml declares " .. name)

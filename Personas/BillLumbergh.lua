@@ -121,6 +121,19 @@ ns.RegisterPersona({
         "Hiii. So I've gone ahead and become level {level}. There's a memo. Did you get the memo?",
     },
 
+    welcomes = {
+        "Yeahhh, hi, {name}. Welcome to the group. I'm gonna need you to go ahead and start right away.",
+        "Hiii, {name}. What's happening. Welcome to the team. Did you get the memo about Saturday?",
+        "Mmmkay, welcome, {name}. We're gonna go ahead and put you downstairs, with the boxes. That'd be great.",
+        "Yeahhh, welcome aboard, {name}. You've got eight bosses here. Every one of them is me.",
+    },
+
+    groupwelcomes = {
+        "Yeahhh, welcome, everyone. If we could all go ahead and not wipe today, that'd be terrific.",
+        "Hiii, team. Welcome to the group. I'm gonna need you all to stay late. Mmmkay? Great.",
+        "Mmmkay, a big welcome to everybody. There's a cover sheet for this dungeon. Yeahhh, please use it.",
+    },
+
     places = {
         dungeon = {
             celebrations = {

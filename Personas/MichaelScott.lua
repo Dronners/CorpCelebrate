@@ -126,6 +126,19 @@ ns.RegisterPersona({
         "I got level {level}! Did you see the light? That was me! I was the light! Tell me you saw the light!",
     },
 
+    welcomes = {
+        "WELCOME, {name}! You're going to love it here! Everyone loves it here! Nobody look at the healer!",
+        "Everybody, this is {name}! Welcome! We're best friends now! I decided that just now!",
+        "Welcome to the family, {name}! I made you a mug! It says 'Michael', but you can hold it!",
+        "Welcome, {name}! I'm the fun boss! Ask anyone! Actually, don't ask, just take it from me!",
+    },
+
+    groupwelcomes = {
+        "WELCOME, everybody! This is the best group I've ever had, and I've had, like, two!",
+        "Welcome, welcome, welcome! I've prepared a short speech! It's forty minutes! Please sit!",
+        "Welcome to the party, people! Did somebody say party? I did! I've been waiting all day to say it!",
+    },
+
     places = {
         dungeon = {
             celebrations = {

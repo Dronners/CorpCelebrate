@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- New `/corpwelcome` command and key binding: welcomes the group member you're targeting, or the whole group.
+- Level-up lines now use people's surnames too.
+- More lines for the Unhinged President.
+
 ## 1.14.0
 
 - New lines that name the boss, zone, item or class, plus some for late at night.

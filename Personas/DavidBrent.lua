@@ -121,6 +121,19 @@ ns.RegisterPersona({
         "Level {level}, and I've not let it change me. Has it changed me? Be honest. Don't be honest.",
     },
 
+    welcomes = {
+        "Welcome to the team, {name}! I'm a friend first, a boss second, and probably an entertainer third.",
+        "Here they are! Welcome, {name}! You'll have heard about me. All good, I imagine. Don't check.",
+        "Welcome, {name}. There's no hierarchy here. I'm in charge, but there's no hierarchy.",
+        "Big welcome to {name}! I've written a welcome song. I'll do it now. No? After the first boss, then.",
+    },
+
+    groupwelcomes = {
+        "Welcome, everyone! You've joined a great group. Some would say a legendary one. I'd say it. I've just said it.",
+        "Welcome, team! I don't see tanks, healers and damage. I see people. And I see a tank, a healer and damage.",
+        "Welcome, all of you. Working with me is a laugh a minute. Do get the work done, though. Seriously.",
+    },
+
     places = {
         dungeon = {
             celebrations = {

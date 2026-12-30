@@ -154,6 +154,19 @@ ns.RegisterPersona({
         "For the Alliance, I am now level {level}. My duties are the same, but I may now use the nice stairs.",
     },
 
+    welcomes = {
+        "Stormwind Head Office welcomes {name} to the group. Your lanyard is being laminated.",
+        "By the Light, welcome, {name}! The King sends his regards, or he will once we find him.",
+        "Welcome to the party, {name}. Please sign the visitors' book. The gnomes will explain the fire drill.",
+        "Hear ye! Welcome, {name}! You've been assigned a desk, a tabard and a very small cheese.",
+    },
+
+    groupwelcomes = {
+        "Stormwind Head Office welcomes you all to the group. Tabards straight, please.",
+        "By the Light, welcome, everyone! The House of Nobles has approved this party, by a narrow vote.",
+        "Welcome, one and all! For the Alliance, and for the minutes of the last meeting!",
+    },
+
     places = {
         dungeon = {
             celebrations = {

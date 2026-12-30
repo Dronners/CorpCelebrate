@@ -20,4 +20,7 @@
     <Binding name="CORPCELEBRATE_DING" category="ADDONS">
         CorpCelebrate_RunCommand("ding")
     </Binding>
+    <Binding name="CORPCELEBRATE_WELCOME" category="ADDONS">
+        CorpCelebrate_RunCommand("welcome")
+    </Binding>
 </Bindings>

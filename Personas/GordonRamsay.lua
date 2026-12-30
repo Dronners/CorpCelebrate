@@ -118,6 +118,19 @@ ns.RegisterPersona({
         "Level {level}! Done! Perfect! Golden on the outside! Absolutely FURIOUS in the middle!",
     },
 
+    welcomes = {
+        "WELCOME, {name}! Apron ON! Hands WASHED! And if you stand in that fire, I'll serve you as a STARTER!",
+        "{name}! WELCOME to the kitchen! Can you cook?! Can you FIGHT?! Can you do EITHER?!",
+        "Welcome, {name}! FINALLY! Fresh ingredients! Everything else in this group is out of a TIN!",
+        "WELCOME, {name}, you gorgeous new DOUGHNUT! Say 'yes, chef'! LOUDER! I've heard more noise from a SALAD!",
+    },
+
+    groupwelcomes = {
+        "WELCOME, everyone! LOOK at the state of you! I've seen better line-ups in a FISH COUNTER! Let's GO!",
+        "RIGHT! Welcome to the kitchen, ALL of you! Nobody pulls until I say! NOBODY! Who touched that?!",
+        "WELCOME, team! Tonight we serve EVERY boss, hot, on time and DEAD! Yes, chef?! I can't HEAR you!",
+    },
+
     places = {
         dungeon = {
             celebrations = {

@@ -115,6 +115,19 @@ ns.RegisterPersona({
         "Level {level}, no cap. Mum, I made it.",
     },
 
+    welcomes = {
+        "Welcome {name}! Love that you're here. The vibes just went up, no cap.",
+        "Omg hi {name}, welcome! No icebreakers, I promise. We respect your peace here.",
+        "Welcome to the group {name}! You passed the vibe check. That was the whole interview.",
+        "Welcome {name}! It's giving main character. Please save us.",
+    },
+
+    groupwelcomes = {
+        "Welcome everyone! Lowkey obsessed with this group already.",
+        "Hi all, welcome! Setting a boundary now: I log off at five, even mid-boss.",
+        "Welcome to the group, besties! If we wipe, we wipe. That's called character development.",
+    },
+
     places = {
         dungeon = {
             celebrations = {

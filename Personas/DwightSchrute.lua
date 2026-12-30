@@ -110,6 +110,19 @@ ns.RegisterPersona({
         "I have reached level {level}. I will now celebrate with one beet, eaten in silence, facing the door.",
     },
 
+    welcomes = {
+        "Welcome, {name}. You are on probation. The probation lasts until one of us is dead.",
+        "Welcome to the group, {name}. I am second in command. Do not ask the others about this.",
+        "Welcome, {name}. I have checked your background. We will discuss the boar incident later.",
+        "Welcome, {name}. Fact: new members are the first to be eaten. Stay near the middle.",
+    },
+
+    groupwelcomes = {
+        "Welcome, all of you. One of you will betray us. I already know who. Carry on.",
+        "Welcome to the group. Fact: a wolf pack has one leader. Fact: I have brought my own howl.",
+        "Welcome, everyone. I have ranked you by usefulness. The list is private. Mage, you are last.",
+    },
+
     places = {
         dungeon = {
             celebrations = {

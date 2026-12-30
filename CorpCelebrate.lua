@@ -1,7 +1,7 @@
 -- CorpCelebrate core
 -- Random corporate-jargon chat lines for boss kills, wipes, loot, pulls, AFK and campfires.
 -- Lines live in Personas\*.lua; tick personas in Esc > Options > AddOns.
--- Slash commands: /corpwin  /corpwipe  /corploot  /corppull  /corpafk  /corpfire  /corpding  /corp
+-- Slash commands: /corpwin  /corpwipe  /corploot  /corppull  /corpafk  /corpfire  /corpding  /corpwelcome  /corp
 -- Automatic posting on game events lives in Automation.lua; thank-you whispers in Thanks.lua.
 
 local ADDON_NAME, ns = ...
@@ -20,7 +20,7 @@ local GROUPS = {
     { id = "others",   label = "Others" },
 }
 
-local CATEGORIES = { "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "gifts", "healthstones", "favours", "lockpicks", "campfire", "dings", "mydings" }
+local CATEGORIES = { "celebrations", "wipes", "loot", "pulls", "afk", "thanks", "gifts", "healthstones", "favours", "lockpicks", "campfire", "dings", "mydings", "welcomes", "groupwelcomes" }
 local PLACES = { "dungeon", "raid", "pvp", "world" }
 local CONTEXT_TAGS = { boss = true, zone = true, enemy = true, class = true }
 
@@ -67,6 +67,15 @@ function ns.Address(name, second)
     local names = Constants and Constants.CharacterNameSeparatorConsts
     local separator = names and names.CHARACTERNAME_SURNAME_SEPARATOR
     return name .. (type(separator) == "string" and separator ~= "" and separator or " ") .. second
+end
+
+-- What to call someone in chat: "First Surname" on WoW Forever, and just the name
+-- elsewhere, where nobody wants their realm read out. nil if the game won't say.
+function ns.SpokenName(unit)
+    local name, second = UnitName(unit)
+    if not ns.Readable(name) or not name or name == "" then return nil end
+    if ns.HasSurnames() and ns.Readable(second) then return ns.Address(name, second) end
+    return name
 end
 
 local function CharacterKey()
@@ -525,6 +534,7 @@ BINDING_NAME_CORPCELEBRATE_PULL = "CorpCelebrate: Pre-pull banter (/corppull)"
 BINDING_NAME_CORPCELEBRATE_AFK = "CorpCelebrate: Step away / Out of Office (/corpafk)"
 BINDING_NAME_CORPCELEBRATE_FIRE = "CorpCelebrate: Campfire small talk (/corpfire)"
 BINDING_NAME_CORPCELEBRATE_DING = "CorpCelebrate: Congratulate on a level-up (/corpding)"
+BINDING_NAME_CORPCELEBRATE_WELCOME = "CorpCelebrate: Welcome people to the group (/corpwelcome)"
 
 SLASH_CORPCELEBRATE_WIN1 = "/corpwin"
 SlashCmdList["CORPCELEBRATE_WIN"] = function() Post("celebrations") end
@@ -567,8 +577,8 @@ SLASH_CORPCELEBRATE_DING1 = "/corpding"
 SlashCmdList["CORPCELEBRATE_DING"] = function()
     local other = UnitExists("target") and UnitIsPlayer("target") and not UnitIsUnit("target", "player")
     local unit = other and "target" or "player"
-    local name, level = UnitName(unit), UnitLevel(unit)
-    if not (ns.Readable(name) and ns.Readable(level)) or not name or (level or 0) < 1 then
+    local name, level = ns.SpokenName(unit), UnitLevel(unit)
+    if not name or not ns.Readable(level) or (level or 0) < 1 then
         Print("the game won't say what level " .. (other and "your target is." or "you are."))
         return
     end
@@ -579,6 +589,21 @@ SlashCmdList["CORPCELEBRATE_DING"] = function()
     ns.PostDing(other and name or nil, level, false, not inGroup and "SAY" or nil, className)
 end
 
+-- Welcomes the group member you're targeting by name, or else the whole group.
+SLASH_CORPCELEBRATE_WELCOME1 = "/corpwelcome"
+SlashCmdList["CORPCELEBRATE_WELCOME"] = function()
+    if GetChatChannel() == "SAY" then
+        Print("you're not in a group, so there's nobody to welcome.")
+        return
+    end
+    local name
+    if UnitExists("target") and UnitIsPlayer("target") and not UnitIsUnit("target", "player")
+       and (UnitInParty("target") or UnitInRaid("target")) then
+        name = ns.SpokenName("target")
+    end
+    Post(name and "welcomes" or "groupwelcomes", false, nil, { name = name })
+end
+
 local BINDING_CMDS = {
     win  = "CORPCELEBRATE_WIN",
     wipe = "CORPCELEBRATE_WIPE",
@@ -587,6 +612,7 @@ local BINDING_CMDS = {
     afk  = "CORPCELEBRATE_AFK",
     fire = "CORPCELEBRATE_FIRE",
     ding = "CORPCELEBRATE_DING",
+    welcome = "CORPCELEBRATE_WELCOME",
 }
 
 function CorpCelebrate_RunCommand(which)
@@ -620,6 +646,7 @@ local function ShowHelp()
     Print("commands:")
     Print("  /corpwin, /corpwipe, /corploot, /corppull, /corpafk - post a line")
     Print("  /corpding - congratulate your target on levelling up, or yourself")
+    Print("  /corpwelcome - welcome the group member you're targeting, or the whole group")
     Print("  /corpfire - say a line to everyone round the campfire")
     Print("  /corp - open the options panel")
     Print("  /corp list - show personas")

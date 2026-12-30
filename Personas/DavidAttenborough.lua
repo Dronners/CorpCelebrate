@@ -136,6 +136,19 @@ ns.RegisterPersona({
         "I am level {level}. The squirrels remain unimpressed. I have tried telling them twice.",
     },
 
+    welcomes = {
+        "Welcome, {name}. A new arrival approaches the herd. It is sniffed, inspected, and accepted. Remarkable.",
+        "We welcome {name} to the group. So far from home, and already wondering who the healer is.",
+        "And here, at last, is {name}. Welcome. The herd is stronger now, or at the very least, larger.",
+        "Welcome, {name}. The others watch closely, to see whether the newcomer stands in the fire.",
+    },
+
+    groupwelcomes = {
+        "Welcome, everyone. Rarely do so many different species gather in one place without a fight. It will not last.",
+        "Welcome to you all. The pack has formed. Now begins the ancient ritual of waiting for the mage to come back.",
+        "A warm welcome to the whole group. They have never met. Within the hour, they will blame one another.",
+    },
+
     places = {
         dungeon = {
             celebrations = {
