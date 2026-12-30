@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.15.0
 
 - New `/corpwelcome` command and key binding: welcomes the group member you're targeting, or the whole group.
 - Level-up lines now use people's surnames too.
